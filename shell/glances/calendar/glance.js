@@ -15,7 +15,7 @@ function untimed(e) {
 }
 
 function timed(list) {
-    return list.filter(e => !untimed(e) && live(e));
+    return list.filter((e) => !untimed(e) && live(e));
 }
 
 // The joined call, or null.
@@ -30,7 +30,7 @@ function callElapsed(m, now) {
 
 // An event running now (not focus, not declined, not the joined call).
 function current(cal, now) {
-    return timed(cal.today).find(e => !e.focus && e.start.getTime() <= now && now < e.end.getTime()) || null;
+    return timed(cal.today).find((e) => !e.focus && e.start.getTime() <= now && now < e.end.getTime()) || null;
 }
 
 function tomorrowLine(cal) {
@@ -40,23 +40,37 @@ function tomorrowLine(cal) {
 
 function nextModel(nx, today, now) {
     const lead = nx.start.getTime() - now;
-    const left = today.filter(e => e.start.getTime() > now && e !== nx).length;
+    const left = today.filter((e) => e.start.getTime() > now && e !== nx).length;
     return {
-        mode: "next", color: nx.color, title: Fmt.short(nx.title),
+        mode: "next",
+        color: nx.color,
+        title: Fmt.short(nx.title),
         when: lead <= 3 * 3600000 ? Fmt.rel(lead) : qsTr("at %1").arg(Fmt.hm(nx.start)),
-        rest: left ? qsTr("+%n today", "", left) : qsTr("last today"), event: nx, invite: !!nx.invite
+        rest: left ? qsTr("+%n today", "", left) : qsTr("last today"),
+        event: nx,
+        invite: !!nx.invite,
     };
 }
 
 function restModel(cal, now) {
-    const ad = cal.today.filter(e => untimed(e) && live(e));
+    const ad = cal.today.filter((e) => untimed(e) && live(e));
     if (ad.length)
         return {
-            mode: "allday", glyph: ad[0].calendarGlyph || "", glyphColor: ad[0].color, title: ad[0].title, when: qsTr("all day"),
-            rest: ad.length > 1 ? qsTr("+%n · no times", "", ad.length - 1) : qsTr("no times today"), event: ad[0]
+            mode: "allday",
+            glyph: ad[0].calendarGlyph || "",
+            glyphColor: ad[0].color,
+            title: ad[0].title,
+            when: qsTr("all day"),
+            rest: ad.length > 1 ? qsTr("+%n · no times", "", ad.length - 1) : qsTr("no times today"),
+            event: ad[0],
         };
-    const had = cal.today.some(e => !untimed(e));
-    return { mode: "empty", hollow: true, title: had ? qsTr("Free the rest of the day") : qsTr("Nothing today"), rest: tomorrowLine(cal) }; // i18n: not text
+    const had = cal.today.some((e) => !untimed(e));
+    return {
+        mode: "empty",
+        hollow: true,
+        title: had ? qsTr("Free the rest of the day") : qsTr("Nothing today"),
+        rest: tomorrowLine(cal),
+    };
 }
 
 // { mode, color, hollow, glyph, glyphColor, title, when, rest, progress, event, invite }
@@ -67,42 +81,50 @@ function glance(cal, now) {
         return { mode: "loading", glyph: "sync", title: qsTr("Calendar"), rest: qsTr("syncing…") }; // i18n: not text
     const call = inCall(cal, now);
     if (call)
-        return { mode: "call", title: Fmt.short(call.event.title), when: qsTr("in call %1").arg(callElapsed(call, now)) }; // i18n: not text
+        return {
+            mode: "call",
+            title: Fmt.short(call.event.title),
+            when: qsTr("in call %1").arg(callElapsed(call, now)),
+        };
     const cur = current(cal, now);
     if (cur)
         return {
-            mode: "meeting", color: cur.color, title: Fmt.short(cur.title), when: qsTr("now"),
+            mode: "meeting",
+            color: cur.color,
+            title: Fmt.short(cur.title),
+            when: qsTr("now"),
             rest: qsTr("ends %1").arg(Fmt.rel(cur.end.getTime() - now)),
-            progress: (now - cur.start.getTime()) / (cur.end.getTime() - cur.start.getTime()), event: cur
+            progress: (now - cur.start.getTime()) / (cur.end.getTime() - cur.start.getTime()),
+            event: cur,
         };
-    const today = timed(cal.today).filter(e => e.end.getTime() > now);
-    const nx = today.find(e => e.start.getTime() > now);
+    const today = timed(cal.today).filter((e) => e.end.getTime() > now);
+    const nx = today.find((e) => e.start.getTime() > now);
     return nx ? nextModel(nx, today, now) : restModel(cal, now);
 }
 
 // The next timed meeting with a link not ended, or null.
 function nextMeet(cal, now) {
-    return timed(cal.today.concat(cal.tomorrow)).find(e => Fmt.isMeet(e) && e.end.getTime() > now) || null;
+    return timed(cal.today.concat(cal.tomorrow)).find((e) => Fmt.isMeet(e) && e.end.getTime() > now) || null;
 }
 
 // The bubble mini: { glyph ("account"|"check"), dot, text, call, alert }.
 function mini(cal, now) {
-    if (cal.status === "signedOut")
-        return { glyph: "account" }; // i18n: not text
+    if (cal.status === "signedOut") return { glyph: "account" }; // i18n: not text
     const call = inCall(cal, now);
-    if (call)
-        return { call: true, text: callElapsed(call, now) };
+    if (call) return { call: true, text: callElapsed(call, now) };
     const meet = nextMeet(cal, now);
     if (meet) {
         const lead = meet.start.getTime() - now;
         if (lead <= 10 * MIN)
-            return { dot: meet.color, text: lead > 0 ? Fmt.clock(lead) : qsTr("now"), alert: lead <= 2 * MIN && lead > -3 * MIN };
+            return {
+                dot: meet.color,
+                text: lead > 0 ? Fmt.clock(lead) : qsTr("now"),
+                alert: lead <= 2 * MIN && lead > -3 * MIN,
+            };
     }
-    const nx = timed(cal.today).find(e => e.start.getTime() > now);
-    if (nx)
-        return { text: Fmt.hm(nx.start) };
+    const nx = timed(cal.today).find((e) => e.start.getTime() > now);
+    if (nx) return { text: Fmt.hm(nx.start) };
     const cur = current(cal, now);
-    if (cur)
-        return { dot: cur.color, text: qsTr("now") };
+    if (cur) return { dot: cur.color, text: qsTr("now") };
     return { glyph: "check" }; // i18n: not text
 }

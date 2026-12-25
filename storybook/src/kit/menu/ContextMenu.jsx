@@ -18,10 +18,17 @@ const numeric = (changes) => changes.map((c) => ({ at: c.at, target: c.target ? 
 function useAppear(open) {
   const { changes, time } = useTrack(open);
   const spring = springAt(numeric(changes), time, menuMotion.spring).value;
-  const fade = tweenAt(numeric(changes), time, (_from, to) => ({ duration: (to ? menuMotion.inMs : menuMotion.outMs) / 1000, ease: to ? curves.outCubic : curves.inQuad }));
+  const fade = tweenAt(numeric(changes), time, (_from, to) => ({
+    duration: (to ? menuMotion.inMs : menuMotion.outMs) / 1000,
+    ease: to ? curves.outCubic : curves.inQuad,
+  }));
   const reduced = prefersReducedMotion();
   const grow = open ? Math.min(1, Math.max(0, spring)) : 1;
-  return { visible: open || fade > 0.001, opacity: fade, scale: reduced ? 1 : menuMotion.fromScale + (1 - menuMotion.fromScale) * grow };
+  return {
+    visible: open || fade > 0.001,
+    opacity: fade,
+    scale: reduced ? 1 : menuMotion.fromScale + (1 - menuMotion.fromScale) * grow,
+  };
 }
 
 // The submenu's fade since its row last changed.
@@ -51,7 +58,12 @@ function useMenuModel(open, items, onTrigger, onClose) {
     if (result.close) onClose?.();
     if (result.trigger) fire(result.trigger);
   };
-  const light = (i) => setModel((m) => (items[i].sub ? { ...m, lit: i, sub: i, subLit: -1, deep: false } : { ...m, lit: i, sub: -1, subLit: -1, deep: false }));
+  const light = (i) =>
+    setModel((m) =>
+      items[i].sub
+        ? { ...m, lit: i, sub: i, subLit: -1, deep: false }
+        : { ...m, lit: i, sub: -1, subLit: -1, deep: false },
+    );
   const press = (i) => (items[i].sub ? setModel((m) => enterSub(m, items, i)) : fire(items[i]));
   const lightSub = (j) => setModel((m) => ({ ...m, subLit: j, deep: true }));
   const pressSub = (j) => fire(items[model.sub].sub[j]);
@@ -74,7 +86,16 @@ function useFocusHandoff(open, panel) {
 // height} of the stage), `items` ([{text, glyph, shortcut, danger,
 // enabled, checked, action, sub}, {separator}, {header}]), `label`,
 // `onTrigger(item)`, `onClose()`. Render it inside a positioned stage.
-export function ContextMenu({ open, x = 0, y = 0, bounds = { width: 9999, height: 9999 }, items = [], label = 'Actions', onTrigger, onClose }) {
+export function ContextMenu({
+  open,
+  x = 0,
+  y = 0,
+  bounds = { width: 9999, height: 9999 },
+  items = [],
+  label = 'Actions',
+  onTrigger,
+  onClose,
+}) {
   const idBase = useId().replace(/:/g, '');
   const panel = useRef(null);
   const kept = useRef({ items, x, y });
@@ -88,16 +109,49 @@ export function ContextMenu({ open, x = 0, y = 0, bounds = { width: 9999, height
   const at = place(shown.x, shown.y, panelHeight(shown.items), bounds);
   const subItems = m.model.sub >= 0 ? shown.items[m.model.sub].sub : null;
   const subAt = subItems ? placeSub(at, shown.items, m.model.sub, subItems, bounds) : null;
-  const frame = (spot, opacity) => ({ left: spot.left, top: spot.top, opacity, transform: `scale(${look.scale})`, transformOrigin: spot.origin, zIndex: 41 });
+  const frame = (spot, opacity) => ({
+    left: spot.left,
+    top: spot.top,
+    opacity,
+    transform: `scale(${look.scale})`,
+    transformOrigin: spot.origin,
+    zIndex: 41,
+  });
   return (
     <>
-      {open ? <div aria-hidden="true" onPointerDown={onClose} onContextMenu={(e) => {
+      {open ? (
+        <div
+          aria-hidden="true"
+          onPointerDown={onClose}
+          onContextMenu={(e) => {
             e.preventDefault();
             onClose?.();
-          }} style={{ position: 'absolute', inset: 0, zIndex: 40 }} /> : null}
-      <MenuPanel ref={panel} items={shown.items} lit={m.model.lit} idBase={idBase} label={label} tabIndex={-1} onKeyDown={m.onKeyDown} onLight={m.light} onTrigger={m.press} style={frame(at, look.opacity)} />
+          }}
+          style={{ position: 'absolute', inset: 0, zIndex: 40 }}
+        />
+      ) : null}
+      <MenuPanel
+        ref={panel}
+        items={shown.items}
+        lit={m.model.lit}
+        idBase={idBase}
+        label={label}
+        tabIndex={-1}
+        onKeyDown={m.onKeyDown}
+        onLight={m.light}
+        onTrigger={m.press}
+        style={frame(at, look.opacity)}
+      />
       {subItems && open ? (
-        <MenuPanel items={subItems} lit={m.model.subLit} idBase={`${idBase}s`} label={shown.items[m.model.sub].text} onLight={m.lightSub} onTrigger={m.pressSub} style={frame(subAt, Math.min(look.opacity, subFade))} />
+        <MenuPanel
+          items={subItems}
+          lit={m.model.subLit}
+          idBase={`${idBase}s`}
+          label={shown.items[m.model.sub].text}
+          onLight={m.lightSub}
+          onTrigger={m.pressSub}
+          style={frame(subAt, Math.min(look.opacity, subFade))}
+        />
       ) : null}
     </>
   );
@@ -116,7 +170,14 @@ export function useContextMenu() {
     const target = event.currentTarget.getBoundingClientRect();
     const px = keyed ? target.left + 8 : event.clientX;
     const py = keyed ? target.bottom + 4 : event.clientY;
-    setMenu({ open: true, x: px - box.left, y: py - box.top, items, bounds: { width: box.width, height: box.height }, ...extra });
+    setMenu({
+      open: true,
+      x: px - box.left,
+      y: py - box.top,
+      items,
+      bounds: { width: box.width, height: box.height },
+      ...extra,
+    });
   };
   const close = () => setMenu((m) => ({ ...m, open: false }));
   const menuKeys = (items) => (e) => (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) && openAt(e, items);

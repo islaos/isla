@@ -3,6 +3,7 @@ pkgs:
 pkgs.nixfmt-tree.override {
   runtimeInputs = [
     pkgs.clang-tools
+    pkgs.prettier
     pkgs.ruff
     pkgs.shfmt
     pkgs.stylua
@@ -45,6 +46,20 @@ pkgs.nixfmt-tree.override {
         "--indent=2"
       ];
       includes = [ "*.sh" ];
+    };
+    prettier = {
+      command = "prettier";
+      options = [
+        "--write"
+        "--log-level=warn"
+      ];
+      includes = [
+        "*.cjs"
+        "*.css"
+        "*.js"
+        "*.jsx"
+        "*.mjs"
+      ];
     };
     stylua = {
       command = "stylua";

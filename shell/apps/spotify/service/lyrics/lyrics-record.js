@@ -13,11 +13,9 @@ function idOf(t) {
 // An LRCLIB record (/api/get or a /api/search item) to Isla's lyrics;
 // timed ones leave their timeline loaded in the clock.
 function fromRecord(rec, clock) {
-    if (!rec)
-        return empty("missing");
+    if (!rec) return empty("missing");
     const source = "lrclib:" + (rec.id || "");
-    if (rec.instrumental)
-        return { state: "instrumental", lines: [], plain: "", source: source };
+    if (rec.instrumental) return { state: "instrumental", lines: [], plain: "", source: source };
     if (rec.hasWordSync && rec.lyricsfile && clock.load(rec.lyricsfile, true))
         return { state: "word", lines: clock.lines(), plain: rec.plainLyrics || "", source: source };
     if (rec.syncedLyrics && clock.load(rec.syncedLyrics, false))

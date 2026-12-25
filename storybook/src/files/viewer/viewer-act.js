@@ -4,7 +4,9 @@ import { glyphs } from '../../kit/core/glyphs.js';
 import { itemOf, mediaOf } from '../data/files-state.js';
 import { folders } from '../data/tree.js';
 
-const toast = (text, glyph, tone = 'success', undo = false) => ({ toast: { text, glyph, tone, undo, at: clock.get().time } });
+const toast = (text, glyph, tone = 'success', undo = false) => ({
+  toast: { text, glyph, tone, undo, at: clock.get().time },
+});
 
 // Where the video is at `time`: the paused position, or where it got to
 // since Play, held at its end.
@@ -20,7 +22,14 @@ export function viewerAct(st, send, all = {}) {
   const list = st.open ? mediaOf(st, st.open) : [];
   const show = (id) => {
     const next = itemOf(st, id);
-    send({ open: id, from: null, selected: [id], anchor: id, position: 0, playing: next.kind === 'video' ? { at: now(), from: 0 } : null });
+    send({
+      open: id,
+      from: null,
+      selected: [id],
+      anchor: id,
+      position: 0,
+      playing: next.kind === 'video' ? { at: now(), from: 0 } : null,
+    });
   };
   const page = (d) => {
     const i = list.findIndex((x) => x.id === st.open);
@@ -54,7 +63,13 @@ export function viewerAct(st, send, all = {}) {
       const rest = list.filter((x) => x.id !== st.open);
       const next = rest[Math.min(i, rest.length - 1)];
       const undoOf = { removed: st.removed, open: st.open, view: 'viewer', selected: st.selected };
-      send({ removed: [...st.removed, st.open], undoOf, playing: null, ...toast(`Moved ${item.name} to Trash`, glyphs.trash, 'neutral', true), ...(next ? { open: next.id, from: null, selected: [next.id] } : { view: 'files', selected: [] }) });
+      send({
+        removed: [...st.removed, st.open],
+        undoOf,
+        playing: null,
+        ...toast(`Moved ${item.name} to Trash`, glyphs.trash, 'neutral', true),
+        ...(next ? { open: next.id, from: null, selected: [next.id] } : { view: 'files', selected: [] }),
+      });
     },
   };
 }

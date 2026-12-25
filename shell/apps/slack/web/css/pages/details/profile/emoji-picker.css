@@ -3,13 +3,15 @@
  * and footer fill go; cells 34 radius 10, hover fill-2. */
 
 html.isla-client [data-qa="emoji-picker"],
-html.isla-client [data-qa="emoji-picker"] :is(
-  .p-emoji_picker__input_container,
-  .p-emoji_picker__group_tabs,
-  .p-emoji_picker__list_container,
-  .p-emoji_picker__heading,
-  [data-qa="emoji_picker__footer"]
-) {
+html.isla-client
+  [data-qa="emoji-picker"]
+  :is(
+    .p-emoji_picker__input_container,
+    .p-emoji_picker__group_tabs,
+    .p-emoji_picker__list_container,
+    .p-emoji_picker__heading,
+    [data-qa="emoji_picker__footer"]
+  ) {
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;

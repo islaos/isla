@@ -20,14 +20,44 @@ function Slot({ state, phase, time, act, live, fade }) {
   const kind = slotOf(state);
   const greeter = state.mode === 'greeter';
   const pane = { opacity: Math.min(1, fade / 0.18) };
-  if (kind === 'power') return <div style={pane}><Countdown action={state.power.action} left={secondsLeft(state.power, time)} onCancel={act.cancelPower} onNow={act.cancelPower} /></div>;
-  if (kind === 'picker') return <div style={pane}><UserList people={people.slice(0, state.users)} current={state.user} onPick={act.pick} focused={state.focusUser} /></div>;
+  if (kind === 'power')
+    return (
+      <div style={pane}>
+        <Countdown
+          action={state.power.action}
+          left={secondsLeft(state.power, time)}
+          onCancel={act.cancelPower}
+          onNow={act.cancelPower}
+        />
+      </div>
+    );
+  if (kind === 'picker')
+    return (
+      <div style={pane}>
+        <UserList
+          people={people.slice(0, state.users)}
+          current={state.user}
+          onPick={act.pick}
+          focused={state.focusUser}
+        />
+      </div>
+    );
   return (
     <div style={pane}>
       <PasswordField
-        value={state.text} onChange={act.type} onSubmit={act.submit} onEscape={act.escape} onCaps={act.caps}
-        busy={phase.busy} failed={phase.failed} focused={live ? dom : state.focused} shakeX={shakeAt(phase.shake)} live={live}
-        actionLabel={greeter ? 'Sign in' : 'Unlock'} busyText={greeter ? 'Signing in' : 'Unlocking'} onFocusChange={setDom}
+        value={state.text}
+        onChange={act.type}
+        onSubmit={act.submit}
+        onEscape={act.escape}
+        onCaps={act.caps}
+        busy={phase.busy}
+        failed={phase.failed}
+        focused={live ? dom : state.focused}
+        shakeX={shakeAt(phase.shake)}
+        live={live}
+        actionLabel={greeter ? 'Sign in' : 'Unlock'}
+        busyText={greeter ? 'Signing in' : 'Unlocking'}
+        onFocusChange={setDom}
       />
       <FieldLine failure={phase.failed ? 'wrong' : ''} caps={state.caps} />
     </div>
@@ -42,15 +72,41 @@ export function SessionCard({ state, time, history, act, live }) {
   const { card } = spec;
   return (
     <div
-      style={{ width: card.width, boxSizing: 'border-box', padding: card.pad, borderRadius: card.radius, background: 'var(--isla-sheet)', boxShadow: '0 24px 64px var(--isla-shadow)', display: 'grid', gap: card.gap, color: 'var(--isla-ink)', opacity: 1 - phase.leave, transform: `translateY(${phase.leave * 8}px) scale(${1 - phase.leave * 0.03})` }}
+      style={{
+        width: card.width,
+        boxSizing: 'border-box',
+        padding: card.pad,
+        borderRadius: card.radius,
+        background: 'var(--isla-sheet)',
+        boxShadow: '0 24px 64px var(--isla-shadow)',
+        display: 'grid',
+        gap: card.gap,
+        color: 'var(--isla-ink)',
+        opacity: 1 - phase.leave,
+        transform: `translateY(${phase.leave * 8}px) scale(${1 - phase.leave * 0.03})`,
+      }}
     >
       <ClockBlock time={when.time} date={when.date} weather={state.weather ? facts.weather : ''} />
-      <Who person={personOf(state.user)} switchable={greeter && state.users > 1} open={state.picker} onPress={act.togglePicker} forced={state.focusWho ? { focus: true } : undefined} />
+      <Who
+        person={personOf(state.user)}
+        switchable={greeter && state.users > 1}
+        open={state.picker}
+        onPress={act.togglePicker}
+        forced={state.focusWho ? { focus: true } : undefined}
+      />
       <div style={{ height }}>
         <Slot state={state} phase={phase} time={time} act={act} live={live} fade={sinceSlot(history, time)} />
       </div>
       {state.media ? <Media track={facts.media} playing onToggle={act.toast} /> : null}
-      <Footer mode={state.mode} layout={state.layout} hidden={state.hidden} focus={state.focusFooter} onLayout={act.layout} onPower={act.openMenu} onAction={act.power} />
+      <Footer
+        mode={state.mode}
+        layout={state.layout}
+        hidden={state.hidden}
+        focus={state.focusFooter}
+        onLayout={act.layout}
+        onPower={act.openMenu}
+        onAction={act.power}
+      />
     </div>
   );
 }

@@ -26,11 +26,31 @@ export const rowSpec = { height: 64, avatar: 44, padX: 10, gap: 12, title: 15, p
 
 // Bubbles (palette.css): incoming `raised`, outgoing `accentTint`; radius
 // 18 with the tail corner 6, 14 px text in 20 px lines, meta 11 (proposed).
-export const bubbleSpec = { radius: 18, tail: 6, padX: 12, padY: 7, text: 14, line: 20, meta: 11, maxWidth: 0.68, gap: 2, groupGap: 10 };
+export const bubbleSpec = {
+  radius: 18,
+  tail: 6,
+  padX: 12,
+  padY: 7,
+  text: 14,
+  line: 20,
+  meta: 11,
+  maxWidth: 0.68,
+  gap: 2,
+  groupGap: 10,
+};
 
 // Flat messages (Slack, Discord): avatar 36 radius 10 (slack-final
 // SPEC.md), sender 15 bold, text 15 / 1.45, gutter 7 20 7 18.
-export const flatSpec = { avatar: 36, radius: 10, round: 40, sender: 15, text: 15, line: 1.45, pad: '7px 20px 7px 18px', gap: 12 };
+export const flatSpec = {
+  avatar: 36,
+  radius: 10,
+  round: 40,
+  sender: 15,
+  text: 15,
+  line: 1.45,
+  pad: '7px 20px 7px 18px',
+  gap: 12,
+};
 
 // The composer: 44 high on `input`, radius 22 (Telegram's 20 and
 // Discord's 18 rounded to the field's half height, proposed); 34 buttons.

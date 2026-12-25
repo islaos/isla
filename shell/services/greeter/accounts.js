@@ -11,14 +11,12 @@ function parse(text) {
     for (const line of text.split("\n")) {
         const f = line.split(":");
         const uid = parseInt(f[2], 10);
-        if (f.length < 7 || !(uid >= 1000 && uid < 60000))
-            continue;
-        if (/(nologin|false)$/.test(f[6].trim()))
-            continue;
+        if (f.length < 7 || !(uid >= 1000 && uid < 60000)) continue;
+        if (/(nologin|false)$/.test(f[6].trim())) continue;
         out.push({
             id: f[0],
             name: display(f[0], f[4]),
-            handle: f[0]
+            handle: f[0],
         });
     }
     return out;
@@ -27,8 +25,7 @@ function parse(text) {
 // Who is shown first: the one the machine asked for (`forced`), else the last one to sign in, else the first account.
 function pick(people, forced, last) {
     for (const want of [forced, last]) {
-        if (want && people.some(p => p.id === want))
-            return want;
+        if (want && people.some((p) => p.id === want)) return want;
     }
-    return people.length > 0 ? people[0].id : (forced || last || "");
+    return people.length > 0 ? people[0].id : forced || last || "";
 }

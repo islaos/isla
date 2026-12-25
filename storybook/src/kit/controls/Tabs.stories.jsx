@@ -57,7 +57,11 @@ function Live() {
         <div style={{ width: 200 }}>
           <Tabs items={sections} value={section} onChange={setSection} label="Settings sections" />
         </div>
-        <div role="tabpanel" aria-label={current.label} style={{ flex: 1, padding: '8px 8px 16px', display: 'grid', gap: 12, alignContent: 'start' }}>
+        <div
+          role="tabpanel"
+          aria-label={current.label}
+          style={{ flex: 1, padding: '8px 8px 16px', display: 'grid', gap: 12, alignContent: 'start' }}
+        >
           <div style={{ fontSize: 17, fontWeight: 700 }}>{current.label}</div>
           <Tabs items={views} value={view} onChange={setView} orientation="horizontal" label="Views" />
         </div>

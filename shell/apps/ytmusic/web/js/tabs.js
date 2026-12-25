@@ -10,25 +10,23 @@
 // next frame, once Polymer has rendered the tabs. Uses store.js's
 // watchStore and the app's core.js `cleanups`.
 
-const tabKind = renderer => {
-    const page = renderer?.endpoint?.browseEndpoint?.browseEndpointContextSupportedConfigs?.browseEndpointContextMusicConfig?.pageType ?? "";
-    if (renderer?.content?.musicQueueRenderer)
-        return "queue";
-    if (page.endsWith("_LYRICS"))
-        return "lyrics";
-    if (page.endsWith("_RELATED"))
-        return "related";
+const tabKind = (renderer) => {
+    const page =
+        renderer?.endpoint?.browseEndpoint?.browseEndpointContextSupportedConfigs?.browseEndpointContextMusicConfig
+            ?.pageType ?? "";
+    if (renderer?.content?.musicQueueRenderer) return "queue";
+    if (page.endsWith("_LYRICS")) return "lyrics";
+    if (page.endsWith("_RELATED")) return "related";
     return renderer?.content?.sectionListRenderer ? "comments" : "other";
 };
 
 const markTabs = () => {
     const page = document.querySelector("ytmusic-player-page");
-    const renderers = (page?.inst?.tabs ?? []).map(tab => tab.tabRenderer);
+    const renderers = (page?.inst?.tabs ?? []).map((tab) => tab.tabRenderer);
     const tabs = page?.querySelectorAll("tp-yt-paper-tab") ?? [];
     tabs.forEach((tab, i) => {
         const kind = tabKind(renderers[i]);
-        if (tab.dataset.islaTab !== kind)
-            tab.dataset.islaTab = kind;
+        if (tab.dataset.islaTab !== kind) tab.dataset.islaTab = kind;
     });
 };
 
@@ -40,5 +38,7 @@ watchStore(() => {
 });
 cleanups.push(() => {
     cancelAnimationFrame(tabsFrame);
-    document.querySelectorAll("ytmusic-player-page tp-yt-paper-tab[data-isla-tab]").forEach(tab => delete tab.dataset.islaTab);
+    document
+        .querySelectorAll("ytmusic-player-page tp-yt-paper-tab[data-isla-tab]")
+        .forEach((tab) => delete tab.dataset.islaTab);
 });

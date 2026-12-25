@@ -12,13 +12,40 @@ export function Who({ person, switchable = false, open = false, onPress, forced 
   const Tag = switchable ? 'button' : 'div';
   return (
     <Tag
-      {...(switchable ? { type: 'button', 'aria-expanded': open, 'aria-label': `${person.name}, switch account`, onClick: onPress, ...mergeHandlers(handlers, {}) } : {})}
-      style={{ ...bare, position: 'relative', justifySelf: 'center', height: 36, display: 'flex', alignItems: 'center', gap: 10, padding: switchable ? '0 12px 0 0' : 0, borderRadius: 18, color: 'var(--isla-ink)', transform: `scale(${switchable ? look.scale : 1})` }}
+      {...(switchable
+        ? {
+            type: 'button',
+            'aria-expanded': open,
+            'aria-label': `${person.name}, switch account`,
+            onClick: onPress,
+            ...mergeHandlers(handlers, {}),
+          }
+        : {})}
+      style={{
+        ...bare,
+        position: 'relative',
+        justifySelf: 'center',
+        height: 36,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
+        padding: switchable ? '0 12px 0 0' : 0,
+        borderRadius: 18,
+        color: 'var(--isla-ink)',
+        transform: `scale(${switchable ? look.scale : 1})`,
+      }}
     >
       {switchable ? <StateFills hover={look.hover} press={look.press} radius={18} /> : null}
       <Avatar name={person.name} size={36} style={{ position: 'relative' }} />
       <span style={{ position: 'relative', fontSize: 15, fontWeight: 700 }}>{person.name}</span>
-      {switchable ? <Glyph code={open ? glyphs.chevronUp : glyphs.chevronDown} size={16} color="var(--isla-inkDim)" style={{ position: 'relative' }} /> : null}
+      {switchable ? (
+        <Glyph
+          code={open ? glyphs.chevronUp : glyphs.chevronDown}
+          size={16}
+          color="var(--isla-inkDim)"
+          style={{ position: 'relative' }}
+        />
+      ) : null}
       {switchable ? <FocusRing level={look.focus} radius={18} /> : null}
     </Tag>
   );

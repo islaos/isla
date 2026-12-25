@@ -21,4 +21,7 @@ export const people = {
 export const msg = (id, from, text, time, more = {}) => ({ id, from, text, time, ...more });
 
 // Display names: 'me' reads as `self` (You in bubbles, the name in a flat thread).
-export const nameOf = (self = me) => (from) => (from === 'me' ? self : from);
+export const nameOf =
+  (self = me) =>
+  (from) =>
+    from === 'me' ? self : from;

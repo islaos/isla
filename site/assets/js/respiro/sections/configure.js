@@ -17,7 +17,9 @@
   function write() {
     const off = new Set($$('.opt[aria-checked="false"]', section).map((o) => o.dataset.cfg));
     const at = { tg: 1, slack: 2, discord: 3, scale: 4 };
-    source.textContent = original.map((line, i) => ([...off].some((k) => at[k] === i) ? line.replace(/^(\s*)/, '$1# ') : line)).join('\n');
+    source.textContent = original
+      .map((line, i) => ([...off].some((k) => at[k] === i) ? line.replace(/^(\s*)/, '$1# ') : line))
+      .join('\n');
   }
 
   // Tiles slide from where they were to where the new layout puts them; one that left fades in place.
@@ -30,7 +32,14 @@
       if (li.offsetParent && was) {
         const [dx, dy] = [was[0] - li.offsetLeft, was[1] - li.offsetTop];
         if (dx || dy) li.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], timing(280));
-      } else if (li.offsetParent) li.animate([{ opacity: 0, transform: 'scale(0.8)' }, { opacity: 1, transform: 'none' }], timing(280));
+      } else if (li.offsetParent)
+        li.animate(
+          [
+            { opacity: 0, transform: 'scale(0.8)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          timing(280),
+        );
       else if (was) leave(li, was);
     });
   }
@@ -42,13 +51,20 @@
     ghost.setAttribute('aria-hidden', 'true');
     Object.assign(ghost.style, { left: `${left}px`, top: `${top}px` });
     li.parentElement.append(ghost);
-    ghost.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.6)' }], timing(200)).onfinish = () => ghost.remove();
+    ghost.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.6)' }], timing(200)).onfinish = () =>
+      ghost.remove();
   }
 
   // The keys that changed drop into place under their app.
   function rekey(app) {
     const keys = [...$$('.ks > span', tile(app))].find((k) => k.offsetParent);
-    keys?.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], timing(280));
+    keys?.animate(
+      [
+        { opacity: 0, transform: 'translateY(-10px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      timing(280),
+    );
   }
 
   function toggle(opt) {

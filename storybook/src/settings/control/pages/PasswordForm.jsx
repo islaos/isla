@@ -23,7 +23,15 @@ export function PasswordForm({ network, net, act, autoFocus }) {
     if (e.key === 'Enter' && ready) (e.preventDefault(), act.join(network.id));
     if (e.key === 'Escape') (e.preventDefault(), e.stopPropagation(), act.row(network.id));
   };
-  const eye = <CircleButton glyph={net.reveal ? g.eyeOff : g.eye} label={net.reveal ? 'Hide the password' : 'Show the password'} size={32} variant="quiet" onPress={act.reveal} />;
+  const eye = (
+    <CircleButton
+      glyph={net.reveal ? g.eyeOff : g.eye}
+      label={net.reveal ? 'Hide the password' : 'Show the password'}
+      size={32}
+      variant="quiet"
+      onPress={act.reveal}
+    />
+  );
   return (
     <div style={{ display: 'grid', gap: 12, padding: '4px 12px 12px 48px' }}>
       <TextField
@@ -37,9 +45,16 @@ export function PasswordForm({ network, net, act, autoFocus }) {
         onKeyDown={keys}
         autoFocus={autoFocus}
       />
-      {net.error === network.id ? <ErrorLine text={`That password did not work for ${network.name}. Check it, then try again.`} style={{ padding: '0 4px' }} /> : null}
+      {net.error === network.id ? (
+        <ErrorLine
+          text={`That password did not work for ${network.name}. Check it, then try again.`}
+          style={{ padding: '0 4px' }}
+        />
+      ) : null}
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-        <Button variant="quiet" onPress={() => act.row(network.id)}>Cancel</Button>
+        <Button variant="quiet" onPress={() => act.row(network.id)}>
+          Cancel
+        </Button>
         <Button variant="primary" disabled={!ready} onPress={() => act.join(network.id)}>
           {busy ? 'Connecting' : 'Connect'}
         </Button>

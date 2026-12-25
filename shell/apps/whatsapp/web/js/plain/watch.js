@@ -6,24 +6,34 @@ const plainObserver = new MutationObserver(trackChat);
 plainObserver.observe(document, {
     childList: true,
     subtree: true,
-    characterData: true
+    characterData: true,
 });
 cleanups.push(() => plainObserver.disconnect());
 
-listen(window, "keydown", event => {
-    if (event.altKey && !event.ctrlKey && !event.shiftKey && !event.metaKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        walk(event.key === "ArrowLeft" ? -1 : 1);
-    }
-}, true);
+listen(
+    window,
+    "keydown",
+    (event) => {
+        if (
+            event.altKey &&
+            !event.ctrlKey &&
+            !event.shiftKey &&
+            !event.metaKey &&
+            (event.key === "ArrowLeft" || event.key === "ArrowRight")
+        ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            walk(event.key === "ArrowLeft" ? -1 : 1);
+        }
+    },
+    true
+);
 
 window.__isla = {
     dispose() {
-        for (const cleanup of cleanups.splice(0))
-            cleanup();
+        for (const cleanup of cleanups.splice(0)) cleanup();
         delete window.__isla;
     },
     back,
-    forward
+    forward,
 };

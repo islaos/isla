@@ -25,12 +25,44 @@ export function AppButton({ app, hidden = false, onOpen, onMenu, tip = {}, ...re
       onContextMenu={(e) => onMenu?.(e, app)}
       {...mergeHandlers(handlers, tip)}
       {...rest}
-      style={{ ...bare, position: 'relative', width: a.diameter, height: a.diameter, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${look.scale})`, cursor: 'pointer' }}
+      style={{
+        ...bare,
+        position: 'relative',
+        width: a.diameter,
+        height: a.diameter,
+        borderRadius: '50%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        transform: `scale(${look.scale})`,
+        cursor: 'pointer',
+      }}
     >
       <StateFills hover={look.hover} press={look.press} radius="50%" />
-      <span style={{ display: 'flex', opacity: hidden ? 0 : 1 }}><AppIcon app={app} size={a.diameter} variant="mono" /></span>
-      {dot > 0.001 ? <span aria-hidden="true" style={{ position: 'absolute', left: '50%', bottom: 3, width: 4, height: 4, marginLeft: -2, borderRadius: 2, background: 'var(--isla-inkDim)', opacity: dot }} /> : null}
-      {app.badge ? <span style={{ position: 'absolute', top: -6, right: -8 }}><Badge size="sm" count={app.badge} label={`${app.badge} new in ${app.name}`} /></span> : null}
+      <span style={{ display: 'flex', opacity: hidden ? 0 : 1 }}>
+        <AppIcon app={app} size={a.diameter} variant="mono" />
+      </span>
+      {dot > 0.001 ? (
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: '50%',
+            bottom: 3,
+            width: 4,
+            height: 4,
+            marginLeft: -2,
+            borderRadius: 2,
+            background: 'var(--isla-inkDim)',
+            opacity: dot,
+          }}
+        />
+      ) : null}
+      {app.badge ? (
+        <span style={{ position: 'absolute', top: -6, right: -8 }}>
+          <Badge size="sm" count={app.badge} label={`${app.badge} new in ${app.name}`} />
+        </span>
+      ) : null}
       <FocusRing level={look.focus} radius={a.diameter / 2} />
     </button>
   );
@@ -44,8 +76,27 @@ export function AppGrid({ apps, width, launching, onOpen, onMenu, item = () => (
   const shown = tips.shown && !menuOpen;
   return (
     <div ref={tips.group} style={{ position: 'relative', width, height: geo.height }}>
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: Math.min(geo.height / 2, a.radiusMax), background: 'var(--isla-raised)' }} />
-      <div role="group" aria-label="Apps" style={{ position: 'absolute', left: a.inset, top: a.inset, display: 'grid', gridTemplateColumns: `repeat(${geo.cols}, ${a.diameter}px)`, gap: a.spacing }}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          borderRadius: Math.min(geo.height / 2, a.radiusMax),
+          background: 'var(--isla-raised)',
+        }}
+      />
+      <div
+        role="group"
+        aria-label="Apps"
+        style={{
+          position: 'absolute',
+          left: a.inset,
+          top: a.inset,
+          display: 'grid',
+          gridTemplateColumns: `repeat(${geo.cols}, ${a.diameter}px)`,
+          gap: a.spacing,
+        }}
+      >
         {apps.map((app, i) => (
           <AppButton
             key={app.id}

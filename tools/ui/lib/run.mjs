@@ -22,7 +22,9 @@ export async function until(fn, ms = 10000, step = 100) {
 
 /** Parses `--flag`, `--key value` and bare arguments: { flags: Set, opts: Map, rest: [] }. */
 export function parseArgs(argv, withValue = []) {
-  const flags = new Set(), opts = new Map(), rest = [];
+  const flags = new Set(),
+    opts = new Map(),
+    rest = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (!a.startsWith("--")) rest.push(a);

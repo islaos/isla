@@ -1,7 +1,25 @@
 // The fictional disk every Files story browses: Home and its folders, a trip's pictures and videos, Documents, Downloads, the Trash and a Drive account, all invented.
 
-const pic = (id, name, scene, ink, ago, at, extra = {}) => ({ id, name, kind: 'image', size: 2_400_000 + name.length * 91_000, modified: { ago, at }, photo: { scene, ink }, px: [4032, 3024], ...extra });
-const vid = (id, name, scene, ink, seconds, ago, at) => ({ id, name, kind: 'video', size: seconds * 1_800_000, modified: { ago, at }, photo: { scene, ink }, px: [1920, 1080], duration: seconds });
+const pic = (id, name, scene, ink, ago, at, extra = {}) => ({
+  id,
+  name,
+  kind: 'image',
+  size: 2_400_000 + name.length * 91_000,
+  modified: { ago, at },
+  photo: { scene, ink },
+  px: [4032, 3024],
+  ...extra,
+});
+const vid = (id, name, scene, ink, seconds, ago, at) => ({
+  id,
+  name,
+  kind: 'video',
+  size: seconds * 1_800_000,
+  modified: { ago, at },
+  photo: { scene, ink },
+  px: [1920, 1080],
+  duration: seconds,
+});
 const doc = (id, name, kind, size, ago, at) => ({ id, name, kind, size, modified: { ago, at } });
 const dir = (id, name, items, ago, at) => ({ id, name, kind: 'folder', items, modified: { ago, at } });
 
@@ -62,12 +80,12 @@ export const folders = {
     doc('brief', 'Spring catalogue brief.odt', 'document', 41_000, 2, '15:30'),
     doc('deck', 'Open studio day.odp', 'presentation', 12_400_000, 5, '17:12'),
   ],
-  usb: [
-    dir('backup-2026', 'Backup 2026', 1_204, 0, '03:00'),
-    dir('old-phone', 'Old phone', 3_410, 210, '18:20'),
-  ],
+  usb: [dir('backup-2026', 'Backup 2026', 1_204, 0, '03:00'), dir('old-phone', 'Old phone', 3_410, 210, '18:20')],
   trash: [
-    { ...pic('blurry', 'blurry-gull.jpg', 'coast', ['#dfe6ea', '#9aa9b4', '#4b5862'], 3, '18:40'), deleted: { ago: 1, at: '22:14' } },
+    {
+      ...pic('blurry', 'blurry-gull.jpg', 'coast', ['#dfe6ea', '#9aa9b4', '#4b5862'], 3, '18:40'),
+      deleted: { ago: 1, at: '22:14' },
+    },
     { ...doc('draft', 'old-draft.odt', 'document', 22_000, 30, '10:00'), deleted: { ago: 2, at: '09:30' } },
   ],
 };
@@ -98,17 +116,37 @@ export const places = {
 };
 
 // Every item by id, from every folder.
-export const byId = Object.fromEntries(Object.values(folders).flat().map((i) => [i.id, i]));
+export const byId = Object.fromEntries(
+  Object.values(folders)
+    .flat()
+    .map((i) => [i.id, i]),
+);
 
 // Where each folder id leads.
-export const pathOfFolder = { desktop: '~/Desktop', documents: '~/Documents', downloads: '~/Downloads', music: '~/Music', pictures: '~/Pictures', projects: '~/Projects', videos: '~/Videos', trip, screenshots: '~/Pictures/Screenshots', wallpapers: '~/Pictures/Wallpapers', recipes: '~/Documents/Recipes', taxes: '~/Documents/Taxes 2025' };
+export const pathOfFolder = {
+  desktop: '~/Desktop',
+  documents: '~/Documents',
+  downloads: '~/Downloads',
+  music: '~/Music',
+  pictures: '~/Pictures',
+  projects: '~/Projects',
+  videos: '~/Videos',
+  trip,
+  screenshots: '~/Pictures/Screenshots',
+  wallpapers: '~/Pictures/Wallpapers',
+  recipes: '~/Documents/Recipes',
+  taxes: '~/Documents/Taxes 2025',
+};
 
 // The crumbs of `path`: [{label, path}], Home first.
 export function crumbsOf(path) {
   const special = { recent: 'Recent', trash: 'Trash', drive: 'Studio Drive', usb: 'Backup disk', scanner: 'Scanner' };
   if (special[path]) return [{ label: special[path], path }];
   const parts = path.split('/').slice(1);
-  return [{ label: 'Home', path: '~' }, ...parts.map((p, i) => ({ label: p, path: ['~', ...parts.slice(0, i + 1)].join('/') }))];
+  return [
+    { label: 'Home', path: '~' },
+    ...parts.map((p, i) => ({ label: p, path: ['~', ...parts.slice(0, i + 1)].join('/') })),
+  ];
 }
 
 export const nameOfPath = (path) => crumbsOf(path).at(-1).label;

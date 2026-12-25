@@ -4,7 +4,7 @@
 // Resets the session state for a new session on `screenName`.
 function begin(s, screenName, path, stage, replace, target) {
     s.file = path || "";
-    s.target = replace && s.file !== "" ? (target || s.file) : "";
+    s.target = replace && s.file !== "" ? target || s.file : "";
     s.replace = s.target !== "";
     s.stage = stage || "draw";
     s.frozen = true;
@@ -33,8 +33,7 @@ function clear(s) {
 // Undo takes a crop back once no stroke newer than it remains; otherwise
 // the layer undoes a stroke.
 function undo(s) {
-    if (s.phase !== "drawing" || s.stage !== "draw")
-        return;
+    if (s.phase !== "drawing" || s.stage !== "draw") return;
     const last = s.crops[s.crops.length - 1];
     if (last && s.lastStroke <= last.last) {
         s.crop = last.rect;
@@ -45,8 +44,7 @@ function undo(s) {
 }
 
 function beginCrop(s) {
-    if (!s.idle || s.stage !== "draw")
-        return;
+    if (!s.idle || s.stage !== "draw") return;
     s.frozen = true;
     s.cropRatio = 0;
     s.cropDraft = s.crop;
@@ -54,15 +52,16 @@ function beginCrop(s) {
 }
 
 function applyCrop(s) {
-    if (s.stage !== "crop")
-        return;
+    if (s.stage !== "crop") return;
     if (s.cropDraft.width >= 1 && s.cropDraft.height >= 1) {
         // A copy: a rect read off a property stays bound to it.
         const was = Qt.rect(s.crop.x, s.crop.y, s.crop.width, s.crop.height);
-        s.crops = s.crops.concat([{
-            "rect": was,
-            "last": s.lastStroke
-        }]);
+        s.crops = s.crops.concat([
+            {
+                rect: was,
+                last: s.lastStroke,
+            },
+        ]);
         s.crop = s.cropDraft;
     }
     s.stage = "draw";
@@ -71,8 +70,13 @@ function applyCrop(s) {
 // Records a saved PNG with the file's identity, keeping the last 32.
 function remember(s, path, identity) {
     s.lastSaved = path;
-    s.saved = s.saved.filter(x => x.path !== path).concat([{
-        "path": path,
-        "identity": identity
-    }]).slice(-32);
+    s.saved = s.saved
+        .filter((x) => x.path !== path)
+        .concat([
+            {
+                path: path,
+                identity: identity,
+            },
+        ])
+        .slice(-32);
 }

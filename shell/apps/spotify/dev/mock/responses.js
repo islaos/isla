@@ -7,8 +7,7 @@
 
 function error(status, message, reason) {
     var e = { status: status, message: message };
-    if (reason)
-        e.reason = reason;
+    if (reason) e.reason = reason;
     return { status: status, body: { error: e } };
 }
 
@@ -51,7 +50,15 @@ function page(all, query, href, wrap) {
     var url = "https://api.spotify.com/v1" + href;
     var next = offset + limit < all.length ? url + "?offset=" + (offset + limit) + "&limit=" + limit : null;
     var previous = offset > 0 ? url + "?offset=" + Math.max(0, offset - limit) + "&limit=" + limit : null;
-    return ok({ href: url, items: slice.map(wrap || identity), limit: limit, offset: offset, total: all.length, next: next, previous: previous });
+    return ok({
+        href: url,
+        items: slice.map(wrap || identity),
+        limit: limit,
+        offset: offset,
+        total: all.length,
+        next: next,
+        previous: previous,
+    });
 }
 
 // 400 "Invalid limit" when `limit` is above `max`, as the live API answers.

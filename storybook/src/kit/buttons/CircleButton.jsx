@@ -24,8 +24,22 @@ function LevelRing({ size, level }) {
   const r = size / 2 - 1.25;
   const c = 2 * Math.PI * r;
   return (
-    <svg width={size} height={size} aria-hidden="true" style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--isla-accent)" strokeWidth={2.5} strokeLinecap="round" strokeDasharray={`${Math.max(0, shown) * c} ${c}`} />
+    <svg
+      width={size}
+      height={size}
+      aria-hidden="true"
+      style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}
+    >
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={r}
+        fill="none"
+        stroke="var(--isla-accent)"
+        strokeWidth={2.5}
+        strokeLinecap="round"
+        strokeDasharray={`${Math.max(0, shown) * c} ${c}`}
+      />
     </svg>
   );
 }
@@ -33,7 +47,19 @@ function LevelRing({ size, level }) {
 // `glyph` (a codepoint), `label` (its accessible name, required), `size`
 // (40), `variant`, `level` (0..1, a ring), `badge` (any node at the top
 // right), `disabled`, `forced` states, `onPress`.
-export function CircleButton({ glyph, label, size = 40, variant = 'default', level, badge, disabled = false, forced, onPress, style, ...rest }) {
+export function CircleButton({
+  glyph,
+  label,
+  size = 40,
+  variant = 'default',
+  level,
+  badge,
+  disabled = false,
+  forced,
+  onPress,
+  style,
+  ...rest
+}) {
   const v = circleVariants[variant];
   const { handlers, look } = usePressable({ disabled, forced }, 'circle');
   const ring = variant === 'solid' ? look.hover : 0;
@@ -62,10 +88,35 @@ export function CircleButton({ glyph, label, size = 40, variant = 'default', lev
       }}
     >
       {variant === 'solid' ? null : <StateFills hover={look.hover} press={look.press} radius="50%" />}
-      {ring > 0.001 ? <span aria-hidden="true" style={{ position: 'absolute', inset: -2, borderRadius: '50%', border: '2px solid var(--isla-fillHover)', opacity: ring }} /> : null}
+      {ring > 0.001 ? (
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: -2,
+            borderRadius: '50%',
+            border: '2px solid var(--isla-fillHover)',
+            opacity: ring,
+          }}
+        />
+      ) : null}
       {level != null ? <LevelRing size={size} level={level} /> : null}
       <Glyph code={glyph} size={Math.round(size * 0.43)} color={v.ink} style={{ position: 'relative' }} />
-      {v.dot ? <span aria-hidden="true" style={{ position: 'absolute', left: '50%', top: size - 7, width: 4, height: 4, marginLeft: -2, borderRadius: 2, background: 'var(--isla-accent)' }} /> : null}
+      {v.dot ? (
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: size - 7,
+            width: 4,
+            height: 4,
+            marginLeft: -2,
+            borderRadius: 2,
+            background: 'var(--isla-accent)',
+          }}
+        />
+      ) : null}
       {badge ? <span style={{ position: 'absolute', top: -4, right: -6 }}>{badge}</span> : null}
       <FocusRing level={look.focus} radius={size / 2} />
     </button>

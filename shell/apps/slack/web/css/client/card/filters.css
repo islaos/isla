@@ -70,7 +70,10 @@ html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_con
 
 /* The menus are icon buttons; their carets go (Home's head buttons have
  * none either). */
-html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar .p-refine_button:not(.p-activity_ia4_page__filter_bar--quick_filter, .p-search_button--as-input) {
+html.isla-client
+  .p-view_contents--sidebar
+  .p-activity_ia4_page__filter_bar
+  .p-refine_button:not(.p-activity_ia4_page__filter_bar--quick_filter, .p-search_button--as-input) {
   justify-content: center !important;
   min-width: 30px !important;
   padding: 0 7px !important;

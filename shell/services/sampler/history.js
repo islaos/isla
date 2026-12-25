@@ -6,7 +6,7 @@ const SIZE = 40;
 function empty() {
     return {
         values: [],
-        peak: 0
+        peak: 0,
     };
 }
 
@@ -16,10 +16,9 @@ function push(history, value) {
     const values = history.values.length < SIZE ? history.values.slice() : history.values.slice(1);
     values.push(value);
     let peak = 0;
-    for (const v of values)
-        peak = Math.max(peak, v);
+    for (const v of values) peak = Math.max(peak, v);
     return {
         values: values,
-        peak: peak
+        peak: peak,
     };
 }

@@ -14,7 +14,9 @@ const panels = [
   { id: 'related', label: 'Related' },
 ];
 
-const contextIds = (st) => albums[st.context]?.tracks.map((t) => t.id) ?? (st.context === 'liked' ? st.liked : playlists[st.context]?.trackIds) ?? [st.track];
+const contextIds = (st) =>
+  albums[st.context]?.tracks.map((t) => t.id) ??
+  (st.context === 'liked' ? st.liked : playlists[st.context]?.trackIds) ?? [st.track];
 const contextTitle = (st) => albums[st.context]?.title ?? playlists[st.context]?.title ?? tracks[st.track].title;
 
 function Label({ children }) {
@@ -58,11 +60,24 @@ function Related({ state: st, on }) {
     <div>
       <Label>You might also like</Label>
       {others.map((n) => (
-        <TrackRow key={n} title={n} sub={artists[n].listeners} cover={albums[artists[n].albums[0]].cover} round onPress={() => on.open?.({ kind: 'artist', id: n })} />
+        <TrackRow
+          key={n}
+          title={n}
+          sub={artists[n].listeners}
+          cover={albums[artists[n].albums[0]].cover}
+          round
+          onPress={() => on.open?.({ kind: 'artist', id: n })}
+        />
       ))}
       <Label>More from {own}</Label>
       {artists[own].albums.concat(artists[own].singles).map((id) => (
-        <TrackRow key={id} title={albums[id].title} sub={`${albums[id].kind}, ${albums[id].year}`} cover={albums[id].cover} onPress={() => on.open?.({ kind: 'album', id })} />
+        <TrackRow
+          key={id}
+          title={albums[id].title}
+          sub={`${albums[id].kind}, ${albums[id].year}`}
+          cover={albums[id].cover}
+          onPress={() => on.open?.({ kind: 'album', id })}
+        />
       ))}
     </div>
   );
@@ -73,9 +88,27 @@ function Stage({ state: st }) {
   const tr = tracks[st.track];
   const cover = coverOf(st.track);
   return (
-    <div style={{ position: 'relative', flex: 1, display: 'grid', placeItems: 'center', alignContent: 'center', gap: 20 }}>
-      <span aria-hidden="true" style={{ position: 'absolute', width: p.cover, height: p.cover, borderRadius: '50%', background: glowOf(cover), filter: 'blur(60px)', opacity: p.glow }} />
-      <Cover cover={cover} size={p.cover} radius={p.coverRadius} style={{ boxShadow: '0 18px 40px var(--isla-shadow)' }} />
+    <div
+      style={{ position: 'relative', flex: 1, display: 'grid', placeItems: 'center', alignContent: 'center', gap: 20 }}
+    >
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          width: p.cover,
+          height: p.cover,
+          borderRadius: '50%',
+          background: glowOf(cover),
+          filter: 'blur(60px)',
+          opacity: p.glow,
+        }}
+      />
+      <Cover
+        cover={cover}
+        size={p.cover}
+        radius={p.coverRadius}
+        style={{ boxShadow: '0 18px 40px var(--isla-shadow)' }}
+      />
       <div style={{ position: 'relative', display: 'grid', gap: 4, textAlign: 'center', width: p.cover }}>
         <span style={{ fontSize: 22, lineHeight: '28px', fontWeight: 700, color: 'var(--isla-ink)' }}>{tr.title}</span>
         <span style={{ fontSize: 14, color: 'var(--isla-inkDim)' }}>
@@ -92,12 +125,25 @@ export function NowPlayingPage({ state: st, time, on = {}, height = ytSpec.conte
   return (
     <div style={{ display: 'flex', gap: 24, height }}>
       <Stage state={st} />
-      <aside aria-label="Up next, lyrics and related" style={{ width: p.panel, flex: 'none', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+      <aside
+        aria-label="Up next, lyrics and related"
+        style={{ width: p.panel, flex: 'none', display: 'flex', flexDirection: 'column', minHeight: 0 }}
+      >
         <div style={{ height: 44, display: 'flex', alignItems: 'center', flex: 'none' }}>
           <ChipTabs tabs={panels} value={st.panel} onChange={on.panel} label="Side panel" />
         </div>
-        <div role="tabpanel" aria-label={panels.find((x) => x.id === st.panel)?.label} style={{ position: 'relative', flex: 1, minHeight: 0, overflow: st.panel === 'lyrics' ? 'hidden' : 'auto' }}>
-          {st.panel === 'lyrics' ? <SideLyrics state={st} time={time} on={on} /> : st.panel === 'related' ? <Related state={st} on={on} /> : <UpNext state={st} time={time} on={on} />}
+        <div
+          role="tabpanel"
+          aria-label={panels.find((x) => x.id === st.panel)?.label}
+          style={{ position: 'relative', flex: 1, minHeight: 0, overflow: st.panel === 'lyrics' ? 'hidden' : 'auto' }}
+        >
+          {st.panel === 'lyrics' ? (
+            <SideLyrics state={st} time={time} on={on} />
+          ) : st.panel === 'related' ? (
+            <Related state={st} on={on} />
+          ) : (
+            <UpNext state={st} time={time} on={on} />
+          )}
         </div>
       </aside>
     </div>

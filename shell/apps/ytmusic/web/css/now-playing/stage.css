@@ -16,7 +16,22 @@
  * play button, info cards, end screens, captions; the bar plays and
  * Lyrics has the words). An ad's own controls (Skip) stay. */
 ytmusic-player :is(video, .html5-video-container, .ytp-iv-video-content),
-#movie_player :is(video, .html5-video-container, .ytp-cued-thumbnail-overlay, .ytp-large-play-button, .ytp-spinner, .ytp-paid-content-overlay, .ytp-cards-teaser, .ytp-cards-button, .ytp-ce-element, .ytp-iv-player-content, .ytp-caption-window-container, .ytp-chrome-top, .ytp-watermark) {
+#movie_player
+  :is(
+    video,
+    .html5-video-container,
+    .ytp-cued-thumbnail-overlay,
+    .ytp-large-play-button,
+    .ytp-spinner,
+    .ytp-paid-content-overlay,
+    .ytp-cards-teaser,
+    .ytp-cards-button,
+    .ytp-ce-element,
+    .ytp-iv-player-content,
+    .ytp-caption-window-container,
+    .ytp-chrome-top,
+    .ytp-watermark
+  ) {
   opacity: 0 !important;
   visibility: hidden !important;
 }
@@ -68,7 +83,9 @@ ytmusic-player-page ytmusic-player#player {
   max-width: none !important;
   border-radius: 24px !important;
   overflow: hidden !important;
-  background: var(--isla-cover, none) center / cover no-repeat, var(--isla-raised) !important;
+  background:
+    var(--isla-cover, none) center / cover no-repeat,
+    var(--isla-raised) !important;
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
   z-index: 1;
 }

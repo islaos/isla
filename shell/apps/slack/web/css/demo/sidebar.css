@@ -2,19 +2,41 @@
 
 /* The workspace's name, in the sidebar's header (larger type, a stronger
  * blur) and the home menu. */
-html.isla-demo :is(.p-ia4_sidebar_header__title, .p-ia4_home_header_menu__team_name, [data-qa="ia4_sidebar_header__title"]) {
+html.isla-demo
+  :is(.p-ia4_sidebar_header__title, .p-ia4_home_header_menu__team_name, [data-qa="ia4_sidebar_header__title"]) {
   filter: var(--isla-demo-title) !important;
 }
 
 /* Channel and DM names, their statuses and the user's own sections
  * (Slack ids them L..., the built-in ones by name). */
-html.isla-demo :is(.p-channel_sidebar__name, .p-channel_sidebar__member_label, .p-channel_sidebar__custom_status, [data-qa^="channel_sidebar__section_heading_label__L"]) {
+html.isla-demo
+  :is(
+    .p-channel_sidebar__name,
+    .p-channel_sidebar__member_label,
+    .p-channel_sidebar__custom_status,
+    [data-qa^="channel_sidebar__section_heading_label__L"]
+  ) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }
 
 /* Activity, DMs and Later: who, where and what, per row. */
-html.isla-demo .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activity-item-container"], .p-activity_ia4_page__item) :is(.c-truncate, .p-dms_channel__name, [class*="sender_name__"], [class*="sender__destination__"], [class*="sender_and_destination__"], [class*="activity_detailed_row_content__details__"], .p-activity_row_content__destination_tag, [data-qa="activity-item-message"], [data-qa="message_sender_name"], .c-message_kit__blocks, .c-message_kit__inline_channel_context) {
+html.isla-demo
+  .p-view_contents--sidebar
+  :is(.p-dms_channel, [data-qa="activity-item-container"], .p-activity_ia4_page__item)
+  :is(
+    .c-truncate,
+    .p-dms_channel__name,
+    [class*="sender_name__"],
+    [class*="sender__destination__"],
+    [class*="sender_and_destination__"],
+    [class*="activity_detailed_row_content__details__"],
+    .p-activity_row_content__destination_tag,
+    [data-qa="activity-item-message"],
+    [data-qa="message_sender_name"],
+    .c-message_kit__blocks,
+    .c-message_kit__inline_channel_context
+  ) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }

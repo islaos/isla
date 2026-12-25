@@ -3,7 +3,10 @@ export function shortcutRun(live, msend, openApp) {
   return (action) => {
     const open = (patch) => msend({ menu: null, hoverStatus: -1, form: 'minimal', ...patch });
     const v = live.current.m.view;
-    if (action === 'launcher') return v === 'launcher' ? open({ view: 'rest', query: '', sel: 0 }) : open({ view: 'launcher', query: '', sel: 0 });
+    if (action === 'launcher')
+      return v === 'launcher'
+        ? open({ view: 'rest', query: '', sel: 0 })
+        : open({ view: 'launcher', query: '', sel: 0 });
     if (action === 'clipboard') return open({ view: 'launcher', query: '>', sel: 0 });
     if (action === 'hub') return open({ view: v === 'hub' ? 'rest' : 'hub' });
     if (action === 'hubOpen') return open({ view: 'hub' });

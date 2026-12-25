@@ -14,7 +14,17 @@ export const bigButtonSpec = { height: 80, radius: 16, glyph: 20, gapMode: 8, ga
 // `glyph`, `title`, `keyHint`, `selected`, `tint` (the glyph's token),
 // `compact` (a session button), `disabled`, `onPress`, extra props (the
 // radio role for a mode) go to the button.
-export function BigButton({ glyph, title, keyHint, selected = false, tint, compact = false, disabled = false, onPress, ...rest }) {
+export function BigButton({
+  glyph,
+  title,
+  keyHint,
+  selected = false,
+  tint,
+  compact = false,
+  disabled = false,
+  onPress,
+  ...rest
+}) {
   const { handlers, look } = usePressable({ disabled }, 'tile');
   const lit = useTween(selected, 160);
   const ink = selected ? 'var(--isla-inkOnAccent)' : 'var(--isla-ink)';
@@ -26,13 +36,50 @@ export function BigButton({ glyph, title, keyHint, selected = false, tint, compa
       onClick={onPress}
       {...rest}
       {...handlers}
-      style={{ ...bare, flex: 1, minWidth: 0, height: s.height, borderRadius: s.radius, background: 'var(--isla-chip)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: compact ? s.gapSession : s.gapMode, opacity: disabled ? 0.34 : 1, transform: `scale(${look.scale})`, cursor: disabled ? 'default' : 'pointer' }}
+      style={{
+        ...bare,
+        flex: 1,
+        minWidth: 0,
+        height: s.height,
+        borderRadius: s.radius,
+        background: 'var(--isla-chip)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: compact ? s.gapSession : s.gapMode,
+        opacity: disabled ? 0.34 : 1,
+        transform: `scale(${look.scale})`,
+        cursor: disabled ? 'default' : 'pointer',
+      }}
     >
-      <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: s.radius, background: 'var(--isla-accent)', opacity: lit }} />
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          borderRadius: s.radius,
+          background: 'var(--isla-accent)',
+          opacity: lit,
+        }}
+      />
       <StateFills hover={selected ? 0 : look.hover} press={look.press} radius={s.radius} />
-      <Glyph code={glyph} size={s.glyph} color={selected ? ink : tint ? `var(--isla-${tint})` : ink} style={{ position: 'relative' }} />
-      <span style={{ position: 'relative', fontSize: compact ? 12 : 13, fontWeight: 700, color: ink, whiteSpace: 'nowrap' }}>{title}</span>
-      {keyHint ? <span style={{ position: 'relative', fontSize: 11, color: selected ? ink : 'var(--isla-inkFaint)' }}>{keyHint}</span> : null}
+      <Glyph
+        code={glyph}
+        size={s.glyph}
+        color={selected ? ink : tint ? `var(--isla-${tint})` : ink}
+        style={{ position: 'relative' }}
+      />
+      <span
+        style={{ position: 'relative', fontSize: compact ? 12 : 13, fontWeight: 700, color: ink, whiteSpace: 'nowrap' }}
+      >
+        {title}
+      </span>
+      {keyHint ? (
+        <span style={{ position: 'relative', fontSize: 11, color: selected ? ink : 'var(--isla-inkFaint)' }}>
+          {keyHint}
+        </span>
+      ) : null}
       <FocusRing level={look.focus} radius={s.radius} />
     </button>
   );

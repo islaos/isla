@@ -28,6 +28,7 @@ let
     ruff-format = [ pkgs.ruff ];
     shfmt = [ pkgs.shfmt ];
     stylua = [ pkgs.stylua ];
+    prettier = [ pkgs.prettier ];
     clang-format = [ pkgs.clang-tools ];
   };
 in

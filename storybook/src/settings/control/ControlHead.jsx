@@ -13,13 +13,37 @@ export function ControlHead({ title, sub, glyph, onBack, trailing, look }) {
       {onBack ? (
         <CircleButton glyph={g.back} label="Back to the Control center" size={40} variant="quiet" onPress={onBack} />
       ) : (
-        <span aria-hidden="true" style={{ width: 40, height: 40, borderRadius: 20, background: 'var(--isla-accentTint)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
+        <span
+          aria-hidden="true"
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 20,
+            background: 'var(--isla-accentTint)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flex: 'none',
+          }}
+        >
           <Glyph code={glyph} size={20} color="var(--isla-accent)" />
         </span>
       )}
       <div style={{ flex: 1, minWidth: 0 }}>
-        <h2 style={{ margin: 0, fontSize: 15, fontWeight: 700, lineHeight: '20px', color: 'var(--isla-ink)' }}>{title}</h2>
-        <div style={{ fontSize: 12, color: 'var(--isla-inkDim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{sub}</div>
+        <h2 style={{ margin: 0, fontSize: 15, fontWeight: 700, lineHeight: '20px', color: 'var(--isla-ink)' }}>
+          {title}
+        </h2>
+        <div
+          style={{
+            fontSize: 12,
+            color: 'var(--isla-inkDim)',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          }}
+        >
+          {sub}
+        </div>
       </div>
       {trailing}
     </header>
@@ -31,7 +55,13 @@ export function ControlHead({ title, sub, glyph, onBack, trailing, look }) {
 // kit's small secondary button, which has the same box.
 export function LayoutChip({ code, onPress }) {
   return (
-    <Button variant="secondary" size="sm" glyph={g.translate} aria-label={`Keyboard layout ${code}. Press for the next one`} onPress={onPress}>
+    <Button
+      variant="secondary"
+      size="sm"
+      glyph={g.translate}
+      aria-label={`Keyboard layout ${code}. Press for the next one`}
+      onPress={onPress}
+    >
       {code}
     </Button>
   );

@@ -9,7 +9,7 @@ function tips(t, s, ink, dark) {
     const tip = t.tip || (dark ? C.mix(ink.ink, white, 0.4) : C.parse("#1d1f26"));
     return {
         tip: tip,
-        tipInk: C.inkOn(tip, t.tipInk || (dark ? s.sheet : s.overlay))
+        tipInk: C.inkOn(tip, t.tipInk || (dark ? s.sheet : s.overlay)),
     };
 }
 
@@ -28,11 +28,23 @@ function extras(t, s, ink, accent, dark) {
         shadow: dark ? C.rgba(0, 0, 0, 0.55) : C.parse("rgba(16, 24, 40, 0.18)"),
         restShadow: dark ? C.rgba(0, 0, 0, 0) : C.parse("rgba(16, 24, 40, 0.16)"),
         knob: dark ? ink.ink : white,
-        bubbleOut: C.mix(s.sheet, accent, dark ? 0.3 : 0.2)
+        bubbleOut: C.mix(s.sheet, accent, dark ? 0.3 : 0.2),
     });
-    for (const name of ["line", "border", "fill", "fillHover", "fillPress", "accentTint", "accentTint2", "scrim", "shadow", "restShadow", "knob", "bubbleOut"])
-        if (t[name])
-            o[name] = t[name];
+    for (const name of [
+        "line",
+        "border",
+        "fill",
+        "fillHover",
+        "fillPress",
+        "accentTint",
+        "accentTint2",
+        "scrim",
+        "shadow",
+        "restShadow",
+        "knob",
+        "bubbleOut",
+    ])
+        if (t[name]) o[name] = t[name];
     return o;
 }
 
@@ -48,14 +60,17 @@ function faces(t, s, out, dark) {
         chip: dark ? out.fill : s.overlay,
         chipEdge: dark ? C.rgba(0, 0, 0, 0) : out.line,
         well: dark ? out.fill : s.raised,
-        mention: dark ? out.warningTint : wash("warning", 0.08)
+        mention: dark ? out.warningTint : wash("warning", 0.08),
     };
     if (!dark)
-        for (const [tint, hue, pct] of [["accentTint", "accent", 0.1], ["dangerTint", "danger", 0.09], ["successTint", "success", 0.1], ["warningTint", "warning", 0.1], ["attentionTint", "attention", 0.13]])
-            if (!t[tint])
-                o[tint] = wash(hue, pct);
-    for (const name of ["chip", "chipEdge", "well", "mention"])
-        if (t[name])
-            o[name] = t[name];
+        for (const [tint, hue, pct] of [
+            ["accentTint", "accent", 0.1],
+            ["dangerTint", "danger", 0.09],
+            ["successTint", "success", 0.1],
+            ["warningTint", "warning", 0.1],
+            ["attentionTint", "attention", 0.13],
+        ])
+            if (!t[tint]) o[tint] = wash(hue, pct);
+    for (const name of ["chip", "chipEdge", "well", "mention"]) if (t[name]) o[name] = t[name];
     return o;
 }

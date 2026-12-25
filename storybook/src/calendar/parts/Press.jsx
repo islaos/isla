@@ -5,7 +5,17 @@ import { mergeHandlers, usePressable } from '../../kit/core/use-press.js';
 // `kind` picks the press scale (row, tile, capsule, circle); `radius`;
 // `face` the resting background; `selected` keeps the `selected` fill;
 // `onPress`, `onContextMenu`, `onDoubleClick` and any aria props pass on.
-export function Press({ kind = 'row', radius = 10, face = 'transparent', selected = false, forced, onPress, children, style, ...rest }) {
+export function Press({
+  kind = 'row',
+  radius = 10,
+  face = 'transparent',
+  selected = false,
+  forced,
+  onPress,
+  children,
+  style,
+  ...rest
+}) {
   const { handlers, look } = usePressable({ forced }, kind);
   return (
     <button

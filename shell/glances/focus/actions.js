@@ -11,28 +11,26 @@ function head(f, u, g) {
 
 // Opens the card where the menu is: on the island, or grown from its bubble.
 function openCard(deck, e) {
-    if (e && e.side)
-        deck.bubbles.openCard(e.key);
-    else
-        deck.open(e);
+    if (e && e.side) deck.bubbles.openCard(e.key);
+    else deck.open(e);
 }
 
 function stateRow(f, u, g) {
     switch (Words.state(f, u)) {
-    case "unlocking":
-        return { label: qsTr("Keep focusing"), glyph: g.close, run: () => u.cancel() };
-    case "on":
-        return {
-            label: qsTr("Unlock"),
-            glyph: g.timerSand,
-            hint: qsTr("after 60 s"),
-            run: (deck, e) => {
-                u.start();
-                openCard(deck, e);
-            }
-        };
-    case "paused":
-        return { label: qsTr("Block now"), glyph: g.focus, run: () => f.resume() };
+        case "unlocking":
+            return { label: qsTr("Keep focusing"), glyph: g.close, run: () => u.cancel() };
+        case "on":
+            return {
+                label: qsTr("Unlock"),
+                glyph: g.timerSand,
+                hint: qsTr("after 60 s"),
+                run: (deck, e) => {
+                    u.start();
+                    openCard(deck, e);
+                },
+            };
+        case "paused":
+            return { label: qsTr("Block now"), glyph: g.focus, run: () => f.resume() };
     }
     return null;
 }
@@ -40,8 +38,7 @@ function stateRow(f, u, g) {
 function rows(f, u, g, settings) {
     const out = [];
     const row = stateRow(f, u, g);
-    if (row)
-        out.push(row);
-    out.push({ label: qsTr("Edit Focus"), glyph: g.settings, run: deck => settings(deck) });
+    if (row) out.push(row);
+    out.push({ label: qsTr("Edit Focus"), glyph: g.settings, run: (deck) => settings(deck) });
     return out;
 }

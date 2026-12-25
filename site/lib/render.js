@@ -26,7 +26,8 @@ const PAGES = [
   { name: 'pages/releases', route: 'releases/', file: 'releases', headerClass: ' plain' },
 ];
 const SHARED = ['ui.copy', 'try.fs'];
-const PRELOAD = (t) => `/assets/img/respiro/horizon-${t}-2400.webp 2400w, /assets/img/respiro/horizon-${t}-1200.webp 1200w`;
+const PRELOAD = (t) =>
+  `/assets/img/respiro/horizon-${t}-2400.webp 2400w, /assets/img/respiro/horizon-${t}-1200.webp 1200w`;
 
 const langs = JSON.parse(fs.readFileSync(path.join(site, 'i18n', 'langs.json'), 'utf8'));
 const english = load('en');
@@ -55,27 +56,41 @@ function fill(text, ctx) {
 function context(l, page) {
   const s = strings[l.code];
   const flat = { ...s.common, ...s[page.extra], ...s[page.file], ...s.app };
-  const data = Object.fromEntries(Object.keys(s.app).concat(SHARED).map((k) => [k, flat[k]]));
+  const data = Object.fromEntries(
+    Object.keys(s.app)
+      .concat(SHARED)
+      .map((k) => [k, flat[k]]),
+  );
   const items = langs.map((o) => {
     const cur = o.code === l.code ? ' aria-current="true"' : '';
     return `            <li><a href="${href(o, page)}" hreflang="${o.html}" lang="${o.html}"${cur}>${o.name}</a></li>`;
   });
   const alt = langs.map((o) => `<link rel="alternate" hreflang="${o.html}" href="${ORIGIN}${href(o, page)}" />`);
   alt.push(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}${href(langs[0], page)}" />`);
-  const current = Object.fromEntries(['docs', 'apps', 'releases'].map((n) => [`cur.${n}`, n === page.file ? ' aria-current="page"' : '']));
+  const current = Object.fromEntries(
+    ['docs', 'apps', 'releases'].map((n) => [`cur.${n}`, n === page.file ? ' aria-current="page"' : '']),
+  );
   const body = {};
   if (page.file === 'apps') Object.assign(body, { 'apps.index': featureIndex(flat), 'apps.areas': areaFilter(flat) });
-  if (page.file === 'releases') Object.assign(body, { 'releases.list': releases(flat, l, URLS['url.repo']), 'releases.coming': coming(flat) });
+  if (page.file === 'releases')
+    Object.assign(body, { 'releases.list': releases(flat, l, URLS['url.repo']), 'releases.coming': coming(flat) });
   return {
-    ...flat, ...URLS, ...current, ...body,
+    ...flat,
+    ...URLS,
+    ...current,
+    ...body,
     base: l.code === 'en' ? '' : `/${l.code}`,
-    htmlLang: l.html, dir: l.dir, ogLocale: l.locale,
+    htmlLang: l.html,
+    dir: l.dir,
+    ogLocale: l.locale,
     langShort: l.code.split('-')[0].toUpperCase(),
     canonical: ORIGIN + href(l, page),
     alternates: alt.join('\n    '),
     langItems: items.join('\n'),
     headerClass: page.headerClass,
-    themeAttrs: page.theme ? ` data-preload-light="${PRELOAD('light')}" data-preload-dark="${PRELOAD('dark')}" data-preload-sizes="(max-width:719px) 260vw, 116vw"` : '',
+    themeAttrs: page.theme
+      ? ` data-preload-light="${PRELOAD('light')}" data-preload-dark="${PRELOAD('dark')}" data-preload-sizes="(max-width:719px) 260vw, 116vw"`
+      : '',
     i18nData: `<script type="application/json" id="i18n">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
   };
 }
@@ -97,5 +112,8 @@ const entry = (page, l) => {
   return `<url><loc>${ORIGIN}${href(l, page)}</loc>${alts.join('')}</url>`;
 };
 const urls = PAGES.flatMap((p) => langs.map((l) => entry(p, l)));
-write(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+write(
+  path.join(out, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`,
+);
 write(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);

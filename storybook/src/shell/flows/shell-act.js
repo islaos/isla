@@ -29,16 +29,27 @@ function hubAct(st, send, stage) {
     togglePlay: () => send({ playing: !st.playing }),
     skip: (dir) => send(toast(dir > 0 ? 'Next: Low Tide' : 'Back to the start', glyphs.music, 'neutral')),
     seek: (f) => send({ fraction: f }),
-    openGlance: (g) => send(toast(g ? `Opening ${g.title}` : 'Every glance opens in the full view', glyphs.openInNew, 'neutral')),
+    openGlance: (g) =>
+      send(toast(g ? `Opening ${g.title}` : 'Every glance opens in the full view', glyphs.openInNew, 'neutral')),
     openApp: (app) => send(launch(app.id)),
     menu,
     openTray: (t) => send(toast(`Opening ${t.name.split(',')[0]}`, glyphs.openInNew, 'neutral')),
-    tool: (id) => (id === 'search' ? send({ view: 'launcher', query: '', sel: 0, menu: null }) : send(toast(`${id[0].toUpperCase()}${id.slice(1)} opens in its own window`, glyphs.openInNew, 'neutral'))),
-    openNote: (n) => send(appPages[appId(n.app)] ? launch(appId(n.app)) : toast(`Opening ${n.app}`, glyphs.openInNew, 'neutral')),
+    tool: (id) =>
+      id === 'search'
+        ? send({ view: 'launcher', query: '', sel: 0, menu: null })
+        : send(toast(`${id[0].toUpperCase()}${id.slice(1)} opens in its own window`, glyphs.openInNew, 'neutral')),
+    openNote: (n) =>
+      send(appPages[appId(n.app)] ? launch(appId(n.app)) : toast(`Opening ${n.app}`, glyphs.openInNew, 'neutral')),
     dismiss: (n) => send({ notes: without(st.notes, n.id) }),
     expand: () => send({ expanded: !st.expanded }),
     toggleDnd: () => send({ dnd: !st.dnd }),
-    clear: () => send({ notes: [], expanded: false, ...toast(`Cleared ${cleared.length} notifications`, glyphs.clearAll, 'neutral'), undo: { notes: cleared } }),
+    clear: () =>
+      send({
+        notes: [],
+        expanded: false,
+        ...toast(`Cleared ${cleared.length} notifications`, glyphs.clearAll, 'neutral'),
+        undo: { notes: cleared },
+      }),
   };
 }
 
@@ -64,7 +75,8 @@ export function shellAct(st, send, stage) {
     launcher: launcherAct(st, send, hub.menu),
     open: (view) => send({ view, menu: null, hoverStatus: -1, form: 'minimal' }),
     hover: (hot) => st.view === 'rest' && send({ form: hot ? 'full' : 'minimal' }),
-    pick: (id) => send({ active: id, workspaces: st.workspaces.map((w) => (w.id === id ? { ...w, urgent: false } : w)) }),
+    pick: (id) =>
+      send({ active: id, workspaces: st.workspaces.map((w) => (w.id === id ? { ...w, urgent: false } : w)) }),
     back: () => send({ view: 'hub', launchFrom: null, menu: null }),
     newItem: () => send(toast(`New ${st.app ?? 'item'} draft`, glyphs.plus, 'neutral')),
     trigger: (item) => send(menuPatch(st, item.action)),

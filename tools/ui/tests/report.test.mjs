@@ -17,9 +17,15 @@ test("an annotation stays on one line, and only in CI", (t) => {
   const before = process.env.CI;
   t.after(() => (before === undefined ? delete process.env.CI : (process.env.CI = before)));
   process.env.CI = "true";
-  assert.equal(printed(t, () => annotate("50%\r\nfailed")), "::error::50%25%0D%0Afailed");
+  assert.equal(
+    printed(t, () => annotate("50%\r\nfailed")),
+    "::error::50%25%0D%0Afailed",
+  );
   delete process.env.CI;
-  assert.equal(printed(t, () => annotate("quiet")), "");
+  assert.equal(
+    printed(t, () => annotate("quiet")),
+    "",
+  );
 });
 
 test("the end of each log is printed, prefixed so it cannot act as a command", (t) => {

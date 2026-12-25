@@ -5,7 +5,22 @@
 // high. Proposed: the well at most 880 x 440 so a video and its strip fit
 // a 720 desk; the info panel 320 wide, 12 from the well (InfoPanel.qml);
 // the viewer never wider than the Files app (1040).
-export const viewerSpec = { pad: 12, headY: 16, head: 40, wellY: 68, wellMaxW: 880, wellMaxH: 440, minW: 680, maxW: 1040, gap: 12, transport: 52, strip: 80, panel: 320, radius: 28, wellRadius: 18 };
+export const viewerSpec = {
+  pad: 12,
+  headY: 16,
+  head: 40,
+  wellY: 68,
+  wellMaxW: 880,
+  wellMaxH: 440,
+  minW: 680,
+  maxW: 1040,
+  gap: 12,
+  transport: 52,
+  strip: 80,
+  panel: 320,
+  radius: 28,
+  wellRadius: 18,
+};
 
 const playable = (item) => item?.kind === 'video';
 
@@ -29,7 +44,15 @@ export function viewerBox(item, info = false) {
   const transportY = s.wellY + s.wellMaxH + s.gap;
   const stripY = transportY + (playable(item) ? s.transport + s.gap : 0);
   const wellY = s.wellY + (s.wellMaxH - well.h) / 2;
-  return { w, h: stripY + s.strip + s.pad, stage, well: { x: wellX, y: wellY, ...well }, transportY, stripY, panelX: w - s.pad - s.panel };
+  return {
+    w,
+    h: stripY + s.strip + s.pad,
+    stage,
+    well: { x: wellX, y: wellY, ...well },
+    transportY,
+    stripY,
+    panelX: w - s.pad - s.panel,
+  };
 }
 
 export const viewerSize = (item, info) => {
@@ -44,7 +67,12 @@ const mix = (a, b, p) => a + (b - a) * p;
 export function boxAt(item, p) {
   const a = viewerBox(item, false);
   const b = viewerBox(item, true);
-  const well = { x: mix(a.well.x, b.well.x, p), y: mix(a.well.y, b.well.y, p), w: mix(a.well.w, b.well.w, p), h: mix(a.well.h, b.well.h, p) };
+  const well = {
+    x: mix(a.well.x, b.well.x, p),
+    y: mix(a.well.y, b.well.y, p),
+    w: mix(a.well.w, b.well.w, p),
+    h: mix(a.well.h, b.well.h, p),
+  };
   const w = mix(a.w, b.w, p);
   return { ...a, w, stage: mix(a.stage, b.stage, p), well, panelX: w - viewerSpec.pad - viewerSpec.panel };
 }

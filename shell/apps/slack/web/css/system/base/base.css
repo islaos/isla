@@ -67,7 +67,9 @@ html.isla-client body {
 
 html.isla-client,
 html.isla-client :is(.sk-client-theme--dark, .sk-client-theme--light),
-html.isla-client :is(.sk-client-theme--dark, .sk-client-theme--light) :is(.p-ia4_client, .p-tab_rail, .p-view_contents--sidebar) {
+html.isla-client
+  :is(.sk-client-theme--dark, .sk-client-theme--light)
+  :is(.p-ia4_client, .p-tab_rail, .p-view_contents--sidebar) {
   --dt_color-base-pry: var(--isla-sheet) !important;
   --dt_color-base-sec: var(--isla-sheet) !important;
   --dt_color-base-ter: var(--isla-raised) !important;

@@ -8,15 +8,45 @@ import { nameOfPath } from '../data/tree.js';
 // StatusLine.qml: 30 high, 12 px inkDim; "N items" or "N selected, SIZE"
 // and the key hints Space Quick Look, Enter Open.
 const hints = {
-  none: [[['Ctrl', 'F'], 'Search'], [['Ctrl', 'Shift', 'N'], 'New folder'], [['Ctrl', '2'], 'List']],
-  noneList: [[['Ctrl', 'F'], 'Search'], [['Ctrl', 'Shift', 'N'], 'New folder'], [['Ctrl', '1'], 'Grid']],
-  browse: [[['Ctrl', 'F'], 'Search'], [['Ctrl', '2'], 'List']],
-  browseList: [[['Ctrl', 'F'], 'Search'], [['Ctrl', '1'], 'Grid']],
+  none: [
+    [['Ctrl', 'F'], 'Search'],
+    [['Ctrl', 'Shift', 'N'], 'New folder'],
+    [['Ctrl', '2'], 'List'],
+  ],
+  noneList: [
+    [['Ctrl', 'F'], 'Search'],
+    [['Ctrl', 'Shift', 'N'], 'New folder'],
+    [['Ctrl', '1'], 'Grid'],
+  ],
+  browse: [
+    [['Ctrl', 'F'], 'Search'],
+    [['Ctrl', '2'], 'List'],
+  ],
+  browseList: [
+    [['Ctrl', 'F'], 'Search'],
+    [['Ctrl', '1'], 'Grid'],
+  ],
   searchOnly: [[['Ctrl', 'F'], 'Search']],
-  one: [['Space', 'Look'], ['Enter', 'Open'], ['F2', 'Rename'], ['Del', 'Trash']],
-  many: [['Enter', 'Open'], [['Ctrl', 'C'], 'Copy'], ['Del', 'Trash'], ['Esc', 'Clear']],
-  rename: [['Enter', 'Keep'], ['Esc', 'Cancel']],
-  trash: [['Enter', 'Restore'], [['Shift', 'Del'], 'Delete forever']],
+  one: [
+    ['Space', 'Look'],
+    ['Enter', 'Open'],
+    ['F2', 'Rename'],
+    ['Del', 'Trash'],
+  ],
+  many: [
+    ['Enter', 'Open'],
+    [['Ctrl', 'C'], 'Copy'],
+    ['Del', 'Trash'],
+    ['Esc', 'Clear'],
+  ],
+  rename: [
+    ['Enter', 'Keep'],
+    ['Esc', 'Cancel'],
+  ],
+  trash: [
+    ['Enter', 'Restore'],
+    [['Shift', 'Del'], 'Delete forever'],
+  ],
 };
 
 // What can be made here: nothing in the Trash, Recent, a search or Drive's states.
@@ -38,11 +68,38 @@ function wordsOf(st, items) {
 
 export function StatusLine({ state: st, items }) {
   const n = st.selected.length;
-  const set = st.renaming ? hints.rename : st.path === 'trash' && n ? hints.trash : n > 1 ? hints.many : n ? hints.one : idleHints(st);
+  const set = st.renaming
+    ? hints.rename
+    : st.path === 'trash' && n
+      ? hints.trash
+      : n > 1
+        ? hints.many
+        : n
+          ? hints.one
+          : idleHints(st);
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: frame.status, padding: '0 8px', fontSize: 12, color: 'var(--isla-inkDim)' }}>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
+        height: frame.status,
+        padding: '0 8px',
+        fontSize: 12,
+        color: 'var(--isla-inkDim)',
+      }}
+    >
       {st.load === 'loading' ? <LoadingBar width={64} label="Reading" /> : null}
-      <span role="status" style={{ flex: 1, fontVariantNumeric: 'tabular-nums', color: st.load === 'error' ? 'var(--isla-danger)' : undefined }}>{wordsOf(st, items)}</span>
+      <span
+        role="status"
+        style={{
+          flex: 1,
+          fontVariantNumeric: 'tabular-nums',
+          color: st.load === 'error' ? 'var(--isla-danger)' : undefined,
+        }}
+      >
+        {wordsOf(st, items)}
+      </span>
       {st.load === 'ready' ? <KeyHints hints={set} /> : null}
     </div>
   );

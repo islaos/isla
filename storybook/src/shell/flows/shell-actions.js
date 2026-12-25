@@ -19,11 +19,35 @@ const menus = {
     line,
     { text: 'Quit', glyph: glyphs.close, action: 'quit', danger: true, enabled: Boolean(app.running) },
   ],
-  glance: (g) => [header(g.title), { text: 'Open', glyph: glyphs.openInNew, action: 'open' }, { text: 'Hide from the hub', glyph: glyphs.close, action: 'hide' }],
-  tray: (t) => [header(t.name), { text: 'Open', glyph: glyphs.openInNew, action: 'open' }, line, { text: 'Quit', glyph: glyphs.close, action: 'quit', danger: true }],
-  note: (n) => [header(n.app), { text: 'Open', glyph: glyphs.openInNew, action: 'open' }, { text: `Mute ${n.app} for an hour`, glyph: glyphs.bellOff, action: 'mute' }, line, { text: 'Dismiss', glyph: glyphs.close, action: 'dismiss' }],
-  result: (r) => [header(r.name), { text: actionOf(r), glyph: glyphs.enter, action: 'run', shortcut: 'Enter' }, { text: 'Pin to the hub', glyph: glyphs.pin, action: 'pin', enabled: r.kind === 'app' }],
-  clip: () => [{ text: 'Paste', glyph: glyphs.clipboard, action: 'run', shortcut: 'Enter' }, { text: 'Copy again', glyph: glyphs.copy, action: 'copy' }, line, { text: 'Forget', glyph: glyphs.trash, action: 'forget', danger: true, shortcut: 'Delete' }],
+  glance: (g) => [
+    header(g.title),
+    { text: 'Open', glyph: glyphs.openInNew, action: 'open' },
+    { text: 'Hide from the hub', glyph: glyphs.close, action: 'hide' },
+  ],
+  tray: (t) => [
+    header(t.name),
+    { text: 'Open', glyph: glyphs.openInNew, action: 'open' },
+    line,
+    { text: 'Quit', glyph: glyphs.close, action: 'quit', danger: true },
+  ],
+  note: (n) => [
+    header(n.app),
+    { text: 'Open', glyph: glyphs.openInNew, action: 'open' },
+    { text: `Mute ${n.app} for an hour`, glyph: glyphs.bellOff, action: 'mute' },
+    line,
+    { text: 'Dismiss', glyph: glyphs.close, action: 'dismiss' },
+  ],
+  result: (r) => [
+    header(r.name),
+    { text: actionOf(r), glyph: glyphs.enter, action: 'run', shortcut: 'Enter' },
+    { text: 'Pin to the hub', glyph: glyphs.pin, action: 'pin', enabled: r.kind === 'app' },
+  ],
+  clip: () => [
+    { text: 'Paste', glyph: glyphs.clipboard, action: 'run', shortcut: 'Enter' },
+    { text: 'Copy again', glyph: glyphs.copy, action: 'copy' },
+    line,
+    { text: 'Forget', glyph: glyphs.trash, action: 'forget', danger: true, shortcut: 'Delete' },
+  ],
 };
 
 const listOf = { app: 'apps', glance: 'glances', tray: 'tray', note: 'notes', clip: 'clips' };
@@ -40,7 +64,9 @@ export function menuItems(st) {
   return target ? menus[st.menu.kind](target) : [];
 }
 
-export const toast = (text, glyph = glyphs.check, tone = 'success') => ({ toast: { text, glyph, tone, at: clock.get().time } });
+export const toast = (text, glyph = glyphs.check, tone = 'success') => ({
+  toast: { text, glyph, tone, at: clock.get().time },
+});
 export const without = (list, id) => list.filter((x) => x.id !== id);
 export const appId = (name) => name.toLowerCase();
 
@@ -56,16 +82,33 @@ export function menuPatch(st, action) {
   const kind = st.menu.kind;
   const list = listOf[kind];
   const effects = {
-    open: () => (kind === 'app' ? launch(t.id) : kind === 'note' && appPages[appId(t.app)] ? launch(appId(t.app)) : toast(`Opening ${t.name ?? t.title}`, glyphs.openInNew, 'neutral')),
-    window: () => ({ apps: st.apps.map((a) => (a.id === t.id ? { ...a, running: true } : a)), ...toast(`New ${t.name} window`, glyphs.windowNew, 'neutral') }),
+    open: () =>
+      kind === 'app'
+        ? launch(t.id)
+        : kind === 'note' && appPages[appId(t.app)]
+          ? launch(appId(t.app))
+          : toast(`Opening ${t.name ?? t.title}`, glyphs.openInNew, 'neutral'),
+    window: () => ({
+      apps: st.apps.map((a) => (a.id === t.id ? { ...a, running: true } : a)),
+      ...toast(`New ${t.name} window`, glyphs.windowNew, 'neutral'),
+    }),
     reload: () => toast('Reloaded', glyphs.reload, 'neutral'),
     unpin: () => ({ apps: without(st.apps, t.id), ...toast(`${t.name} unpinned`, glyphs.pin, 'neutral') }),
-    quit: () => (kind === 'tray' ? { tray: without(st.tray, t.id) } : { apps: st.apps.map((a) => (a.id === t.id ? { ...a, running: false } : a)) }),
+    quit: () =>
+      kind === 'tray'
+        ? { tray: without(st.tray, t.id) }
+        : { apps: st.apps.map((a) => (a.id === t.id ? { ...a, running: false } : a)) },
     hide: () => ({ glances: without(st.glances, t.id) }),
-    mute: () => ({ notes: st.notes.filter((n) => n.app !== t.app), ...toast(`${t.app} muted for an hour`, glyphs.bellOff, 'neutral') }),
+    mute: () => ({
+      notes: st.notes.filter((n) => n.app !== t.app),
+      ...toast(`${t.app} muted for an hour`, glyphs.bellOff, 'neutral'),
+    }),
     dismiss: () => ({ notes: without(st.notes, t.id) }),
     run: () => runPatch(st, t, kind === 'clip' ? 'clip' : 'apps'),
-    pin: () => ({ apps: st.apps.some((a) => a.id === t.id) ? st.apps : [...st.apps, t], ...toast(`${t.name} pinned`, glyphs.pin, 'neutral') }),
+    pin: () => ({
+      apps: st.apps.some((a) => a.id === t.id) ? st.apps : [...st.apps, t],
+      ...toast(`${t.name} pinned`, glyphs.pin, 'neutral'),
+    }),
     copy: () => toast('Copied'),
     forget: () => ({ [list]: without(st[list], t.id) }),
   };
@@ -80,5 +123,8 @@ export function runPatch(_st, item, mode, sel = 0) {
   if (mode === 'clip') return { ...close, ...toast(`Pasted "${item.text}"`, glyphs.clipboard) };
   if (!item) return {};
   if (appPages[item.id]) return launch(item.id, 'launcher', sel);
-  return { ...close, ...toast(`Opening ${item.name} ${item.kind === 'setting' ? 'settings' : ''}`.trim(), glyphs.openInNew, 'neutral') };
+  return {
+    ...close,
+    ...toast(`Opening ${item.name} ${item.kind === 'setting' ? 'settings' : ''}`.trim(), glyphs.openInNew, 'neutral'),
+  };
 }

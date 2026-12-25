@@ -14,7 +14,9 @@ export function annotate(text) {
 // Prefixed, so nothing in a log can read as a workflow command.
 function tail(file) {
   try {
-    const lines = readFileSync(file, "utf8").trimEnd().split(/\r\n|\r|\n/);
+    const lines = readFileSync(file, "utf8")
+      .trimEnd()
+      .split(/\r\n|\r|\n/);
     return lines.slice(-LINES).map((line) => `  | ${line.slice(0, 400)}`);
   } catch {
     return ["  | (no such log)"];

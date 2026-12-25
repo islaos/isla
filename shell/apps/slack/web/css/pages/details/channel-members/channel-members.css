@@ -44,7 +44,13 @@ html.isla-client .p-ia_details_popover__members_list_item {
 
 /* 42 tall with a 1px clear border above and below: a 40px fill, 2px apart.
  * Scoped to the scroll container to outrank the generic row margins. */
-html.isla-client .p-ia_details_popover__members .c-virtual_list__scroll_container > .p-ia_details_popover__members_list_item:is(.p-ia_details_popover__members_list_item_member, .p-ia_details_popover__members_list_item_add) {
+html.isla-client
+  .p-ia_details_popover__members
+  .c-virtual_list__scroll_container
+  > .p-ia_details_popover__members_list_item:is(
+    .p-ia_details_popover__members_list_item_member,
+    .p-ia_details_popover__members_list_item_add
+  ) {
   display: flex !important;
   align-items: center !important;
   width: auto !important;

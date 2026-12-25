@@ -18,7 +18,12 @@ export function threadReply(st, at) {
   const who = replies.who.includes(me) ? replies.who : [...replies.who, me];
   return {
     threads: { ...st.threads, [st.thread]: [...(st.threads[st.thread] ?? []), reply] },
-    messages: { ...st.messages, [st.chat]: st.messages[st.chat].map((m) => (m.id === st.thread ? { ...m, replies: { count: replies.count + 1, who, last: 'just now' } } : m)) },
+    messages: {
+      ...st.messages,
+      [st.chat]: st.messages[st.chat].map((m) =>
+        m.id === st.thread ? { ...m, replies: { count: replies.count + 1, who, last: 'just now' } } : m,
+      ),
+    },
     threadDraft: '',
   };
 }
@@ -27,20 +32,51 @@ export function ThreadSheet({ state: st, act, time }) {
   const parent = messageOf(st, st.thread);
   if (!parent) return null;
   const replies = st.threads[st.thread] ?? [];
-  const list = [{ ...parent, replies: undefined }, { ...replies[0], id: replies[0]?.id ?? 'none', day: `${replies.length} ${replies.length === 1 ? 'reply' : 'replies'}` }, ...replies.slice(1)].filter((m) => m.text);
+  const list = [
+    { ...parent, replies: undefined },
+    {
+      ...replies[0],
+      id: replies[0]?.id ?? 'none',
+      day: `${replies.length} ${replies.length === 1 ? 'reply' : 'replies'}`,
+    },
+    ...replies.slice(1),
+  ].filter((m) => m.text);
   const sheetAct = { ...act, patch: act.patch, reply: undefined };
   return (
-    <section aria-label="Thread" style={{ height: '100%', display: 'flex', flexDirection: 'column', borderRadius: 22, background: 'var(--isla-raised)', overflow: 'hidden' }}>
+    <section
+      aria-label="Thread"
+      style={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        borderRadius: 22,
+        background: 'var(--isla-raised)',
+        overflow: 'hidden',
+      }}
+    >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 52, padding: '0 8px 0 16px' }}>
         <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--isla-ink)' }}>Thread</span>
         <span style={{ flex: 1, fontSize: 12.5, color: 'var(--isla-inkDim)' }}>#{st.chat}</span>
-        <CircleButton glyph={g.close} label="Close thread (Esc)" size={32} variant="quiet" onPress={act.patch ? () => act.patch({ thread: null }) : undefined} />
+        <CircleButton
+          glyph={g.close}
+          label="Close thread (Esc)"
+          size={32}
+          variant="quiet"
+          onPress={act.patch ? () => act.patch({ thread: null }) : undefined}
+        />
       </div>
       <div style={{ flex: 1, minHeight: 0 }}>
         <Thread list={list} flat {...slackFlat} state={st} act={act.menu ? sheetAct : {}} time={time} />
       </div>
       <div style={{ padding: '0 12px 12px' }}>
-        <Composer boxed voice={false} draft={st.threadDraft} placeholder="Reply…" onDraft={act.patch ? (t) => act.patch({ threadDraft: t }) : undefined} onSend={act.patch ? () => act.patch(threadReply) : undefined} />
+        <Composer
+          boxed
+          voice={false}
+          draft={st.threadDraft}
+          placeholder="Reply…"
+          onDraft={act.patch ? (t) => act.patch({ threadDraft: t }) : undefined}
+          onSend={act.patch ? () => act.patch(threadReply) : undefined}
+        />
       </div>
     </section>
   );

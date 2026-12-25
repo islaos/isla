@@ -1,7 +1,13 @@
 // Fictional content every shell screen shares: the time, workspaces, media, glances, apps, notifications and launcher results (the site is public, so no real people).
 import { glyphs } from '../../kit/core/glyphs.js';
 
-export const now = { clock: '14:32', date: 'Thursday, 19 December', weather: '18°', sky: 'Cloudy', skyGlyph: glyphs.cloudy };
+export const now = {
+  clock: '14:32',
+  date: 'Thursday, 19 December',
+  weather: '18°',
+  sky: 'Cloudy',
+  skyGlyph: glyphs.cloudy,
+};
 
 // Five workspaces: 2 is on screen, 1 to 3 hold windows, 4 asks for attention.
 export const workspaces = [
@@ -50,9 +56,30 @@ export const trayApps = [
 ];
 
 export const notifications = [
-  { id: 'n1', app: 'Chat', who: 'Ana Ribeiro', body: 'Can you send the deck before four?', when: '2 min', glyph: glyphs.send },
-  { id: 'n2', app: 'Calendar', who: 'Design review', body: 'Starts at 15:00 in Room 2', when: '12 min', glyph: glyphs.calendarToday },
-  { id: 'n3', app: 'Mail', who: 'Tomas Vale', body: 'Draft for the spring newsletter', when: '1 h', glyph: glyphs.mail },
+  {
+    id: 'n1',
+    app: 'Chat',
+    who: 'Ana Ribeiro',
+    body: 'Can you send the deck before four?',
+    when: '2 min',
+    glyph: glyphs.send,
+  },
+  {
+    id: 'n2',
+    app: 'Calendar',
+    who: 'Design review',
+    body: 'Starts at 15:00 in Room 2',
+    when: '12 min',
+    glyph: glyphs.calendarToday,
+  },
+  {
+    id: 'n3',
+    app: 'Mail',
+    who: 'Tomas Vale',
+    body: 'Draft for the spring newsletter',
+    when: '1 h',
+    glyph: glyphs.mail,
+  },
 ];
 
 // Notes the launched app shows.

@@ -13,13 +13,16 @@ function place(sb, config) {
   writeFileSync(`${sb.dir}/config/isla/weather.json`, `${JSON.stringify(config)}\n`);
 }
 
-const shoot = (page, extra = {}) => ({ name: `pt-br-settings-${page}`, settle: 3000,
+const shoot = (page, extra = {}) => ({
+  name: `pt-br-settings-${page}`,
+  settle: 3000,
   async setup({ sb }) {
     sb.ipc("isladevstate", "setPref", "language", "pt_BR");
     await extra.before?.(sb);
     sb.ipc("isla-settings", "open", page);
   },
-  teardown: extra.after });
+  teardown: extra.after,
+});
 
 // Features stays last: a page opened after it starts scrolled.
 export const SETTINGS_STATES = [

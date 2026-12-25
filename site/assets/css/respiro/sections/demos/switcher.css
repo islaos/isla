@@ -61,7 +61,8 @@
 }
 .sw-thumb,
 .sw-front {
-  background: #fcfcfd repeating-linear-gradient(transparent 0 7px, rgba(14, 17, 22, 0.28) 7px 9px) 8px 6px / 62% 70% no-repeat;
+  background: #fcfcfd repeating-linear-gradient(transparent 0 7px, rgba(14, 17, 22, 0.28) 7px 9px) 8px 6px / 62% 70%
+    no-repeat;
 }
 .sw-thumb {
   aspect-ratio: 16 / 10;

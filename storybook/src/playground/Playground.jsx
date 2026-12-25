@@ -16,7 +16,10 @@ export function Playground({ demo = false }) {
   const tl = useMemo(() => timelineOf(history), [history]);
   const m = stateAt(tl, time);
   const variant = themeOf(m);
-  const host = useDemoHost({ enabled: demo, onTheme: (v) => send((cur) => ({ sub: { ...cur.sub, settings: { ...cur.sub.settings, ...schemePatch(cur, v) } } })) });
+  const host = useDemoHost({
+    enabled: demo,
+    onTheme: (v) => send((cur) => ({ sub: { ...cur.sub, settings: { ...cur.sub.settings, ...schemePatch(cur, v) } } })),
+  });
 
   // The Storybook toolbar's theme still works: a change there flips the island's own switch.
   const seen = useRef(outer.variant);
@@ -40,4 +43,3 @@ export function Playground({ demo = false }) {
     </div>
   );
 }
-

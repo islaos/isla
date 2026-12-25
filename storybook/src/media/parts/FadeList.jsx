@@ -24,7 +24,15 @@ export function FadeList({ height, label, role = 'listbox', onKeyDown, fade = fa
       tabIndex={-1}
       onScroll={measure}
       onKeyDown={onKeyDown}
-      style={{ height, overflowY: 'auto', overflowX: 'hidden', maskImage: mask, WebkitMaskImage: mask, outline: 'none', ...style }}
+      style={{
+        height,
+        overflowY: 'auto',
+        overflowX: 'hidden',
+        maskImage: mask,
+        WebkitMaskImage: mask,
+        outline: 'none',
+        ...style,
+      }}
     >
       {children}
     </div>
@@ -34,7 +42,17 @@ export function FadeList({ height, label, role = 'listbox', onKeyDown, fade = fa
 // A list section's head (700 12 inkDim), aligned to the art at x 8.
 export function ListHead({ children, trailing }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', height: 30, padding: '0 8px', fontSize: 12, fontWeight: 700, color: 'var(--isla-inkDim)' }}>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        height: 30,
+        padding: '0 8px',
+        fontSize: 12,
+        fontWeight: 700,
+        color: 'var(--isla-inkDim)',
+      }}
+    >
       <span style={{ flex: 1 }}>{children}</span>
       {trailing}
     </div>

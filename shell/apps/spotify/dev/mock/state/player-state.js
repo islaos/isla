@@ -62,8 +62,7 @@ function seekTo(ms) {
 
 // Moves to `id` (or nothing), remembering the current one for previous.
 function load(id) {
-    if (store.track)
-        store.history.push(store.track);
+    if (store.track) store.history.push(store.track);
     store.track = id || null;
     store.liked = !!id && store.likedList.indexOf(id) >= 0;
     seekTo(0);
@@ -82,46 +81,67 @@ function advance() {
 }
 
 function activeDevice() {
-    for (var i = 0; i < store.devices.length; i++)
-        if (store.devices[i].id === store.active)
-            return store.devices[i];
+    for (var i = 0; i < store.devices.length; i++) if (store.devices[i].id === store.active) return store.devices[i];
     return null;
 }
 
 function deviceById(id) {
-    return store.devices.filter(function (d) { return d.id === id; })[0] || null;
+    return (
+        store.devices.filter(function (d) {
+            return d.id === id;
+        })[0] || null
+    );
 }
 
 function activate(device) {
     store.active = device ? device.id : "";
-    if (device && device.supportsVolume !== false)
-        store.volume = device.volume;
+    if (device && device.supportsVolume !== false) store.volume = device.volume;
 }
 
 var setters = {
     // Like the design mock's Store.reset: the liked flag only changes when given.
-    track: function (v) { store.track = v || null; seekTo(0); },
-    progressMs: function (v) { seekTo(v); },
-    context: function (v) { store.context = v && typeof v === "object" ? v.uri : v || null; },
-    isPlaying: function (v) { freeze(); store.isPlaying = !!v; },
+    track: function (v) {
+        store.track = v || null;
+        seekTo(0);
+    },
+    progressMs: function (v) {
+        seekTo(v);
+    },
+    context: function (v) {
+        store.context = v && typeof v === "object" ? v.uri : v || null;
+    },
+    isPlaying: function (v) {
+        freeze();
+        store.isPlaying = !!v;
+    },
     // The design mock's device shape works too: `active: true` marks the active one.
     devices: function (v) {
-        store.devices = v.map(function (d) { return Object.assign({ volume: 50, supportsVolume: true, restricted: false }, d); });
-        var on = store.devices.filter(function (d) { return d.active === true; })[0];
+        store.devices = v.map(function (d) {
+            return Object.assign({ volume: 50, supportsVolume: true, restricted: false }, d);
+        });
+        var on = store.devices.filter(function (d) {
+            return d.active === true;
+        })[0];
         activate(on || deviceById(store.active));
     },
-    active: function (v) { activate(deviceById(v)); },
+    active: function (v) {
+        activate(deviceById(v));
+    },
     // A library switch restarts the liked list (a likedList in the same patch still wins).
-    library: function (v) { store.library = v === "large" ? "large" : "default"; store.likedList = Defaults.likedFor(store.library); },
-    volume: function (v) { store.volume = v; var d = activeDevice(); if (d) d.volume = v; },
+    library: function (v) {
+        store.library = v === "large" ? "large" : "default";
+        store.likedList = Defaults.likedFor(store.library);
+    },
+    volume: function (v) {
+        store.volume = v;
+        var d = activeDevice();
+        if (d) d.volume = v;
+    },
     queue: function (v) {
-        if (v.next)
-            store.queue.next = v.next.slice();
-        if (v.fromYou)
-            store.queue.fromYou = v.fromYou.slice();
-        if (v.sent)
-            store.queue.sent = v.sent.slice();
-    }
+        if (v.next) store.queue.next = v.next.slice();
+        if (v.fromYou) store.queue.fromYou = v.fromYou.slice();
+        if (v.sent) store.queue.sent = v.sent.slice();
+    },
 };
 
 // Fields applied first, in this order: the library before its liked list,
@@ -137,19 +157,20 @@ function rank(key) {
 // Merges `patch` into the store; track, position and devices keep the clock and the device list consistent.
 function set(patch) {
     freeze();
-    Object.keys(patch).sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (k) {
-        if (setters[k])
-            setters[k](patch[k]);
-        else
-            store[k] = patch[k];
-    });
+    Object.keys(patch)
+        .sort(function (a, b) {
+            return rank(a) - rank(b);
+        })
+        .forEach(function (k) {
+            if (setters[k]) setters[k](patch[k]);
+            else store[k] = patch[k];
+        });
 }
 
 // The library every fresh store starts with (dev IPC, from ISLA_SPOTIFY_MOCK_LIBRARY); switches the live store too.
 function setLibrary(mode) {
     var m = mode === "large" ? "large" : "default";
-    if (m === libraryMode)
-        return;
+    if (m === libraryMode) return;
     libraryMode = m;
     set({ library: m });
 }
@@ -162,8 +183,7 @@ function setScenario(name) {
         return;
     }
     reset();
-    if (Scenarios.scenarios[text])
-        set(Scenarios.scenarios[text]);
+    if (Scenarios.scenarios[text]) set(Scenarios.scenarios[text]);
 }
 
 // The store as JSON for the dev IPC (position resolved now).

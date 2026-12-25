@@ -10,8 +10,17 @@
   // excluded), quoted from the QML views. rest is the default resting pill
   // (the clock alone); music is rest while something plays.
   const L = {
-    50: '#e9f7ff', 100: '#d6eeff', 200: '#b7dfff', 300: '#92ccff', 400: '#6eb9ff', 500: '#49a2fe',
-    600: '#2b82d9', 700: '#1e65aa', 800: '#17497b', 900: '#0d2c4d', 950: '#031020',
+    50: '#e9f7ff',
+    100: '#d6eeff',
+    200: '#b7dfff',
+    300: '#92ccff',
+    400: '#6eb9ff',
+    500: '#49a2fe',
+    600: '#2b82d9',
+    700: '#1e65aa',
+    800: '#17497b',
+    900: '#0d2c4d',
+    950: '#031020',
   };
   const S = {
     shoulder: 9, // IslaShape.qml: concave fillet between the edge and the body
@@ -86,7 +95,10 @@
   // and rounder, with a shoulder that opens as it goes. Returns [{d, depth,
   // i}] centred on x = 0, y = 0 at the edge.
   function bathymetry(st, o = {}) {
-    const count = o.count ?? 9, gap = o.gap ?? 14, growth = o.growth ?? 1.32, open = o.open ?? 0.55;
+    const count = o.count ?? 9,
+      gap = o.gap ?? 14,
+      growth = o.growth ?? 1.32,
+      open = o.open ?? 0.55;
     const s0 = st.s ?? S.shoulder;
     const out = [];
     for (let i = 1; i <= count; i++) {

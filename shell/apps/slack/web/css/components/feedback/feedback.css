@@ -56,7 +56,8 @@ html.isla-client .c-toast__close-button:hover {
  * tall, padding 6 6 6 16, gap 12, 13.5px ink; the kind tints the card and
  * colors the glyph. */
 
-html.isla-client :is(.c-banner, .p-ia_banner, .p-ia__workspace_banner:not(.p-client__banners), .p-notification_bar__offline) {
+html.isla-client
+  :is(.c-banner, .p-ia_banner, .p-ia__workspace_banner:not(.p-client__banners), .p-notification_bar__offline) {
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;

@@ -12,8 +12,7 @@ function openPopover(state, name, anchor, align) {
 }
 
 function closePopover(state) {
-    if (state.popover === "")
-        return false;
+    if (state.popover === "") return false;
     state.popover = "";
     state.popoverAnchor = null;
     return true;
@@ -26,8 +25,7 @@ function openSheet(state, name, data) {
 }
 
 function closeSheet(state) {
-    if (state.sheet === "")
-        return false;
+    if (state.sheet === "") return false;
     state.sheet = "";
     state.sheetData = null;
     return true;
@@ -45,8 +43,7 @@ function closePane(state) {
 // Esc, one layer at a time, innermost first (the mock's calendar-keys.js):
 // sheet, popover, the form or accounts pane, the open event, search, else false (the view closes).
 function closeTop(state) {
-    if (state.closeSheet() || state.closePopover())
-        return true;
+    if (state.closeSheet() || state.closePopover()) return true;
     const detail = state.pane === "detail";
     if (!detail || (state.mode !== "agenda" && state.selectedId !== "")) {
         state.closePane();

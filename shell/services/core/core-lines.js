@@ -16,8 +16,7 @@ function handle(core, line) {
     }
     if (message.part !== undefined) {
         const take = core.parts[message.id];
-        if (take)
-            take(message.part);
+        if (take) take(message.part);
         return;
     }
     delete core.parts[message.id];
@@ -33,22 +32,17 @@ function handle(core, line) {
 // CoreProcess's `request`: nothing for a helper that is off, else written
 // now or queued until it is ready.
 function request(core, cmd, args, callback, onPart) {
-    if (!core.allowed)
-        return 0;
+    if (!core.allowed) return 0;
     core.wanted = true;
     const id = core.nextId++;
     const message = Object.assign({}, args || {}, {
-        "id": id,
-        "cmd": cmd
+        id: id,
+        cmd: cmd,
     });
-    if (callback)
-        core.pending[id] = callback;
-    if (onPart)
-        core.parts[id] = onPart;
-    if (core.available)
-        core.write(message);
-    else
-        core.queue.push(message);
+    if (callback) core.pending[id] = callback;
+    if (onPart) core.parts[id] = onPart;
+    if (core.available) core.write(message);
+    else core.queue.push(message);
     return id;
 }
 
@@ -56,8 +50,7 @@ function request(core, cmd, args, callback, onPart) {
 function disallow(core, running) {
     core.available = false;
     core.queue = [];
-    if (!running)
-        lose(core);
+    if (!running) lose(core);
 }
 
 // Every request in flight is lost with the process.
@@ -65,8 +58,7 @@ function lose(core) {
     const lost = core.pending;
     core.pending = {};
     core.parts = {};
-    for (const id in lost)
-        lost[id](false, core.name + " stopped", "");
+    for (const id in lost) lost[id](false, core.name + " stopped", "");
 }
 
 // Handles the queued lines for about a millisecond, at least one; `all`
@@ -79,15 +71,13 @@ function drain(core, all) {
         } catch (e) {
             console.warn(core.name + ": a reply's handler failed:", e);
         }
-        if (!all && Date.now() - start >= 1)
-            break;
+        if (!all && Date.now() - start >= 1) break;
     }
 }
 
 // After a stop: whether to start again. Five times in a row, then `failed`.
 function countRestart(core) {
-    if (!core.wanted || !core.allowed || core.failed)
-        return false;
+    if (!core.wanted || !core.allowed || core.failed) return false;
     core.restarts++;
     core.failed = core.restarts > 5;
     return !core.failed;

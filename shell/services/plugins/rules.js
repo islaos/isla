@@ -5,8 +5,16 @@
 // enable (`since`, so a quick disable and enable reloads it). Field by
 // field: an object's key order does not survive a QML var property.
 function key(entry) {
-    const files = list => (list ?? []).map(c => c.id + "=" + c.file);
-    return JSON.stringify([entry.dir, entry.version, files(entry.glances), files(entry.launcher), files(entry.ipc), entry.helper, entry.since]);
+    const files = (list) => (list ?? []).map((c) => c.id + "=" + c.file);
+    return JSON.stringify([
+        entry.dir,
+        entry.version,
+        files(entry.glances),
+        files(entry.launcher),
+        files(entry.ipc),
+        entry.helper,
+        entry.since,
+    ]);
 }
 
 function wanted(entry) {
@@ -35,20 +43,23 @@ function enabledIds(text) {
 
 // Whatever a listing says, an id plugins.json does not enable is off.
 function gate(entries, enabled) {
-    return entries.map(e => e.enabled && !enabled.includes(e.id) ? Object.assign({}, e, {
-            enabled: false
-        }) : e);
+    return entries.map((e) =>
+        e.enabled && !enabled.includes(e.id)
+            ? Object.assign({}, e, {
+                  enabled: false,
+              })
+            : e
+    );
 }
 
 // `loaded` maps an id to the key it was loaded with.
 function plan(loaded, entries) {
     const keys = {};
-    for (const e of entries.filter(wanted))
-        keys[e.id] = key(e);
+    for (const e of entries.filter(wanted)) keys[e.id] = key(e);
     return {
-        drop: Object.keys(loaded).filter(id => keys[id] !== loaded[id]),
-        add: entries.filter(e => wanted(e) && keys[e.id] !== loaded[e.id]),
-        keep: entries.filter(e => wanted(e) && keys[e.id] === loaded[e.id])
+        drop: Object.keys(loaded).filter((id) => keys[id] !== loaded[id]),
+        add: entries.filter((e) => wanted(e) && keys[e.id] !== loaded[e.id]),
+        keep: entries.filter((e) => wanted(e) && keys[e.id] === loaded[e.id]),
     };
 }
 
@@ -60,7 +71,7 @@ function setArgs(plugin, key, value) {
 
 // The listing's entries `status` reports: enabled or broken ones.
 function reported(entries) {
-    return entries.filter(e => e.enabled || e.error);
+    return entries.filter((e) => e.enabled || e.error);
 }
 
 function fileUrl(path) {
@@ -87,13 +98,15 @@ function line(value, limit) {
 // A source's answer as at most five well formed results, ranked no
 // higher than an app's own name.
 function results(list) {
-    if (!Array.isArray(list))
-        return [];
-    return list.filter(r => r && line(r.title, 80) !== "").slice(0, 5).map(r => ({
-                title: line(r.title, 80),
-                sub: line(r.sub, 160),
-                glyph: line(r.glyph, 4),
-                score: typeof r.score === "number" ? Math.max(1, Math.min(440, r.score)) : 430,
-                item: r
-            }));
+    if (!Array.isArray(list)) return [];
+    return list
+        .filter((r) => r && line(r.title, 80) !== "")
+        .slice(0, 5)
+        .map((r) => ({
+            title: line(r.title, 80),
+            sub: line(r.sub, 160),
+            glyph: line(r.glyph, 4),
+            score: typeof r.score === "number" ? Math.max(1, Math.min(440, r.score)) : 430,
+            item: r,
+        }));
 }

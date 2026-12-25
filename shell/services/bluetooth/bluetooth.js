@@ -5,17 +5,15 @@
 // earbuds, speakers the wireless speaker; anything else the Bluetooth rune.
 function glyphKey(icon) {
     const name = String(icon || "");
-    if (/^audio-head(set|phones)/.test(name))
-        return "earbuds";
-    if (/^audio-(card|speakers)/.test(name))
-        return "speakerWireless";
+    if (/^audio-head(set|phones)/.test(name)) return "earbuds";
+    if (/^audio-(card|speakers)/.test(name)) return "speakerWireless";
     const kinds = {
         "input-keyboard": "keyboard",
         "input-mouse": "mouse",
         "input-gaming": "controller",
         "input-tablet": "tablet",
-        "phone": "cellphone",
-        "computer": "laptop"
+        phone: "cellphone",
+        computer: "laptop",
     };
     return kinds[name] ?? "bluetooth";
 }
@@ -30,12 +28,12 @@ function byName(a, b) {
 
 // My devices: paired ones, the connected first, then by name.
 function mine(devices) {
-    return devices.filter(isMine).sort((a, b) => (b.connected - a.connected) || byName(a, b));
+    return devices.filter(isMine).sort((a, b) => b.connected - a.connected || byName(a, b));
 }
 
 // Other devices: unpaired ones that say their name, by name.
 function others(devices) {
-    return devices.filter(d => !isMine(d) && d.deviceName !== "").sort(byName);
+    return devices.filter((d) => !isMine(d) && d.deviceName !== "").sort(byName);
 }
 
 // A 6 digit code in two groups of three ("482 913"), anything else as is.

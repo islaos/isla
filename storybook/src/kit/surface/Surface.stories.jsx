@@ -24,7 +24,10 @@ export const Levels = {
       </Group>
       <Group title="stacked: sheet, raised, tile, overlay">
         <Sheet width={380}>
-          <SectionHead title="Now playing" trailing={<span style={{ fontSize: 12, color: 'var(--isla-inkDim)' }}>Desk speakers</span>} />
+          <SectionHead
+            title="Now playing"
+            trailing={<span style={{ fontSize: 12, color: 'var(--isla-inkDim)' }}>Desk speakers</span>}
+          />
           <Surface level="raised" style={{ height: 96 }} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
             {[0, 1, 2].map((i) => (

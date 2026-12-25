@@ -5,7 +5,12 @@ import { glyphs } from '../kit/core/glyphs.js';
 import { inLayers, inPill, shortcuts } from './keys.js';
 import { kinds } from './state.js';
 
-const label = { font: '600 11px var(--isla-font)', letterSpacing: 0.4, textTransform: 'uppercase', color: 'var(--isla-inkDim)' };
+const label = {
+  font: '600 11px var(--isla-font)',
+  letterSpacing: 0.4,
+  textTransform: 'uppercase',
+  color: 'var(--isla-inkDim)',
+};
 
 function Shortcuts() {
   const row = (k, what, key) => (
@@ -15,7 +20,21 @@ function Shortcuts() {
     </div>
   );
   return (
-    <div role="dialog" aria-label="Keyboard shortcuts" style={{ position: 'absolute', bottom: 'calc(100% + 10px)', right: 0, width: 440, padding: 14, borderRadius: 18, background: 'var(--isla-sheet)', border: '1px solid var(--isla-line)', boxShadow: '0 12px 32px var(--isla-shadow)' }}>
+    <div
+      role="dialog"
+      aria-label="Keyboard shortcuts"
+      style={{
+        position: 'absolute',
+        bottom: 'calc(100% + 10px)',
+        right: 0,
+        width: 440,
+        padding: 14,
+        borderRadius: 18,
+        background: 'var(--isla-sheet)',
+        border: '1px solid var(--isla-line)',
+        boxShadow: '0 12px 32px var(--isla-shadow)',
+      }}
+    >
       <div style={{ ...label, marginBottom: 6 }}>Shell shortcuts</div>
       {shortcuts.map((s) => row(`${s.keys}  /  ${s.alt}`, s.what, s.action))}
       <div style={{ ...label, margin: '10px 0 6px' }}>On the island</div>
@@ -28,7 +47,25 @@ function Shortcuts() {
 export function DevPanel({ onNotify, onReset, onTheme, variant }) {
   const [help, setHelp] = useState(false);
   return (
-    <div role="region" aria-label="Playground controls, not part of Isla" style={{ position: 'absolute', left: '50%', bottom: 14, transform: 'translateX(-50%)', zIndex: 20, display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px 8px 14px', borderRadius: 22, background: 'var(--isla-sheet)', border: '1px solid var(--isla-line)', boxShadow: '0 8px 24px var(--isla-shadow)' }}>
+    <div
+      role="region"
+      aria-label="Playground controls, not part of Isla"
+      style={{
+        position: 'absolute',
+        left: '50%',
+        bottom: 14,
+        transform: 'translateX(-50%)',
+        zIndex: 20,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
+        padding: '8px 10px 8px 14px',
+        borderRadius: 22,
+        background: 'var(--isla-sheet)',
+        border: '1px solid var(--isla-line)',
+        boxShadow: '0 8px 24px var(--isla-shadow)',
+      }}
+    >
       <span style={label}>Notify</span>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'nowrap' }}>
         {kinds.map((k) => (

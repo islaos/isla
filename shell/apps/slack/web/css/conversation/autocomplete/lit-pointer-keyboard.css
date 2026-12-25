@@ -3,14 +3,29 @@
  * one level up, in dim. The row flags itself (inherited) and its
  * descendants read the flag from their parent, with no :hover selector
  * over every descendant. */
-html.isla-client .c-texty_autocomplete__result:is(:hover, [aria-selected="true"], .c-texty_autocomplete__result--pseudo-selected, .c-texty_autocomplete__item--selected) {
+html.isla-client
+  .c-texty_autocomplete__result:is(
+    :hover,
+    [aria-selected="true"],
+    .c-texty_autocomplete__result--pseudo-selected,
+    .c-texty_autocomplete__item--selected
+  ) {
   --isla-result-lit: 1;
   background: var(--isla-selected) !important;
   color: var(--isla-ink) !important;
 }
 
 @container style(--isla-result-lit: 1) {
-  html.isla-client .c-texty_autocomplete__result :is(.c-member__secondary-name, .c-member__display-name, .c-member__title, .c-texty_autocomplete__result_context, .c-base_list_entity__secondary_content, .c-small_user_group__count) {
+  html.isla-client
+    .c-texty_autocomplete__result
+    :is(
+      .c-member__secondary-name,
+      .c-member__display-name,
+      .c-member__title,
+      .c-texty_autocomplete__result_context,
+      .c-base_list_entity__secondary_content,
+      .c-small_user_group__count
+    ) {
     color: var(--isla-ink-dim) !important;
   }
 }
@@ -20,12 +35,16 @@ html.isla-client .c-texty_autocomplete__result:active {
 }
 
 /* Broadcasts (@channel, @here) after a 9px separator. */
-html.isla-client .c-texty_autocomplete__result:not(.c-texty_autocomplete__item--broadcast) + .c-texty_autocomplete__item--broadcast {
+html.isla-client
+  .c-texty_autocomplete__result:not(.c-texty_autocomplete__item--broadcast)
+  + .c-texty_autocomplete__item--broadcast {
   margin-top: 9px !important;
   position: relative !important;
 }
 
-html.isla-client .c-texty_autocomplete__result:not(.c-texty_autocomplete__item--broadcast) + .c-texty_autocomplete__item--broadcast::before {
+html.isla-client
+  .c-texty_autocomplete__result:not(.c-texty_autocomplete__item--broadcast)
+  + .c-texty_autocomplete__item--broadcast::before {
   content: "";
   position: absolute;
   top: -5px;
@@ -38,7 +57,10 @@ html.isla-client .c-texty_autocomplete__result:not(.c-texty_autocomplete__item--
 /* The query being typed in the editor: an accent tint. Slack leaves it
  * unwrapped, so conversation.js marks it as the isla-query highlight
  * (a highlight takes no radius). */
-html.isla-client .c-wysiwyg_container .ql-editor :is(.ql-mention-composer, .c-texty_input__pending_mention, [class*="pending_mention"]) {
+html.isla-client
+  .c-wysiwyg_container
+  .ql-editor
+  :is(.ql-mention-composer, .c-texty_input__pending_mention, [class*="pending_mention"]) {
   border-radius: 5px !important;
   background: rgba(var(--isla-accent-rgb), 0.18) !important;
   color: color-mix(in srgb, var(--isla-accent) 35%, var(--isla-ink)) !important;

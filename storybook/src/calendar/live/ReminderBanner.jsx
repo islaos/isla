@@ -16,17 +16,41 @@ export const reminderSpec = { width: 404, height: 56, pad: 8, tile: 40 };
 export function ReminderBanner({ event: e, minutes, act = {} }) {
   const s = reminderSpec;
   const tone = toneOf(calendarOf(e).tone);
-  const where = e.meet ? 'Video call' : e.place ?? calendarOf(e).name;
+  const where = e.meet ? 'Video call' : (e.place ?? calendarOf(e).name);
   return (
-    <div role="alert" aria-label={`${e.title}, ${soonText(e, minutes)}`} style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', gap: 10, padding: `0 ${s.pad + 2}px 0 ${s.pad}px` }}>
+    <div
+      role="alert"
+      aria-label={`${e.title}, ${soonText(e, minutes)}`}
+      style={{
+        position: 'absolute',
+        inset: 0,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
+        padding: `0 ${s.pad + 2}px 0 ${s.pad}px`,
+      }}
+    >
       <DayTile offset={e.day} size={s.tile / 50} face={tone.tint} />
       <div style={{ flex: 1, minWidth: 0, display: 'grid' }}>
-        <span style={{ fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{e.title}</span>
+        <span
+          style={{ fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+        >
+          {e.title}
+        </span>
         <span style={{ fontSize: 12, color: 'var(--isla-inkDim)', whiteSpace: 'nowrap' }}>
-          <b style={{ color: 'var(--isla-accent)', fontVariantNumeric: 'tabular-nums' }}>{soonText(e, minutes)}</b>, {where}
+          <b style={{ color: 'var(--isla-accent)', fontVariantNumeric: 'tabular-nums' }}>{soonText(e, minutes)}</b>,{' '}
+          {where}
         </span>
       </div>
-      {e.meet ? <Button variant="primary" size="sm" glyph={glyphs.video} onPress={act.join}>Join</Button> : <Button size="sm" onPress={act.open}>Open</Button>}
+      {e.meet ? (
+        <Button variant="primary" size="sm" glyph={glyphs.video} onPress={act.join}>
+          Join
+        </Button>
+      ) : (
+        <Button size="sm" onPress={act.open}>
+          Open
+        </Button>
+      )}
       <CircleButton glyph={glyphs.close} label="Dismiss" size={32} variant="quiet" onPress={act.dismiss} />
     </div>
   );

@@ -51,12 +51,20 @@ html.isla-client .c-message__edited_label {
   font-size: 12px !important;
 }
 
-html.isla-client .p-view_contents:not(.p-view_contents--sidebar) :is(.c-message_kit__background--hovered, .c-message_kit__background:hover) {
+html.isla-client
+  .p-view_contents:not(.p-view_contents--sidebar)
+  :is(.c-message_kit__background--hovered, .c-message_kit__background:hover) {
   background: rgba(var(--isla-ink-rgb), 0.045) !important;
 }
 
 /* A message that names you: a tint and the accent bar on its left edge. */
-html.isla-client .p-view_contents:not(.p-view_contents--sidebar) .c-message_kit__background:has(.c-member_slug--mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention) {
+html.isla-client
+  .p-view_contents:not(.p-view_contents--sidebar)
+  .c-message_kit__background:has(
+    .c-member_slug--mention,
+    .c-mrkdwn__broadcast--mention,
+    .c-mrkdwn__user_group--mention
+  ) {
   background: rgba(var(--isla-accent-rgb), 0.1) !important;
   box-shadow: inset 3px 0 0 var(--isla-accent) !important;
 }
@@ -70,15 +78,37 @@ html.isla-client .c-message_kit__background[class*="--highlighted"] {
 }
 
 /* On a tinted message, faint keeps AA no more: it reads dim. */
-html.isla-client .p-view_contents:not(.p-view_contents--sidebar) .c-message_kit__background:has(.c-member_slug--mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention),
-html.isla-client .c-message_kit__background:is(.c-message_kit__background--highlighted, .c-message_kit__background--highlight, [class*="--highlighted"], .c-message_kit__background--labels) {
+html.isla-client
+  .p-view_contents:not(.p-view_contents--sidebar)
+  .c-message_kit__background:has(
+    .c-member_slug--mention,
+    .c-mrkdwn__broadcast--mention,
+    .c-mrkdwn__user_group--mention
+  ),
+html.isla-client
+  .c-message_kit__background:is(
+    .c-message_kit__background--highlighted,
+    .c-message_kit__background--highlight,
+    [class*="--highlighted"],
+    .c-message_kit__background--labels
+  ) {
   --isla-ink-faint: var(--isla-ink-dim);
   --dt_color-content-ter: var(--isla-ink-dim) !important;
 }
 
 /* Links there: the accent toward ink, so it holds AA on its own tint. */
-html.isla-client .p-view_contents:not(.p-view_contents--sidebar) .c-message_kit__background:has(.c-member_slug--mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention) :is(.c-message_kit__blocks a.c-link:not(.c-member_slug, .c-timestamp), .c-mrkdwn__draggable-link),
-html.isla-client .c-message_kit__background:is(.c-message_kit__background--highlighted, .c-message_kit__background--highlight, [class*="--highlighted"], .c-message_kit__background--labels) :is(.c-message_kit__blocks a.c-link:not(.c-member_slug, .c-timestamp), .c-mrkdwn__draggable-link) {
+html.isla-client
+  .p-view_contents:not(.p-view_contents--sidebar)
+  .c-message_kit__background:has(.c-member_slug--mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention)
+  :is(.c-message_kit__blocks a.c-link:not(.c-member_slug, .c-timestamp), .c-mrkdwn__draggable-link),
+html.isla-client
+  .c-message_kit__background:is(
+    .c-message_kit__background--highlighted,
+    .c-message_kit__background--highlight,
+    [class*="--highlighted"],
+    .c-message_kit__background--labels
+  )
+  :is(.c-message_kit__blocks a.c-link:not(.c-member_slug, .c-timestamp), .c-mrkdwn__draggable-link) {
   color: color-mix(in srgb, var(--isla-accent) 60%, var(--isla-ink)) !important;
 }
 

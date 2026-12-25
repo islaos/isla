@@ -3,7 +3,6 @@
 .import "../../core/dates.js" as Dates
 .import "repeat.js" as Repeat
 
-
 function minOf(hm) {
     return hm[0] * 60 + hm[1];
 }
@@ -25,8 +24,7 @@ function isDate(x) {
 
 // The next half hour on today (from `now`), 9:00 on other days.
 function defaultStart(day, now) {
-    if (!Dates.sameDay(day, now))
-        return [9, 0];
+    if (!Dates.sameDay(day, now)) return [9, 0];
     return hmOf(Math.min(23 * 60, Math.ceil((now.getHours() * 60 + now.getMinutes() + 1) / 30) * 30));
 }
 
@@ -43,16 +41,18 @@ function fromEvent(ev, copy) {
         meet: ev.meetUrl !== "",
         hadMeet: !copy && ev.meetUrl !== "",
         meetUrl: copy ? "" : ev.meetUrl,
-        guests: (ev.attendees || []).filter(p => !p.self).map(p => ({
-                    name: p.name,
-                    email: p.email
-                })),
+        guests: (ev.attendees || [])
+            .filter((p) => !p.self)
+            .map((p) => ({
+                name: p.name,
+                email: p.email,
+            })),
         location: ev.location || "",
         description: ev.description || "",
         reminder: ev.reminders && ev.reminders.length ? ev.reminders[0] : -1,
         recur: Repeat.recurKind(ev.recurrence),
         recurRules: (ev.recurrence || []).slice(),
-        recurText: ev.recurrenceText || ""
+        recurText: ev.recurrenceText || "",
     };
 }
 
@@ -66,7 +66,7 @@ function whenOf(d, now, viewDay) {
     return {
         day: day,
         start: start,
-        end: end
+        end: end,
     };
 }
 
@@ -79,8 +79,7 @@ function textOf(value) {
 function normalize(draft, store, now, viewDay, defaultCalendarId) {
     const d = draft || {};
     const ev = d.id ? store.find(d.id) : null;
-    if (ev)
-        return fromEvent(ev, false);
+    if (ev) return fromEvent(ev, false);
     const when = whenOf(d, now, viewDay);
     return {
         id: "",
@@ -99,7 +98,7 @@ function normalize(draft, store, now, viewDay, defaultCalendarId) {
         reminder: d.reminder === undefined || d.reminder === null ? 10 : d.reminder,
         recur: Repeat.recurKind(d.recurrence),
         recurRules: (d.recurrence || []).slice(),
-        recurText: ""
+        recurText: "",
     };
 }
 
@@ -115,6 +114,6 @@ function restart(f, hm) {
     const len = minOf(f.end) - minOf(f.start);
     return Object.assign({}, f, {
         start: hm,
-        end: hmOf(Math.min(minOf(hm) + len, 24 * 60 - 15))
+        end: hmOf(Math.min(minOf(hm) + len, 24 * 60 - 15)),
     });
 }

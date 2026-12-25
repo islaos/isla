@@ -39,7 +39,11 @@ html.isla-client[lang^="pt"] .p-huddle_channel_header_button__leave_button::afte
   content: "No círculo";
 }
 
-html.isla-client .p-view_contents .p-view_header__actions .p-huddle_channel_header_button--in_huddle > .p-huddle_channel_header_button__options_button {
+html.isla-client
+  .p-view_contents
+  .p-view_header__actions
+  .p-huddle_channel_header_button--in_huddle
+  > .p-huddle_channel_header_button__options_button {
   border-left: 1px solid color-mix(in srgb, var(--isla-ink-on-success) 25%, transparent) !important;
 }
 
@@ -74,7 +78,16 @@ html.isla-client [data-qa="huddle_sidebar_footer"] {
   }
 }
 
-html.isla-client [data-qa="huddle_sidebar_footer"] :is(.p-huddle_sidebar_footer__container, .p-huddle_sidebar_footer__controls, .p-huddle_av_pane, .p-huddle_av_pane__container, .p-huddle_av_pane__content_container, .p-huddle_av_pane__tiles) {
+html.isla-client
+  [data-qa="huddle_sidebar_footer"]
+  :is(
+    .p-huddle_sidebar_footer__container,
+    .p-huddle_sidebar_footer__controls,
+    .p-huddle_av_pane,
+    .p-huddle_av_pane__container,
+    .p-huddle_av_pane__content_container,
+    .p-huddle_av_pane__tiles
+  ) {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -91,7 +104,9 @@ html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer__pop
   gap: 10px !important;
 }
 
-html.isla-client [data-qa="huddle_sidebar_footer"] :is(.p-huddle_av_pane__container, .p-huddle_av_pane__content_container, .p-huddle_av_pane__tiles) {
+html.isla-client
+  [data-qa="huddle_sidebar_footer"]
+  :is(.p-huddle_av_pane__container, .p-huddle_av_pane__content_container, .p-huddle_av_pane__tiles) {
   display: flex !important;
   flex-direction: column !important;
   justify-content: flex-start !important;

@@ -13,23 +13,61 @@ const accounts = [{ id: 'work', name: 'Harbor Studio', address: 'sam@harborstudi
 const hints = {
   off: "No banners for new mail, and no count on Home's Mail button.",
   all: "A banner for every new message in the Inbox. Home's Mail button counts every unread one.",
-  rules: "A banner only for new messages in the Inbox that match a rule below. Home's Mail button counts the unread ones that match.",
+  rules:
+    "A banner only for new messages in the Inbox that match a rule below. Home's Mail button counts the unread ones that match.",
   none: 'No rules yet: add one, or nothing shows a banner.',
 };
 
 // rules.js describe: "Primary, from ana@tidewater.example".
-const describe = (r) => [r.category, r.from && `from ${r.from}`, r.search && `matching ${r.search}`].filter(Boolean).join(', ') || 'Every new message';
+const describe = (r) =>
+  [r.category, r.from && `from ${r.from}`, r.search && `matching ${r.search}`].filter(Boolean).join(', ') ||
+  'Every new message';
 
 function Rules({ p, act }) {
-  const add = () => act.pref('rules', [...p.rules, { id: `r${Math.max(0, ...p.rules.map((r) => Number(r.id.slice(1)) || 0)) + 1}`, category: 'Any', from: '', search: '' }]);
-  if (!p.rules.length) return <EmptyGroup glyph={g.mail} title="No rules yet" body="Without one, nothing shows a banner." action={{ label: 'Add rule', glyph: g.plus, onPress: add }} />;
-  const drop = (id) => act.pref('rules', p.rules.filter((r) => r.id !== id));
+  const add = () =>
+    act.pref('rules', [
+      ...p.rules,
+      {
+        id: `r${Math.max(0, ...p.rules.map((r) => Number(r.id.slice(1)) || 0)) + 1}`,
+        category: 'Any',
+        from: '',
+        search: '',
+      },
+    ]);
+  if (!p.rules.length)
+    return (
+      <EmptyGroup
+        glyph={g.mail}
+        title="No rules yet"
+        body="Without one, nothing shows a banner."
+        action={{ label: 'Add rule', glyph: g.plus, onPress: add }}
+      />
+    );
+  const drop = (id) =>
+    act.pref(
+      'rules',
+      p.rules.filter((r) => r.id !== id),
+    );
   return (
     <>
       {p.rules.map((r) => (
-        <Row key={r.id} title={describe(r)} detail={r.search ? 'Category and Gmail search' : 'Category and sender'} leading={<RowLead glyph={g.bell} tint="accent" />} trailing={<Button variant="quiet" size="sm" onPress={() => drop(r.id)}>Remove</Button>} />
+        <Row
+          key={r.id}
+          title={describe(r)}
+          detail={r.search ? 'Category and Gmail search' : 'Category and sender'}
+          leading={<RowLead glyph={g.bell} tint="accent" />}
+          trailing={
+            <Button variant="quiet" size="sm" onPress={() => drop(r.id)}>
+              Remove
+            </Button>
+          }
+        />
       ))}
-      <div style={{ padding: '4px 4px 2px' }}><Button variant="quiet" size="sm" glyph={g.plus} onPress={add}>Add rule</Button></div>
+      <div style={{ padding: '4px 4px 2px' }}>
+        <Button variant="quiet" size="sm" glyph={g.plus} onPress={add}>
+          Add rule
+        </Button>
+      </div>
     </>
   );
 }
@@ -40,11 +78,43 @@ export function MailPage({ st, act, look }) {
   return (
     <div style={{ display: 'grid', gap: 12 }}>
       <Group label="Accounts" look={look(0)}>
-        {accounts.map((a) => <Row key={a.id} title={a.name} detail={`${a.address}, ${a.state}`} leading={<RowLead glyph={g.mail} tint="accent" />} />)}
-        <div style={{ padding: '4px 4px 2px' }}><Button variant="quiet" size="sm" glyph={g.openInNew} onPress={() => act.toast('Opened Online Accounts', g.openInNew)}>Online Accounts</Button></div>
+        {accounts.map((a) => (
+          <Row
+            key={a.id}
+            title={a.name}
+            detail={`${a.address}, ${a.state}`}
+            leading={<RowLead glyph={g.mail} tint="accent" />}
+          />
+        ))}
+        <div style={{ padding: '4px 4px 2px' }}>
+          <Button
+            variant="quiet"
+            size="sm"
+            glyph={g.openInNew}
+            onPress={() => act.toast('Opened Online Accounts', g.openInNew)}
+          >
+            Online Accounts
+          </Button>
+        </div>
       </Group>
       <Group look={look(1)}>
-        <SettingLine glyph={g.bell} title="Notifications" detail="Banners for new mail" control={<SegmentedControl label="Notifications" value={p.mailMode} onChange={(v) => act.pref('mailMode', v)} options={choices([['off', 'Off'], ['rules', 'Matching rules'], ['all', 'All new mail']])} />} />
+        <SettingLine
+          glyph={g.bell}
+          title="Notifications"
+          detail="Banners for new mail"
+          control={
+            <SegmentedControl
+              label="Notifications"
+              value={p.mailMode}
+              onChange={(v) => act.pref('mailMode', v)}
+              options={choices([
+                ['off', 'Off'],
+                ['rules', 'Matching rules'],
+                ['all', 'All new mail'],
+              ])}
+            />
+          }
+        />
         <GroupNote>{hint}</GroupNote>
       </Group>
       {p.mailMode === 'rules' ? (

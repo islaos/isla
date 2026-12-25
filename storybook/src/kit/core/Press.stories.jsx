@@ -30,7 +30,13 @@ function Board({ forced }) {
       </Group>
       <Group title="row 0.985">
         <div style={{ width: '100%' }}>
-          <Row title="Night light" detail="On until 07:00" glyph={glyphs.brightness} forced={forced} onPress={() => {}} />
+          <Row
+            title="Night light"
+            detail="On until 07:00"
+            glyph={glyphs.brightness}
+            forced={forced}
+            onPress={() => {}}
+          />
         </div>
       </Group>
     </OnSheet>
@@ -40,7 +46,13 @@ function Board({ forced }) {
 export const Scales = {
   render: () => (
     <Stage width={560}>
-      <Hint>Press scale by footprint (proposed): {Object.entries(pressScale).map(([k, v]) => `${k} ${v}`).join(', ')}. Shown here pressed and held.</Hint>
+      <Hint>
+        Press scale by footprint (proposed):{' '}
+        {Object.entries(pressScale)
+          .map(([k, v]) => `${k} ${v}`)
+          .join(', ')}
+        . Shown here pressed and held.
+      </Hint>
       <Board forced={{ pressed: true }} />
     </Stage>
   ),
@@ -59,7 +71,10 @@ function FlowStory() {
   const { state } = useHistory(script);
   return (
     <Stage width={560}>
-      <Hint>Hover fades in over 140 ms, the press layer lands instantly and the scale rides a 0.2 s, 0.62 spring, so a quick tap still reads and the release bounces back.</Hint>
+      <Hint>
+        Hover fades in over 140 ms, the press layer lands instantly and the scale rides a 0.2 s, 0.62 spring, so a quick
+        tap still reads and the release bounces back.
+      </Hint>
       <Board forced={{ pressed: state.pressed, hover: state.hover }} />
     </Stage>
   );

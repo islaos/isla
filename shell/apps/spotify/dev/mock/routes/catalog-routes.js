@@ -16,7 +16,10 @@
 
 // Accent and case insensitive, like Spotify's matching.
 function fold(text) {
-    return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    return String(text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
 }
 
 function matches(text, q) {
@@ -28,32 +31,52 @@ function allAlbums() {
 }
 
 function allPlaylists() {
-    return Catalog.playlists.map(function (p) { return Playlists.playlist(p, false); });
+    return Catalog.playlists.map(function (p) {
+        return Playlists.playlist(p, false);
+    });
 }
 
 var searchers = {
     track: function (q) {
         return Objects.allTracks().filter(function (t) {
-            return matches(t.name + " " + t.artists.map(function (a) { return a.name; }).join(" ") + " " + t.album.name, q);
+            return matches(
+                t.name +
+                    " " +
+                    t.artists
+                        .map(function (a) {
+                            return a.name;
+                        })
+                        .join(" ") +
+                    " " +
+                    t.album.name,
+                q
+            );
         });
     },
     artist: function (q) {
-        return Object.keys(Catalog.artists).map(Objects.artist).filter(function (a) { return matches(a.name, q); });
+        return Object.keys(Catalog.artists)
+            .map(Objects.artist)
+            .filter(function (a) {
+                return matches(a.name, q);
+            });
     },
     album: function (q) {
-        return allAlbums().filter(function (a) { return matches(a.name + " " + a.artists[0].name, q); });
+        return allAlbums().filter(function (a) {
+            return matches(a.name + " " + a.artists[0].name, q);
+        });
     },
     playlist: function (q) {
-        var found = allPlaylists().filter(function (p) { return matches(p.name, q); });
+        var found = allPlaylists().filter(function (p) {
+            return matches(p.name, q);
+        });
         // The live API sometimes returns null entries here; so does the mock.
-        if (found.length > 1)
-            found.splice(1, 0, null);
+        if (found.length > 1) found.splice(1, 0, null);
         return found;
     },
     show: function (q) {
         var s = Shows.showSimple();
         return matches(s.name + " " + s.publisher, q) ? [s] : [];
-    }
+    },
 };
 
 // GET /search: one result page per requested type; limit 5 by default, at most 10.
@@ -61,17 +84,25 @@ function search(method, query) {
     var q = fold(query.q);
     var limit = parseInt(query.limit || "5");
     var offset = parseInt(query.offset || "0");
-    if (limit > 10 || limit < 1)
-        return Responses.error(400, "Invalid limit");
+    if (limit > 10 || limit < 1) return Responses.error(400, "Invalid limit");
     var res = {};
-    String(query.type || "").split(",").forEach(function (type) {
-        if (!searchers[type])
-            return;
-        var items = searchers[type](q);
-        var href = "https://api.spotify.com/v1/search?query=" + encodeURIComponent(query.q || "") + "&type=" + type;
-        var next = offset + limit < items.length ? href + "&offset=" + (offset + limit) + "&limit=" + limit : null;
-        res[type + "s"] = { href: href, items: items.slice(offset, offset + limit), limit: limit, offset: offset, total: items.length, next: next, previous: null };
-    });
+    String(query.type || "")
+        .split(",")
+        .forEach(function (type) {
+            if (!searchers[type]) return;
+            var items = searchers[type](q);
+            var href = "https://api.spotify.com/v1/search?query=" + encodeURIComponent(query.q || "") + "&type=" + type;
+            var next = offset + limit < items.length ? href + "&offset=" + (offset + limit) + "&limit=" + limit : null;
+            res[type + "s"] = {
+                href: href,
+                items: items.slice(offset, offset + limit),
+                limit: limit,
+                offset: offset,
+                total: items.length,
+                next: next,
+                previous: null,
+            };
+        });
     return Responses.ok(res);
 }
 
@@ -80,11 +111,19 @@ function topTracks(method, query) {
 }
 
 function topArtists(method, query) {
-    return Responses.badLimit(query, 50) || Responses.page(Catalog.topArtists, query, "/me/top/artists", Objects.artist);
+    return (
+        Responses.badLimit(query, 50) || Responses.page(Catalog.topArtists, query, "/me/top/artists", Objects.artist)
+    );
 }
 
 function me() {
-    return Responses.ok({ id: Catalog.me.id, display_name: Catalog.me.display_name, type: "user", uri: Catalog.me.uri, images: [] });
+    return Responses.ok({
+        id: Catalog.me.id,
+        display_name: Catalog.me.display_name,
+        type: "user",
+        uri: Catalog.me.uri,
+        images: [],
+    });
 }
 
 // First match wins; handlers get (method, query, match, body).
@@ -106,5 +145,5 @@ var routes = [
     { pattern: /^\/artists\/([^/]+)$/, handler: Entities.artist },
     { pattern: /^\/artists\/([^/]+)\/albums$/, handler: Entities.artistAlbums },
     { pattern: /^\/shows\/([^/]+)$/, handler: Entities.show },
-    { pattern: /^\/shows\/([^/]+)\/episodes$/, handler: Entities.showEpisodes }
+    { pattern: /^\/shows\/([^/]+)\/episodes$/, handler: Entities.showEpisodes },
 ];

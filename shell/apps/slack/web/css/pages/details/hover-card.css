@@ -38,7 +38,10 @@ html.isla-client .p-member_profile_hover_card__container .p-member_profile_base_
   margin: 0 !important;
 }
 
-html.isla-client .p-member_profile_hover_card__container .p-member_profile_base_entity__avatar :is(.c-base_icon__width_only_container, .c-base_icon) {
+html.isla-client
+  .p-member_profile_hover_card__container
+  .p-member_profile_base_entity__avatar
+  :is(.c-base_icon__width_only_container, .c-base_icon) {
   width: 72px !important;
   height: 72px !important;
   border-radius: var(--isla-r-group) !important;
@@ -91,7 +94,11 @@ html.isla-client .p-member_profile_hover_card__secondary [data-qa="member_profil
   margin: 0 !important;
 }
 
-html.isla-client .p-member_profile_hover_card__secondary [data-qa="member_profile_field__local_time"] > :first-child svg {
+html.isla-client
+  .p-member_profile_hover_card__secondary
+  [data-qa="member_profile_field__local_time"]
+  > :first-child
+  svg {
   width: 15px !important;
   height: 15px !important;
 }
@@ -123,13 +130,20 @@ html.isla-client .p-member_profile_hover_card__secondary .p-member_profile_butto
 
 /* VIP and More are 30 round, their glyph only; the others (Message,
  * Huddle, Set a status on your own card) keep their label. */
-html.isla-client .p-member_profile_hover_card__secondary .p-member_profile_buttons .c-button:is([data-qa="member_profile_vip_btn"], [data-qa="member_profile_more_btn"]) {
+html.isla-client
+  .p-member_profile_hover_card__secondary
+  .p-member_profile_buttons
+  .c-button:is([data-qa="member_profile_vip_btn"], [data-qa="member_profile_more_btn"]) {
   width: 30px !important;
   padding: 0 !important;
   border-radius: 50% !important;
 }
 
-html.isla-client .p-member_profile_hover_card__secondary .p-member_profile_buttons .c-button:is([data-qa="member_profile_vip_btn"], [data-qa="member_profile_more_btn"]) .p-member_profile_buttons__button_body_label {
+html.isla-client
+  .p-member_profile_hover_card__secondary
+  .p-member_profile_buttons
+  .c-button:is([data-qa="member_profile_vip_btn"], [data-qa="member_profile_more_btn"])
+  .p-member_profile_buttons__button_body_label {
   display: none !important;
 }
 
@@ -154,4 +168,3 @@ html.isla-client .p-app_profile_card__header {
   background: var(--isla-raised) !important;
   color: var(--isla-ink) !important;
 }
-

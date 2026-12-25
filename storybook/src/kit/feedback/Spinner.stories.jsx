@@ -33,7 +33,10 @@ export const Loading = {
           <RowPlaceholder lines={[0.52, 0.44]} />
         </OnSheet>
       </Group>
-      <Hint>Everything runs on story time: pause or scrub the timeline and every frame holds. Under reduced motion they stand still.</Hint>
+      <Hint>
+        Everything runs on story time: pause or scrub the timeline and every frame holds. Under reduced motion they
+        stand still.
+      </Hint>
     </Stage>
   ),
 };

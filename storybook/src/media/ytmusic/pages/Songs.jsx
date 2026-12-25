@@ -6,9 +6,24 @@ import { TrackRow } from '../../parts/TrackRow.jsx';
 // playlist id, else the song's album); `numbered` leads with 1, 2, 3;
 // `columns`; `sub` (track) => the second line; `queued` true marks the
 // rows as queue rows (index carried for "Remove from queue").
-export function Songs({ state: st, time, ids, on = {}, context, numbered = false, columns = 1, sub, queued = false, label = 'Songs' }) {
+export function Songs({
+  state: st,
+  time,
+  ids,
+  on = {},
+  context,
+  numbered = false,
+  columns = 1,
+  sub,
+  queued = false,
+  label = 'Songs',
+}) {
   return (
-    <div role="listbox" aria-label={label} style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, columnGap: 16 }}>
+    <div
+      role="listbox"
+      aria-label={label}
+      style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, columnGap: 16 }}
+    >
       {ids.map((id, i) => {
         const tr = tracks[id];
         const current = !st.nothing && st.track === id && !queued;

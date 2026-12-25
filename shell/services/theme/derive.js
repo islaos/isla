@@ -6,7 +6,51 @@
 // Every token a theme has, in the order docs/themes.md lists them. A theme
 // gives `sheet` and `ink` at least; every other token is derived here from
 // the ones it gives, so overriding `sheet` alone moves the whole ladder.
-var names = ["rest", "sheet", "raised", "raisedHigh", "overlay", "hover", "selected", "input", "ink", "inkDim", "inkFaint", "inkDisabled", "line", "border", "fill", "fillHover", "fillPress", "accent", "inkOnAccent", "accentTint", "accentTint2", "danger", "dangerTint", "inkOnDanger", "success", "successFill", "inkOnSuccess", "successTint", "warning", "warningTint", "attention", "attentionTint", "tip", "tipInk", "scrim", "shadow", "restShadow", "knob", "bubbleOut", "chip", "chipEdge", "well", "mention"];
+var names = [
+    "rest",
+    "sheet",
+    "raised",
+    "raisedHigh",
+    "overlay",
+    "hover",
+    "selected",
+    "input",
+    "ink",
+    "inkDim",
+    "inkFaint",
+    "inkDisabled",
+    "line",
+    "border",
+    "fill",
+    "fillHover",
+    "fillPress",
+    "accent",
+    "inkOnAccent",
+    "accentTint",
+    "accentTint2",
+    "danger",
+    "dangerTint",
+    "inkOnDanger",
+    "success",
+    "successFill",
+    "inkOnSuccess",
+    "successTint",
+    "warning",
+    "warningTint",
+    "attention",
+    "attentionTint",
+    "tip",
+    "tipInk",
+    "scrim",
+    "shadow",
+    "restShadow",
+    "knob",
+    "bubbleOut",
+    "chip",
+    "chipEdge",
+    "well",
+    "mention",
+];
 
 // Contrast targets per text role (WCAG ratios over every surface text
 // sits on): AA is 4.5 for body text, 3 for UI boundaries. Disabled text is
@@ -16,21 +60,21 @@ var targets = {
         ink: 12,
         inkDim: 7,
         inkFaint: 4.6,
-        inkDisabled: 3
+        inkDisabled: 3,
     },
     light: {
         ink: 9,
         inkDim: 7,
         inkFaint: 5.5,
-        inkDisabled: 3
-    }
+        inkDisabled: 3,
+    },
 };
 
 // The least ratio between two adjacent surface steps (sheet to raised,
 // raised to overlay, sheet to hover) unless the theme sets `ladder`.
 var ladders = {
     dark: 1.28,
-    light: 1.09
+    light: 1.09,
 };
 
 var white = C.rgba(1, 1, 1, 1);
@@ -61,15 +105,13 @@ function text(t, s, dark, fix) {
     out.ink = fix ? C.legibleOn(t.ink, bgs, Math.min(goal.ink, Math.max(7, 0.9 * reach)), dark) : t.ink;
     const inkC = C.worst(out.ink, bgs);
     const want = {
-        inkDim: Math.max(5.5, Math.min(goal.inkDim, goal.inkDim / goal.ink * inkC)),
+        inkDim: Math.max(5.5, Math.min(goal.inkDim, (goal.inkDim / goal.ink) * inkC)),
         inkFaint: goal.inkFaint,
-        inkDisabled: goal.inkDisabled
+        inkDisabled: goal.inkDisabled,
     };
     for (const name of ["inkDim", "inkFaint", "inkDisabled"]) {
-        if (t[name])
-            out[name] = fix ? C.legibleOn(t[name], bgs, want[name], dark) : t[name];
-        else
-            out[name] = C.quieter(out.ink, s.sheet, bgs, want[name]);
+        if (t[name]) out[name] = fix ? C.legibleOn(t[name], bgs, want[name], dark) : t[name];
+        else out[name] = C.quieter(out.ink, s.sheet, bgs, want[name]);
     }
     out.bgs = bgs;
     return out;
@@ -78,13 +120,11 @@ function text(t, s, dark, fix) {
 // The selected row: the accent tinted into the sheet, as strong as it can
 // be while faint text still holds AA on it and disabled text 3:1.
 function selected(t, s, ink, accent, dark) {
-    if (t.selected)
-        return t.selected;
+    if (t.selected) return t.selected;
     let pick = s.sheet;
     for (let k = 1; k <= 16; k++) {
-        const c = C.mix(s.sheet, accent, (dark ? 0.34 : 0.22) * k / 16);
-        if (C.contrast(ink.inkFaint, c) < 4.5 || C.contrast(ink.inkDisabled, c) < 3)
-            break;
+        const c = C.mix(s.sheet, accent, ((dark ? 0.34 : 0.22) * k) / 16);
+        if (C.contrast(ink.inkFaint, c) < 4.5 || C.contrast(ink.inkDisabled, c) < 3) break;
         pick = c;
     }
     return pick;
@@ -92,7 +132,7 @@ function selected(t, s, ink, accent, dark) {
 
 function status(t, bgs, dark, fix) {
     const seed = (name, d, l) => t[name] || C.parse(dark ? d : l);
-    const legible = c => fix ? C.legibleOn(c, bgs, 4.5, dark) : c;
+    const legible = (c) => (fix ? C.legibleOn(c, bgs, 4.5, dark) : c);
     const o = {};
     o.danger = legible(seed("danger", "#e78284", "#d20f39"));
     o.dangerTint = t.dangerTint || C.alpha(o.danger, dark ? 0.16 : 0.12);
@@ -120,11 +160,9 @@ function derive(variant, given, ladder, fix) {
     s.selected = selected(given, s, ink, accent, dark);
     // Accent and status text hold AA on the selected row too.
     const bgs = ink.bgs.concat([s.selected]);
-    if (fix)
-        accent = C.legibleOn(accent, bgs, 4.5, dark);
+    if (fix) accent = C.legibleOn(accent, bgs, 4.5, dark);
     const out = Object.assign({}, s, status(given, bgs, dark, fix), X.extras(given, s, ink, accent, dark));
-    for (const name of ["ink", "inkDim", "inkFaint", "inkDisabled"])
-        out[name] = ink[name];
+    for (const name of ["ink", "inkDim", "inkFaint", "inkDisabled"]) out[name] = ink[name];
     out.accent = accent;
     out.inkOnAccent = C.inkOn(accent, given.inkOnAccent);
     return Object.assign(out, X.faces(given, s, out, dark));

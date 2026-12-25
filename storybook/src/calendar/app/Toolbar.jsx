@@ -29,15 +29,42 @@ export function rangeTitle(mode) {
 // `state` ({mode, search}), `act` ({mode, search, compose, calendars}).
 export function Toolbar({ state, act = {} }) {
   return (
-    <div role="toolbar" aria-label="Calendar" style={{ display: 'flex', alignItems: 'center', gap: 8, height: toolbarSpec.height }}>
+    <div
+      role="toolbar"
+      aria-label="Calendar"
+      style={{ display: 'flex', alignItems: 'center', gap: 8, height: toolbarSpec.height }}
+    >
       <CircleButton glyph={glyphs.chevronLeft} label="Previous" size={34} variant="quiet" onPress={act.step} />
       <CircleButton glyph={glyphs.chevronRight} label="Next" size={34} variant="quiet" onPress={act.step} />
-      <Button size="sm" disabled onPress={act.today}>Today</Button>
-      <h2 style={{ margin: '0 0 0 8px', fontSize: 15, fontWeight: 700, whiteSpace: 'nowrap', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{rangeTitle(state.mode)}</h2>
-      <SearchField value={state.search ?? ''} onChange={act.search} placeholder="Search events" label="Search events" style={{ width: toolbarSpec.search }} />
+      <Button size="sm" disabled onPress={act.today}>
+        Today
+      </Button>
+      <h2
+        style={{
+          margin: '0 0 0 8px',
+          fontSize: 15,
+          fontWeight: 700,
+          whiteSpace: 'nowrap',
+          flex: 1,
+          minWidth: 0,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        }}
+      >
+        {rangeTitle(state.mode)}
+      </h2>
+      <SearchField
+        value={state.search ?? ''}
+        onChange={act.search}
+        placeholder="Search events"
+        label="Search events"
+        style={{ width: toolbarSpec.search }}
+      />
       <SegmentedControl options={modes} value={state.mode} onChange={act.mode} label="View" />
       <CircleButton glyph={glyphs.calendarToday} label="Calendars" size={36} onPress={act.calendars} />
-      <Button variant="primary" size="sm" glyph={glyphs.plus} onPress={act.compose}>New</Button>
+      <Button variant="primary" size="sm" glyph={glyphs.plus} onPress={act.compose}>
+        New
+      </Button>
     </div>
   );
 }

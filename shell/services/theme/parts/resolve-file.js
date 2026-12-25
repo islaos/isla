@@ -36,7 +36,7 @@ function fields(fileName, raw) {
         tokens: isObject(raw.tokens) ? raw.tokens : {},
         contrast: raw.contrast === "exact" ? "exact" : "auto",
         ladder: ladder ? raw.ladder : 0,
-        file: fileName
+        file: fileName,
     };
 }
 
@@ -47,10 +47,9 @@ function fields(fileName, raw) {
 // are logged in `errors` and the entry still returned.
 function parseFile(fileName, text, errors) {
     const raw = readObject(fileName, text, errors);
-    if (!raw)
-        return null;
+    if (!raw) return null;
     const entry = fields(fileName, raw);
-    for (const key of Object.keys(raw).filter(k => keys.indexOf(k) < 0))
+    for (const key of Object.keys(raw).filter((k) => keys.indexOf(k) < 0))
         errors.push(`${fileName}: unknown key "${key}" ignored`);
     if (raw.tokens !== undefined && !isObject(raw.tokens))
         errors.push(`${fileName}: "tokens" must be an object, ignored`);

@@ -23,7 +23,9 @@ const MAX_PERCENT = 0.3; // of pixels, against the story golden
 function distDir(given) {
   if (given) return resolve(given);
   if (process.env.ISLA_STORYBOOK_DIST) return process.env.ISLA_STORYBOOK_DIST;
-  const r = run("nix", ["build", "--no-link", "--print-out-paths", `${join(HERE, "..", "..")}#storybook`], { timeout: 600000 });
+  const r = run("nix", ["build", "--no-link", "--print-out-paths", `${join(HERE, "..", "..")}#storybook`], {
+    timeout: 600000,
+  });
   if (r.code) throw new Error(`nix build .#storybook failed: ${r.err}`);
   return r.out.split("\n").pop();
 }
@@ -50,7 +52,8 @@ async function snapshot(br, base, id, o) {
 
 /** Runs `fn(item)` over `items` with `jobs` workers; collects [id, problems] pairs. */
 async function pool(items, jobs, fn) {
-  const queue = [...items], results = [];
+  const queue = [...items],
+    results = [];
   const worker = async (n) => {
     const br = new Browser(`isla-sb-${process.pid}-${n}`);
     await br.viewport(...VIEWPORT);
@@ -73,11 +76,15 @@ async function main() {
   try {
     const ids = Object.keys(index).filter((id) => index[id].type === "story" && (!only || id === only));
     const snaps = SNAPSHOTS.filter((id) => index[id] && (!only || id === only));
-    const report = (kind, results) => results.forEach(([id, p]) => p.length && failures.push(`${kind} ${id}: ${p.join("; ")}`));
-    if (!flags.has("--shots") && !o.update) report("render", await pool(ids, jobs, (b, id) => smoke(b, server.url, id)));
+    const report = (kind, results) =>
+      results.forEach(([id, p]) => p.length && failures.push(`${kind} ${id}: ${p.join("; ")}`));
+    if (!flags.has("--shots") && !o.update)
+      report("render", await pool(ids, jobs, (b, id) => smoke(b, server.url, id)));
     if (!flags.has("--smoke")) report("shot", await pool(snaps, jobs, (b, id) => snapshot(b, server.url, id, o)));
     const smoked = !flags.has("--shots") && !o.update;
-    console.log(`storybook-check: ${smoked ? ids.length : 0} stories rendered, ${snaps.length} shots ${o.update ? "updated" : "compared"}; diffs in ${o.out}`);
+    console.log(
+      `storybook-check: ${smoked ? ids.length : 0} stories rendered, ${snaps.length} shots ${o.update ? "updated" : "compared"}; diffs in ${o.out}`,
+    );
   } finally {
     server.close();
   }

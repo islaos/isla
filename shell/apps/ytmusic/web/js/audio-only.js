@@ -16,12 +16,10 @@
 let audioStore = null;
 
 // Sets the store's audio-only flag and the Song mode when either moved.
-const keepAudioOnly = store => {
+const keepAudioOnly = (store) => {
     const state = store.getState();
-    if (!state?.player || !state.queue)
-        return;
-    if (!state.player.audioOnly)
-        store.dispatch({ type: "SET_AUDIO_ONLY", payload: true });
+    if (!state?.player || !state.queue) return;
+    if (!state.player.audioOnly) store.dispatch({ type: "SET_AUDIO_ONLY", payload: true });
     if (state.queue.playbackContentMode === "OMV_PREFERRED")
         store.dispatch({ type: "SET_PLAYBACK_CONTENT_MODE", payload: "ATV_PREFERRED" });
 };
@@ -29,11 +27,10 @@ const keepAudioOnly = store => {
 // Keeps the flags set from now on (a dispatch inside a listener notifies
 // the listeners again: `keeping` stops the loop), and clears audio-only
 // when disposed; the next run sets it again.
-const holdAudioOnly = store => {
+const holdAudioOnly = (store) => {
     let keeping = false;
     const keep = () => {
-        if (keeping)
-            return;
+        if (keeping) return;
         keeping = true;
         try {
             keepAudioOnly(store);
@@ -46,8 +43,7 @@ const holdAudioOnly = store => {
     const unsubscribe = store.subscribe(keep);
     cleanups.push(() => {
         unsubscribe();
-        if (store.getState()?.player?.audioOnly)
-            store.dispatch({ type: "SET_AUDIO_ONLY", payload: false });
+        if (store.getState()?.player?.audioOnly) store.dispatch({ type: "SET_AUDIO_ONLY", payload: false });
         audioStore = null;
     });
 };
@@ -62,11 +58,16 @@ let reloadedId = "";
 const reloadAsAudio = () => {
     const player = document.getElementById("movie_player");
     const video = player?.querySelector("video");
-    if (!audioStore || !video || video.videoWidth === 0 || player.classList.contains("ad-showing") || audioStore.getState().player.adPlaying)
+    if (
+        !audioStore ||
+        !video ||
+        video.videoWidth === 0 ||
+        player.classList.contains("ad-showing") ||
+        audioStore.getState().player.adPlaying
+    )
         return;
     const data = player.getVideoData?.();
-    if (!data?.video_id)
-        return;
+    if (!data?.video_id) return;
     if (data.video_id === reloadedId) {
         player.setPlaybackQualityRange?.("tiny", "tiny");
         return;
@@ -77,22 +78,25 @@ const reloadAsAudio = () => {
         start: player.getCurrentTime(),
         external_list: true,
         suppress_creator_endscreen: true,
-        audio_only: "1"
+        audio_only: "1",
     };
     const list = new URLSearchParams(location.search).get("list");
-    if (list)
-        vars.list = list;
+    if (list) vars.list = list;
     player.loadVideoByPlayerVars(vars);
 };
 
 // A video frame size arriving means a video stream: media events do not
 // bubble, so the capture phase on the document sees them.
-listen(document, "resize", event => {
-    if (event.target instanceof HTMLVideoElement)
-        reloadAsAudio();
-}, true);
+listen(
+    document,
+    "resize",
+    (event) => {
+        if (event.target instanceof HTMLVideoElement) reloadAsAudio();
+    },
+    true
+);
 
-whenStore(store => {
+whenStore((store) => {
     holdAudioOnly(store);
     reloadAsAudio();
 });

@@ -10,26 +10,29 @@ html.isla-client .c-infinite_spinner__path {
   stroke: var(--isla-accent) !important;
 }
 
-html.isla-client :is(
-  .c-channel_loading_state__block,
-  .p-channel_sidebar__loading_spacer_row,
-  [class*="skeletonLine"],
-  [class*="skeletonText__"],
-  [class*="skeletonIcon__"]
-) {
-  border: 0 !important;
-  border-radius: 8px !important;
-  background: linear-gradient(90deg, var(--isla-fill) 0%, var(--isla-fill-hover) 40%, var(--isla-fill) 80%) 0 0 / 300% 100% !important;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html.isla-client :is(
+html.isla-client
+  :is(
     .c-channel_loading_state__block,
     .p-channel_sidebar__loading_spacer_row,
     [class*="skeletonLine"],
     [class*="skeletonText__"],
     [class*="skeletonIcon__"]
   ) {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(90deg, var(--isla-fill) 0%, var(--isla-fill-hover) 40%, var(--isla-fill) 80%) 0 0 / 300%
+    100% !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.isla-client
+    :is(
+      .c-channel_loading_state__block,
+      .p-channel_sidebar__loading_spacer_row,
+      [class*="skeletonLine"],
+      [class*="skeletonText__"],
+      [class*="skeletonIcon__"]
+    ) {
     animation: isla-shimmer 1.4s ease-in-out infinite !important;
   }
 }
@@ -99,11 +102,15 @@ html.isla-client .c-empty_state__action .c-button {
 
 /* Solid on hover too, here and in Unreads' caught-up state: Slack's
  * outline hover would drop the fill behind the ink on accent. */
-html.isla-client :is(.c-empty_state__action, .p-unreads_view__empty) .c-button:not(.c-button--disabled, :disabled):hover {
+html.isla-client
+  :is(.c-empty_state__action, .p-unreads_view__empty)
+  .c-button:not(.c-button--disabled, :disabled):hover {
   background: color-mix(in srgb, var(--isla-accent) 88%, var(--isla-ink-on-accent)) !important;
   color: var(--isla-ink-on-accent) !important;
 }
 
-html.isla-client :is(.c-empty_state__action, .p-unreads_view__empty) .c-button:not(.c-button--disabled, :disabled):active {
+html.isla-client
+  :is(.c-empty_state__action, .p-unreads_view__empty)
+  .c-button:not(.c-button--disabled, :disabled):active {
   background: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
 }

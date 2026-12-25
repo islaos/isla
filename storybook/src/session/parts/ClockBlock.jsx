@@ -9,10 +9,30 @@ const { clock } = spec;
 export function ClockBlock({ time, date, weather = '' }) {
   return (
     <div style={{ display: 'grid', justifyItems: 'center', textAlign: 'center' }}>
-      <div style={{ fontSize: clock.digits, fontWeight: 700, lineHeight: 1, letterSpacing: `${clock.tracking}em`, fontVariantNumeric: 'tabular-nums', color: 'var(--isla-ink)' }}>{time}</div>
+      <div
+        style={{
+          fontSize: clock.digits,
+          fontWeight: 700,
+          lineHeight: 1,
+          letterSpacing: `${clock.tracking}em`,
+          fontVariantNumeric: 'tabular-nums',
+          color: 'var(--isla-ink)',
+        }}
+      >
+        {time}
+      </div>
       <div style={{ paddingTop: clock.dateTop, fontSize: clock.date, color: 'var(--isla-inkDim)' }}>{date}</div>
       {weather ? (
-        <div style={{ paddingTop: clock.weatherTop, display: 'flex', alignItems: 'center', gap: 8, fontSize: clock.weather, color: 'var(--isla-inkDim)' }}>
+        <div
+          style={{
+            paddingTop: clock.weatherTop,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            fontSize: clock.weather,
+            color: 'var(--isla-inkDim)',
+          }}
+        >
           <Glyph code={glyphs.cloudy} size={14} color="var(--isla-inkDim)" />
           <span>{weather}</span>
         </div>

@@ -20,6 +20,7 @@ Nothing here ships with Isla. A `fake-*` script replaces a real command or servi
 - `coverage/`: The line coverage floor of each component.
 - `display/`: A fake `ddcutil` for monitor brightness.
 - `drive/`: A fake `rclone` with two Google accounts.
+- `format/`: The Prettier plugin that reads the `.pragma` and `.import` lines of QML's JavaScript.
 - `greeter/`: Runs the login screen in the sandbox.
 - `guide/`: Fails when the Features guide drifts from the binds and IPC functions, and opens every Features row.
 - `i18n/`: The translation checks and the catalog refresh.

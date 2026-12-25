@@ -13,15 +13,45 @@ export const listHeight = (n) => n * picker.row + (n - 1) * picker.gap;
 function Entry({ person, current, onPress, forced }) {
   const { handlers, look } = usePressable({ forced }, 'row');
   return (
-    <button type="button" aria-current={current} onClick={onPress} {...mergeHandlers(handlers, {})} style={{ ...bare, position: 'relative', height: picker.row, borderRadius: 18, display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px 0 10px', color: 'var(--isla-ink)', textAlign: 'left', transform: `scale(${look.scale})` }}>
-      <StateFills hover={look.hover} press={look.press} radius={18} hoverColor={current ? 'var(--isla-accentTint)' : undefined} />
-      {current ? <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: 18, background: 'var(--isla-accentTint)' }} /> : null}
+    <button
+      type="button"
+      aria-current={current}
+      onClick={onPress}
+      {...mergeHandlers(handlers, {})}
+      style={{
+        ...bare,
+        position: 'relative',
+        height: picker.row,
+        borderRadius: 18,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
+        padding: '0 16px 0 10px',
+        color: 'var(--isla-ink)',
+        textAlign: 'left',
+        transform: `scale(${look.scale})`,
+      }}
+    >
+      <StateFills
+        hover={look.hover}
+        press={look.press}
+        radius={18}
+        hoverColor={current ? 'var(--isla-accentTint)' : undefined}
+      />
+      {current ? (
+        <span
+          aria-hidden="true"
+          style={{ position: 'absolute', inset: 0, borderRadius: 18, background: 'var(--isla-accentTint)' }}
+        />
+      ) : null}
       <Avatar name={person.name} size={picker.avatar} style={{ position: 'relative' }} />
       <span style={{ position: 'relative', flex: 1, display: 'grid' }}>
         <span style={{ fontSize: 14, fontWeight: 700 }}>{person.name}</span>
         <span style={{ fontSize: 12, color: 'var(--isla-inkDim)' }}>{person.handle}</span>
       </span>
-      {current ? <Glyph code={glyphs.check} size={16} color="var(--isla-accent)" style={{ position: 'relative' }} /> : null}
+      {current ? (
+        <Glyph code={glyphs.check} size={16} color="var(--isla-accent)" style={{ position: 'relative' }} />
+      ) : null}
       <FocusRing level={look.focus} radius={18} />
     </button>
   );
@@ -32,7 +62,15 @@ function Entry({ person, current, onPress, forced }) {
 export function UserList({ people, current, onPick, focused }) {
   return (
     <div role="group" aria-label="Accounts" style={{ display: 'grid', gap: picker.gap }}>
-      {people.map((p) => <Entry key={p.id} person={p} current={p.id === current} onPress={() => onPick(p.id)} forced={focused === p.id ? { focus: true } : undefined} />)}
+      {people.map((p) => (
+        <Entry
+          key={p.id}
+          person={p}
+          current={p.id === current}
+          onPress={() => onPick(p.id)}
+          forced={focused === p.id ? { focus: true } : undefined}
+        />
+      ))}
     </div>
   );
 }

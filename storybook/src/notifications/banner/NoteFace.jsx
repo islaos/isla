@@ -12,9 +12,23 @@ export function NoteFace({ id, size = 40, ring = 'var(--isla-sheet)' }) {
   const mark = Math.round(size * 0.45);
   return (
     <span style={{ position: 'relative', width: size, height: size, flex: 'none', display: 'block' }}>
-      {n.face ? <Avatar name={n.face} size={size} ring={ring} /> : <Avatar name={n.from} glyph={n.glyph} size={size} shape="square" ring={ring} />}
       {n.face ? (
-        <span style={{ position: 'absolute', right: -4, bottom: -4, borderRadius: Math.round(mark * 0.32), boxShadow: `0 0 0 2px ${ring}`, display: 'block', lineHeight: 0 }}>
+        <Avatar name={n.face} size={size} ring={ring} />
+      ) : (
+        <Avatar name={n.from} glyph={n.glyph} size={size} shape="square" ring={ring} />
+      )}
+      {n.face ? (
+        <span
+          style={{
+            position: 'absolute',
+            right: -4,
+            bottom: -4,
+            borderRadius: Math.round(mark * 0.32),
+            boxShadow: `0 0 0 2px ${ring}`,
+            display: 'block',
+            lineHeight: 0,
+          }}
+        >
           <AppIcon app={app} size={mark} />
         </span>
       ) : null}

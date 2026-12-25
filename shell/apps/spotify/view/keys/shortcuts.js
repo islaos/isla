@@ -6,61 +6,79 @@
 // GLYPHS become Nerd Font glyph caps.
 var SHEET = [
     [
-        ["Playback", [
-            ["Play or pause", "Space"],
-            ["Play or pause, even in search", ["Ctrl", "Space"]],
-            ["Previous, next song", ["Ctrl", "Left", "Right"]],
-            ["Seek 10 s", ["Left", "Right"]],
-            ["Volume down, up", ["Ctrl", "Down", "Up"]],
-            ["Mute", ["Ctrl", "M"]],
-            ["Shuffle", ["Ctrl", "S"]],
-            ["Repeat", ["Ctrl", "R"]],
-            ["Like", ["Ctrl", "L"]]
-        ]],
-        ["Lyrics", [
-            ["Open or close the lyrics", ["Ctrl", "Y"]],
-            ["Follow the song again", "F"],
-            ["Timing earlier, later", [["Alt", "["], ["Alt", "]"]]],
-            ["Pick a line, play from it", ["Up", "Down", "Enter"]]
-        ]]
+        [
+            "Playback",
+            [
+                ["Play or pause", "Space"],
+                ["Play or pause, even in search", ["Ctrl", "Space"]],
+                ["Previous, next song", ["Ctrl", "Left", "Right"]],
+                ["Seek 10 s", ["Left", "Right"]],
+                ["Volume down, up", ["Ctrl", "Down", "Up"]],
+                ["Mute", ["Ctrl", "M"]],
+                ["Shuffle", ["Ctrl", "S"]],
+                ["Repeat", ["Ctrl", "R"]],
+                ["Like", ["Ctrl", "L"]],
+            ],
+        ],
+        [
+            "Lyrics",
+            [
+                ["Open or close the lyrics", ["Ctrl", "Y"]],
+                ["Follow the song again", "F"],
+                [
+                    "Timing earlier, later",
+                    [
+                        ["Alt", "["],
+                        ["Alt", "]"],
+                    ],
+                ],
+                ["Pick a line, play from it", ["Up", "Down", "Enter"]],
+            ],
+        ],
     ],
     [
-        ["Navigate", [
-            ["Search (or just type)", "/"],
-            ["Library lists", "Tab"],
-            ["Move in a list", ["Up", "Down"]],
-            ["First, last in a list", [["Home"], ["End"]]],
-            ["Sort the list", ["Ctrl", "O"]],
-            ["Play the selection", "Enter"],
-            ["Add to queue", ["Shift", "Enter"]],
-            ["Open, go back", ["Right", "Left"]],
-            ["Devices", ["Ctrl", "D"]],
-            ["Move focus between controls", ["Ctrl", "Tab"]],
-            ["Step back, then close", "Esc"]
-        ]],
-        ["Island", [
-            ["Open or close Spotify", ["Super", "S"]],
-            ["Hold for key hints", "Alt"],
-            ["Media keys play, skip", [["PlayPause"], ["SkipPrevious"], ["SkipNext"]]],
-            ["This sheet", "?"]
-        ]]
-    ]
+        [
+            "Navigate",
+            [
+                ["Search (or just type)", "/"],
+                ["Library lists", "Tab"],
+                ["Move in a list", ["Up", "Down"]],
+                ["First, last in a list", [["Home"], ["End"]]],
+                ["Sort the list", ["Ctrl", "O"]],
+                ["Play the selection", "Enter"],
+                ["Add to queue", ["Shift", "Enter"]],
+                ["Open, go back", ["Right", "Left"]],
+                ["Devices", ["Ctrl", "D"]],
+                ["Move focus between controls", ["Ctrl", "Tab"]],
+                ["Step back, then close", "Esc"],
+            ],
+        ],
+        [
+            "Island",
+            [
+                ["Open or close Spotify", ["Super", "S"]],
+                ["Hold for key hints", "Alt"],
+                ["Media keys play, skip", [["PlayPause"], ["SkipPrevious"], ["SkipNext"]]],
+                ["This sheet", "?"],
+            ],
+        ],
+    ],
 ];
 
 // Material Design code points (md.js in the mock) and how a reader says them.
 var GLYPHS = {
-    Left: [0xF004D, "Left arrow"],
-    Right: [0xF0054, "Right arrow"],
-    Up: [0xF005D, "Up arrow"],
-    Down: [0xF0045, "Down arrow"],
-    Enter: [0xF0311, "Enter"],
-    PlayPause: [0xF040E, "Play pause key"],
-    SkipPrevious: [0xF04AE, "Previous track key"],
-    SkipNext: [0xF04AD, "Next track key"]
+    Left: [0xf004d, "Left arrow"],
+    Right: [0xf0054, "Right arrow"],
+    Up: [0xf005d, "Up arrow"],
+    Down: [0xf0045, "Down arrow"],
+    Enter: [0xf0311, "Enter"],
+    PlayPause: [0xf040e, "Play pause key"],
+    SkipPrevious: [0xf04ae, "Previous track key"],
+    SkipNext: [0xf04ad, "Next track key"],
 };
 
-var keyboardGlyph = String.fromCodePoint(0xF097B);
-var closeGlyph = String.fromCodePoint(0xF0156);
+var keyboardGlyph = String.fromCodePoint(0xf097b);
+var closeGlyph = String.fromCodePoint(0xf0156);
 
 // Pixel sizes of the sheet's parts, as in the mock's KS table.
 var HEAD = 60;
@@ -87,15 +105,15 @@ function row(entry) {
     var combos = combosOf(entry[1]);
     return {
         label: entry[0],
-        combos: combos.map(c => c.map(cap)),
-        spoken: entry[0] + ": " + combos.map(c => c.map(spokenCap).join(" ")).join(" or ")
+        combos: combos.map((c) => c.map(cap)),
+        spoken: entry[0] + ": " + combos.map((c) => c.map(spokenCap).join(" ")).join(" or "),
     };
 }
 
 // One entry per column: a list of { title, rows: [{ label, combos, spoken }] },
 // every cap resolved to { text, glyph }.
 function columns() {
-    return SHEET.map(groups => groups.map(g => ({ title: g[0], rows: g[1].map(row) })));
+    return SHEET.map((groups) => groups.map((g) => ({ title: g[0], rows: g[1].map(row) })));
 }
 
 function groupHeight(rowCount) {
@@ -104,7 +122,12 @@ function groupHeight(rowCount) {
 
 // The tallest column: its groups, rows and the gaps between groups.
 function bodyHeight() {
-    return Math.max.apply(null, SHEET.map(groups => groups.reduce((n, g) => n + groupHeight(g[1].length), 0) + GROUP_GAP * (groups.length - 1)));
+    return Math.max.apply(
+        null,
+        SHEET.map(
+            (groups) => groups.reduce((n, g) => n + groupHeight(g[1].length), 0) + GROUP_GAP * (groups.length - 1)
+        )
+    );
 }
 
 function sheetHeight() {

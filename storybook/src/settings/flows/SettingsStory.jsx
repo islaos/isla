@@ -12,7 +12,17 @@ export function SettingsStory({ script, interactive = false, caption }) {
   const stage = useRef(null);
   const act = interactive ? settingsAct(state, send, stage) : inert;
   return (
-    <div style={{ display: 'grid', gap: 14, justifyItems: 'center', paddingBottom: 16, width: '100%', maxWidth: deskSpec.width, margin: '0 auto' }}>
+    <div
+      style={{
+        display: 'grid',
+        gap: 14,
+        justifyItems: 'center',
+        paddingBottom: 16,
+        width: '100%',
+        maxWidth: deskSpec.width,
+        margin: '0 auto',
+      }}
+    >
       <SettingsShell history={history} time={time} state={state} act={act} stage={stage} />
       {caption ? <Hint>{caption}</Hint> : null}
     </div>
@@ -20,4 +30,10 @@ export function SettingsStory({ script, interactive = false, caption }) {
 }
 
 // A scripted menu at (`x`, `y`) on the desk.
-export const menuAt = (kind, id, x, y) => ({ kind, id, x, y, bounds: { width: deskSpec.width, height: deskSpec.height } });
+export const menuAt = (kind, id, x, y) => ({
+  kind,
+  id,
+  x,
+  y,
+  bounds: { width: deskSpec.width, height: deskSpec.height },
+});

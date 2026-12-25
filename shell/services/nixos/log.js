@@ -8,18 +8,17 @@ const MAX_LINES = 500;
 // same however long the log grows.
 function tail(text) {
     let end = text.length;
-    if (end > 0 && text[end - 1] === "\n")
-        end--;
-    let at = end, lines = 0;
+    if (end > 0 && text[end - 1] === "\n") end--;
+    let at = end,
+        lines = 0;
     while (lines < MAX_LINES) {
         at = text.lastIndexOf("\n", at - 1);
-        if (at < 0)
-            break;
+        if (at < 0) break;
         lines++;
     }
     return {
         text: clean(text.slice(at >= 0 ? at + 1 : 0, end)),
-        cut: at >= 0
+        cut: at >= 0,
     };
 }
 
@@ -29,7 +28,18 @@ function tail(text) {
 // program's output can never reorder or hide what the card shows. Store
 // paths show by name, as the card's errors do.
 function clean(s) {
-    return s.replace(/\x1b\[[0-?]*[ -\/]*[@-~]/g, "").replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)?/g, "").replace(/\x1b[@-_]?/g, "").replace(/[^\n]*\r(?!\n)/g, "").replace(/\r/g, "").replace(/\t/g, "    ").replace(/[\x00-\x09\x0b-\x1f\x7f-\x9f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb]/g, "").replace(/\/nix\/store\/[0-9a-df-np-sv-z]{32}-/g, "/nix/store/\u2026-");
+    return s
+        .replace(/\x1b\[[0-?]*[ -\/]*[@-~]/g, "")
+        .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)?/g, "")
+        .replace(/\x1b[@-_]?/g, "")
+        .replace(/[^\n]*\r(?!\n)/g, "")
+        .replace(/\r/g, "")
+        .replace(/\t/g, "    ")
+        .replace(
+            /[\x00-\x09\x0b-\x1f\x7f-\x9f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb]/g,
+            ""
+        )
+        .replace(/\/nix\/store\/[0-9a-df-np-sv-z]{32}-/g, "/nix/store/\u2026-");
 }
 
 // switch-to-configuration's "the following units failed: a.service,
@@ -37,10 +47,9 @@ function clean(s) {
 // name.
 function failedUnits(text) {
     const lines = text.match(/the following units failed: [^\n]*/g);
-    if (!lines)
-        return [];
+    if (!lines) return [];
     const names = lines[lines.length - 1].replace(/^the following units failed: /, "").split(/,\s*/);
-    return names.filter(n => /^[\w@.:\\-]{1,100}$/.test(n)).slice(0, 6);
+    return names.filter((n) => /^[\w@.:\\-]{1,100}$/.test(n)).slice(0, 6);
 }
 
 // The first error in the log for a failure nix said nothing about (the
@@ -48,8 +57,11 @@ function failedUnits(text) {
 // "error" and the one after it, else the last line; at most 300
 // characters.
 function firstError(text) {
-    const lines = text.split("\n").map(l => l.trim()).filter(l => l !== "");
-    const at = lines.findIndex(l => /^error\b/i.test(l));
+    const lines = text
+        .split("\n")
+        .map((l) => l.trim())
+        .filter((l) => l !== "");
+    const at = lines.findIndex((l) => /^error\b/i.test(l));
     const picked = at >= 0 ? lines.slice(at, at + 2) : lines.slice(-1);
     return picked.join("\n").slice(0, 300);
 }

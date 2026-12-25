@@ -14,46 +14,63 @@ const PAGE = 50;
 const MAX_ARTISTS = 2000;
 
 function likedTracks(body) {
-    return ((body && body.items) || []).filter(i => i && i.track && i.track.uri);
+    return ((body && body.items) || []).filter((i) => i && i.track && i.track.uri);
 }
 
 function likedRows(body, me) {
     const items = likedTracks(body);
-    const uris = items.map(i => i.track.uri);
-    return items.map(i => Object.assign(Items.trackRow(i.track, Base.likedPlay(i.track.uri, uris, me)), { addedAt: i.added_at || "" }));
+    const uris = items.map((i) => i.track.uri);
+    return items.map((i) =>
+        Object.assign(Items.trackRow(i.track, Base.likedPlay(i.track.uri, uris, me)), { addedAt: i.added_at || "" })
+    );
 }
 
 // Playlist items (`item`, formerly `track`) play in the playlist from the song.
 function playlistItemRows(body, uri) {
-    return ((body && body.items) || []).filter(i => i && (i.item || i.track) && (i.item || i.track).uri).map(i => {
-        const t = i.item || i.track;
-        return Object.assign(Items.itemRow(t, { context_uri: uri, offset: { uri: t.uri } }), { addedAt: i.added_at || "" });
-    });
+    return ((body && body.items) || [])
+        .filter((i) => i && (i.item || i.track) && (i.item || i.track).uri)
+        .map((i) => {
+            const t = i.item || i.track;
+            return Object.assign(Items.itemRow(t, { context_uri: uri, offset: { uri: t.uri } }), {
+                addedAt: i.added_at || "",
+            });
+        });
 }
 
 // Album tracks carry no album, so they take its art; rows show the track number.
 function albumTrackRows(body, uri, image) {
-    return ((body && body.items) || []).filter(t => t && t.uri).map(t => {
-        const row = Items.trackRow(t, { context_uri: uri, offset: { uri: t.uri } }, image);
-        row.num = t.track_number;
-        return row;
-    });
+    return ((body && body.items) || [])
+        .filter((t) => t && t.uri)
+        .map((t) => {
+            const row = Items.trackRow(t, { context_uri: uri, offset: { uri: t.uri } }, image);
+            row.num = t.track_number;
+            return row;
+        });
 }
 
 function savedAlbumRows(body) {
-    return ((body && body.items) || []).filter(i => i && i.album && i.album.uri).map(i => Object.assign(Items.albumRow(i.album), { addedAt: i.added_at || "" }));
+    return ((body && body.items) || [])
+        .filter((i) => i && i.album && i.album.uri)
+        .map((i) => Object.assign(Items.albumRow(i.album), { addedAt: i.added_at || "" }));
 }
 
 // Where a paged kind's pages come from, and how one page becomes rows.
 function source(kind, given, me) {
     const arg = given || {};
-    const uri = k => arg.uri || "spotify:" + k + ":" + arg.id;
+    const uri = (k) => arg.uri || "spotify:" + k + ":" + arg.id;
     return {
-        playlists: { path: "/me/playlists", rows: body => Base.itemsOf(body).map(p => Items.playlistRow(p, me)) },
+        playlists: { path: "/me/playlists", rows: (body) => Base.itemsOf(body).map((p) => Items.playlistRow(p, me)) },
         albums: { path: "/me/albums", rows: savedAlbumRows },
-        liked: { path: "/me/tracks", rows: body => likedRows(body, me) },
-        playlist: { path: "/playlists/" + arg.id + "/items", query: { additional_types: "episode" }, rows: body => playlistItemRows(body, uri("playlist")) },
-        album: { path: "/albums/" + arg.id + "/tracks", rows: body => albumTrackRows(body, uri("album"), arg.image || "") }
+        liked: { path: "/me/tracks", rows: (body) => likedRows(body, me) },
+        playlist: {
+            path: "/playlists/" + arg.id + "/items",
+            query: { additional_types: "episode" },
+            rows: (body) => playlistItemRows(body, uri("playlist")),
+        },
+        album: {
+            path: "/albums/" + arg.id + "/tracks",
+            rows: (body) => albumTrackRows(body, uri("album"), arg.image || ""),
+        },
     }[kind];
 }
 
@@ -66,26 +83,30 @@ function pagedResult(rows, prefix, total, empty) {
 // The page of a paged kind at item `offset`: cb({ rows, total, error }).
 function loadAt(env, kind, arg, offset, cb) {
     const src = source(kind, arg, env.me);
-    if (!src)
-        return Join.fail(cb, "This list doesn\u2019t page.");
-    Join.get(env.api, { path: src.path, query: Object.assign({ limit: PAGE, offset: offset }, src.query || {}) }, answer => {
-        if (!answer.ok)
-            return Join.fail(cb, answer.error, answer.status);
-        cb(Object.assign(Join.page(src.rows(answer.body), ""), { total: typeof answer.body.total === "number" ? answer.body.total : -1 }));
-    });
+    if (!src) return Join.fail(cb, "This list doesn\u2019t page.");
+    Join.get(
+        env.api,
+        { path: src.path, query: Object.assign({ limit: PAGE, offset: offset }, src.query || {}) },
+        (answer) => {
+            if (!answer.ok) return Join.fail(cb, answer.error, answer.status);
+            cb(
+                Object.assign(Join.page(src.rows(answer.body), ""), {
+                    total: typeof answer.body.total === "number" ? answer.body.total : -1,
+                })
+            );
+        }
+    );
 }
 
 // A root list with a header: "Your playlists" or "Your albums" and its
 // count, which also holds the list's sort.
 function loadRootList(env, kind, title, word, cb) {
     const src = source(kind, {}, env.me);
-    Join.get(env.api, { path: src.path, query: { limit: PAGE, offset: 0 } }, answer => {
-        if (!answer.ok)
-            return Join.fail(cb, answer.error, answer.status);
+    Join.get(env.api, { path: src.path, query: { limit: PAGE, offset: 0 } }, (answer) => {
+        if (!answer.ok) return Join.fail(cb, answer.error, answer.status);
         const rows = src.rows(answer.body);
         const total = typeof answer.body.total === "number" ? answer.body.total : rows.length;
-        if (rows.length === 0)
-            return cb(Join.page([], ""));
+        if (rows.length === 0) return cb(Join.page([], ""));
         const head = Object.assign(Layout.header(title, Base.count(total, word)), { sortable: true });
         cb(pagedResult([head, ...rows], 1, total, false));
     });
@@ -102,52 +123,60 @@ function loadAlbums(env, arg, cb) {
 // Follows the `next` cursor URLs to the end, then answers every artist at
 // once (Spotify's order; the browser sorts them by name).
 function followArtists(env, url, found, cb) {
-    Join.get(env.api, { path: url, query: url.indexOf("?") < 0 ? { type: "artist", limit: PAGE } : {} }, answer => {
+    Join.get(env.api, { path: url, query: url.indexOf("?") < 0 ? { type: "artist", limit: PAGE } : {} }, (answer) => {
         // A page failing part way fails the whole list: a partial one would
         // read (and be cached) as everything you follow.
-        if (!answer.ok)
-            return cb(null, answer);
+        if (!answer.ok) return cb(null, answer);
         const page = answer.body.artists || {};
         const all = found.concat(Base.itemsOf(page));
-        if (page.next && all.length < MAX_ARTISTS)
-            return followArtists(env, page.next, all, cb);
+        if (page.next && all.length < MAX_ARTISTS) return followArtists(env, page.next, all, cb);
         cb(all, "");
     });
 }
 
 function loadArtists(env, arg, cb) {
     followArtists(env, "/me/following", [], (artists, failed) => {
-        if (!artists)
-            return Join.fail(cb, failed.error, failed.status);
-        if (artists.length === 0)
-            return cb(Join.page([], ""));
+        if (!artists) return Join.fail(cb, failed.error, failed.status);
+        if (artists.length === 0) return cb(Join.page([], ""));
         const head = Layout.header("Artists you follow", Base.count(artists.length, "artist"));
-        cb(Object.assign(Join.page([head, ...artists.map(Items.artistRow)], ""), { complete: true, prefix: 1, total: artists.length }));
+        cb(
+            Object.assign(Join.page([head, ...artists.map(Items.artistRow)], ""), {
+                complete: true,
+                prefix: 1,
+                total: artists.length,
+            })
+        );
     });
 }
 
 // The duration adds up only when every song is on the first page.
 function likedHero(body, me) {
-    const list = likedTracks(body).map(i => i.track);
+    const list = likedTracks(body).map((i) => i.track);
     const total = typeof body.total === "number" ? body.total : list.length;
-    const facts = Base.count(total, "song") + (body.next || list.length === 0 ? "" : " \u00b7 " + Base.mins(Base.sumMs(list)));
+    const facts =
+        Base.count(total, "song") + (body.next || list.length === 0 ? "" : " \u00b7 " + Base.mins(Base.sumMs(list)));
     return Layout.hero({
         kindLabel: "Playlist",
         title: "Liked Songs",
         facts: facts,
         glyph: "liked",
         uri: Base.collectionUri(me),
-        play: { context_uri: Base.collectionUri(me), fallback: Base.listPlay(list.map(t => t.uri), 0) },
+        play: {
+            context_uri: Base.collectionUri(me),
+            fallback: Base.listPlay(
+                list.map((t) => t.uri),
+                0
+            ),
+        },
         shuffle: true,
         sortable: true,
-        save: null
+        save: null,
     });
 }
 
 function loadLiked(env, arg, cb) {
-    Join.get(env.api, { path: "/me/tracks", query: { limit: PAGE, offset: 0 } }, answer => {
-        if (!answer.ok)
-            return Join.fail(cb, answer.error, answer.status);
+    Join.get(env.api, { path: "/me/tracks", query: { limit: PAGE, offset: 0 } }, (answer) => {
+        if (!answer.ok) return Join.fail(cb, answer.error, answer.status);
         const rows = likedRows(answer.body, env.me);
         const total = typeof answer.body.total === "number" ? answer.body.total : rows.length;
         cb(pagedResult([likedHero(answer.body, env.me), ...rows], 1, total, rows.length === 0));

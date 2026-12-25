@@ -10,7 +10,13 @@ const sky = (id, a, b) => (
   </>
 );
 
-const swell = (y, amp, shift, fill, opacity = 1) => <path d={`M${-40 + shift} ${y} q 20 ${-amp} 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 V 120 H -40 Z`} fill={fill} opacity={opacity} />;
+const swell = (y, amp, shift, fill, opacity = 1) => (
+  <path
+    d={`M${-40 + shift} ${y} q 20 ${-amp} 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 V 120 H -40 Z`}
+    fill={fill}
+    opacity={opacity}
+  />
+);
 
 // Each scene fills 160 x 120; `a` light, `b` mid, `c` deep; `t` seconds.
 export const scenes = {
@@ -19,7 +25,9 @@ export const scenes = {
       {sky(id, a, b)}
       <circle cx="44" cy="52" r="14" fill={a} opacity="0.9" />
       <path d="M96 120 L104 38 L114 38 L122 120 Z" fill={a} />
-      {[50, 66, 82].map((y) => <rect key={y} x="98" y={y} width="22" height="7" fill={c} opacity="0.85" />)}
+      {[50, 66, 82].map((y) => (
+        <rect key={y} x="98" y={y} width="22" height="7" fill={c} opacity="0.85" />
+      ))}
       <rect x="100" y="30" width="18" height="10" rx="2" fill={c} />
       {swell(92, 4, 0, c)}
     </>
@@ -27,7 +35,17 @@ export const scenes = {
   harbour: (a, b, c, id) => (
     <>
       {sky(id, a, b)}
-      {[18, 46, 74, 102, 130].map((x, i) => <rect key={x} x={x} y={58 - (i % 3) * 8} width="22" height={40 + (i % 3) * 8} fill={c} opacity={0.55 + (i % 2) * 0.3} />)}
+      {[18, 46, 74, 102, 130].map((x, i) => (
+        <rect
+          key={x}
+          x={x}
+          y={58 - (i % 3) * 8}
+          width="22"
+          height={40 + (i % 3) * 8}
+          fill={c}
+          opacity={0.55 + (i % 2) * 0.3}
+        />
+      ))}
       {swell(96, 3, 0, c)}
       <path d="M40 96 h46 l-8 10 h-30 Z" fill={a} />
       <path d="M62 96 V66 L80 92 Z" fill={a} opacity="0.85" />
@@ -44,8 +62,20 @@ export const scenes = {
   pools: (a, b, c, id) => (
     <>
       {sky(id, a, b)}
-      {[[40, 70, 26, 12], [104, 86, 34, 14], [64, 104, 30, 9]].map(([x, y, rx, ry]) => <ellipse key={x} cx={x} cy={y} rx={rx} ry={ry} fill={c} opacity="0.8" />)}
-      {[[30, 66], [112, 82], [70, 100]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3" fill={a} />)}
+      {[
+        [40, 70, 26, 12],
+        [104, 86, 34, 14],
+        [64, 104, 30, 9],
+      ].map(([x, y, rx, ry]) => (
+        <ellipse key={x} cx={x} cy={y} rx={rx} ry={ry} fill={c} opacity="0.8" />
+      ))}
+      {[
+        [30, 66],
+        [112, 82],
+        [70, 100],
+      ].map(([x, y]) => (
+        <circle key={x} cx={x} cy={y} r="3" fill={a} />
+      ))}
     </>
   ),
   boats: (a, b, c, id) => (
@@ -74,7 +104,9 @@ export const scenes = {
       <circle cx="80" cy="70" r="20" fill={a} />
       {swell(78, 2, 0, c)}
       <rect x="0" y="72" width="104" height="5" fill={c} />
-      {[12, 34, 56, 78, 100].map((x) => <rect key={x} x={x} y="72" width="3" height="30" fill={c} />)}
+      {[12, 34, 56, 78, 100].map((x) => (
+        <rect key={x} x={x} y="72" width="3" height="30" fill={c} />
+      ))}
     </>
   ),
   market: (a, b, c, id) => (
@@ -84,7 +116,9 @@ export const scenes = {
         <g key={x}>
           <path d={`M${x + 4} 46 h44 l6 14 h-56 Z`} fill={i === 1 ? c : b} />
           <rect x={x + 8} y="60" width="40" height="40" fill={c} opacity="0.5" />
-          {[0, 1, 2].map((j) => <circle key={j} cx={x + 16 + j * 12} cy="74" r="5" fill={a} />)}
+          {[0, 1, 2].map((j) => (
+            <circle key={j} cx={x + 16 + j * 12} cy="74" r="5" fill={a} />
+          ))}
         </g>
       ))}
       <rect x="0" y="100" width="160" height="20" fill={c} />

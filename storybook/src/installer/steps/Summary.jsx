@@ -5,7 +5,12 @@ import { diskById, languages, layouts, zones } from '../data/fixtures.js';
 import { plan } from '../data/state.js';
 
 function Line({ k, v }) {
-  return <div style={{ display: 'flex', gap: 16, padding: '7px 0', fontSize: 13 }}><span style={{ width: 130, color: 'var(--isla-inkDim)' }}>{k}</span><span style={{ flex: 1, fontWeight: 700 }}>{v}</span></div>;
+  return (
+    <div style={{ display: 'flex', gap: 16, padding: '7px 0', fontSize: 13 }}>
+      <span style={{ width: 130, color: 'var(--isla-inkDim)' }}>{k}</span>
+      <span style={{ flex: 1, fontWeight: 700 }}>{v}</span>
+    </div>
+  );
 }
 
 export function Summary({ st, set }) {
@@ -25,18 +30,52 @@ export function Summary({ st, set }) {
           <Line k="User" v={`${st.user} on ${st.host}`} />
           <Line k="Disk" v={`${d.model}, ${d.size} GB`} />
         </div>
-        <div style={{ flex: 1, padding: '12px 16px', borderRadius: 20, background: p.destructive ? 'var(--isla-dangerTint)' : 'var(--isla-raised)' }}>
+        <div
+          style={{
+            flex: 1,
+            padding: '12px 16px',
+            borderRadius: 20,
+            background: p.destructive ? 'var(--isla-dangerTint)' : 'var(--isla-raised)',
+          }}
+        >
           <h3 style={{ margin: '0 0 8px', fontSize: 13 }}>Changes to the disk</h3>
-          <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, lineHeight: '18px' }}>
-            {p.lines.map((l) => <li key={l}>{l}</li>)}
+          <ul
+            style={{
+              margin: 0,
+              paddingLeft: 18,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 6,
+              fontSize: 13,
+              lineHeight: '18px',
+            }}
+          >
+            {p.lines.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
           </ul>
         </div>
       </div>
       {p.destructive ? (
-        <Banner tone="danger" style={{ marginTop: 16 }} title="This cannot be undone." action={<Toggle checked={st.consent} onChange={(consent) => set({ consent })} label="I understand the disk will be erased" />}>
+        <Banner
+          tone="danger"
+          style={{ marginTop: 16 }}
+          title="This cannot be undone."
+          action={
+            <Toggle
+              checked={st.consent}
+              onChange={(consent) => set({ consent })}
+              label="I understand the disk will be erased"
+            />
+          }
+        >
           Files on the disk are deleted when you press Install. I understand the disk will be changed this way.
         </Banner>
-      ) : <Banner tone="note" style={{ marginTop: 16 }} title="Nothing is deleted.">Your other system and its files stay as they are.</Banner>}
+      ) : (
+        <Banner tone="note" style={{ marginTop: 16 }} title="Nothing is deleted.">
+          Your other system and its files stay as they are.
+        </Banner>
+      )}
     </>
   );
 }

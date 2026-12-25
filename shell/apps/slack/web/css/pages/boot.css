@@ -5,7 +5,8 @@
  * dark theme class, which may not exist yet at boot. Their blocks are the
  * skeletons of feedback.css. */
 
-html.isla-client :is(.p-client_container, .p-ia4_client_container, .c-channel_loading_state, .p-channel_sidebar__loading_spacer) {
+html.isla-client
+  :is(.p-client_container, .p-ia4_client_container, .c-channel_loading_state, .p-channel_sidebar__loading_spacer) {
   background: var(--isla-sheet) !important;
 }
 

@@ -16,28 +16,27 @@ const session = navigator.mediaSession;
 const metadataProp = Object.getOwnPropertyDescriptor(MediaSession.prototype, "metadata");
 
 // The square cover of the track titled `title`, if the store is on it.
-const squareCover = title => {
+const squareCover = (title) => {
     const playing = islaStore()?.getState()?.player?.playerResponse?.videoDetails?.title;
     return playing === title && /\.googleusercontent\.com\//.test(coverShown) ? coverShown : "";
 };
 
 // The page's metadata with the square cover, or as it is without one.
-const withCover = meta => {
+const withCover = (meta) => {
     const cover = meta ? squareCover(meta.title) : "";
-    if (!cover || meta.artwork.some(art => art.src === cover))
-        return meta;
+    if (!cover || meta.artwork.some((art) => art.src === cover)) return meta;
     return new MediaMetadata({
         title: meta.title,
         artist: meta.artist,
         album: meta.album,
-        artwork: [{ src: cover, sizes: `${coverSize}x${coverSize}`, type: "image/jpeg" }]
+        artwork: [{ src: cover, sizes: `${coverSize}x${coverSize}`, type: "image/jpeg" }],
     });
 };
 
 Object.defineProperty(session, "metadata", {
     configurable: true,
     get: () => metadataProp.get.call(session),
-    set: meta => metadataProp.set.call(session, withCover(meta))
+    set: (meta) => metadataProp.set.call(session, withCover(meta)),
 });
 cleanups.push(() => delete session.metadata);
 
@@ -45,6 +44,5 @@ cleanups.push(() => delete session.metadata);
 watchStore(() => {
     const meta = metadataProp.get.call(session);
     const next = withCover(meta);
-    if (next !== meta)
-        metadataProp.set.call(session, next);
+    if (next !== meta) metadataProp.set.call(session, next);
 });

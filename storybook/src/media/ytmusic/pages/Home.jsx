@@ -13,9 +13,18 @@ export function HomePage({ state: st, time, on = {} }) {
   const picks = moods.find((m) => m.id === st.mood) ?? moods[0];
   return (
     <div style={{ display: 'grid', gap }}>
-      <ChipTabs tabs={moods.map(({ id, label }) => ({ id, label }))} value={picks.id} onChange={on.mood} label="Moods" />
+      <ChipTabs
+        tabs={moods.map(({ id, label }) => ({ id, label }))}
+        value={picks.id}
+        onChange={on.mood}
+        label="Moods"
+      />
       <section aria-label="Quick picks">
-        <ShelfHead title="Quick picks" strap={picks.id === 'all' ? 'Start radio from a song' : `For ${picks.label.toLowerCase()}`} more={{ label: 'Play all', onPress: () => on.playAll?.(picks.picks) }} />
+        <ShelfHead
+          title="Quick picks"
+          strap={picks.id === 'all' ? 'Start radio from a song' : `For ${picks.label.toLowerCase()}`}
+          more={{ label: 'Play all', onPress: () => on.playAll?.(picks.picks) }}
+        />
         <Songs state={st} time={time} ids={picks.picks} on={on} columns={2} label="Quick picks" />
       </section>
       <Shelf shelf={shelves.again} strap="Welcome back" on={on} />
@@ -50,7 +59,11 @@ export function LibraryPage({ state: st, time, on = {} }) {
             glyph={mediaGlyphs.heart}
             title="Songs you like land here"
             body="Press the heart in the player bar, or right click a song."
-            action={{ label: 'Explore new releases', glyph: glyphs.compassOutline, onPress: () => on.page?.('explore') }}
+            action={{
+              label: 'Explore new releases',
+              glyph: glyphs.compassOutline,
+              onPress: () => on.page?.('explore'),
+            }}
           />
         )}
       </section>

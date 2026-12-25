@@ -18,8 +18,26 @@ function ToastLayer({ state: st, time, top, act }) {
   const dwell = st.undo ? toastSpec.actionDwell : toastSpec.dwell;
   const shown = time >= t.at && time - t.at < dwell;
   return (
-    <div style={{ position: 'absolute', top, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 3, pointerEvents: shown ? 'auto' : 'none' }}>
-      <Toast key={t.at} shown={shown} appear text={t.text} glyph={t.glyph} action={st.undo && act.undo ? { label: 'Undo', onPress: act.undo } : undefined} />
+    <div
+      style={{
+        position: 'absolute',
+        top,
+        left: 0,
+        right: 0,
+        display: 'flex',
+        justifyContent: 'center',
+        zIndex: 3,
+        pointerEvents: shown ? 'auto' : 'none',
+      }}
+    >
+      <Toast
+        key={t.at}
+        shown={shown}
+        appear
+        text={t.text}
+        glyph={t.glyph}
+        action={st.undo && act.undo ? { label: 'Undo', onPress: act.undo } : undefined}
+      />
     </div>
   );
 }
@@ -48,7 +66,12 @@ export function ChatStory({ app, name, Page, script, interactive = false, extend
   return (
     <div style={{ display: 'grid', gap: 14, justifyItems: 'center', paddingBottom: 16 }}>
       <Desk height={desk.height} style={{ width: desk.width, margin: '0 auto', borderRadius: 18 }}>
-        <div ref={stage} onPointerDown={close} onKeyDown={chatKeys(state, act)} style={{ position: 'absolute', inset: 0 }}>
+        <div
+          ref={stage}
+          onPointerDown={close}
+          onKeyDown={chatKeys(state, act)}
+          style={{ position: 'absolute', inset: 0 }}
+        >
           <Panel app={app} name={name} history={history} time={time} state={state} onOpen={act.openApp}>
             <Page history={history} time={time} state={state} act={act} />
           </Panel>
@@ -72,7 +95,10 @@ export function ChatStory({ app, name, Page, script, interactive = false, extend
 
 // A script over chatBase: `base` the app's starting state, then `patch`,
 // then `steps`.
-export const chatScript = (base, patch = {}, steps = []) => [{ at: 0, state: { ...chatBase, ...base, ...patch } }, ...steps];
+export const chatScript = (base, patch = {}, steps = []) => [
+  { at: 0, state: { ...chatBase, ...base, ...patch } },
+  ...steps,
+];
 
 // A scripted menu at (`x`, `y`) on the desk of `app`.
 export const menuOn = (app, kind, id, x, y, extra = {}) => ({ kind, id, x, y, bounds: deskOf(app), ...extra });

@@ -10,11 +10,15 @@ export const language = (sb, code) => sb.ipc("isladevstate", "setPref", "languag
 export async function looks(sb, reference, max, message, differs = false) {
   const shot = join(sb.dir, "i18n-flow.png");
   let percent = null;
-  const ok = await until(() => {
-    sb.shot(shot, WINDOW);
-    percent = distance(shot, reference);
-    return percent !== null && (percent > max) === differs;
-  }, 8000, 500);
+  const ok = await until(
+    () => {
+      sb.shot(shot, WINDOW);
+      percent = distance(shot, reference);
+      return percent !== null && percent > max === differs;
+    },
+    8000,
+    500,
+  );
   if (!ok) throw new Error(`${message} (${percent?.toFixed(2)}% differs)`);
 }
 

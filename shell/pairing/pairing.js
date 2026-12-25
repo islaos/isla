@@ -7,20 +7,20 @@
 function copy(kind, name, service) {
     const pair = "Pair with " + name + "?";
     switch (kind) {
-    case "confirm":
-        return card(pair, "Check that it shows the same code. If you did not start this, decline.", true, 0);
-    case "authorize":
-        return card(pair, "It asks to pair without a code.", false, 0);
-    case "service":
-        return card("Allow " + name + " to connect?", "It asks to use " + service + ".", false, 0);
-    case "pinCode":
-        return card(pair, "Type the PIN " + name + " shows.", false, 16);
-    case "passkey":
-        return card(pair, "Type the 6 digit code " + name + " shows.", false, 6);
-    case "displayPasskey":
-        return shown("Pair with " + name, "Type this code on " + name + ", then press Enter on it.");
-    case "displayPinCode":
-        return shown("Pair with " + name, "Type this PIN on " + name + ", then press Enter on it.");
+        case "confirm":
+            return card(pair, "Check that it shows the same code. If you did not start this, decline.", true, 0);
+        case "authorize":
+            return card(pair, "It asks to pair without a code.", false, 0);
+        case "service":
+            return card("Allow " + name + " to connect?", "It asks to use " + service + ".", false, 0);
+        case "pinCode":
+            return card(pair, "Type the PIN " + name + " shows.", false, 16);
+        case "passkey":
+            return card(pair, "Type the 6 digit code " + name + " shows.", false, 6);
+        case "displayPasskey":
+            return shown("Pair with " + name, "Type this code on " + name + ", then press Enter on it.");
+        case "displayPinCode":
+            return shown("Pair with " + name, "Type this PIN on " + name + ", then press Enter on it.");
     }
     return card(pair, "It asks to pair.", false, 0);
 }
@@ -33,7 +33,7 @@ function card(title, text, code, entry) {
         entry: entry,
         display: false,
         accept: code ? "Pair" : "Accept",
-        verb: "Declines"
+        verb: "Declines",
     };
 }
 
@@ -45,7 +45,7 @@ function shown(title, text) {
         entry: 0,
         display: true,
         accept: "",
-        verb: "Cancels"
+        verb: "Cancels",
     };
 }
 

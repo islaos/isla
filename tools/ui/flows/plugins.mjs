@@ -10,7 +10,12 @@ function expect(ok, message) {
 
 /** isla-plugin against the sandbox's folders; fails on a non zero exit. */
 export function cli(sb, ...args) {
-  const env = { ...process.env, XDG_CONFIG_HOME: `${sb.dir}/config`, XDG_STATE_HOME: `${sb.dir}/state`, XDG_DATA_HOME: `${sb.dir}/data` };
+  const env = {
+    ...process.env,
+    XDG_CONFIG_HOME: `${sb.dir}/config`,
+    XDG_STATE_HOME: `${sb.dir}/state`,
+    XDG_DATA_HOME: `${sb.dir}/data`,
+  };
   const done = run(process.env.ISLA_PLUGIN_BIN || "isla-plugin", args, { env });
   expect(done.code === 0, `isla-plugin ${args.join(" ")}: ${done.err}`);
   return done.out;
@@ -84,26 +89,38 @@ async function breakIt(sb) {
   expect(sb.deck(SCREEN).screen === SCREEN, "the shell stopped answering");
 }
 
-export const pluginFlow = { name: "flow-plugins", async run(sb) {
-  try {
-    await use(sb);
-    await breakIt(sb);
-    expect(await until(() => processes(sb, "hello").length === 0, 8000, 200), "the flooding helper is still running");
-    cli(sb, "set", "hello", "misbehave", "no");
-    cli(sb, "disable", "hello");
-    cli(sb, "enable", "hello");
-    expect(await until(() => processes(sb, "hello").length > 0, 8000, 200), "the helper did not start again");
-    await states(sb, (s) => s.hello === "", "the plugin did not come back");
-    sb.ipc("isladevpanel", "tile", SCREEN, "hello/greeting");
-    expect(await until(() => sb.deck(SCREEN).openKey === "hello/greeting", 4000, 150), "its glance did not open again");
-    for (const id of ["hello", "broken"]) cli(sb, "disable", id);
-    expect(await until(() => processes(sb, "hello").length === 0, 8000, 200), "the helper outlived its disabled plugin");
-    expect(await until(() => sb.deck(SCREEN).openKey === "", 4000, 150), "a disabled plugin left its card open");
-    await states(sb, (s) => Object.keys(s).length === 0, "disabled plugins stayed loaded");
-    for (const id of ["hello", "broken"]) cli(sb, "remove", id);
-    expect(cli(sb, "list", "--json").trim() === "[]", "removed plugins are still listed");
-  } finally {
-    // A failed run leaves nothing behind for the next flows.
-    for (const id of ["hello", "broken"]) run(process.env.ISLA_PLUGIN_BIN || "isla-plugin", ["remove", id], { env: { ...process.env, XDG_CONFIG_HOME: `${sb.dir}/config`, XDG_STATE_HOME: `${sb.dir}/state` } });
-  }
-} };
+export const pluginFlow = {
+  name: "flow-plugins",
+  async run(sb) {
+    try {
+      await use(sb);
+      await breakIt(sb);
+      expect(await until(() => processes(sb, "hello").length === 0, 8000, 200), "the flooding helper is still running");
+      cli(sb, "set", "hello", "misbehave", "no");
+      cli(sb, "disable", "hello");
+      cli(sb, "enable", "hello");
+      expect(await until(() => processes(sb, "hello").length > 0, 8000, 200), "the helper did not start again");
+      await states(sb, (s) => s.hello === "", "the plugin did not come back");
+      sb.ipc("isladevpanel", "tile", SCREEN, "hello/greeting");
+      expect(
+        await until(() => sb.deck(SCREEN).openKey === "hello/greeting", 4000, 150),
+        "its glance did not open again",
+      );
+      for (const id of ["hello", "broken"]) cli(sb, "disable", id);
+      expect(
+        await until(() => processes(sb, "hello").length === 0, 8000, 200),
+        "the helper outlived its disabled plugin",
+      );
+      expect(await until(() => sb.deck(SCREEN).openKey === "", 4000, 150), "a disabled plugin left its card open");
+      await states(sb, (s) => Object.keys(s).length === 0, "disabled plugins stayed loaded");
+      for (const id of ["hello", "broken"]) cli(sb, "remove", id);
+      expect(cli(sb, "list", "--json").trim() === "[]", "removed plugins are still listed");
+    } finally {
+      // A failed run leaves nothing behind for the next flows.
+      for (const id of ["hello", "broken"])
+        run(process.env.ISLA_PLUGIN_BIN || "isla-plugin", ["remove", id], {
+          env: { ...process.env, XDG_CONFIG_HOME: `${sb.dir}/config`, XDG_STATE_HOME: `${sb.dir}/state` },
+        });
+    }
+  },
+};

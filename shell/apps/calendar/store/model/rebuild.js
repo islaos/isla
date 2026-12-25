@@ -8,8 +8,8 @@
 function isComplete(model, accs) {
     if (!model.helperReady || !model.accountsKnown || !model.accountsSet || (model.fake && !model.prefs.setUp))
         return false;
-    const owing = accs.filter(a => a.connected && (a.state === "ok" || a.state === "ics" || a.syncedAt));
-    return owing.every(a => model.snapshots[a.id] && (a.hidden || model.rawCalendars[a.id] !== undefined));
+    const owing = accs.filter((a) => a.connected && (a.state === "ok" || a.state === "ics" || a.syncedAt));
+    return owing.every((a) => model.snapshots[a.id] && (a.hidden || model.rawCalendars[a.id] !== undefined));
 }
 
 function prefsOf(prefs) {
@@ -19,7 +19,7 @@ function prefsOf(prefs) {
         defaultId: prefs.defaultId || "",
         labels: prefs.labels || {},
         colors: prefs.colors || {},
-        shown: prefs.shown || {}
+        shown: prefs.shown || {},
     };
 }
 
@@ -44,19 +44,17 @@ function run(model, tint) {
     model.revision++;
     const held = model.waiting;
     model.waiting = [];
-    for (const raw of held)
-        model.announce(raw);
+    for (const raw of held) model.announce(raw);
 }
 
 // One raw event in the island's shape (no overlaps), or null when its
 // calendar or account is unknown. In demo mode with the title the
 // list shows (Disguise.spread).
 function shapeOne(model, raw) {
-    const cal = model.calendars.find(c => c.id === raw.calendar && c.accountId === raw.account);
-    const acc = model.accounts.find(a => a.id === raw.account);
+    const cal = model.calendars.find((c) => c.id === raw.calendar && c.accountId === raw.account);
+    const acc = model.accounts.find((a) => a.id === raw.account);
     const e = cal && acc ? model.shape(raw, cal, acc) : null;
-    const shown = model.mask && e ? model.events.find(x => x.id === e.id) : null;
-    if (shown)
-        e.title = shown.title;
+    const shown = model.mask && e ? model.events.find((x) => x.id === e.id) : null;
+    if (shown) e.title = shown.title;
     return e;
 }

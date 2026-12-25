@@ -7,9 +7,30 @@ import { glanceSpec } from '../data/files-state.js';
 export function GlancePill({ item, width }) {
   const s = glanceSpec;
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: s.gap, width, height: s.height, padding: `0 14px 0 ${s.padX}px`, boxSizing: 'border-box' }}>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: s.gap,
+        width,
+        height: s.height,
+        padding: `0 14px 0 ${s.padX}px`,
+        boxSizing: 'border-box',
+      }}
+    >
       <Thumb item={{ ...item, duration: undefined }} width={s.thumb} height={s.thumb} radius={s.thumbRadius} />
-      <span style={{ fontSize: s.text, fontWeight: 600, color: 'var(--isla-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.name}</span>
+      <span
+        style={{
+          fontSize: s.text,
+          fontWeight: 600,
+          color: 'var(--isla-ink)',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        }}
+      >
+        {item.name}
+      </span>
     </div>
   );
 }

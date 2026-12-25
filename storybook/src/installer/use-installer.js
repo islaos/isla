@@ -19,7 +19,10 @@ export function useInstaller(first, initial, pinned) {
     else go(stepAfter(st.step, 1), 1);
   };
   const back = () => (st.step === 'language' ? setPhase('welcome') : go(stepAfter(st.step, -1), -1));
-  const again = () => { setSt({ ...initialState, ...initial }); setPhase('welcome'); };
+  const again = () => {
+    setSt({ ...initialState, ...initial });
+    setPhase('welcome');
+  };
   useEffect(() => {
     if (pinned === undefined && st.step === 'installing' && !fail && elapsed >= total) go('done', 1);
   }, [elapsed, fail, st.step]);

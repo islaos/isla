@@ -23,7 +23,17 @@ html.isla-demo :is(.Avatar, .ProfilePhoto) {
 }
 
 /* The chat list and search: names, previews, folders' chat names. */
-html.isla-demo :is(#LeftColumn, #RightColumn) :is(.ListItem .title, .ListItem .subtitle, .ListItem .last-message, .ListItem h3, .fullName, .handle, .search-result) {
+html.isla-demo
+  :is(#LeftColumn, #RightColumn)
+  :is(
+    .ListItem .title,
+    .ListItem .subtitle,
+    .ListItem .last-message,
+    .ListItem h3,
+    .fullName,
+    .handle,
+    .search-result
+  ) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }
@@ -35,7 +45,9 @@ html.isla-demo #MiddleColumn .MiddleHeader :is(.ChatInfo, .HeaderPinnedMessage) 
 
 /* Messages: who wrote, what, replies, link previews and the composer;
  * times and ticks stay. */
-html.isla-demo #MiddleColumn :is(.message-title, .text-content, .EmbeddedMessage, .WebPage, .Document .file-title, .ContactInfo, .poll-question),
+html.isla-demo
+  #MiddleColumn
+  :is(.message-title, .text-content, .EmbeddedMessage, .WebPage, .Document .file-title, .ContactInfo, .poll-question),
 html.isla-demo #editable-message-text {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);

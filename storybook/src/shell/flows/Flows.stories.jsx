@@ -39,7 +39,8 @@ export const SearchToApp = {
       { at: 2.2, state: launch('mail', 'launcher', 0) },
       { at: 4.2, state: { view: 'rest' } },
     ]),
-    caption: 'Search, type "ma", Enter launches Mail from its row; a click on the desk closes the island from inside the app.',
+    caption:
+      'Search, type "ma", Enter launches Mail from its row; a click on the desk closes the island from inside the app.',
   },
   parameters: { isla: { end: 5.4 } },
 };
@@ -59,7 +60,14 @@ export const RightClick = {
       { at: 0.6, state: { menu: chatMenu } },
       { at: 1.8, state: { menu: null, apps: quitChat } },
       { at: 2.6, state: { menu: noteMenu } },
-      { at: 3.8, state: { menu: null, notes: shellBase.notes.filter((n) => n.app !== 'Chat'), toast: { text: 'Chat muted for an hour', glyph: glyphs.bellOff, tone: 'neutral', at: 3.8 } } },
+      {
+        at: 3.8,
+        state: {
+          menu: null,
+          notes: shellBase.notes.filter((n) => n.app !== 'Chat'),
+          toast: { text: 'Chat muted for an hour', glyph: glyphs.bellOff, tone: 'neutral', at: 3.8 },
+        },
+      },
     ]),
     caption: 'Right click Chat and quit it (its dot goes); right click its notification and mute it.',
   },
@@ -67,6 +75,11 @@ export const RightClick = {
 };
 
 export const Interactive = {
-  args: { script: scriptOf({}), interactive: true, caption: 'The whole shell: hover and click the island (or focus it and press Enter, or / for search), launch apps, right click anything, Esc steps back.' },
+  args: {
+    script: scriptOf({}),
+    interactive: true,
+    caption:
+      'The whole shell: hover and click the island (or focus it and press Enter, or / for search), launch apps, right click anything, Esc steps back.',
+  },
   parameters: { isla: { end: 1 } },
 };

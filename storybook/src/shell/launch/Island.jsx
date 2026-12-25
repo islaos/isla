@@ -20,8 +20,14 @@ function Shadows({ x, w, h, r, openness }) {
   const base = { position: 'absolute', left: x, top: 0, width: w, height: h, borderRadius: `0 0 ${r}px ${r}px` };
   return (
     <>
-      <div aria-hidden="true" style={{ ...base, opacity: openness, boxShadow: `0 ${o.offsetY}px ${o.blur}px var(--isla-shadow)` }} />
-      <div aria-hidden="true" style={{ ...base, opacity: 1 - openness, boxShadow: `0 ${s.offsetY}px ${s.blur}px var(--isla-restShadow)` }} />
+      <div
+        aria-hidden="true"
+        style={{ ...base, opacity: openness, boxShadow: `0 ${o.offsetY}px ${o.blur}px var(--isla-shadow)` }}
+      />
+      <div
+        aria-hidden="true"
+        style={{ ...base, opacity: 1 - openness, boxShadow: `0 ${s.offsetY}px ${s.blur}px var(--isla-restShadow)` }}
+      />
     </>
   );
 }
@@ -47,7 +53,16 @@ export function Island({ body, label = 'Isla', bodyProps, children }) {
       <section
         aria-label={label}
         {...bodyProps}
-        style={{ position: 'absolute', left: shoulder, top: 0, width: w, height: h, overflow: 'hidden', borderRadius: `0 0 ${clampedRadius(body.r, w, h)}px ${clampedRadius(body.r, w, h)}px`, ...bodyProps?.style }}
+        style={{
+          position: 'absolute',
+          left: shoulder,
+          top: 0,
+          width: w,
+          height: h,
+          overflow: 'hidden',
+          borderRadius: `0 0 ${clampedRadius(body.r, w, h)}px ${clampedRadius(body.r, w, h)}px`,
+          ...bodyProps?.style,
+        }}
       >
         {children}
       </section>
@@ -57,5 +72,18 @@ export function Island({ body, label = 'Isla', bodyProps, children }) {
 
 // A desk the island hangs over: the screen's top strip, `height` tall.
 export function Desk({ height = 640, children, style }) {
-  return <div style={{ position: 'relative', width: '100%', height, overflow: 'hidden', background: 'var(--isla-desk)', ...style }}>{children}</div>;
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: '100%',
+        height,
+        overflow: 'hidden',
+        background: 'var(--isla-desk)',
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
 }

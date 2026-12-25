@@ -42,16 +42,18 @@ html.isla-client :is(.c-sk-modal, .ReactModal__Content, .c-dialog__content):focu
   outline: none !important;
 }
 
-html.isla-client :is(.c-sk-modal, .c-dialog__content) :is(
-  .c-sk-modal_header,
-  .c-sk-modal_title_bar,
-  .c-sk-modal_content,
-  .c-sk-modal_content_section,
-  .c-sk-modal_footer,
-  .c-dialog__header,
-  .c-dialog__body,
-  .c-dialog__footer
-) {
+html.isla-client
+  :is(.c-sk-modal, .c-dialog__content)
+  :is(
+    .c-sk-modal_header,
+    .c-sk-modal_title_bar,
+    .c-sk-modal_content,
+    .c-sk-modal_content_section,
+    .c-sk-modal_footer,
+    .c-dialog__header,
+    .c-dialog__body,
+    .c-dialog__footer
+  ) {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;

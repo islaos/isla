@@ -33,9 +33,9 @@ function widestTime() {
 
 // Minutes as a length: "30 min", "1h", "1h20".
 function dur(min) {
-    if (min < 60)
-        return min + " min"; // i18n: not text
-    const h = Math.floor(min / 60), m = min % 60;
+    if (min < 60) return min + " min"; // i18n: not text
+    const h = Math.floor(min / 60),
+        m = min % 60;
     return m ? h + "h" + pad(m) : h + "h";
 }
 
@@ -51,8 +51,7 @@ function span(e) {
 // A distance in ms: "in 8 min", "in 1h20", "now", "5 min ago".
 function rel(ms) {
     const min = Math.round(ms / MIN);
-    if (Math.abs(min) < 1)
-        return qsTr("now");
+    if (Math.abs(min) < 1) return qsTr("now");
     const a = Math.abs(min);
     const t = a < 60 ? a + " min" : dur(a); // i18n: not text
     return min > 0 ? qsTr("in %1").arg(t) : qsTr("%1 ago").arg(t);
@@ -61,13 +60,19 @@ function rel(ms) {
 // A countdown in ms: "4:59", "1:04:59" (whole seconds rounded up).
 function clock(ms) {
     const s = Math.max(0, Math.ceil(ms / 1000));
-    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    const h = Math.floor(s / 3600),
+        m = Math.floor((s % 3600) / 60),
+        r = s % 60;
     return h ? h + ":" + pad(m) + ":" + pad(r) : m + ":" + pad(r);
 }
 
 // The locale's long date without weekday and year: "MMMM d", "d 'de' MMMM".
 function monthDayFormat() {
-    return Lang.chosen().dateFormat(LONG).replace(/d{4}[,.]?\s*/, "").replace(/[\s,.]*('[^']*'\s*)?y+[.]?/, "").trim();
+    return Lang.chosen()
+        .dateFormat(LONG)
+        .replace(/d{4}[,.]?\s*/, "")
+        .replace(/[\s,.]*('[^']*'\s*)?y+[.]?/, "")
+        .trim();
 }
 
 // "Tuesday, October 6".
@@ -77,7 +82,11 @@ function dateLong(d) {
 
 // "Tue Oct 6".
 function dateShort(d) {
-    return cap(Lang.chosen().dayName(d.getDay(), SHORT)) + " " + Lang.chosen().toString(d, monthDayFormat().replace("MMMM", "MMM")); // i18n: not text
+    return (
+        cap(Lang.chosen().dayName(d.getDay(), SHORT)) +
+        " " +
+        Lang.chosen().toString(d, monthDayFormat().replace("MMMM", "MMM")) // i18n: not text
+    );
 }
 
 // "TUE".
@@ -113,10 +122,8 @@ function soon(e, now, min) {
 
 // "meet.google.com/xkp-qwrt-tyu".
 function meetAddress(e) {
-    if (!e)
-        return "";
-    if (e.meetCode)
-        return "meet.google.com/" + e.meetCode;
+    if (!e) return "";
+    if (e.meetCode) return "meet.google.com/" + e.meetCode;
     return (e.meetUrl || "").replace(/^https?:\/\//, "");
 }
 

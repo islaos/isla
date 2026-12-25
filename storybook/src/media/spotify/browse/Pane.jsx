@@ -10,7 +10,16 @@ import { PaneState } from './PaneState.jsx';
 function rowFor(item, ctx) {
   const { state, time, on, selectedKey } = ctx;
   const current = item.trackId === state.track && !state.nothing && item.group !== 'next';
-  const remove = item.queued != null ? <CircleButton glyph={glyphs.close} label={`Remove ${item.title} from the queue`} size={28} variant="quiet" onPress={() => on.unqueue?.(item.queued)} /> : null;
+  const remove =
+    item.queued != null ? (
+      <CircleButton
+        glyph={glyphs.close}
+        label={`Remove ${item.title} from the queue`}
+        size={28}
+        variant="quiet"
+        onPress={() => on.unqueue?.(item.queued)}
+      />
+    ) : null;
   return (
     <TrackRow
       key={item.key}
@@ -36,7 +45,16 @@ function rowFor(item, ctx) {
 export function Pane({ state, time, height, on = {} }) {
   if (state.load) return <PaneState kind={state.load} state={state} time={time} height={height} onRetry={on.retry} />;
   const items = itemsOf(state);
-  if (!items.length) return <PaneState kind={state.query ? 'noResults' : 'empty'} state={state} time={time} height={height} onRetry={on.retry} />;
+  if (!items.length)
+    return (
+      <PaneState
+        kind={state.query ? 'noResults' : 'empty'}
+        state={state}
+        time={time}
+        height={height}
+        onRetry={on.retry}
+      />
+    );
   const picks = pickable(items);
   const selectedKey = picks[state.selected]?.key;
   const onKeyDown = (e) => {
@@ -57,7 +75,15 @@ export function Pane({ state, time, height, on = {} }) {
     <FadeList height={height} label={label} onKeyDown={onKeyDown}>
       {items.map((item) =>
         item.hero ? (
-          <DrillHero key={item.key} item={item} playing={contextPlays} saved={state.saved?.includes(item.title)} onPlay={() => on.hero?.play(item)} onShuffle={() => on.hero?.shuffle(item)} onSave={() => on.hero?.save(item)} />
+          <DrillHero
+            key={item.key}
+            item={item}
+            playing={contextPlays}
+            saved={state.saved?.includes(item.title)}
+            onPlay={() => on.hero?.play(item)}
+            onShuffle={() => on.hero?.shuffle(item)}
+            onSave={() => on.hero?.save(item)}
+          />
         ) : item.head ? (
           <ListHead key={item.key}>{item.head}</ListHead>
         ) : (

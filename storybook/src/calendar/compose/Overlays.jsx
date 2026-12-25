@@ -47,7 +47,22 @@ function Pop({ p, top, children }) {
   const hidden = p < 0.5 ? true : undefined;
   const scale = overlaySpec.fromScale + (1 - overlaySpec.fromScale) * p;
   return (
-    <div aria-hidden={hidden} inert={hidden} style={{ position: 'absolute', top, left: 0, right: 0, display: 'flex', justifyContent: 'center', pointerEvents: 'none', opacity: Math.min(1, p), transform: `scale(${scale})`, transformOrigin: 'top center' }}>
+    <div
+      aria-hidden={hidden}
+      inert={hidden}
+      style={{
+        position: 'absolute',
+        top,
+        left: 0,
+        right: 0,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+        opacity: Math.min(1, p),
+        transform: `scale(${scale})`,
+        transformOrigin: 'top center',
+      }}
+    >
       <div style={{ pointerEvents: p > 0.5 ? 'auto' : 'none' }}>{children}</div>
     </div>
   );
@@ -65,10 +80,23 @@ export function ComposeLayer({ history, time, state: st, act = {} }) {
   return (
     <Scrim shown={Boolean(st.compose)} onPress={act.cancel} label="Close">
       <Pop p={quick} top={overlaySpec.quickTop}>
-        <QuickAdd text={st.compose === 'quick' ? st.quick : lastOf(history, time, 'quick') ?? ''} events={eventsOf(st)} act={act} autoFocus={live} />
+        <QuickAdd
+          text={st.compose === 'quick' ? st.quick : (lastOf(history, time, 'quick') ?? '')}
+          events={eventsOf(st)}
+          act={act}
+          autoFocus={live}
+        />
       </Pop>
-      {draft ? <Pop p={form} top={overlaySpec.formTop}><EventForm form={draft} act={act} autoFocus={live} /></Pop> : null}
-      {scoped ? <Pop p={scope} top={overlaySpec.scopeTop}><ScopeSheet event={scoped} pick={st.scopePick ?? 'one'} act={act} /></Pop> : null}
+      {draft ? (
+        <Pop p={form} top={overlaySpec.formTop}>
+          <EventForm form={draft} act={act} autoFocus={live} />
+        </Pop>
+      ) : null}
+      {scoped ? (
+        <Pop p={scope} top={overlaySpec.scopeTop}>
+          <ScopeSheet event={scoped} pick={st.scopePick ?? 'one'} act={act} />
+        </Pop>
+      ) : null}
     </Scrim>
   );
 }
@@ -82,9 +110,27 @@ export function clockedToast(time, st, act, pos) {
   const dwell = t.undo ? toastSpec.actionDwell : toastSpec.dwell;
   const shown = time - t.at < dwell;
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, ...pos, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
+    <div
+      style={{
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        ...pos,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+      }}
+    >
       <div style={{ pointerEvents: shown ? 'auto' : 'none' }}>
-        <Toast key={t.at} shown={shown} appear text={t.text} glyph={t.glyph} tone={t.tone} action={t.undo ? { label: 'Undo', onPress: act.undo ?? (() => {}) } : undefined} />
+        <Toast
+          key={t.at}
+          shown={shown}
+          appear
+          text={t.text}
+          glyph={t.glyph}
+          tone={t.tone}
+          action={t.undo ? { label: 'Undo', onPress: act.undo ?? (() => {}) } : undefined}
+        />
       </div>
     </div>
   );

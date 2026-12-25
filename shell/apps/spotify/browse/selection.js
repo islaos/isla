@@ -26,8 +26,7 @@ function selectable(rows, i) {
 // The first selectable row, or -1.
 function first(rows) {
     for (let i = 0; i < rows.length; i++) {
-        if (selectable(rows, i))
-            return i;
+        if (selectable(rows, i)) return i;
     }
     return -1;
 }
@@ -42,8 +41,7 @@ function step(rows, selected, delta) {
     let last = selected;
     while (left > 0) {
         i += dir;
-        if (i < 0 || i >= rows.length)
-            break;
+        if (i < 0 || i >= rows.length) break;
         if (selectable(rows, i)) {
             last = i;
             left--;
@@ -58,9 +56,7 @@ function scrollFor(rows, tops, i, current, height) {
     const top = i > 0 && rows[i - 1].kind === "header" ? tops[i - 1] : tops[i];
     const bottom = tops[i] + heightOf(rows[i]);
     let v = current;
-    if (top < v + 8)
-        v = top - 8;
-    else if (bottom > v + height - 8)
-        v = bottom - height + 8;
+    if (top < v + 8) v = top - 8;
+    else if (bottom > v + height - 8) v = bottom - height + 8;
     return Math.max(0, Math.min(v, tops[tops.length - 1] - height));
 }

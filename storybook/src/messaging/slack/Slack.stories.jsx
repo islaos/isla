@@ -16,25 +16,74 @@ export default {
 };
 
 const at = (patch, steps = []) => chatFlow(slackBase, patch, steps);
-const opened = (id, more = {}, steps = []) => at({ ...openChat({ ...chatBase, ...slackBase, chat: null }, id), ...more }, steps);
+const opened = (id, more = {}, steps = []) =>
+  at({ ...openChat({ ...chatBase, ...slackBase, chat: null }, id), ...more }, steps);
 const home = (more, steps) => opened('design', more, steps);
 const story = (script, caption, end = 1.2) => ({ args: { script, caption }, parameters: { isla: { end } } });
 
-export const Open = story(home({ open: false, chat: 'design' }, [[0.4, { open: true }]]), 'The rest pill morphs to the Slack panel: the rails at 80 to 110 ms, the sidebar at 120, the channel at 170.', 1.6);
-export const Channel = story(home({}), 'A channel: an image post with reactions (mine ringed), a thread summary, an APP post with a link card, and a mention of me lit in the warning tint.');
-export const Workspace = story(home({ workspace: 'trail' }, [[0.4, { workspace: 'norte' }]]), 'Isla\'s workspace rail: the pill grows from the unread dot to the selected bar in 200 ms; mentions as red badges.', 1.2);
-export const DirectMessage = story(opened('marina'), 'A direct message: the face in the header, Active under the name.');
-export const Typing = story(home({ typing: { chat: 'design', who: p.priya } }), 'Priya is typing: the header status and a line under the last message.', 2.4);
-export const ThreadOpen = story(home({}, [[0.3, { thread: 'd2' }]]), 'Opening a thread: the 400 px sheet slides in from 24 px in 180 ms and the channel gives way.', 1.2);
-export const HoverToolbar = story(home({ hover: 'd3' }), 'Hovering a message: quick reactions, reply, reply in thread and more, on the raised toolbar.');
-export const Reactions = story(home({}, [[0.4, (st, t) => toggleReaction(st, 'd5', '❤️', t)]]), 'A reaction lands on Marina\'s message with the 320 ms pop.', 1.4);
-export const FoldedSection = story(home({ navFolded: { channels: true } }), 'A folded section keeps the selected and unread channels, as Slack does.');
-export const Huddle = story(home({ call: { chat: 'design', kind: 'huddle', at: 0 } }), 'A live huddle: the success tint bar at the sidebar\'s foot with the timer, mute and leave; the header button lit.', 4);
-export const Search = story(home({ switcher: { query: 'des', sel: 0 } }), 'Ctrl+K or the top bar: the switcher over the page, the same sheet every chat app uses.');
+export const Open = story(
+  home({ open: false, chat: 'design' }, [[0.4, { open: true }]]),
+  'The rest pill morphs to the Slack panel: the rails at 80 to 110 ms, the sidebar at 120, the channel at 170.',
+  1.6,
+);
+export const Channel = story(
+  home({}),
+  'A channel: an image post with reactions (mine ringed), a thread summary, an APP post with a link card, and a mention of me lit in the warning tint.',
+);
+export const Workspace = story(
+  home({ workspace: 'trail' }, [[0.4, { workspace: 'norte' }]]),
+  "Isla's workspace rail: the pill grows from the unread dot to the selected bar in 200 ms; mentions as red badges.",
+  1.2,
+);
+export const DirectMessage = story(
+  opened('marina'),
+  'A direct message: the face in the header, Active under the name.',
+);
+export const Typing = story(
+  home({ typing: { chat: 'design', who: p.priya } }),
+  'Priya is typing: the header status and a line under the last message.',
+  2.4,
+);
+export const ThreadOpen = story(
+  home({}, [[0.3, { thread: 'd2' }]]),
+  'Opening a thread: the 400 px sheet slides in from 24 px in 180 ms and the channel gives way.',
+  1.2,
+);
+export const HoverToolbar = story(
+  home({ hover: 'd3' }),
+  'Hovering a message: quick reactions, reply, reply in thread and more, on the raised toolbar.',
+);
+export const Reactions = story(
+  home({}, [[0.4, (st, t) => toggleReaction(st, 'd5', '❤️', t)]]),
+  "A reaction lands on Marina's message with the 320 ms pop.",
+  1.4,
+);
+export const FoldedSection = story(
+  home({ navFolded: { channels: true } }),
+  'A folded section keeps the selected and unread channels, as Slack does.',
+);
+export const Huddle = story(
+  home({ call: { chat: 'design', kind: 'huddle', at: 0 } }),
+  "A live huddle: the success tint bar at the sidebar's foot with the timer, mute and leave; the header button lit.",
+  4,
+);
+export const Search = story(
+  home({ switcher: { query: 'des', sel: 0 } }),
+  'Ctrl+K or the top bar: the switcher over the page, the same sheet every chat app uses.',
+);
 export const EmptyChannel = story(opened('launch-week'), 'A new channel with no messages starts with what it is for.');
-export const Loading = story(home({ loading: true }), 'Still loading: sidebar rows and flat messages as placeholders shaped like the content.');
-export const RightClickChannel = story(home({ menu: menuOn('slack', 'chat', 'general', 260, 330) }), 'Right click on a channel: open, mark, pin, mute, archive, delete.');
-export const RightClickMessage = story(home({ menu: menuOn('slack', 'message', 'd2', 560, 300) }), 'Right click on a message: react, reply, reply in thread, copy, forward, pin.');
+export const Loading = story(
+  home({ loading: true }),
+  'Still loading: sidebar rows and flat messages as placeholders shaped like the content.',
+);
+export const RightClickChannel = story(
+  home({ menu: menuOn('slack', 'chat', 'general', 260, 330) }),
+  'Right click on a channel: open, mark, pin, mute, archive, delete.',
+);
+export const RightClickMessage = story(
+  home({ menu: menuOn('slack', 'message', 'd2', 560, 300) }),
+  'Right click on a message: react, reply, reply in thread, copy, forward, pin.',
+);
 
 // Open Slack, see the mention, reply in the channel, open the thread and
 // answer there, react, close the thread, go to Marina and back.
@@ -58,6 +107,11 @@ export const Flow = story(
 );
 
 export const Interactive = {
-  args: { script: home({}), interactive: true, caption: 'Live: pick channels, fold sections, switch workspaces, type and Enter, hover for the toolbar, open a thread (T), right click, start a huddle, Ctrl+K, Escape.' },
+  args: {
+    script: home({}),
+    interactive: true,
+    caption:
+      'Live: pick channels, fold sections, switch workspaces, type and Enter, hover for the toolbar, open a thread (T), right click, start a huddle, Ctrl+K, Escape.',
+  },
   parameters: { isla: { end: 2 } },
 };

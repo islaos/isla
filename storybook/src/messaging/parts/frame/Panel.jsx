@@ -26,14 +26,32 @@ export function usePanelBody(app, history, time) {
 // A block of the page revealed after the island opens: `delay` in ms,
 // placed at `x`, `y` in page px. Section does the blur-and-scale reveal.
 export function Region({ history, time, delay = frameSpec.delays.chat, label, origin = 'top', ...box }) {
-  return <Section changes={opened(history)} time={time} delay={delay} origin={origin} fromScale={0.97} label={label} {...box} />;
+  return (
+    <Section
+      changes={opened(history)}
+      time={time}
+      delay={delay}
+      origin={origin}
+      fromScale={0.97}
+      label={label}
+      {...box}
+    />
+  );
 }
 
 function RestLayer({ history, time, state, onOpen }) {
-  const p = revealAt(changesOf(history, (s) => !s.open), time, { delay: 160, inDuration: 180, outDuration: 110 });
+  const p = revealAt(
+    changesOf(history, (s) => !s.open),
+    time,
+    { delay: 160, inDuration: 180, outDuration: 110 },
+  );
   if (p <= 0) return null;
   return (
-    <div aria-hidden={state.open ? true : undefined} onClick={onOpen} style={{ position: 'absolute', inset: 0, opacity: p, cursor: onOpen ? 'pointer' : 'default' }}>
+    <div
+      aria-hidden={state.open ? true : undefined}
+      onClick={onOpen}
+      style={{ position: 'absolute', inset: 0, opacity: p, cursor: onOpen ? 'pointer' : 'default' }}
+    >
       <RestRow history={history} time={time} state={state} clock={now.clock} />
     </div>
   );
@@ -45,7 +63,15 @@ export function PanelPage({ app, body, children }) {
   const p = panels[app];
   const outer = panelBody(app);
   return (
-    <div style={{ position: 'absolute', top: frameSpec.inset, left: (body.w - outer.w) / 2 + frameSpec.inset, width: outer.w - 2 * frameSpec.inset, height: outer.h - 2 * frameSpec.inset }}>
+    <div
+      style={{
+        position: 'absolute',
+        top: frameSpec.inset,
+        left: (body.w - outer.w) / 2 + frameSpec.inset,
+        width: outer.w - 2 * frameSpec.inset,
+        height: outer.h - 2 * frameSpec.inset,
+      }}
+    >
       <div style={{ position: 'relative', width: p.w, height: p.h, zoom: p.zoom }}>{children}</div>
     </div>
   );
@@ -59,7 +85,11 @@ export function Panel({ app, name, history, time, state, onOpen, children }) {
   return (
     <Island body={body} label={state.open ? `${name}, open in Isla` : 'Isla, at rest'}>
       <RestLayer history={history} time={time} state={state} onOpen={onOpen} />
-      {pageAlive(history, time) ? <PanelPage app={app} body={body}>{children}</PanelPage> : null}
+      {pageAlive(history, time) ? (
+        <PanelPage app={app} body={body}>
+          {children}
+        </PanelPage>
+      ) : null}
     </Island>
   );
 }

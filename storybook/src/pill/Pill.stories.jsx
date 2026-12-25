@@ -51,7 +51,12 @@ export default {
     ),
     radiusResponse: range(0.1, 1.2, 0.01),
     radiusDamping: range(0.2, 1.2, 0.01),
-    ...Object.fromEntries(['clock', 'summary', 'app', 'body', 'title', 'artist', 'device', 'upNext', 'elapsed', 'length'].map((k) => [k, text])),
+    ...Object.fromEntries(
+      ['clock', 'summary', 'app', 'body', 'title', 'artist', 'device', 'upNext', 'elapsed', 'length'].map((k) => [
+        k,
+        text,
+      ]),
+    ),
     fraction: { control: { type: 'range', min: 0, max: 1, step: 0.01 }, table: { category: 'Content' } },
     script: { table: { disable: true } },
     interactive: { table: { disable: true } },

@@ -22,14 +22,36 @@ function Entry({ lit, label, lead, sub, onPress }) {
       aria-current={lit ? 'page' : undefined}
       onClick={onPress}
       {...handlers}
-      style={{ ...bare, position: 'relative', width: '100%', minHeight: g.item, display: 'flex', alignItems: 'center', gap: 12, padding: '4px 12px', borderRadius: g.itemRadius, color: lit ? 'var(--isla-ink)' : 'var(--isla-inkDim)', transform: `scale(${look.scale})`, textAlign: 'left' }}
+      style={{
+        ...bare,
+        position: 'relative',
+        width: '100%',
+        minHeight: g.item,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
+        padding: '4px 12px',
+        borderRadius: g.itemRadius,
+        color: lit ? 'var(--isla-ink)' : 'var(--isla-inkDim)',
+        transform: `scale(${look.scale})`,
+        textAlign: 'left',
+      }}
     >
-      {lit ? <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: g.itemRadius, background: 'var(--isla-fillHover)' }} /> : null}
+      {lit ? (
+        <span
+          aria-hidden="true"
+          style={{ position: 'absolute', inset: 0, borderRadius: g.itemRadius, background: 'var(--isla-fillHover)' }}
+        />
+      ) : null}
       <StateFills hover={lit ? 0 : look.hover} press={look.press} radius={g.itemRadius} />
       <FocusRing level={look.focus} radius={g.itemRadius} offset={-1} />
       <span style={{ position: 'relative', display: 'flex', flex: 'none' }}>{lead}</span>
       <span style={{ position: 'relative', minWidth: 0, display: 'grid' }}>
-        <span style={{ fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>
+        <span
+          style={{ fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+        >
+          {label}
+        </span>
         {sub ? <span style={{ fontSize: 12, color: 'var(--isla-inkFaint)' }}>{sub}</span> : null}
       </span>
     </button>
@@ -43,9 +65,31 @@ export function Guide({ state: st, on = {} }) {
   const h = ytSpec.bar.y - 2 * ytSpec.gap;
   const openId = st.page === 'open' && st.open?.kind === 'playlist' ? st.open.id : null;
   return (
-    <nav aria-label="YouTube Music" style={{ position: 'absolute', left: ytSpec.gap, top, width: g.w, height: h, boxSizing: 'border-box', padding: 8, borderRadius: 16, background: 'var(--isla-raised)', display: 'grid', alignContent: 'start', gap: 2 }}>
+    <nav
+      aria-label="YouTube Music"
+      style={{
+        position: 'absolute',
+        left: ytSpec.gap,
+        top,
+        width: g.w,
+        height: h,
+        boxSizing: 'border-box',
+        padding: 8,
+        borderRadius: 16,
+        background: 'var(--isla-raised)',
+        display: 'grid',
+        alignContent: 'start',
+        gap: 2,
+      }}
+    >
       {pages.map((p) => (
-        <Entry key={p.id} lit={st.page === p.id} label={p.label} lead={<Glyph code={p.glyph} size={20} color="currentColor" />} onPress={() => on.page?.(p.id)} />
+        <Entry
+          key={p.id}
+          lit={st.page === p.id}
+          label={p.label}
+          lead={<Glyph code={p.glyph} size={20} color="currentColor" />}
+          onPress={() => on.page?.(p.id)}
+        />
       ))}
       <span aria-hidden="true" style={{ height: 1, margin: '8px 8px', background: 'var(--isla-line)' }} />
       <span style={{ padding: '2px 12px 6px', fontSize: 12, color: 'var(--isla-inkFaint)' }}>Playlists</span>

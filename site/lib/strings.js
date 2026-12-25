@@ -31,7 +31,8 @@ function load(code, english) {
     if (gone.length || extra.length) throw new Error(`i18n: ${code}/${file}.json missing [${gone}] extra [${extra}]`);
     for (const k of want) {
       const ph = (s) => (s.match(/\{[a-z]+\}|<\/?[a-z]+[^>]*>/g) || []).sort().join('|');
-      if (ph(out[file][k]) !== ph(english[file][k])) throw new Error(`i18n: ${code}/${file}.json ${k} changes a placeholder or tag`);
+      if (ph(out[file][k]) !== ph(english[file][k]))
+        throw new Error(`i18n: ${code}/${file}.json ${k} changes a placeholder or tag`);
     }
   }
   return out;

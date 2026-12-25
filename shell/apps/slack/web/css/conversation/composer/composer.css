@@ -118,7 +118,9 @@ html.isla-client :is(.c-wysiwyg_container__formatting .p-composer__button, .c-wy
 }
 
 html.isla-client :is(.c-wysiwyg_container__formatting .p-composer__button, .c-wysiwyg_container__button):active,
-html.isla-client .c-wysiwyg_container__formatting .p-composer__button:is([aria-pressed="true"], .p-composer__button--active),
+html.isla-client
+  .c-wysiwyg_container__formatting
+  .p-composer__button:is([aria-pressed="true"], .p-composer__button--active),
 html.isla-client .c-wysiwyg_container__button:is([aria-pressed="true"], .c-wysiwyg_container__button--active) {
   background: var(--isla-fill-hover) !important;
   color: var(--isla-ink) !important;
@@ -133,12 +135,14 @@ html.isla-client .c-wysiwyg_container__button--composer::after {
   display: none !important;
 }
 
-html.isla-client .c-wysiwyg_container__button--composer.c-wysiwyg_container__button--composer_active[aria-pressed="true"] {
+html.isla-client
+  .c-wysiwyg_container__button--composer.c-wysiwyg_container__button--composer_active[aria-pressed="true"] {
   background: var(--isla-accent-tint) !important;
   color: var(--isla-accent) !important;
 }
 
-html.isla-client .c-wysiwyg_container__button--composer.c-wysiwyg_container__button--composer_active[aria-pressed="true"]:hover {
+html.isla-client
+  .c-wysiwyg_container__button--composer.c-wysiwyg_container__button--composer_active[aria-pressed="true"]:hover {
   background: var(--isla-accent-tint-2) !important;
 }
 

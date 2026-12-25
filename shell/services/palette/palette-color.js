@@ -10,16 +10,18 @@ function hex(c) {
 
 // `a` moved toward `b` by `t`, as "#rrggbb".
 function mix(a, b, t) {
-    const x = Color.parse(a), y = Color.parse(b);
+    const x = Color.parse(a),
+        y = Color.parse(b);
     return x && y ? hex(Color.mix(x, y, t)) : a;
 }
 
 // Black or white, whichever reads better on `bg`.
 function inkOn(bg) {
     const c = Color.parse(bg);
-    if (!c)
-        return "#ffffff";
-    return Color.contrast(c, Color.rgba(1, 1, 1, 1)) >= Color.contrast(c, Color.rgba(0, 0, 0, 1)) ? "#ffffff" : "#000000";
+    if (!c) return "#ffffff";
+    return Color.contrast(c, Color.rgba(1, 1, 1, 1)) >= Color.contrast(c, Color.rgba(0, 0, 0, 1))
+        ? "#ffffff"
+        : "#000000";
 }
 
 function valid(s) {
@@ -37,16 +39,13 @@ function six(s) {
 // ever see six hex digits.
 function normalised(roles) {
     const out = {
-        mode: roles.mode
+        mode: roles.mode,
     };
-    for (const k of Object.keys(roles))
-        if (k !== "mode" && k !== "terminal")
-            out[k] = six(roles[k]);
+    for (const k of Object.keys(roles)) if (k !== "mode" && k !== "terminal") out[k] = six(roles[k]);
     const t = roles.terminal;
     if (t) {
         out.terminal = {};
-        for (const k of Object.keys(t))
-            out.terminal[k] = Array.isArray(t[k]) ? t[k].map(six) : six(t[k]);
+        for (const k of Object.keys(t)) out.terminal[k] = Array.isArray(t[k]) ? t[k].map(six) : six(t[k]);
     }
     return out;
 }
@@ -56,8 +55,8 @@ function normalised(roles) {
 function terminal(roles, mode, given) {
     const g = given || {};
     const set = Builtins.ansi[mode === "light" ? "light" : "dark"];
-    const list = (l, d) => Array.isArray(l) && l.length === 8 && l.every(valid) ? l : d;
-    const pick = (v, d) => valid(v) ? v : d;
+    const list = (l, d) => (Array.isArray(l) && l.length === 8 && l.every(valid) ? l : d);
+    const pick = (v, d) => (valid(v) ? v : d);
     return {
         background: pick(g.background, roles.surface),
         foreground: pick(g.foreground, roles.on_surface),
@@ -66,13 +65,12 @@ function terminal(roles, mode, given) {
         selectionBg: pick(g.selectionBg, roles.primary),
         selectionFg: pick(g.selectionFg, roles.on_primary),
         normal: list(g.normal, set.normal),
-        bright: list(g.bright, set.bright)
+        bright: list(g.bright, set.bright),
     };
 }
 
 // ANSI objects ({black, red, ...}) as lists.
 function ansiList(o) {
-    if (!o || typeof o !== "object")
-        return null;
-    return ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"].map(k => o[k]);
+    if (!o || typeof o !== "object") return null;
+    return ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"].map((k) => o[k]);
 }

@@ -8,7 +8,14 @@ import { tracks } from '../data/catalog.js';
 export const spotifySpec = {
   width: 580,
   player: { height: 200, strip: 238, idle: 212, radius: 32 },
-  browse: { height: 458, radius: 30, field: 52, tabs: 34, pane: { x: 8, y: 92, w: 564, h: 288 }, mini: { x: 10, y: 388, w: 560, h: 60 } },
+  browse: {
+    height: 458,
+    radius: 30,
+    field: 52,
+    tabs: 34,
+    pane: { x: 8, y: 92, w: 564, h: 288 },
+    mini: { x: 10, y: 388, w: 560, h: 60 },
+  },
   lyrics: { height: 458, radius: 30, head: 68 },
   glance: { compact: { w: 224, h: 32, r: 16 }, row: { w: 384, h: 56, r: 26 } },
   springs: { cover: { response: 0.46, dampingFraction: 0.82 } },
@@ -80,4 +87,11 @@ export const seekPatch = (pos, at) => ({ pos, posAt: at });
 export const togglePatch = (state, at) => ({ playing: !state.playing, pos: elapsedAt(state, at), posAt: at });
 
 // A patch that starts `track` from the top now.
-export const playPatch = (track, at, context) => ({ track, playing: true, pos: 0, posAt: at, nothing: false, ...(context ? { context } : {}) });
+export const playPatch = (track, at, context) => ({
+  track,
+  playing: true,
+  pos: 0,
+  posAt: at,
+  nothing: false,
+  ...(context ? { context } : {}),
+});

@@ -44,9 +44,7 @@ function setPreferred(name) {
 // The host whose view is on screen, else the preferred one.
 function host() {
     var names = Object.keys(hosts);
-    for (var i = 0; i < names.length; i++)
-        if (hosts[names[i]].isOpen())
-            return hosts[names[i]];
+    for (var i = 0; i < names.length; i++) if (hosts[names[i]].isOpen()) return hosts[names[i]];
     return preferredHost();
 }
 
@@ -58,8 +56,7 @@ function view() {
 // Calls `name` on `target` when it has that function (the client areas land
 // in parallel; on the base some do not exist yet). True when called.
 function call(target, name, args) {
-    if (!target || typeof target[name] !== "function")
-        return false;
+    if (!target || typeof target[name] !== "function") return false;
     target[name].apply(target, args || []);
     return true;
 }
@@ -70,32 +67,31 @@ function answer(called) {
 }
 
 function setIfPresent(target, name, value) {
-    if (typeof target[name] !== "undefined")
-        target[name] = value;
+    if (typeof target[name] !== "undefined") target[name] = value;
 }
 
 // Isla's own "Queued by you" list lives in the client (the queue area's
 // QueueStore), not in the Web API: seed it with track rows.
 function seedQueue(spotify, ids) {
-    var rows = ids.map(Objects.item).filter(function (t) { return t; }).map(function (t) {
-        return Items.trackRow(t, { uris: [t.uri] });
-    });
+    var rows = ids
+        .map(Objects.item)
+        .filter(function (t) {
+            return t;
+        })
+        .map(function (t) {
+            return Items.trackRow(t, { uris: [t.uri] });
+        });
     call(spotify, "setMockQueue", [rows]);
 }
 
 // Merges store fields into the mock (mock/state/player-state.js lists them),
 // mirrors the ones the client keeps itself, then refetches.
 function apply(spotify, patch) {
-    if (patch.auth !== undefined)
-        spotify.mockAuth = patch.auth;
-    if (patch.authError !== undefined)
-        setIfPresent(spotify, "mockAuthError", patch.authError);
-    if (patch.authReason !== undefined)
-        setIfPresent(spotify, "mockAuthReason", patch.authReason);
-    if (patch.latency !== undefined)
-        spotify.mockLatency = patch.latency;
-    if (patch.queue && patch.queue.fromYou)
-        seedQueue(spotify, patch.queue.fromYou);
+    if (patch.auth !== undefined) spotify.mockAuth = patch.auth;
+    if (patch.authError !== undefined) setIfPresent(spotify, "mockAuthError", patch.authError);
+    if (patch.authReason !== undefined) setIfPresent(spotify, "mockAuthReason", patch.authReason);
+    if (patch.latency !== undefined) spotify.mockLatency = patch.latency;
+    if (patch.queue && patch.queue.fromYou) seedQueue(spotify, patch.queue.fromYou);
     spotify.setMockScenario(JSON.stringify(patch), patch.stateKnown === false);
     call(spotify, "refreshDevices");
 }
@@ -117,8 +113,7 @@ function reset(spotify, theme) {
     // page or a query the last scene left.
     Object.keys(hosts).forEach(function (name) {
         var b = hosts[name].view ? hosts[name].view.browserView : null;
-        if (b && b.pageCache !== undefined)
-            b.pageCache = {};
+        if (b && b.pageCache !== undefined) b.pageCache = {};
         call(b, "reset", ["home"]);
     });
 }
@@ -132,12 +127,34 @@ function state(s, theme) {
     var names = Object.keys(hosts);
     var lyrics = s.lyrics || {};
     return Object.assign(ViewState.viewState(view()), {
-        hosts: names, open: names.filter(function (n) { return hosts[n].isOpen(); }), reduced: theme.reducedMotion,
-        auth: s.authState, authReason: s.authReason, authError: s.authError, online: s.online, premium: s.premium,
-        rateLimited: s.rateLimited, stateKnown: s.stateKnown, track: ViewState.trackState(s.track), playing: s.isPlaying,
-        progress: Math.round(s.clock ? s.clock.progressMs() : s.elapsedSec * 1000), shuffle: s.shuffle, repeat: s.repeat, volume: s.volume, muted: s.muted, liked: s.liked,
-        device: s.device ? s.device.name : null, devices: (s.devices || []).length, context: s.contextUri, notice: s.notice,
-        noticeKind: s.noticeKind, lyrics: lyrics.state || null, currentLine: s.currentLine,
-        queuedByYou: (s.queuedByYou || []).length, mock: mockState()
+        hosts: names,
+        open: names.filter(function (n) {
+            return hosts[n].isOpen();
+        }),
+        reduced: theme.reducedMotion,
+        auth: s.authState,
+        authReason: s.authReason,
+        authError: s.authError,
+        online: s.online,
+        premium: s.premium,
+        rateLimited: s.rateLimited,
+        stateKnown: s.stateKnown,
+        track: ViewState.trackState(s.track),
+        playing: s.isPlaying,
+        progress: Math.round(s.clock ? s.clock.progressMs() : s.elapsedSec * 1000),
+        shuffle: s.shuffle,
+        repeat: s.repeat,
+        volume: s.volume,
+        muted: s.muted,
+        liked: s.liked,
+        device: s.device ? s.device.name : null,
+        devices: (s.devices || []).length,
+        context: s.contextUri,
+        notice: s.notice,
+        noticeKind: s.noticeKind,
+        lyrics: lyrics.state || null,
+        currentLine: s.currentLine,
+        queuedByYou: (s.queuedByYou || []).length,
+        mock: mockState(),
     });
 }

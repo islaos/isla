@@ -23,7 +23,6 @@ function episodeOf(e, simplified) {
     o.images = Base.images("show-" + Catalog.show.id);
     o.is_playable = true;
     o.language = "pt-BR";
-    if (!simplified)
-        o.show = showSimple();
+    if (!simplified) o.show = showSimple();
     return o;
 }

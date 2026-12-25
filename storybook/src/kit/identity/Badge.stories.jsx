@@ -45,9 +45,16 @@ function FlowStory() {
   const { state } = useHistory(script);
   return (
     <Stage>
-      <Hint>Each rise bumps the badge to 1.22 and back over 320 ms, timed from the last rise; clearing just removes it.</Hint>
+      <Hint>
+        Each rise bumps the badge to 1.22 and back over 320 ms, timed from the last rise; clearing just removes it.
+      </Hint>
       <Group>
-        <CircleButton glyph={glyphs.send} label={`Chat, ${state.count} unread`} variant="quiet" badge={<Badge count={state.count} ring="var(--isla-desk)" />} />
+        <CircleButton
+          glyph={glyphs.send}
+          label={`Chat, ${state.count} unread`}
+          variant="quiet"
+          badge={<Badge count={state.count} ring="var(--isla-desk)" />}
+        />
       </Group>
     </Stage>
   );
@@ -60,7 +67,12 @@ function Live() {
   return (
     <Stage>
       <Group>
-        <CircleButton glyph={glyphs.mail} label={`Mail, ${count} unread`} variant="quiet" badge={<Badge count={count} ring="var(--isla-desk)" />} />
+        <CircleButton
+          glyph={glyphs.mail}
+          label={`Mail, ${count} unread`}
+          variant="quiet"
+          badge={<Badge count={count} ring="var(--isla-desk)" />}
+        />
         <Button size="sm" onPress={() => setCount(count + 1)}>
           New message
         </Button>

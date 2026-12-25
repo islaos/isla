@@ -84,12 +84,16 @@ html.isla-client .p-account_switcher .c-team_icon {
 }
 
 html.isla-client .p-account_switcher:hover {
-  box-shadow: 0 0 0 2px var(--isla-sheet), 0 0 0 4px var(--isla-fill-hover) !important;
+  box-shadow:
+    0 0 0 2px var(--isla-sheet),
+    0 0 0 4px var(--isla-fill-hover) !important;
   filter: brightness(1.12);
 }
 
 html.isla-client .p-account_switcher:focus-visible {
-  box-shadow: 0 0 0 2px var(--isla-sheet), 0 0 0 4px var(--isla-accent) !important;
+  box-shadow:
+    0 0 0 2px var(--isla-sheet),
+    0 0 0 4px var(--isla-accent) !important;
   outline: none !important;
 }
 

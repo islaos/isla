@@ -52,7 +52,10 @@
     used('reply');
     go(to.dataset.go, to.dataset.go === 'write' ? 'input' : '[data-go="write"]');
   });
-  host.addEventListener('keydown', (e) => e.key === 'Escape' && island.state === 'write' && go('banner', '[data-go="write"]'));
+  host.addEventListener(
+    'keydown',
+    (e) => e.key === 'Escape' && island.state === 'write' && go('banner', '[data-go="write"]'),
+  );
   again.addEventListener('click', () => {
     host.querySelector('input').value = host.querySelector('input').defaultValue;
     go('banner', '[data-go="write"]');

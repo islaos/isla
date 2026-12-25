@@ -18,8 +18,7 @@ function missingOffsets(p, from, to) {
     const start = Math.max(0, from - p.prefix);
     const end = Math.min(p.total - 1, to - p.prefix);
     for (let off = Math.floor(start / PAGE) * PAGE; off <= end; off += PAGE) {
-        if (!p.fetched[off] && !p.pending[off] && p.rows[p.prefix + off] === BONE)
-            out.push(off);
+        if (!p.fetched[off] && !p.pending[off] && p.rows[p.prefix + off] === BONE) out.push(off);
     }
     return out;
 }
@@ -31,16 +30,14 @@ function placePage(rows, prefix, offset, pageRows) {
     const next = rows.slice();
     const at = prefix + offset;
     const n = Math.min(pageRows.length, next.length - at);
-    for (let i = 0; i < n; i++)
-        next[at + i] = pageRows[i];
+    for (let i = 0; i < n; i++) next[at + i] = pageRows[i];
     return next;
 }
 
 // The first offset at or after `from` not fetched or in flight, or -1.
 function nextOffset(p, from) {
     for (let off = from; off < p.total; off += PAGE) {
-        if (!p.fetched[off] && !p.pending[off])
-            return off;
+        if (!p.fetched[off] && !p.pending[off]) return off;
     }
     return -1;
 }
@@ -51,11 +48,25 @@ function fetchedCount(p) {
 }
 
 // Latin letters NFD does not split into a base letter and a mark.
-const LETTERS = { "\u00f8": "o", "\u00e6": "ae", "\u0153": "oe", "\u00df": "ss", "\u0111": "d", "\u0142": "l", "\u00fe": "th", "\u00f0": "d", "\u0131": "i" };
+const LETTERS = {
+    "\u00f8": "o",
+    "\u00e6": "ae",
+    "\u0153": "oe",
+    "\u00df": "ss",
+    "\u0111": "d",
+    "\u0142": "l",
+    "\u00fe": "th",
+    "\u00f0": "d",
+    "\u0131": "i",
+};
 
 // Accent and case folded, the way an index letter reads a title.
 function fold(text) {
-    return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[\u00f8\u00e6\u0153\u00df\u0111\u0142\u00fe\u00f0\u0131]/g, c => LETTERS[c]);
+    return String(text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[\u00f8\u00e6\u0153\u00df\u0111\u0142\u00fe\u00f0\u0131]/g, (c) => LETTERS[c]);
 }
 
 // The index letter of a title: its first letter folded to A to Z, or "#"
@@ -68,12 +79,15 @@ function letterOf(text) {
 // The head rows, then the items by name: "#" first, then A to Z, each by
 // folded title. Placeholders left by short pages drop out.
 function byName(rows, prefix) {
-    const items = rows.slice(prefix).filter(r => r !== BONE).map(r => {
-        const f = fold(String(r.title || "").trim());
-        return { row: r, group: f.charAt(0) >= "a" && f.charAt(0) <= "z" ? 1 : 0, f: f };
-    });
+    const items = rows
+        .slice(prefix)
+        .filter((r) => r !== BONE)
+        .map((r) => {
+            const f = fold(String(r.title || "").trim());
+            return { row: r, group: f.charAt(0) >= "a" && f.charAt(0) <= "z" ? 1 : 0, f: f };
+        });
     items.sort((a, b) => a.group - b.group || (a.f < b.f ? -1 : a.f > b.f ? 1 : 0));
-    return rows.slice(0, prefix).concat(items.map(x => x.row));
+    return rows.slice(0, prefix).concat(items.map((x) => x.row));
 }
 
 // A list's own order after an Isla write: `write` ({ uris, removed }) took
@@ -81,11 +95,10 @@ function byName(rows, prefix) {
 // not there yet to the top. Null when the newest page did not load.
 function merged(natural, prefix, first, write) {
     const gone = write && write.removed ? write.uris : [];
-    const items = natural.slice(prefix).filter(r => r !== BONE && gone.indexOf(r.uri) < 0);
+    const items = natural.slice(prefix).filter((r) => r !== BONE && gone.indexOf(r.uri) < 0);
     const known = {};
-    for (const r of items)
-        known[r.uri] = true;
-    const fresh = (first || []).filter(r => !known[r.uri] && gone.indexOf(r.uri) < 0);
+    for (const r of items) known[r.uri] = true;
+    const fresh = (first || []).filter((r) => !known[r.uri] && gone.indexOf(r.uri) < 0);
     return natural.slice(0, prefix).concat(fresh, items);
 }
 
@@ -93,7 +106,7 @@ function merged(natural, prefix, first, write) {
 // set to `total`.
 function recounted(rows, prefix, total) {
     const n = Number(total).toLocaleString(Qt.locale(), "f", 0);
-    const head = rows.slice(0, prefix).map(r => {
+    const head = rows.slice(0, prefix).map((r) => {
         if (r.kind === "header" && r.side)
             return Object.assign({}, r, { side: String(r.side).replace(/^[\d.,\s\u00a0\u202f]+/, n + " ") });
         if (r.kind === "hero" && r.facts)
@@ -107,8 +120,7 @@ function recounted(rows, prefix, total) {
 function itemCount(rows, prefix) {
     let n = 0;
     for (let i = prefix; i < rows.length; i++) {
-        if (rows[i] !== BONE)
-            n++;
+        if (rows[i] !== BONE) n++;
     }
     return n;
 }

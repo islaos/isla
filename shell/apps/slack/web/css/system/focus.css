@@ -40,11 +40,18 @@ html.isla-client :is(input, textarea, [contenteditable="true"], .ql-editor):focu
 }
 
 /* A list item spans the card's width; the ring goes on its rounded row. */
-html.isla-client :is(.c-virtual_list__item, button):focus-visible:has(.p-channel_sidebar__channel, .p-channel_sidebar__link, .p-channel_sidebar__section_heading) {
+html.isla-client
+  :is(.c-virtual_list__item, button):focus-visible:has(
+    .p-channel_sidebar__channel,
+    .p-channel_sidebar__link,
+    .p-channel_sidebar__section_heading
+  ) {
   outline: none;
 }
 
-html.isla-client :is(.c-virtual_list__item, button):focus-visible :is(.p-channel_sidebar__channel, .p-channel_sidebar__link, .p-channel_sidebar__section_heading) {
+html.isla-client
+  :is(.c-virtual_list__item, button):focus-visible
+  :is(.p-channel_sidebar__channel, .p-channel_sidebar__link, .p-channel_sidebar__section_heading) {
   outline: 2px solid var(--isla-accent);
   outline-offset: -2px;
 }

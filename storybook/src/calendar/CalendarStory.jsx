@@ -22,11 +22,26 @@ import { calendarKeys } from './calendar-keys.js';
 
 // The shell keeps a view mounted from the instant it is asked for until
 // its 300 ms fade out ends (Shell.jsx alive()).
-const alive = (history, time, view) => revealAt(changesOf(history, (s) => s.view === view), time, { inDuration: 1, outDuration: 300 }) > 0;
+const alive = (history, time, view) =>
+  revealAt(
+    changesOf(history, (s) => s.view === view),
+    time,
+    { inDuration: 1, outDuration: 300 },
+  ) > 0;
 
 function Card({ history, time, view, body, width, height, delay = 120, children }) {
   return (
-    <Section changes={changesOf(history, (s) => s.view === view)} time={time} delay={delay} x={(body.w - width) / 2} y={0} width={width} height={height} origin="top" fromScale={0.97}>
+    <Section
+      changes={changesOf(history, (s) => s.view === view)}
+      time={time}
+      delay={delay}
+      x={(body.w - width) / 2}
+      y={0}
+      width={width}
+      height={height}
+      origin="top"
+      fromScale={0.97}
+    >
       {children}
     </Section>
   );
@@ -39,12 +54,44 @@ function Views({ history, time, state: st, body, act }) {
   const next = nextEvent(st);
   return (
     <>
-      {on('rest') && next ? <Card history={history} time={time} view="rest" body={body} width={body.w} height={32} delay={60}><GlancePill event={next} minutes={st.minutes} width={body.w} /></Card> : null}
-      {on('card') ? <Card history={history} time={time} view="card" body={body} width={cardSpec.width} height={body.h}><TodayCard state={st} events={eventsOf(st)} act={act} /></Card> : null}
+      {on('rest') && next ? (
+        <Card history={history} time={time} view="rest" body={body} width={body.w} height={32} delay={60}>
+          <GlancePill event={next} minutes={st.minutes} width={body.w} />
+        </Card>
+      ) : null}
+      {on('card') ? (
+        <Card history={history} time={time} view="card" body={body} width={cardSpec.width} height={body.h}>
+          <TodayCard state={st} events={eventsOf(st)} act={act} />
+        </Card>
+      ) : null}
       {on('app') ? <CalendarApp history={history} time={time} state={st} width={body.w} act={act} /> : null}
-      {on('waiting') && meetingEvent ? <Card history={history} time={time} view="waiting" body={body} width={420} height={body.h}><WaitingCard event={meetingEvent} seconds={Math.max(0, (st.meeting.left ?? 0) - since)} time={time} devices={st.devices} act={act} /></Card> : null}
-      {on('call') && meetingEvent ? <Card history={history} time={time} view="call" body={body} width={420} height={body.h}><CallCard event={meetingEvent} elapsed={(st.meeting.elapsed ?? 0) + since} devices={st.devices} speaking={st.meeting.speaking ?? 'ines'} act={act} /></Card> : null}
-      {on('reminder') && next ? <Card history={history} time={time} view="reminder" body={body} width={404} height={56} delay={80}><ReminderBanner event={st.meeting ? meetingEvent : next} minutes={st.minutes} act={act} /></Card> : null}
+      {on('waiting') && meetingEvent ? (
+        <Card history={history} time={time} view="waiting" body={body} width={420} height={body.h}>
+          <WaitingCard
+            event={meetingEvent}
+            seconds={Math.max(0, (st.meeting.left ?? 0) - since)}
+            time={time}
+            devices={st.devices}
+            act={act}
+          />
+        </Card>
+      ) : null}
+      {on('call') && meetingEvent ? (
+        <Card history={history} time={time} view="call" body={body} width={420} height={body.h}>
+          <CallCard
+            event={meetingEvent}
+            elapsed={(st.meeting.elapsed ?? 0) + since}
+            devices={st.devices}
+            speaking={st.meeting.speaking ?? 'ines'}
+            act={act}
+          />
+        </Card>
+      ) : null}
+      {on('reminder') && next ? (
+        <Card history={history} time={time} view="reminder" body={body} width={404} height={56} delay={80}>
+          <ReminderBanner event={st.meeting ? meetingEvent : next} minutes={st.minutes} act={act} />
+        </Card>
+      ) : null}
     </>
   );
 }
@@ -54,7 +101,16 @@ function Floating({ time, state: st, body, act }) {
   return (
     <>
       {st.view !== 'app' ? clockedToast(time, st, act, { top: body.h + 14 }) : null}
-      <ContextMenu open={Boolean(menuEvent)} x={st.menu?.x} y={st.menu?.y} bounds={st.menu?.bounds} items={menuEvent ? eventMenu(menuEvent) : []} label={menuEvent?.title ?? 'Event'} onTrigger={act.trigger} onClose={act.closeMenu} />
+      <ContextMenu
+        open={Boolean(menuEvent)}
+        x={st.menu?.x}
+        y={st.menu?.y}
+        bounds={st.menu?.bounds}
+        items={menuEvent ? eventMenu(menuEvent) : []}
+        label={menuEvent?.title ?? 'Event'}
+        onTrigger={act.trigger}
+        onClose={act.closeMenu}
+      />
     </>
   );
 }
@@ -67,10 +123,30 @@ export function CalendarStory({ script, interactive = false, height, caption }) 
   const stage = useRef(null);
   const act = interactive ? calendarAct(st, send, stage) : {};
   const tall = history.some((h) => h.state.view === 'app');
-  const rest = st.view === 'rest' && act.rest ? { role: 'button', tabIndex: 0, 'aria-label': 'Today, open', onClick: act.rest, onKeyDown: (e) => e.key === 'Enter' && act.rest(), style: { cursor: 'pointer' } } : undefined;
+  const rest =
+    st.view === 'rest' && act.rest
+      ? {
+          role: 'button',
+          tabIndex: 0,
+          'aria-label': 'Today, open',
+          onClick: act.rest,
+          onKeyDown: (e) => e.key === 'Enter' && act.rest(),
+          style: { cursor: 'pointer' },
+        }
+      : undefined;
   return (
     <div onKeyDown={interactive ? calendarKeys(st, act) : undefined}>
-      <IslandStage history={history} time={time} sizeOf={calendarSizer(fonts.font)} label={`Calendar, ${st.view}`} height={height ?? (tall ? 720 : 440)} stage={stage} bodyProps={rest} overlay={(body) => <Floating time={time} state={st} body={body} act={act} />} caption={caption}>
+      <IslandStage
+        history={history}
+        time={time}
+        sizeOf={calendarSizer(fonts.font)}
+        label={`Calendar, ${st.view}`}
+        height={height ?? (tall ? 720 : 440)}
+        stage={stage}
+        bodyProps={rest}
+        overlay={(body) => <Floating time={time} state={st} body={body} act={act} />}
+        caption={caption}
+      >
         {(body) => <Views history={history} time={time} state={st} body={body} act={act} />}
       </IslandStage>
     </div>

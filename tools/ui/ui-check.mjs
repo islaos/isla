@@ -78,18 +78,26 @@ async function main() {
   const config = resolve(opts.get("--config") || join(HERE, "..", "..", "shell"));
   const only = opts.get("--only");
   // An attached sandbox keeps its own HOME, whose folder names would end up in the goldens.
-  if (flags.has("--update") && process.env.ISLA_SANDBOX) throw new Error("--update cannot attach to ISLA_SANDBOX; unset it");
-  const o = { update: flags.has("--update"), out: mkdtempSync(join(tmpdir(), "isla-ui-")), mock: {},
-    baseline: readJson(MOCK_FILE, {}) };
+  if (flags.has("--update") && process.env.ISLA_SANDBOX)
+    throw new Error("--update cannot attach to ISLA_SANDBOX; unset it");
+  const o = {
+    update: flags.has("--update"),
+    out: mkdtempSync(join(tmpdir(), "isla-ui-")),
+    mock: {},
+    baseline: readJson(MOCK_FILE, {}),
+  };
   const sb = await Sandbox.start(config);
   const results = [];
   let done = false;
   try {
     installBinds(sb, config);
     const pick = (list) => list.filter((x) => !only || x.name === only);
-    if (!flags.has("--flows")) for (const s of pick([...STATES, ...I18N_STATES, ...GLANCE_STATES, ...SETTINGS_STATES])) results.push(await runState(sb, s, o));
-    if (!flags.has("--states")) for (const f of pick([...FLOWS, ...I18N_FLOWS, ...GLANCE_FLOWS])) results.push(await runFlow(sb, f));
-    if (!flags.has("--flows")) results.push(...await runFaked(config, pick(I18N_FAKE_STATES), o));
+    if (!flags.has("--flows"))
+      for (const s of pick([...STATES, ...I18N_STATES, ...GLANCE_STATES, ...SETTINGS_STATES]))
+        results.push(await runState(sb, s, o));
+    if (!flags.has("--states"))
+      for (const f of pick([...FLOWS, ...I18N_FLOWS, ...GLANCE_FLOWS])) results.push(await runFlow(sb, f));
+    if (!flags.has("--flows")) results.push(...(await runFaked(config, pick(I18N_FAKE_STATES), o)));
     done = true;
   } finally {
     if (!done || results.some((r) => r.problems.length)) dumpLogs(sb.dir);

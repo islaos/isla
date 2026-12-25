@@ -13,10 +13,12 @@ const last = (items) => step(items, 0, -1);
 // arrows walk it, Enter and Space trigger.
 function subKey(model, key, subItems) {
   if (key === 'Escape' || key === 'ArrowLeft') return { model: { ...model, sub: -1, subLit: -1, deep: false } };
-  if (key === 'ArrowDown' || key === 'ArrowUp') return { model: { ...model, subLit: step(subItems, model.subLit, key === 'ArrowDown' ? 1 : -1) } };
+  if (key === 'ArrowDown' || key === 'ArrowUp')
+    return { model: { ...model, subLit: step(subItems, model.subLit, key === 'ArrowDown' ? 1 : -1) } };
   if (key === 'Home') return { model: { ...model, subLit: first(subItems) } };
   if (key === 'End') return { model: { ...model, subLit: last(subItems) } };
-  if (key === 'Enter' || key === ' ') return selectable(subItems[model.subLit]) ? { model, trigger: subItems[model.subLit] } : { model };
+  if (key === 'Enter' || key === ' ')
+    return selectable(subItems[model.subLit]) ? { model, trigger: subItems[model.subLit] } : { model };
   if (key.length === 1) return { model: { ...model, subLit: typeahead(subItems, model.subLit, key) } };
   return null;
 }

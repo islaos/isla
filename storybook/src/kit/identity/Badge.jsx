@@ -21,7 +21,9 @@ export const badgeTones = {
 // timed from the last change that raised the count.
 function useBump(count) {
   const { changes, time } = useTrack(count);
-  const rise = [...changes].reverse().find((c, i, list) => c.at <= time && i < list.length - 1 && c.target > list[i + 1].target);
+  const rise = [...changes]
+    .reverse()
+    .find((c, i, list) => c.at <= time && i < list.length - 1 && c.target > list[i + 1].target);
   const k = rise ? (time - rise.at) / (badgeSpec.bumpMs / 1000) : 1;
   if (k >= 1) return 1;
   const up = k < 0.5 ? curves.outCubic(k * 2) : 1 - curves.outCubic((k - 0.5) * 2);
@@ -30,12 +32,33 @@ function useBump(count) {
 
 // `count` (hidden at 0 unless `dot`), `tone`, `size` ('md' or 'sm'), `dot`,
 // `ring` (the colour under it), `label` for screen readers ("3 unread").
-export function Badge({ count = 0, tone = 'accent', size = 'md', dot = false, ring = 'var(--isla-raised)', label, style }) {
+export function Badge({
+  count = 0,
+  tone = 'accent',
+  size = 'md',
+  dot = false,
+  ring = 'var(--isla-raised)',
+  label,
+  style,
+}) {
   const t = badgeTones[tone];
   const z = badgeSizes[size];
   const scale = useBump(count);
   if (dot) {
-    return <span role="status" aria-label={label ?? 'New'} style={{ display: 'inline-block', width: badgeSpec.dot, height: badgeSpec.dot, borderRadius: '50%', background: t.face, ...style }} />;
+    return (
+      <span
+        role="status"
+        aria-label={label ?? 'New'}
+        style={{
+          display: 'inline-block',
+          width: badgeSpec.dot,
+          height: badgeSpec.dot,
+          borderRadius: '50%',
+          background: t.face,
+          ...style,
+        }}
+      />
+    );
   }
   if (!count) return null;
   const text = count > badgeSpec.max ? `${badgeSpec.max}+` : String(count);

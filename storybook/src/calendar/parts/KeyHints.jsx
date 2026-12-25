@@ -6,17 +6,51 @@ export const keyHintSpec = { height: 18, radius: 5, padX: 5, key: 10, text: 11, 
 
 export function KeyCap({ children }) {
   const s = keyHintSpec;
-  return <kbd style={{ display: 'inline-grid', placeItems: 'center', minWidth: s.height, height: s.height, boxSizing: 'border-box', padding: `0 ${s.padX}px`, borderRadius: s.radius, background: 'var(--isla-fill)', color: 'var(--isla-inkDim)', fontFamily: 'inherit', fontSize: s.key, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{children}</kbd>;
+  return (
+    <kbd
+      style={{
+        display: 'inline-grid',
+        placeItems: 'center',
+        minWidth: s.height,
+        height: s.height,
+        boxSizing: 'border-box',
+        padding: `0 ${s.padX}px`,
+        borderRadius: s.radius,
+        background: 'var(--isla-fill)',
+        color: 'var(--isla-inkDim)',
+        fontFamily: 'inherit',
+        fontSize: s.key,
+        fontWeight: 700,
+        fontVariantNumeric: 'tabular-nums',
+      }}
+    >
+      {children}
+    </kbd>
+  );
 }
 
 // `hints`: [[keys (a string or an array), what]].
 export function KeyHints({ hints, style }) {
   const s = keyHintSpec;
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: s.groupGap, fontSize: s.text, color: 'var(--isla-inkFaint)', whiteSpace: 'nowrap', ...style }}>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: s.groupGap,
+        fontSize: s.text,
+        color: 'var(--isla-inkFaint)',
+        whiteSpace: 'nowrap',
+        ...style,
+      }}
+    >
       {hints.map(([keys, what]) => (
         <span key={what} style={{ display: 'inline-flex', alignItems: 'center', gap: s.gap }}>
-          <span style={{ display: 'inline-flex', gap: 3 }}>{[].concat(keys).map((k) => <KeyCap key={k}>{k}</KeyCap>)}</span>
+          <span style={{ display: 'inline-flex', gap: 3 }}>
+            {[].concat(keys).map((k) => (
+              <KeyCap key={k}>{k}</KeyCap>
+            ))}
+          </span>
           {what}
         </span>
       ))}

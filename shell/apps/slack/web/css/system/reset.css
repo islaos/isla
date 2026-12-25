@@ -13,7 +13,8 @@
 /* --- Buttons and icon buttons ---------------------------------------- */
 
 html.isla-client :is(.c-button, .c-icon_button, .p-refine_button, .p-explorer_controls__button),
-html.isla-client :is(.c-button, .c-icon_button, .p-refine_button, .p-explorer_controls__button):is(:hover, :active, :focus),
+html.isla-client
+  :is(.c-button, .c-icon_button, .p-refine_button, .p-explorer_controls__button):is(:hover, :active, :focus),
 html.isla-client :is(.c-button--outline, .c-icon_button--outline).c-button--focus-visible:focus,
 html.isla-client :is(.p-refine_button--open, .p-refine_button__nudge_active) {
   border-color: transparent !important;
@@ -23,7 +24,8 @@ html.isla-client :is(.p-refine_button--open, .p-refine_button__nudge_active) {
 
 /* --- Tab strips: no underline, no rule under the strip ------------------ */
 
-html.isla-client :is(.c-tabs__tab_menu, .c-tabs__tab_menu--sticky, .c-tabs__tab_menu--vertical, .c-tabs__tab_menu--tab_separator),
+html.isla-client
+  :is(.c-tabs__tab_menu, .c-tabs__tab_menu--sticky, .c-tabs__tab_menu--vertical, .c-tabs__tab_menu--tab_separator),
 html.isla-client :is(.c-tabs__tab, .c-tabs__tab_overflow),
 html.isla-client :is(.c-tabs__tab, .c-tabs__tab_overflow):is(:hover, :active, :focus, .c-tabs__tab--active) {
   border-color: transparent !important;
@@ -33,9 +35,33 @@ html.isla-client :is(.c-tabs__tab, .c-tabs__tab_overflow):is(:hover, :active, :f
 
 /* --- Fields and select buttons ----------------------------------------- */
 
-html.isla-client :is(.c-input_text, .c-filter_input, .c-search__input_box, .c-input_textarea, .c-select_button, .c-select_input, .c-input_select),
-html.isla-client :is(.c-input_text, .c-filter_input, .c-search__input_box, .c-input_textarea, .c-select_button, .c-select_input, .c-input_select):is(:hover, :active, :focus, :focus-within),
-html.isla-client :is(.c-filter_input--active, .c-select_button--invalid, .c-input_text--with_inline_alert, .c-input_textarea--with_inline_alert) {
+html.isla-client
+  :is(
+    .c-input_text,
+    .c-filter_input,
+    .c-search__input_box,
+    .c-input_textarea,
+    .c-select_button,
+    .c-select_input,
+    .c-input_select
+  ),
+html.isla-client
+  :is(
+    .c-input_text,
+    .c-filter_input,
+    .c-search__input_box,
+    .c-input_textarea,
+    .c-select_button,
+    .c-select_input,
+    .c-input_select
+  ):is(:hover, :active, :focus, :focus-within),
+html.isla-client
+  :is(
+    .c-filter_input--active,
+    .c-select_button--invalid,
+    .c-input_text--with_inline_alert,
+    .c-input_textarea--with_inline_alert
+  ) {
   border-color: transparent !important;
   box-shadow: none !important;
   transition: none;
@@ -43,7 +69,10 @@ html.isla-client :is(.c-filter_input--active, .c-select_button--invalid, .c-inpu
 
 /* Slack draws the members filter's non-default state in its raw blue. */
 html.isla-client .p-ia_details_popover__filter:not(.p-ia_details_popover__filter--default) .c-select_button,
-html.isla-client .p-ia_details_popover__filter:not(.p-ia_details_popover__filter--default) .c-select_button .c-select_button__icon {
+html.isla-client
+  .p-ia_details_popover__filter:not(.p-ia_details_popover__filter--default)
+  .c-select_button
+  .c-select_button__icon {
   color: inherit !important;
 }
 
@@ -75,7 +104,12 @@ html.isla-client :is(.c-menu_item__button, .c-select_options_list__option) {
 }
 
 /* The raw blue active option, the blue "selected" ink, the team picker's. */
-html.isla-client :is(.c-select_options_list__option--active, .c-team_picker-modern_styling__option.c-select_options_list__option--active, .c-select_options_list__option--pseudo-active) {
+html.isla-client
+  :is(
+    .c-select_options_list__option--active,
+    .c-team_picker-modern_styling__option.c-select_options_list__option--active,
+    .c-select_options_list__option--pseudo-active
+  ) {
   background-color: transparent !important;
 }
 

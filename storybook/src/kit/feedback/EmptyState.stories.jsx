@@ -14,13 +14,28 @@ export const Kinds = {
     <Stage width={920}>
       <Group align="flex-start">
         <OnSheet width={280}>
-          <EmptyState glyph={glyphs.bellOff} title="All caught up" body="New notifications land here and in the island." />
+          <EmptyState
+            glyph={glyphs.bellOff}
+            title="All caught up"
+            body="New notifications land here and in the island."
+          />
         </OnSheet>
         <OnSheet width={280}>
-          <EmptyState glyph={glyphs.bluetooth} title="No devices yet" body="Put your headphones in pairing mode to see them here." action={{ label: 'Scan again', glyph: glyphs.reload }} />
+          <EmptyState
+            glyph={glyphs.bluetooth}
+            title="No devices yet"
+            body="Put your headphones in pairing mode to see them here."
+            action={{ label: 'Scan again', glyph: glyphs.reload }}
+          />
         </OnSheet>
         <OnSheet width={280}>
-          <EmptyState tone="danger" glyph={glyphs.wifiOff} title="Could not load" body="You are offline. Messages sync when the connection is back." action={{ label: 'Try again', glyph: glyphs.reload }} />
+          <EmptyState
+            tone="danger"
+            glyph={glyphs.wifiOff}
+            title="Could not load"
+            body="You are offline. Messages sync when the connection is back."
+            action={{ label: 'Try again', glyph: glyphs.reload }}
+          />
         </OnSheet>
       </Group>
       <Group align="flex-start">

@@ -7,56 +7,71 @@
  * accent ring. The page parts in pages/ set each list's heights and inner
  * type; this file owns the shape and the states. */
 
-html.isla-client :is(
-  [data-qa="unreads_view_header"],
-  .p-huddles_history_list_item_v2,
-  .p-drafts_page .c-virtual_list__item > [role="listitem"],
-  .p-explorer_grid .p-browse_page_member_card_entity,
-  .p-explorer_results .c-pillow_file,
-  [data-qa="search_view"] [data-qa="search_result"],
-  .p-ia_details_popover__members_list_item:is(.p-ia_details_popover__members_list_item_member, .p-ia_details_popover__members_list_item_add),
-  .p-channel_recap__header
-) {
+html.isla-client
+  :is(
+    [data-qa="unreads_view_header"],
+    .p-huddles_history_list_item_v2,
+    .p-drafts_page .c-virtual_list__item > [role="listitem"],
+    .p-explorer_grid .p-browse_page_member_card_entity,
+    .p-explorer_results .c-pillow_file,
+    [data-qa="search_view"] [data-qa="search_result"],
+    .p-ia_details_popover__members_list_item:is(
+      .p-ia_details_popover__members_list_item_member,
+      .p-ia_details_popover__members_list_item_add
+    ),
+    .p-channel_recap__header
+  ) {
   margin: 0 var(--isla-gap) !important;
   padding: 0 10px 0 8px !important;
   border: 0 !important;
   border-radius: var(--isla-r-row) !important;
   background: transparent !important;
   box-shadow: none !important;
-  transition: background-color var(--isla-t-hover) var(--isla-out-cubic), box-shadow var(--isla-t-hover) var(--isla-out-cubic) !important;
+  transition:
+    background-color var(--isla-t-hover) var(--isla-out-cubic),
+    box-shadow var(--isla-t-hover) var(--isla-out-cubic) !important;
 }
 
-html.isla-client :is(
-  [data-qa="unreads_view_header"],
-  .p-huddles_history_list_item_v2,
-  .p-drafts_page .c-virtual_list__item > [role="listitem"],
-  .p-explorer_grid .p-browse_page_member_card_entity,
-  .p-explorer_results .c-pillow_file,
-  [data-qa="search_view"] [data-qa="search_result"],
-  .p-ia_details_popover__members_list_item:is(.p-ia_details_popover__members_list_item_member, .p-ia_details_popover__members_list_item_add)
-):hover {
+html.isla-client
+  :is(
+    [data-qa="unreads_view_header"],
+    .p-huddles_history_list_item_v2,
+    .p-drafts_page .c-virtual_list__item > [role="listitem"],
+    .p-explorer_grid .p-browse_page_member_card_entity,
+    .p-explorer_results .c-pillow_file,
+    [data-qa="search_view"] [data-qa="search_result"],
+    .p-ia_details_popover__members_list_item:is(
+      .p-ia_details_popover__members_list_item_member,
+      .p-ia_details_popover__members_list_item_add
+    )
+  ):hover {
   background: var(--isla-fill) !important;
 }
 
-html.isla-client :is(
-  [data-qa="unreads_view_header"],
-  .p-huddles_history_list_item_v2,
-  .p-drafts_page .c-virtual_list__item > [role="listitem"],
-  .p-explorer_grid .p-browse_page_member_card_entity,
-  .p-explorer_results .c-pillow_file,
-  [data-qa="search_view"] [data-qa="search_result"],
-  .p-ia_details_popover__members_list_item:is(.p-ia_details_popover__members_list_item_member, .p-ia_details_popover__members_list_item_add)
-):active {
+html.isla-client
+  :is(
+    [data-qa="unreads_view_header"],
+    .p-huddles_history_list_item_v2,
+    .p-drafts_page .c-virtual_list__item > [role="listitem"],
+    .p-explorer_grid .p-browse_page_member_card_entity,
+    .p-explorer_results .c-pillow_file,
+    [data-qa="search_view"] [data-qa="search_result"],
+    .p-ia_details_popover__members_list_item:is(
+      .p-ia_details_popover__members_list_item_member,
+      .p-ia_details_popover__members_list_item_add
+    )
+  ):active {
   background: var(--isla-fill-press) !important;
 }
 
 /* Selected: the row Slack marks current (aria-selected, or its --selected
  * modifier, hashed on some lists). */
-html.isla-client :is(
-  .p-huddles_history_list_item_v2,
-  .p-explorer_results .c-pillow_file,
-  [data-qa="search_view"] [data-qa="search_result"]
-):is([aria-selected="true"], [class*="--selected"]) {
+html.isla-client
+  :is(
+    .p-huddles_history_list_item_v2,
+    .p-explorer_results .c-pillow_file,
+    [data-qa="search_view"] [data-qa="search_result"]
+  ):is([aria-selected="true"], [class*="--selected"]) {
   background: var(--isla-selected) !important;
   /* Text on the selected row moves up one level. */
   --dt_color-content-sec: var(--isla-ink) !important;
@@ -66,15 +81,19 @@ html.isla-client :is(
 
 /* Keyboard focus: the ring inside the pill, on the row or on the list
  * item Slack focuses around it. */
-html.isla-client :is(
-  [data-qa="unreads_view_header"],
-  .p-huddles_history_list_item_v2,
-  .p-drafts_page .c-virtual_list__item > [role="listitem"],
-  .p-explorer_grid .p-browse_page_member_card_entity,
-  .p-explorer_results .c-pillow_file,
-  [data-qa="search_view"] [data-qa="search_result"],
-  .p-ia_details_popover__members_list_item:is(.p-ia_details_popover__members_list_item_member, .p-ia_details_popover__members_list_item_add)
-):is(:focus-visible, :focus-within:has(:focus-visible)),
+html.isla-client
+  :is(
+    [data-qa="unreads_view_header"],
+    .p-huddles_history_list_item_v2,
+    .p-drafts_page .c-virtual_list__item > [role="listitem"],
+    .p-explorer_grid .p-browse_page_member_card_entity,
+    .p-explorer_results .c-pillow_file,
+    [data-qa="search_view"] [data-qa="search_result"],
+    .p-ia_details_popover__members_list_item:is(
+      .p-ia_details_popover__members_list_item_member,
+      .p-ia_details_popover__members_list_item_add
+    )
+  ):is(:focus-visible, :focus-within:has(:focus-visible)),
 html.isla-client .c-virtual_list__item:focus-visible > :is([data-qa="unreads_view_header"], [role="listitem"]) {
   outline: none !important;
   box-shadow: inset 0 0 0 2px var(--isla-accent) !important;
@@ -91,20 +110,24 @@ html.isla-client [data-qa="unreads_view_header"] [data-qa="all_unreads_header_ch
 
 /* Actions on hover: Slack's row buttons are the round icon buttons and
  * the small fill pills of buttons.css; they show only on hover or focus. */
-html.isla-client :is(
-  .p-huddles_history_list_item_v2__overflow,
-  .p-explorer_results .c-pillow_file__actions,
-  .p-ia_details_popover__members_list_item_secondary_content button
-) {
+html.isla-client
+  :is(
+    .p-huddles_history_list_item_v2__overflow,
+    .p-explorer_results .c-pillow_file__actions,
+    .p-ia_details_popover__members_list_item_secondary_content button
+  ) {
   opacity: 0;
   transition: opacity var(--isla-t-hover) var(--isla-out-cubic) !important;
 }
 
-html.isla-client :is(
-  .p-huddles_history_list_item_v2:is(:hover, :focus-within) .p-huddles_history_list_item_v2__overflow,
-  .p-explorer_results .c-pillow_file:is(:hover, :focus-within) .c-pillow_file__actions,
-  .p-ia_details_popover__members_list_item:is(:hover, :focus-within) .p-ia_details_popover__members_list_item_secondary_content button
-) {
+html.isla-client
+  :is(
+    .p-huddles_history_list_item_v2:is(:hover, :focus-within) .p-huddles_history_list_item_v2__overflow,
+    .p-explorer_results .c-pillow_file:is(:hover, :focus-within) .c-pillow_file__actions,
+    .p-ia_details_popover__members_list_item:is(:hover, :focus-within)
+      .p-ia_details_popover__members_list_item_secondary_content
+      button
+  ) {
   opacity: 1;
 }
 
@@ -112,11 +135,8 @@ html.isla-client :is(
  * The headers between groups of rows (Unreads' muted group, the Huddles
  * page's "recent", the explorer's counts): 12.5px faint, 14px above. */
 
-html.isla-client :is(
-  .p-huddles_page_history_hhv__title,
-  .p-unreads_view__section_header,
-  [data-qa="people_browser_results_header"]
-) {
+html.isla-client
+  :is(.p-huddles_page_history_hhv__title, .p-unreads_view__section_header, [data-qa="people_browser_results_header"]) {
   margin: 0 !important;
   padding: 14px calc(var(--isla-gap) + 12px) 4px !important;
   border: 0 !important;

@@ -42,7 +42,13 @@ export const Faces = {
           <AppIcon app={apps[3]} size={28} badge={<Badge count={3} ring="var(--isla-desk)" />} />
         </Cell>
         <Cell label="mono, both">
-          <AppIcon app={apps[4]} size={20} variant="mono" running badge={<Badge count={12} ring="var(--isla-desk)" />} />
+          <AppIcon
+            app={apps[4]}
+            size={20}
+            variant="mono"
+            running
+            badge={<Badge count={12} ring="var(--isla-desk)" />}
+          />
         </Cell>
       </Group>
     </Stage>

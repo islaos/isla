@@ -11,27 +11,26 @@ const call = /\b(?:qsTr|QT_TR_NOOP)\(\s*"((?:[^"\\]|\\.)*)"(?:\s*,\s*"([^"]*)")?
 
 // Directory entries do not follow symlinks, so the dev trees that link back are walked once.
 function sources(dir) {
-    return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
-        const path = join(dir, entry.name);
-        if (entry.isDirectory())
-            return sources(path);
-        return entry.isFile() && /\.(qml|js)$/.test(entry.name) ? [path] : [];
-    });
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return sources(path);
+    return entry.isFile() && /\.(qml|js)$/.test(entry.name) ? [path] : [];
+  });
 }
 
 function shared(files) {
-    const seen = new Map();
-    for (const file of files) {
-        const context = basename(file).replace(/\.\w+$/, "");
-        for (const [, source, comment = ""] of readFileSync(file, "utf8").matchAll(call)) {
-            const key = `${context}|${source}|${comment}`;
-            seen.set(key, (seen.get(key) ?? new Set()).add(file));
-        }
+  const seen = new Map();
+  for (const file of files) {
+    const context = basename(file).replace(/\.\w+$/, "");
+    for (const [, source, comment = ""] of readFileSync(file, "utf8").matchAll(call)) {
+      const key = `${context}|${source}|${comment}`;
+      seen.set(key, (seen.get(key) ?? new Set()).add(file));
     }
-    return [...seen].filter(([, where]) => where.size > 1).map(([key]) => key);
+  }
+  return [...seen].filter(([, where]) => where.size > 1).map(([key]) => key);
 }
 
 test("namesake files only share a translation that fits both", () => {
-    const shell = fileURLToPath(new URL("../../../shell", import.meta.url));
-    assert.deepEqual(shared(sources(shell)).sort(), same);
+  const shell = fileURLToPath(new URL("../../../shell", import.meta.url));
+  assert.deepEqual(shared(sources(shell)).sort(), same);
 });

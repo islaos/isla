@@ -15,7 +15,15 @@ const s = launcherSpec;
 // Pressing one swaps the prefix and keeps what was typed after it.
 function ModeChips({ mode, onMode }) {
   return modes.map((m) => (
-    <CircleButton key={m.id} glyph={m.glyph} label={`${m.title} (type ${m.prefix})`} size={s.field.chip} variant={mode.id === m.id ? 'toggled' : 'quiet'} aria-pressed={mode.id === m.id} onPress={() => onMode?.(m)} />
+    <CircleButton
+      key={m.id}
+      glyph={m.glyph}
+      label={`${m.title} (type ${m.prefix})`}
+      size={s.field.chip}
+      variant={mode.id === m.id ? 'toggled' : 'quiet'}
+      aria-pressed={mode.id === m.id}
+      onPress={() => onMode?.(m)}
+    />
   ));
 }
 
@@ -56,7 +64,17 @@ export function Launcher({ history, time, state: st, width, act = {}, autoFocus 
   const onMode = (m) => act.query?.(results.mode.id === m.id ? expr : `${m.prefix}${expr}`);
   return (
     <div style={{ position: 'absolute', top: 0, left: (width - s.width) / 2, width: s.width }}>
-      <Section changes={open} time={time} delay={s.delays.field} x={s.field.x} y={s.field.y} width={s.width - 2 * s.field.x} height={s.field.height} origin="top" fromScale={0.97}>
+      <Section
+        changes={open}
+        time={time}
+        delay={s.delays.field}
+        x={s.field.x}
+        y={s.field.y}
+        width={s.width - 2 * s.field.x}
+        height={s.field.height}
+        origin="top"
+        fromScale={0.97}
+      >
         <TextField
           size="lg"
           glyph={glyphs.search}
@@ -70,8 +88,29 @@ export function Launcher({ history, time, state: st, width, act = {}, autoFocus 
           forced={act.query ? {} : { focus: true }}
         />
       </Section>
-      <Section changes={open} time={time} delay={s.delays.body} x={s.rows.x} y={s.top} width={s.width - 2 * s.rows.x} height={bodyHeight(results)} origin="top" fromScale={0.98} label={results.mode.title ?? 'Results'}>
-        <Body items={results.items} value={results.value} expr={expr} query={expr} sel={st.sel} glide={glide} idBase={idBase} onRun={(item, i) => act.run?.(item, i, results.mode)} onMenu={act.menu} />
+      <Section
+        changes={open}
+        time={time}
+        delay={s.delays.body}
+        x={s.rows.x}
+        y={s.top}
+        width={s.width - 2 * s.rows.x}
+        height={bodyHeight(results)}
+        origin="top"
+        fromScale={0.98}
+        label={results.mode.title ?? 'Results'}
+      >
+        <Body
+          items={results.items}
+          value={results.value}
+          expr={expr}
+          query={expr}
+          sel={st.sel}
+          glide={glide}
+          idBase={idBase}
+          onRun={(item, i) => act.run?.(item, i, results.mode)}
+          onMenu={act.menu}
+        />
       </Section>
     </div>
   );

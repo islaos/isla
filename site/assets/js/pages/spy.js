@@ -30,7 +30,9 @@
       const box = pinned && sections[links.indexOf(pinned)].getBoundingClientRect();
       if (box && (box.bottom < 0 || box.top > innerHeight)) release();
     }
-    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => addEventListener(type, release, { passive: true }));
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) =>
+      addEventListener(type, release, { passive: true }),
+    );
     links.forEach((a) =>
       a.addEventListener('click', (e) => {
         pinned = a;

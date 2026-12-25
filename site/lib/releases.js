@@ -14,8 +14,10 @@ function text(t, key) {
 }
 
 function check(r) {
-  if (!STATUSES.includes(r.status)) throw new Error(`releases: ${r.version} has status ${r.status}, not soon or published`);
-  if (!/^\d+\.\d+\.\d+$/.test(r.version) || !/^\d{4}-\d{2}$/.test(r.date)) throw new Error(`releases: bad version or date in ${r.version}`);
+  if (!STATUSES.includes(r.status))
+    throw new Error(`releases: ${r.version} has status ${r.status}, not soon or published`);
+  if (!/^\d+\.\d+\.\d+$/.test(r.version) || !/^\d{4}-\d{2}$/.test(r.date))
+    throw new Error(`releases: bad version or date in ${r.version}`);
 }
 
 const version = (s, r) => s.replaceAll('{version}', r.version);
@@ -43,7 +45,9 @@ function download(t, r, repo) {
 }
 
 function facts(t, r, lang) {
-  const month = new Intl.DateTimeFormat(lang.html, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${r.date}-15T00:00:00Z`));
+  const month = new Intl.DateTimeFormat(lang.html, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(`${r.date}-15T00:00:00Z`),
+  );
   const size = `${new Intl.NumberFormat(lang.html).format(r.sizeGiB)} GiB`;
   const ltr = (s) => (lang.dir === 'rtl' ? isolate(s) : s);
   const rows = [
@@ -72,8 +76,10 @@ function notes(t, r, id) {
     ['limits', 'rel.limits', `<ul class="rel-list">\n${list(t, r.limits)}\n</ul>`],
     ['install', 'rel.install', `<ol class="rel-steps">\n${steps(t, r)}\n</ol>`],
   ];
-  const tab = ([key, label], i) => `<button role="tab" type="button" data-quiet data-tab="${key}" id="t-${id}-${key}" aria-controls="p-${id}-${key}" ${i ? 'aria-selected="false" tabindex="-1"' : 'aria-selected="true"'}>${text(t, label)}</button>`;
-  const panel = ([key, label, body]) => `<div role="tabpanel" tabindex="0" id="p-${id}-${key}" aria-labelledby="t-${id}-${key}">\n<h3 class="tab-h">${text(t, label)}</h3>\n${body}\n</div>`;
+  const tab = ([key, label], i) =>
+    `<button role="tab" type="button" data-quiet data-tab="${key}" id="t-${id}-${key}" aria-controls="p-${id}-${key}" ${i ? 'aria-selected="false" tabindex="-1"' : 'aria-selected="true"'}>${text(t, label)}</button>`;
+  const panel = ([key, label, body]) =>
+    `<div role="tabpanel" tabindex="0" id="p-${id}-${key}" aria-labelledby="t-${id}-${key}">\n<h3 class="tab-h">${text(t, label)}</h3>\n${body}\n</div>`;
   return `<div class="tabs" data-tabs="release-${r.version}">
 <div class="seg" data-seg role="tablist" aria-label="${text(t, 'rel.tabs')}" hidden>${parts.map(tab).join('')}</div>
 <div class="tab-panels">
@@ -109,6 +115,11 @@ function releases(t, lang, repo) {
 }
 
 const coming = (t) =>
-  data.coming.map((c) => `<div class="term" data-reveal><h3>${text(t, c.title)}</h3><p>${text(t, c.text)}</p><span class="tag soon">${text(t, 'coming.tag')}</span></div>`).join('\n');
+  data.coming
+    .map(
+      (c) =>
+        `<div class="term" data-reveal><h3>${text(t, c.title)}</h3><p>${text(t, c.text)}</p><span class="tag soon">${text(t, 'coming.tag')}</span></div>`,
+    )
+    .join('\n');
 
 module.exports = { releases, coming };

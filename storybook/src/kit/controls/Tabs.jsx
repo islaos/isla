@@ -44,11 +44,51 @@ function Tab({ item, on, s, vertical, onPick, onKey, forced }) {
         transform: `scale(${look.scale})`,
       }}
     >
-      <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: s.radius, background: 'var(--isla-selected)', opacity: lit }} />
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          borderRadius: s.radius,
+          background: 'var(--isla-selected)',
+          opacity: lit,
+        }}
+      />
       <StateFills hover={on ? 0 : look.hover} press={look.press} radius={s.radius} />
-      {item.glyph ? <Glyph code={item.glyph} size={s.glyph} color={on ? 'var(--isla-accent)' : 'var(--isla-inkDim)'} style={{ position: 'relative' }} /> : null}
-      <span style={{ position: 'relative', flex: vertical ? 1 : undefined, textAlign: 'left', fontSize: s.font, fontWeight: on ? 700 : 400, color: on ? 'var(--isla-ink)' : 'var(--isla-inkDim)', whiteSpace: 'nowrap' }}>{item.label}</span>
-      {item.count ? <span style={{ position: 'relative', fontSize: 11, fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--isla-inkFaint)' }}>{item.count}</span> : null}
+      {item.glyph ? (
+        <Glyph
+          code={item.glyph}
+          size={s.glyph}
+          color={on ? 'var(--isla-accent)' : 'var(--isla-inkDim)'}
+          style={{ position: 'relative' }}
+        />
+      ) : null}
+      <span
+        style={{
+          position: 'relative',
+          flex: vertical ? 1 : undefined,
+          textAlign: 'left',
+          fontSize: s.font,
+          fontWeight: on ? 700 : 400,
+          color: on ? 'var(--isla-ink)' : 'var(--isla-inkDim)',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {item.label}
+      </span>
+      {item.count ? (
+        <span
+          style={{
+            position: 'relative',
+            fontSize: 11,
+            fontWeight: 700,
+            fontVariantNumeric: 'tabular-nums',
+            color: 'var(--isla-inkFaint)',
+          }}
+        >
+          {item.count}
+        </span>
+      ) : null}
       <FocusRing level={look.focus} radius={s.radius} offset={vertical ? 0 : 3} />
     </button>
   );
@@ -73,9 +113,24 @@ export function Tabs({ items, value, onChange, orientation = 'vertical', label, 
     requestAnimationFrame(() => root.current?.querySelector(`[data-tab="${next.id}"]`)?.focus());
   };
   return (
-    <div ref={root} role="tablist" aria-label={label} aria-orientation={orientation} style={{ display: 'flex', flexDirection: vertical ? 'column' : 'row', gap: vertical ? 2 : 4, ...style }}>
+    <div
+      ref={root}
+      role="tablist"
+      aria-label={label}
+      aria-orientation={orientation}
+      style={{ display: 'flex', flexDirection: vertical ? 'column' : 'row', gap: vertical ? 2 : 4, ...style }}
+    >
       {items.map((item) => (
-        <Tab key={item.id} item={item} on={item.id === value} s={s} vertical={vertical} onPick={onChange} onKey={onKey} forced={forced.focus === item.id ? { focus: true } : undefined} />
+        <Tab
+          key={item.id}
+          item={item}
+          on={item.id === value}
+          s={s}
+          vertical={vertical}
+          onPick={onChange}
+          onKey={onKey}
+          forced={forced.focus === item.id ? { focus: true } : undefined}
+        />
       ))}
     </div>
   );

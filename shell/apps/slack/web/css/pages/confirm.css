@@ -5,7 +5,10 @@
  * in Slack's alert dialogs): 400 wide and centered, the title 19/700 with
  * 24 24 6, the text 13.5 dim; a quoted message sits in an inset card. */
 
-html.isla-client .c-sk-modal:not(.p-about_modal, .p-prefs_dialog__modal, .p-create_channel_modal):has(.c-sk-modal_footer :is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])),
+html.isla-client
+  .c-sk-modal:not(.p-about_modal, .p-prefs_dialog__modal, .p-create_channel_modal):has(
+    .c-sk-modal_footer :is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])
+  ),
 html.isla-client .c-sk-modal[data-qa="delete_message_modal"] {
   width: 400px !important;
   max-width: calc(100vw - 48px) !important;
@@ -16,7 +19,10 @@ html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dial
   padding: 24px 24px 6px !important;
 }
 
-html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) .c-sk-modal_title_bar__text h1 {
+html.isla-client
+  .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"]))
+  .c-sk-modal_title_bar__text
+  h1 {
   line-height: 26.6px !important;
 }
 
@@ -26,7 +32,10 @@ html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dial
   line-height: 1.45 !important;
 }
 
-html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) .c-sk-modal_content_section > p:last-child {
+html.isla-client
+  .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"]))
+  .c-sk-modal_content_section
+  > p:last-child {
   margin-bottom: 0 !important;
 }
 
@@ -38,7 +47,10 @@ html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dial
   gap: 8px !important;
 }
 
-html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) .c-sk-modal_footer_actions > .c-button {
+html.isla-client
+  .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"]))
+  .c-sk-modal_footer_actions
+  > .c-button {
   margin: 0 !important;
 }
 
@@ -68,16 +80,25 @@ html.isla-client .c-sk-modal .c-button--danger:not(.c-button--outline, .c-button
 
 /* Leaving a channel is reversible: its confirm (a title naming the
  * channel) is the accent primary, not Slack's danger. */
-html.isla-client .c-sk-modal:has(.c-sk-modal_title_bar .c-inline_channel_entity) .c-sk-modal_footer [data-qa="alert_dialog_go"].c-button--danger {
+html.isla-client
+  .c-sk-modal:has(.c-sk-modal_title_bar .c-inline_channel_entity)
+  .c-sk-modal_footer
+  [data-qa="alert_dialog_go"].c-button--danger {
   background: var(--isla-accent) !important;
   color: var(--isla-ink-on-accent) !important;
 }
 
-html.isla-client .c-sk-modal:has(.c-sk-modal_title_bar .c-inline_channel_entity) .c-sk-modal_footer [data-qa="alert_dialog_go"].c-button--danger:hover {
+html.isla-client
+  .c-sk-modal:has(.c-sk-modal_title_bar .c-inline_channel_entity)
+  .c-sk-modal_footer
+  [data-qa="alert_dialog_go"].c-button--danger:hover {
   background: color-mix(in srgb, var(--isla-accent) 88%, var(--isla-ink-on-accent)) !important;
 }
 
-html.isla-client .c-sk-modal:has(.c-sk-modal_title_bar .c-inline_channel_entity) .c-sk-modal_footer [data-qa="alert_dialog_go"].c-button--danger:active {
+html.isla-client
+  .c-sk-modal:has(.c-sk-modal_title_bar .c-inline_channel_entity)
+  .c-sk-modal_footer
+  [data-qa="alert_dialog_go"].c-button--danger:active {
   background: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
 }
 
@@ -109,6 +130,9 @@ html.isla-client .c-dialog__content [data-qa="contextual-message-pillow"] .c-mes
   height: 36px !important;
 }
 
-html.isla-client .c-dialog__content [data-qa="contextual-message-pillow"] :is(.c-message_kit__blocks, .c-message__body, .p-rich_text_section) {
+html.isla-client
+  .c-dialog__content
+  [data-qa="contextual-message-pillow"]
+  :is(.c-message_kit__blocks, .c-message__body, .p-rich_text_section) {
   color: var(--isla-ink) !important;
 }

@@ -19,8 +19,13 @@ html.isla-client .p-view_contents .p-view_header__big_button--page.p-view_header
   background: transparent !important;
 }
 
-html.isla-client .p-view_contents .p-view_header__big_button--page :is(.p-view_header__title, .p-ia__view_header__title),
-html.isla-client .p-view_contents--primary :is(.p-explorer_header__title, .p-recap_page_header__title, [class*="unifiedDirectoryViewHeaderTitle__"]) {
+html.isla-client
+  .p-view_contents
+  .p-view_header__big_button--page
+  :is(.p-view_header__title, .p-ia__view_header__title),
+html.isla-client
+  .p-view_contents--primary
+  :is(.p-explorer_header__title, .p-recap_page_header__title, [class*="unifiedDirectoryViewHeaderTitle__"]) {
   color: var(--isla-ink) !important;
   font-size: 18px !important;
   font-weight: 700 !important;
@@ -32,7 +37,9 @@ html.isla-client .p-view_contents .p-view_header__big_button--page .p-view_heade
 }
 
 /* The explorers draw their own header bands (Files, Directories). */
-html.isla-client .p-view_contents--primary :is(.p-explorer_header, [class*="unifiedDirectoryViewHeader__"], .p-recap_page_header) {
+html.isla-client
+  .p-view_contents--primary
+  :is(.p-explorer_header, [class*="unifiedDirectoryViewHeader__"], .p-recap_page_header) {
   min-height: 56px !important;
   padding: 6px 12px 0 20px !important;
   border: 0 !important;
@@ -45,7 +52,9 @@ html.isla-client .p-explorer_header__container {
   border: 0 !important;
 }
 
-html.isla-client .p-view_contents--primary :is(.p-explorer_header--tinted, .p-explorer_search__container--tinted, .p-explorer_results--tinted) {
+html.isla-client
+  .p-view_contents--primary
+  :is(.p-explorer_header--tinted, .p-explorer_search__container--tinted, .p-explorer_results--tinted) {
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -55,12 +64,14 @@ html.isla-client .p-view_contents--primary :is(.p-explorer_header--tinted, .p-ex
  * Threads, Drafts and the Directories tabs: Slack's underlined strips lose
  * the line; tabs.css draws the chips. */
 
-html.isla-client .p-view_contents--primary :is(
-  .p-activity_ia4_page__tab_menu,
-  .p-outbox_page__tab-menu,
-  [class*="unifiedDirectoryTabsMenu__"],
-  .p-explorer_header .c-tabs__tab_menu
-) {
+html.isla-client
+  .p-view_contents--primary
+  :is(
+    .p-activity_ia4_page__tab_menu,
+    .p-outbox_page__tab-menu,
+    [class*="unifiedDirectoryTabsMenu__"],
+    .p-explorer_header .c-tabs__tab_menu
+  ) {
   gap: 4px !important;
   height: auto !important;
   padding: 0 16px 8px !important;
@@ -69,12 +80,15 @@ html.isla-client .p-view_contents--primary :is(
   box-shadow: none !important;
 }
 
-html.isla-client .p-view_contents--primary :is(
-  .p-activity_ia4_page__tab_menu,
-  .p-outbox_page__tab-menu,
-  [class*="unifiedDirectoryTabsMenu__"],
-  .p-explorer_header .c-tabs__tab_menu
-) .c-tabs__tab {
+html.isla-client
+  .p-view_contents--primary
+  :is(
+    .p-activity_ia4_page__tab_menu,
+    .p-outbox_page__tab-menu,
+    [class*="unifiedDirectoryTabsMenu__"],
+    .p-explorer_header .c-tabs__tab_menu
+  )
+  .c-tabs__tab {
   margin: 0 !important;
 }
 

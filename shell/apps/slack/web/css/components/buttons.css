@@ -116,7 +116,13 @@ html.isla-client .c-icon_button:not(.c-button--disabled, :disabled):hover {
   color: var(--isla-ink) !important;
 }
 
-html.isla-client .c-icon_button:not(.c-button--disabled, :disabled):is(:active, [aria-expanded="true"], [aria-pressed="true"], [data-isla-open]) {
+html.isla-client
+  .c-icon_button:not(.c-button--disabled, :disabled):is(
+    :active,
+    [aria-expanded="true"],
+    [aria-pressed="true"],
+    [data-isla-open]
+  ) {
   background-color: var(--isla-fill-press) !important;
   color: var(--isla-ink) !important;
 }

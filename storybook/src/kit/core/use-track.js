@@ -31,9 +31,17 @@ export const motion = {
 export function useTrack(value, from) {
   const { time } = useClock();
   const ref = useRef(null);
-  if (ref.current === null) ref.current = from === undefined || from === value ? [{ at: 0, target: value }] : [{ at: 0, target: from }, { at: time, target: value }];
+  if (ref.current === null)
+    ref.current =
+      from === undefined || from === value
+        ? [{ at: 0, target: value }]
+        : [
+            { at: 0, target: from },
+            { at: time, target: value },
+          ];
   const list = ref.current;
-  if (list[list.length - 1].target !== value) ref.current = [...list.filter((c) => c.at <= time), { at: time, target: value }];
+  if (list[list.length - 1].target !== value)
+    ref.current = [...list.filter((c) => c.at <= time), { at: time, target: value }];
   return { changes: ref.current, time };
 }
 

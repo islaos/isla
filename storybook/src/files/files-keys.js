@@ -16,7 +16,13 @@ function browserKeys(st, act, e) {
   if (ctrl) {
     const k = e.key.toLowerCase();
     if (k === 'n' && e.shiftKey) return act.newFolder;
-    return { a: act.selectAll, f: () => e.currentTarget.querySelector('input[type="search"], input')?.focus(), 1: () => act.mode('grid'), 2: () => act.mode('list'), h: () => act.trigger({ action: 'hidden' }) }[k];
+    return {
+      a: act.selectAll,
+      f: () => e.currentTarget.querySelector('input[type="search"], input')?.focus(),
+      1: () => act.mode('grid'),
+      2: () => act.mode('list'),
+      h: () => act.trigger({ action: 'hidden' }),
+    }[k];
   }
   if (arrows[e.key]) return () => act.step(arrows[e.key], e.shiftKey);
   const one = st.selected.length === 1 ? st.selected[0] : null;

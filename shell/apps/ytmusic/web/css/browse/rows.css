@@ -8,7 +8,11 @@ ytmusic-responsive-list-item-renderer {
 
 /* Album and playlist tracks: Spotify's compact rows, not YouTube's tall
  * ones (68 to 80 px). */
-ytmusic-responsive-list-item-renderer:is([is-album-detail-page], [is-playlist-detail-page], [height-style="MUSIC_RESPONSIVE_LIST_ITEM_HEIGHT_TALL"]) {
+ytmusic-responsive-list-item-renderer:is(
+  [is-album-detail-page],
+  [is-playlist-detail-page],
+  [height-style="MUSIC_RESPONSIVE_LIST_ITEM_HEIGHT_TALL"]
+) {
   --ytmusic-list-item-height: 56px !important;
   --ytmusic-responsive-list-item-thumbnail-size: 40px !important;
 }
@@ -22,13 +26,16 @@ ytmusic-responsive-list-item-renderer[play-button-state="paused"] {
   background: var(--isla-accent-tint) !important;
 }
 
-ytmusic-responsive-list-item-renderer :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
+ytmusic-responsive-list-item-renderer
+  :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
   border-radius: var(--isla-radius-art) !important;
   overflow: hidden;
 }
 
-ytmusic-responsive-list-item-renderer[is-artist] :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img),
-ytmusic-responsive-list-item-renderer:has(ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"]) :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
+ytmusic-responsive-list-item-renderer[is-artist]
+  :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img),
+ytmusic-responsive-list-item-renderer:has(ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"])
+  :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
   border-radius: 50% !important;
 }
 
@@ -63,7 +70,8 @@ ytmusic-player-queue-item[selected] {
   background: var(--isla-fill-hover) !important;
 }
 
-ytmusic-player-queue-item :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img, .thumbnail) {
+ytmusic-player-queue-item
+  :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img, .thumbnail) {
   border-radius: var(--isla-radius-art) !important;
   overflow: hidden;
 }

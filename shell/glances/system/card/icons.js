@@ -6,9 +6,7 @@ const cache = {};
 // `lookup(name)` finds the icon URL ("" for none) the first time a name
 // is asked for.
 function get(name, lookup) {
-    if (name === "")
-        return "";
-    if (!Object.prototype.hasOwnProperty.call(cache, name))
-        cache[name] = lookup(name);
+    if (name === "") return "";
+    if (!Object.prototype.hasOwnProperty.call(cache, name)) cache[name] = lookup(name);
     return cache[name];
 }

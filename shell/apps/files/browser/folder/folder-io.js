@@ -12,8 +12,7 @@ function fail(model, result) {
 
 // The last part of a read arrived: take the listing, or reorder it first when the sort changed meanwhile.
 function land(model, result, got, asked, reload) {
-    for (const entry of result.entries)
-        got.push(entry);
+    for (const entry of result.entries) got.push(entry);
     model.error = "";
     model.listing = result.listing;
     model.sortedAs = asked;
@@ -47,46 +46,43 @@ function load(model, files, newPath) {
     const asked = model.sortName();
     // About half a millisecond of parsing per part.
     const args = {
-        "path": newPath,
-        "hidden": model.hidden,
-        "sort": model.sortArg(),
-        "keep": true,
-        "page": 250
+        path: newPath,
+        hidden: model.hidden,
+        sort: model.sortArg(),
+        keep: true,
+        page: 250,
     };
     // The entries so far, each part's added in its own turn.
     const got = [];
-    if (model.listing !== "")
-        args.replaces = model.listing;
-    const id = files.request("list", args, (ok, result) => {
-        if (id !== model.pendingId)
-            return;
-        model.loading = false;
-        model.pendingLoaded = null;
-        if (ok && !land(model, result, got, asked, reload))
-            return;
-        if (!ok)
-            fail(model, result);
-        model.announce(reload);
-    }, part => {
-        if (id === model.pendingId)
-            for (const entry of part)
-                got.push(entry);
-    });
+    if (model.listing !== "") args.replaces = model.listing;
+    const id = files.request(
+        "list",
+        args,
+        (ok, result) => {
+            if (id !== model.pendingId) return;
+            model.loading = false;
+            model.pendingLoaded = null;
+            if (ok && !land(model, result, got, asked, reload)) return;
+            if (!ok) fail(model, result);
+            model.announce(reload);
+        },
+        (part) => {
+            if (id === model.pendingId) for (const entry of part) got.push(entry);
+        }
+    );
     model.pendingId = id;
 }
 
 // A reorder reply: the listing in the new order, or a fresh read when the core lost or changed it.
 function reordered(model, kept, ok, result) {
     const raw = model.raw;
-    if (kept !== model.listing)
-        return;
+    if (kept !== model.listing) return;
     if (!ok || result.order.length !== raw.length) {
         // A read in flight sorts its own listing when it lands.
-        if (!model.loading)
-            model.reload();
+        if (!model.loading) model.reload();
         return;
     }
-    model.ordered = result.order.map(i => raw[i]);
+    model.ordered = result.order.map((i) => raw[i]);
     model.refilter();
     if (model.pendingLoaded !== null) {
         const reload = model.pendingLoaded;
@@ -97,16 +93,18 @@ function reordered(model, kept, ok, result) {
 
 // The listing in the current sort, from the core's kept copy.
 function resort(model, files) {
-    if (model.listing === "" || model.sortName() === model.sortedAs)
-        return;
+    if (model.listing === "" || model.sortName() === model.sortedAs) return;
     model.sortedAs = model.sortName();
     const kept = model.listing;
-    const id = files.request("sort", {
-        "listing": kept,
-        "sort": model.sortArg()
-    }, (ok, result) => {
-        if (id === model.sortId)
-            reordered(model, kept, ok, result);
-    });
+    const id = files.request(
+        "sort",
+        {
+            listing: kept,
+            sort: model.sortArg(),
+        },
+        (ok, result) => {
+            if (id === model.sortId) reordered(model, kept, ok, result);
+        }
+    );
     model.sortId = id;
 }

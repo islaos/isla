@@ -20,29 +20,34 @@ function timeRows(form, which) {
             glyph: G.clock,
             hint: which === "start" ? "" : Dates.dur(m - from),
             checked: m === value,
-            action: () => which === "start" ? form.setStart(hm) : form.set("end", hm)
+            action: () => (which === "start" ? form.setStart(hm) : form.set("end", hm)),
         });
     }
     return rows;
 }
 function reminderRows(form) {
     const f = form.f;
-    return [-1, 5, 10, 30, 60, 1440].map(m => ({
-                text: Repeat.reminderLabel(m),
-                glyph: m < 0 ? G.bellOff : G.bell,
-                checked: f.reminder === m,
-                action: () => form.set("reminder", m)
-            }));
+    return [-1, 5, 10, 30, 60, 1440].map((m) => ({
+        text: Repeat.reminderLabel(m),
+        glyph: m < 0 ? G.bellOff : G.bell,
+        checked: f.reminder === m,
+        action: () => form.set("reminder", m),
+    }));
 }
 function repeatRows(form) {
     const f = form.f;
-    const kinds = ["none", "weekdays", "weekly"].concat(f.recurRules.length && Repeat.recurKind(f.recurRules) === "custom" ? ["custom"] : []);
-    return kinds.map(k => ({
-                text: Repeat.recurText(Object.assign({}, f, {
-                    recur: k
-                })) + (k === "weekdays" ? " (Mon to Fri)" : ""),
-                glyph: G.repeat,
-                checked: f.recur === k,
-                action: () => form.set("recur", k)
-            }));
+    const kinds = ["none", "weekdays", "weekly"].concat(
+        f.recurRules.length && Repeat.recurKind(f.recurRules) === "custom" ? ["custom"] : []
+    );
+    return kinds.map((k) => ({
+        text:
+            Repeat.recurText(
+                Object.assign({}, f, {
+                    recur: k,
+                })
+            ) + (k === "weekdays" ? " (Mon to Fri)" : ""),
+        glyph: G.repeat,
+        checked: f.recur === k,
+        action: () => form.set("recur", k),
+    }));
 }

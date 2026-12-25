@@ -27,9 +27,22 @@ export function NotifStage({ history, time, act = {}, forced, stage, height = 46
   const tl = timelineOf(history);
   const st = stateAt(tl, time);
   const body = islandAt(tl, time, notifSizeOf);
-  const k = (view, delay = 120) => revealAt(changesOf(tl, (s) => s.view === view), time, { delay, inDuration: 240, outDuration: 110 });
-  const fresh = revealAt(changesOf(tl, (s) => s.note === st.note), time, { inDuration: 260, outDuration: 1 });
-  const peek = revealAt(changesOf(tl, (s) => s.view === 'glance' && s.stack.length > 0), time, { delay: 160, inDuration: 220, outDuration: 120 });
+  const k = (view, delay = 120) =>
+    revealAt(
+      changesOf(tl, (s) => s.view === view),
+      time,
+      { delay, inDuration: 240, outDuration: 110 },
+    );
+  const fresh = revealAt(
+    changesOf(tl, (s) => s.note === st.note),
+    time,
+    { inDuration: 260, outDuration: 1 },
+  );
+  const peek = revealAt(
+    changesOf(tl, (s) => s.view === 'glance' && s.stack.length > 0),
+    time,
+    { delay: 160, inDuration: 220, outDuration: 120 },
+  );
   const keys = (e) => e.key === 'Escape' && !st.menu && act.escape && (e.preventDefault(), act.escape());
   return (
     <Desk height={height} style={{ width: notifStageWidth, maxWidth: '100%', margin: '0 auto', borderRadius: 18 }}>
@@ -40,7 +53,16 @@ export function NotifStage({ history, time, act = {}, forced, stage, height = 46
             <Rest st={st} on={act.history?.show} />
           </Layer>
           <Layer k={k('glance', 80)} body={body} inert={st.view !== 'glance'}>
-            <div style={{ position: 'absolute', inset: 0, opacity: fresh, transform: `translateY(${(1 - fresh) * -10}px)` }}>{st.note ? <NoteGlance state={st} time={time} on={act.glance} /> : null}</div>
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                opacity: fresh,
+                transform: `translateY(${(1 - fresh) * -10}px)`,
+              }}
+            >
+              {st.note ? <NoteGlance state={st} time={time} on={act.glance} /> : null}
+            </div>
           </Layer>
           <Layer k={k('banner')} width={notifSpec.banner.w} body={body} inert={st.view !== 'banner'}>
             {st.note ? <Banner state={st} time={time} on={act.banner} forced={forced} /> : null}
@@ -50,7 +72,16 @@ export function NotifStage({ history, time, act = {}, forced, stage, height = 46
           </Layer>
         </Island>
         <ToastLayer st={st} time={time} top={body.h + 18} undo={act.undo} />
-        <ContextMenu open={Boolean(st.menu)} x={st.menu?.x} y={st.menu?.y} bounds={st.menu?.bounds} items={noteMenu(st)} label="Notification actions" onTrigger={act.trigger} onClose={act.closeMenu} />
+        <ContextMenu
+          open={Boolean(st.menu)}
+          x={st.menu?.x}
+          y={st.menu?.y}
+          bounds={st.menu?.bounds}
+          items={noteMenu(st)}
+          label="Notification actions"
+          onTrigger={act.trigger}
+          onClose={act.closeMenu}
+        />
       </div>
     </Desk>
   );
@@ -73,7 +104,11 @@ export function NotifStory({ script, interactive = false, forced, height = 460, 
     <div style={{ display: 'grid', gap: 14, justifyItems: 'center', paddingBottom: 16 }}>
       <NotifStage history={history} time={time} act={act} forced={forced} stage={stage} height={height} />
       {interactive ? (
-        <div role="group" aria-label="Send a notification" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+        <div
+          role="group"
+          aria-label="Send a notification"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}
+        >
           {senders.map((s) => (
             <Button key={s.id} size="sm" glyph={glyphs.send} onPress={() => act.arrive(s.id)}>
               {s.label}

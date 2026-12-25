@@ -22,9 +22,27 @@ export function GlancePill({ event, minutes, width }) {
   const tone = toneOf(calendarOf(event).tone);
   const when = soonText(event, minutes);
   return (
-    <div style={{ position: 'absolute', top: 0, left: (width - glanceWidth(event, minutes, useIslaTheme().fonts.font)) / 2, height: s.height, display: 'flex', alignItems: 'center', gap: s.gap, padding: `0 ${s.padRight}px 0 ${s.padLeft}px`, whiteSpace: 'nowrap', fontSize: s.text }}>
-      <span aria-hidden="true" style={{ width: s.dot, height: s.dot, borderRadius: s.dot / 2, background: tone.ink, flex: 'none' }} />
-      <span style={{ fontWeight: 600, maxWidth: s.titleMax, overflow: 'hidden', textOverflow: 'ellipsis' }}>{event.title}</span>
+    <div
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: (width - glanceWidth(event, minutes, useIslaTheme().fonts.font)) / 2,
+        height: s.height,
+        display: 'flex',
+        alignItems: 'center',
+        gap: s.gap,
+        padding: `0 ${s.padRight}px 0 ${s.padLeft}px`,
+        whiteSpace: 'nowrap',
+        fontSize: s.text,
+      }}
+    >
+      <span
+        aria-hidden="true"
+        style={{ width: s.dot, height: s.dot, borderRadius: s.dot / 2, background: tone.ink, flex: 'none' }}
+      />
+      <span style={{ fontWeight: 600, maxWidth: s.titleMax, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        {event.title}
+      </span>
       <span style={{ fontWeight: 700, color: 'var(--isla-accent)', fontVariantNumeric: 'tabular-nums' }}>{when}</span>
     </div>
   );

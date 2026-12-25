@@ -31,7 +31,10 @@ html.isla-client .c-search_modal .c-search__input_and_close {
 
 /* Transparent: the sheet is the field (fields.css would sink it into a
  * well, as on every raised surface). */
-html.isla-client .c-search_modal .c-popover__content :is(.c-search__input_box, .c-search__input_box__container, .c-basic_container__body) {
+html.isla-client
+  .c-search_modal
+  .c-popover__content
+  :is(.c-search__input_box, .c-search__input_box__container, .c-basic_container__body) {
   border: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -62,7 +65,11 @@ html.isla-client .c-search_autocomplete_section_header {
   font-size: 12.5px !important;
 }
 
-html.isla-client .c-search_autocomplete__suggestion_list > :first-child > li:first-child > .c-search_autocomplete_section_header {
+html.isla-client
+  .c-search_autocomplete__suggestion_list
+  > :first-child
+  > li:first-child
+  > .c-search_autocomplete_section_header {
   padding-top: 2px !important;
 }
 
@@ -93,11 +100,19 @@ html.isla-client .c-search_autocomplete__suggestion_item_left {
 }
 
 /* Something new: the rows the island marks (recents.js) are bold. */
-html.isla-client .c-search_autocomplete__suggestion_item:has(> .isla-switcher-mark) .c-search_autocomplete__suggestion_item_left :is(.c-base_entity__text, .c-channel_entity__name, .c-truncate) {
+html.isla-client
+  .c-search_autocomplete__suggestion_item:has(> .isla-switcher-mark)
+  .c-search_autocomplete__suggestion_item_left
+  :is(.c-base_entity__text, .c-channel_entity__name, .c-truncate) {
   font-weight: 700 !important;
 }
 
-html.isla-client .c-search_autocomplete__suggestion_item:is([aria-selected="true"], .c-search_autocomplete__suggestion_item--pseudo-selected, :hover) {
+html.isla-client
+  .c-search_autocomplete__suggestion_item:is(
+    [aria-selected="true"],
+    .c-search_autocomplete__suggestion_item--pseudo-selected,
+    :hover
+  ) {
   background: var(--isla-selected) !important;
   /* Text on the selected row moves up one level. */
   --dt_color-content-sec: var(--isla-ink) !important;

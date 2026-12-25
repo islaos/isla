@@ -1,12 +1,11 @@
 /*
  * The sidebar drawer: folding it away, the island's top bar buttons and their tooltip.
  */
-const setFolded = folded => {
+const setFolded = (folded) => {
     root.classList.toggle("isla-folded", folded);
     state.folded = folded;
     console.info(`isla:folded:${folded ? 1 : 0}`);
-    if (folded && sidebar()?.contains(document.activeElement))
-        focusComposer();
+    if (folded && sidebar()?.contains(document.activeElement)) focusComposer();
     schedule();
 };
 
@@ -25,7 +24,7 @@ const button = (id, html, onClick) => {
     el.type = "button";
     el.className = "isla-button";
     el.innerHTML = html;
-    el.addEventListener("click", event => {
+    el.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopPropagation();
         onClick(event);
@@ -38,14 +37,14 @@ const button = (id, html, onClick) => {
 // keyboard focus arrives, centered 6px under the button and kept inside
 // the page; gone on leave, blur and click.
 let tipTimer = 0;
-const tipFor = event => event.target instanceof Element ? event.target.closest(".isla-recent") : null;
+const tipFor = (event) => (event.target instanceof Element ? event.target.closest(".isla-recent") : null);
 
 const hideTip = () => {
     clearTimeout(tipTimer);
     document.getElementById("isla-tip")?.classList.remove("isla-shown");
 };
 
-const showTip = target => {
+const showTip = (target) => {
     let tip = document.getElementById("isla-tip");
     if (!tip) {
         tip = document.createElement("div");
@@ -62,25 +61,22 @@ const showTip = target => {
     tip.classList.add("isla-shown");
 };
 
-const tipLater = target => {
+const tipLater = (target) => {
     hideTip();
     tipTimer = setTimeout(() => showTip(target), 400);
 };
 
-listen(document, "pointerover", event => {
+listen(document, "pointerover", (event) => {
     const target = tipFor(event);
-    if (target && !target.contains(event.relatedTarget))
-        tipLater(target);
+    if (target && !target.contains(event.relatedTarget)) tipLater(target);
 });
-listen(document, "pointerout", event => {
+listen(document, "pointerout", (event) => {
     const target = tipFor(event);
-    if (target && !target.contains(event.relatedTarget))
-        hideTip();
+    if (target && !target.contains(event.relatedTarget)) hideTip();
 });
-listen(document, "focusin", event => {
+listen(document, "focusin", (event) => {
     const target = tipFor(event);
-    if (target?.matches(":focus-visible"))
-        tipLater(target);
+    if (target?.matches(":focus-visible")) tipLater(target);
 });
 listen(document, "focusout", hideTip);
 listen(document, "click", hideTip, true);

@@ -1,5 +1,5 @@
 /* The drawer: folds the chat list card away, with its toggle button and unread total. */
-const setFolded = folded => {
+const setFolded = (folded) => {
     root.classList.toggle("isla-folded", folded);
     window.__islaFolded = folded;
     console.info(`isla:folded:${folded ? 1 : 0}`);
@@ -7,8 +7,7 @@ const setFolded = folded => {
     // goes back to its top, where the recent chats the header shows are
     // the rows it renders.
     if (folded && !root.classList.contains("isla-palette")) {
-        if (listColumn()?.contains(document.activeElement))
-            focusComposer();
+        if (listColumn()?.contains(document.activeElement)) focusComposer();
         pane()?.scrollTo(0, 0);
     }
     sync();
@@ -30,7 +29,7 @@ const toggleButton = () => {
     button.id = "isla-drawer-toggle";
     button.type = "button";
     button.innerHTML = ICON_SIDEBAR + '<span class="isla-badge" hidden></span>';
-    button.addEventListener("click", event => {
+    button.addEventListener("click", (event) => {
         event.stopPropagation();
         toggleFolded();
     });

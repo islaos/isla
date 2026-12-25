@@ -36,12 +36,12 @@ const huddle = {
     inviteSeq: 0,
     // Live in a huddle when the invite came: only a new huddle answers it.
     liveAtInvite: false,
-    gone: 0
+    gone: 0,
 };
 
 const huddleClockText = () => {
     const s = Math.max(0, Math.floor((Date.now() - huddle.startedAt) / 1000));
-    const two = n => String(n).padStart(2, "0");
+    const two = (n) => String(n).padStart(2, "0");
     const h = Math.floor(s / 3600);
     return (h > 0 ? `${h}:${two(Math.floor(s / 60) % 60)}` : two(Math.floor(s / 60))) + `:${two(s % 60)}`;
 };
@@ -50,8 +50,7 @@ const huddleClockText = () => {
 // their buttons.
 const tickHuddleClock = () => {
     // Nothing is added to Slack in its own look.
-    if (window.__islaOriginal)
-        return;
+    if (window.__islaOriginal) return;
     const text = huddleClockText();
     for (const header of huddleFindAll(HUDDLE.clock)) {
         let el = header.querySelector(".isla-huddle-time");
@@ -60,22 +59,19 @@ const tickHuddleClock = () => {
             el.className = "isla-huddle-time";
             header.prepend(el);
         }
-        if (el.textContent !== text)
-            el.textContent = text;
+        if (el.textContent !== text) el.textContent = text;
     }
 };
 
 const stopHuddleClock = () => {
     clearInterval(huddle.clock);
     huddle.clock = 0;
-    for (const el of huddleFindAll(".isla-huddle-time"))
-        el.remove();
+    for (const el of huddleFindAll(".isla-huddle-time")) el.remove();
 };
 
 const reportHuddle = () => {
     if (!huddleIsLive()) {
-        if (huddle.live)
-            console.log("isla:huddle:end");
+        if (huddle.live) console.log("isla:huddle:end");
         huddle.live = false;
         huddle.reported = "";
         stopHuddleClock();
@@ -96,7 +92,7 @@ const reportHuddle = () => {
     tickHuddleClock();
 };
 
-const inviteGone = why => {
+const inviteGone = (why) => {
     clearTimeout(huddle.gone);
     huddle.gone = 0;
     console.log(`isla:huddle:invite-gone:${why}`);

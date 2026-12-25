@@ -25,18 +25,55 @@ function headOf(open, ids) {
 function Header({ head, playing, saved, empty, on }) {
   return (
     <header style={{ display: 'flex', alignItems: 'flex-end', gap: 24 }}>
-      <Cover cover={head.cover} size={coverSize} radius={head.round ? coverSize / 2 : 16} style={{ boxShadow: '0 12px 30px var(--isla-shadow)' }} />
+      <Cover
+        cover={head.cover}
+        size={coverSize}
+        radius={head.round ? coverSize / 2 : 16}
+        style={{ boxShadow: '0 12px 30px var(--isla-shadow)' }}
+      />
       <div style={{ display: 'grid', gap: 4, minWidth: 0, paddingBottom: 4 }}>
         <span style={{ fontSize: 12, color: 'var(--isla-inkFaint)' }}>{head.kind}</span>
-        <h1 style={{ margin: 0, fontSize: 28, lineHeight: '34px', fontWeight: 700, color: 'var(--isla-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{head.title}</h1>
+        <h1
+          style={{
+            margin: 0,
+            fontSize: 28,
+            lineHeight: '34px',
+            fontWeight: 700,
+            color: 'var(--isla-ink)',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          }}
+        >
+          {head.title}
+        </h1>
         <span style={{ fontSize: 13, color: 'var(--isla-inkDim)' }}>{head.facts}</span>
         <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-          <Button variant="primary" size="sm" glyph={playing ? glyphs.pause : glyphs.play} onPress={on.play} disabled={empty}>{playing ? 'Pause' : 'Play'}</Button>
-          <Button variant="secondary" size="sm" glyph={glyphs.shuffle} onPress={on.shuffle} disabled={empty}>Shuffle</Button>
+          <Button
+            variant="primary"
+            size="sm"
+            glyph={playing ? glyphs.pause : glyphs.play}
+            onPress={on.play}
+            disabled={empty}
+          >
+            {playing ? 'Pause' : 'Play'}
+          </Button>
+          <Button variant="secondary" size="sm" glyph={glyphs.shuffle} onPress={on.shuffle} disabled={empty}>
+            Shuffle
+          </Button>
           {head.kind === 'Artist' ? (
-            <Button variant="secondary" size="sm" glyph={saved ? glyphs.check : glyphs.plus} onPress={on.save}>{saved ? 'Following' : 'Follow'}</Button>
+            <Button variant="secondary" size="sm" glyph={saved ? glyphs.check : glyphs.plus} onPress={on.save}>
+              {saved ? 'Following' : 'Follow'}
+            </Button>
           ) : head.title === 'Liked Songs' ? null : (
-            <Button variant="secondary" size="sm" glyph={saved ? mediaGlyphs.heartFilled : mediaGlyphs.heart} onPress={on.save}>{saved ? 'In your library' : 'Save'}</Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              glyph={saved ? mediaGlyphs.heartFilled : mediaGlyphs.heart}
+              onPress={on.save}
+            >
+              {saved ? 'In your library' : 'Save'}
+            </Button>
           )}
         </div>
       </div>
@@ -57,17 +94,40 @@ export function CollectionPage({ state: st, time, on = {} }) {
     shuffle: () => on.hero?.shuffle({ context, first: ids[Math.floor(ids.length / 2)] }),
     save: () => on.hero?.save({ title: head.title, kind: head.kind }),
   };
-  const artistShelf = open.kind === 'artist' ? { title: 'Albums and singles', cards: shelves.releases.cards.concat(shelves.again.cards).filter((c, i, all) => albums[c.open.id]?.artist === open.id && all.findIndex((x) => x.key === c.key) === i) } : null;
+  const artistShelf =
+    open.kind === 'artist'
+      ? {
+          title: 'Albums and singles',
+          cards: shelves.releases.cards
+            .concat(shelves.again.cards)
+            .filter(
+              (c, i, all) => albums[c.open.id]?.artist === open.id && all.findIndex((x) => x.key === c.key) === i,
+            ),
+        }
+      : null;
   return (
     <div style={{ display: 'grid', gap: 24 }}>
       <Header head={head} playing={playing} saved={saved} empty={!ids.length} on={hero} />
       {ids.length ? (
         <section aria-label={open.kind === 'artist' ? 'Top songs' : 'Songs'}>
           {open.kind === 'artist' ? <ShelfHead title="Top songs" /> : null}
-          <Songs state={st} time={time} ids={ids} on={on} context={context} numbered={open.kind === 'album'} sub={open.kind === 'album' ? () => null : (tr) => `${tr.artist}, ${albums[tr.album].title}`} />
+          <Songs
+            state={st}
+            time={time}
+            ids={ids}
+            on={on}
+            context={context}
+            numbered={open.kind === 'album'}
+            sub={open.kind === 'album' ? () => null : (tr) => `${tr.artist}, ${albums[tr.album].title}`}
+          />
         </section>
       ) : (
-        <EmptyState compact glyph={mediaGlyphs.heart} title="No liked songs yet" body="Press the heart in the player bar and the song lands here." />
+        <EmptyState
+          compact
+          glyph={mediaGlyphs.heart}
+          title="No liked songs yet"
+          body="Press the heart in the player bar and the song lands here."
+        />
       )}
       {artistShelf?.cards.length ? <Shelf shelf={artistShelf} on={on} /> : null}
     </div>

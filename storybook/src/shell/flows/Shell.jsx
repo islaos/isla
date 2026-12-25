@@ -19,7 +19,12 @@ import { menuItems } from './shell-actions.js';
 
 // A view's content stays mounted while it shows and 300 ms after it
 // leaves, so its own reveal can play out.
-const alive = (history, time, view) => revealAt(changesOf(history, (s) => s.view === view), time, { inDuration: 1, outDuration: 300 }) > 0;
+const alive = (history, time, view) =>
+  revealAt(
+    changesOf(history, (s) => s.view === view),
+    time,
+    { inDuration: 1, outDuration: 300 },
+  ) > 0;
 
 function sizer(history, family) {
   const rest = restSizeAt(history, family, now.clock);
@@ -30,7 +35,11 @@ function sizer(history, family) {
 // The rest row leaves fast (110 ms) and comes back once the island is
 // nearly closed (proposed: 180 ms in, after a 160 ms delay).
 export function RestLayer({ history, time, state, act }) {
-  const p = revealAt(changesOf(history, (s) => s.view === 'rest'), time, { delay: 160, inDuration: 180, outDuration: 110 });
+  const p = revealAt(
+    changesOf(history, (s) => s.view === 'rest'),
+    time,
+    { delay: 160, inDuration: 180, outDuration: 110 },
+  );
   if (p <= 0) return null;
   return (
     <div aria-hidden={state.view !== 'rest' ? true : undefined} style={{ position: 'absolute', inset: 0, opacity: p }}>
@@ -77,8 +86,27 @@ function ToastLayer({ state: st, time, top, act }) {
   if (!t) return null;
   const shown = time >= t.at && time - t.at < dwell;
   return (
-    <div style={{ position: 'absolute', top, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 3, pointerEvents: shown ? 'auto' : 'none' }}>
-      <Toast key={t.at} shown={shown} appear text={t.text} glyph={t.glyph} tone={t.tone} action={st.undo && act.undo ? { label: 'Undo', onPress: act.undo } : undefined} />
+    <div
+      style={{
+        position: 'absolute',
+        top,
+        left: 0,
+        right: 0,
+        display: 'flex',
+        justifyContent: 'center',
+        zIndex: 3,
+        pointerEvents: shown ? 'auto' : 'none',
+      }}
+    >
+      <Toast
+        key={t.at}
+        shown={shown}
+        appear
+        text={t.text}
+        glyph={t.glyph}
+        tone={t.tone}
+        action={st.undo && act.undo ? { label: 'Undo', onPress: act.undo } : undefined}
+      />
     </div>
   );
 }
@@ -97,16 +125,51 @@ export function Shell({ history, time, state: st, act = {}, stage, width = 760, 
   const on = (view) => alive(history, time, view);
   return (
     <Desk height={height} style={{ width, margin: '0 auto', borderRadius: 18 }}>
-      <div ref={ref} onPointerDown={(e) => e.target === e.currentTarget && st.view !== 'rest' && act.open?.('rest')} onKeyDown={escapeFrom(st, act)} style={{ position: 'absolute', inset: 0 }}>
+      <div
+        ref={ref}
+        onPointerDown={(e) => e.target === e.currentTarget && st.view !== 'rest' && act.open?.('rest')}
+        onKeyDown={escapeFrom(st, act)}
+        style={{ position: 'absolute', inset: 0 }}
+      >
         <Island body={body} label={`Isla, ${st.view === 'rest' ? 'at rest' : st.view}`} bodyProps={restProps(st, act)}>
           <RestLayer history={history} time={time} state={st} act={act} />
-          {on('hub') ? <HubSheet history={history} time={time} state={{ ...st, flying: p > 0.002 }} width={w} act={act} /> : null}
-          {on('app') && st.app ? <AppView history={history} time={time} app={st.apps.find((a) => a.id === st.app) ?? { name: st.app }} page={appPages[st.app]} width={w} onBack={act.back} onNew={act.newItem} /> : null}
-          {on('launcher') ? <Launcher history={history} time={time} state={st} width={w} act={act.launcher} autoFocus={Boolean(act.launcher)} /> : null}
+          {on('hub') ? (
+            <HubSheet history={history} time={time} state={{ ...st, flying: p > 0.002 }} width={w} act={act} />
+          ) : null}
+          {on('app') && st.app ? (
+            <AppView
+              history={history}
+              time={time}
+              app={st.apps.find((a) => a.id === st.app) ?? { name: st.app }}
+              page={appPages[st.app]}
+              width={w}
+              onBack={act.back}
+              onNew={act.newItem}
+            />
+          ) : null}
+          {on('launcher') ? (
+            <Launcher
+              history={history}
+              time={time}
+              state={st}
+              width={w}
+              act={act.launcher}
+              autoFocus={Boolean(act.launcher)}
+            />
+          ) : null}
           <Flier state={st} p={p} width={w} />
         </Island>
         <ToastLayer state={st} time={time} top={body.h + 14} act={act} />
-        <ContextMenu open={Boolean(st.menu)} x={st.menu?.x} y={st.menu?.y} bounds={st.menu?.bounds} items={menuItems(st)} label="Actions" onTrigger={act.trigger} onClose={act.closeMenu} />
+        <ContextMenu
+          open={Boolean(st.menu)}
+          x={st.menu?.x}
+          y={st.menu?.y}
+          bounds={st.menu?.bounds}
+          items={menuItems(st)}
+          label="Actions"
+          onTrigger={act.trigger}
+          onClose={act.closeMenu}
+        />
       </div>
     </Desk>
   );

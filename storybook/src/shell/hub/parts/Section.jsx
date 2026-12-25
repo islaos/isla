@@ -12,7 +12,20 @@ export function revealProgress(changes, time, delay = 0) {
 // `changes` and `time` drive it; `x`, `y`, `width`, `height` place it;
 // `origin` is the transform origin ('left', 'right', 'center' or 'top');
 // `fromScale` 0.94 (Reveal's default) or 0.97 for a HubSection.
-export function Section({ changes, time, delay = 0, x, y, width, height, origin = 'center', fromScale = 0.94, right, children, label }) {
+export function Section({
+  changes,
+  time,
+  delay = 0,
+  x,
+  y,
+  width,
+  height,
+  origin = 'center',
+  fromScale = 0.94,
+  right,
+  children,
+  label,
+}) {
   const p = revealProgress(changes, time, delay);
   const look = revealStyle(p, prefersReducedMotion() ? 1 : fromScale);
   return (
@@ -21,7 +34,16 @@ export function Section({ changes, time, delay = 0, x, y, width, height, origin 
       aria-label={label}
       aria-hidden={p < 0.5 ? true : undefined}
       inert={p < 0.5 ? true : undefined}
-      style={{ position: 'absolute', left: right == null ? x : undefined, right, top: y, width, height, transformOrigin: origin, ...look }}
+      style={{
+        position: 'absolute',
+        left: right == null ? x : undefined,
+        right,
+        top: y,
+        width,
+        height,
+        transformOrigin: origin,
+        ...look,
+      }}
     >
       {children}
     </div>

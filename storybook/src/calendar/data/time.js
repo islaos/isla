@@ -10,7 +10,8 @@ const dayMonth = fmt({ day: 'numeric', month: 'short' });
 const monthYear = fmt({ month: 'long', year: 'numeric' });
 const fullDate = fmt({ weekday: 'long', day: 'numeric', month: 'long' });
 
-export const timeText = (minutes) => `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+export const timeText = (minutes) =>
+  `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 export const weekdayOf = (offset) => weekdayShort.format(dateOf(offset));
 export const weekdayLongOf = (offset) => weekdayLong.format(dateOf(offset));
 export const dayMonthOf = (offset) => dayMonth.format(dateOf(offset));

@@ -2,13 +2,13 @@
 .pragma library
 
 const GLYPHS = {
-    "briefcase_outline": 0xF0814,
-    "account_outline": 0xF0013,
-    "account_multiple": 0xF000E,
-    "home_outline": 0xF06A1,
-    "cake": 0xF00EB,
-    "star_outline": 0xF04D2,
-    "cal_blank": 0xF00EE
+    briefcase_outline: 0xf0814,
+    account_outline: 0xf0013,
+    account_multiple: 0xf000e,
+    home_outline: 0xf06a1,
+    cake: 0xf00eb,
+    star_outline: 0xf04d2,
+    cal_blank: 0xf00ee,
 };
 
 function glyph(name) {
@@ -21,8 +21,7 @@ function isGmail(email) {
 
 // The default name of an account of a kind: "Work", "Personal" or none.
 function baseName(a) {
-    if (a.kind === "workspace")
-        return "Work";
+    if (a.kind === "workspace") return "Work";
     return isGmail(a.email) ? "Personal" : "";
 }
 
@@ -52,7 +51,7 @@ function account(a, prefs, used) {
         state: a.state || "ok",
         reason: a.reason || "",
         syncedAt: a.syncedAt ? new Date(a.syncedAt) : null,
-        ics: !!a.ics
+        ics: !!a.ics,
     };
 }
 
@@ -62,21 +61,17 @@ function account(a, prefs, used) {
 // the address' user.
 function accounts(raw, prefs) {
     const used = {};
-    const list = raw.map(a => account(a, prefs, used));
-    const on = list.filter(a => a.connected);
-    const def = on.find(a => a.id === prefs.defaultId) || on.find(a => a.kind === "workspace") || on[0];
-    if (def)
-        def.isDefault = true;
+    const list = raw.map((a) => account(a, prefs, used));
+    const on = list.filter((a) => a.connected);
+    const def = on.find((a) => a.id === prefs.defaultId) || on.find((a) => a.kind === "workspace") || on[0];
+    if (def) def.isDefault = true;
     return list;
 }
 
 function calendarGlyph(c, account) {
-    if (c.primary)
-        return account.glyphName;
-    if (/#contacts@|birthday/i.test(c.id) || /^(anivers|birthdays)/i.test(c.name))
-        return "cake";
-    if (/#holiday@/i.test(c.id) || /^(feriados|holidays)/i.test(c.name))
-        return "star_outline";
+    if (c.primary) return account.glyphName;
+    if (/#contacts@|birthday/i.test(c.id) || /^(anivers|birthdays)/i.test(c.name)) return "cake";
+    if (/#holiday@/i.test(c.id) || /^(feriados|holidays)/i.test(c.name)) return "star_outline";
     return "cal_blank";
 }
 
@@ -99,6 +94,6 @@ function calendar(c, account, prefs, legible) {
         writable: writable,
         readOnly: !writable,
         glyph: glyph(calendarGlyph(c, account)),
-        defaultReminders: (c.defaultReminders || []).filter(r => r.method === "popup").map(r => r.minutes)
+        defaultReminders: (c.defaultReminders || []).filter((r) => r.method === "popup").map((r) => r.minutes),
     };
 }

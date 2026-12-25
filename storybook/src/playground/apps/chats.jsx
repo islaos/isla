@@ -30,8 +30,13 @@ function chatApp(id, name, glyph, tone, seed, Page, options, extend) {
       return { ...base, ...(extend ? extend(base, p) : {}) };
     },
     keys: (p, act) => chatKeys(p, act),
-    layered: (p, act) => Boolean(p.switcher || p.replyTo || p.editing || p.thread || p.call || p.watching || (p.chat && act.escCloses)),
-    menu: (p) => ({ open: Boolean(p.menu), items: menuItemsOf(p, options), label: p.menu?.kind === 'chat' ? 'Chat actions' : 'Message actions' }),
+    layered: (p, act) =>
+      Boolean(p.switcher || p.replyTo || p.editing || p.thread || p.call || p.watching || (p.chat && act.escCloses)),
+    menu: (p) => ({
+      open: Boolean(p.menu),
+      items: menuItemsOf(p, options),
+      label: p.menu?.kind === 'chat' ? 'Chat actions' : 'Message actions',
+    }),
     toast: (p) => (p.toast ? { ...p.toast, undo: Boolean(p.undo) } : null),
     Surface: ({ history, time, state, act, body }) => (
       <PanelPage app={id} body={body}>
@@ -41,10 +46,21 @@ function chatApp(id, name, glyph, tone, seed, Page, options, extend) {
   };
 }
 
-const callOf = (base) => ({ call: (kind) => base.patch((st, at) => ({ call: { chat: st.chat, kind, at, camera: kind === 'video' } })) });
+const callOf = (base) => ({
+  call: (kind) => base.patch((st, at) => ({ call: { chat: st.chat, kind, at, camera: kind === 'video' } })),
+});
 
 export const chats = [
-  chatApp('whatsapp', 'WhatsApp', glyphs.whatsapp, 1, waBase, WhatsAppPage, { escCloses: true, foldable: true }, callOf),
+  chatApp(
+    'whatsapp',
+    'WhatsApp',
+    glyphs.whatsapp,
+    1,
+    waBase,
+    WhatsAppPage,
+    { escCloses: true, foldable: true },
+    callOf,
+  ),
   chatApp('slack', 'Slack', glyphs.slack, 3, slackBase, SlackPage, { thread: true }),
   chatApp('discord', 'Discord', glyphs.discord, 4, discordBase, DiscordPage, {}),
   chatApp('telegram', 'Telegram', glyphs.telegram, 0, tgBase, TelegramPage, { escCloses: true }, callOf),

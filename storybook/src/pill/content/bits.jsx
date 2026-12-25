@@ -68,11 +68,16 @@ export function Artwork({ size, radius, fallback = glyphs.music, style }) {
 // height two sines of story time; vertically centred, in the accent.
 export function Waveform({ time, bars = 4, barWidth = 3, gap = 2, height = 14 }) {
   const heightAt = (i) =>
-    height * (0.3 + 0.35 * (1 + Math.sin(time * (5.1 + i * 1.3) + i * 1.7)) * (0.55 + 0.45 * Math.sin(time * (2.3 + i * 0.7) + i)));
+    height *
+    (0.3 +
+      0.35 * (1 + Math.sin(time * (5.1 + i * 1.3) + i * 1.7)) * (0.55 + 0.45 * Math.sin(time * (2.3 + i * 0.7) + i)));
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap, height, flex: 'none' }} data-probe="waveform">
       {Array.from({ length: bars }, (_, i) => (
-        <div key={i} style={{ width: barWidth, height: heightAt(i), borderRadius: barWidth / 2, background: 'var(--isla-accent)' }} />
+        <div
+          key={i}
+          style={{ width: barWidth, height: heightAt(i), borderRadius: barWidth / 2, background: 'var(--isla-accent)' }}
+        />
       ))}
     </div>
   );

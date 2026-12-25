@@ -6,14 +6,14 @@ let recentsTimer = 0;
 
 // The client, sidebar and open tab classes on <html>.
 function syncRoot() {
-    if (client())
-        setRootClass("isla-client", true);
+    if (client()) setRootClass("isla-client", true);
     setRootClass("isla-has-sidebar", !!sidebar());
     // The open tab (home, dms, activity, ...), for the css/ partials.
-    const tab = /^tab_rail_(\w+?)_button$/.exec(document.querySelector(".p-tab_rail .p-tab_rail__button--active")?.getAttribute("data-qa") || "");
+    const tab = /^tab_rail_(\w+?)_button$/.exec(
+        document.querySelector(".p-tab_rail .p-tab_rail__button--active")?.getAttribute("data-qa") || ""
+    );
     const tabName = tab ? tab[1] : "";
-    if ((root.dataset.islaTab || "") !== tabName)
-        root.dataset.islaTab = tabName;
+    if ((root.dataset.islaTab || "") !== tabName) root.dataset.islaTab = tabName;
 }
 
 // Slack keeps its own preference (dark) and marks its theme root (<body>)
@@ -93,8 +93,7 @@ function syncNavEnd(nav) {
 function placeEmptyAction() {
     const empty = document.querySelector('[data-qa="unreads_view_empty_state"]');
     const link = document.querySelector('[data-qa="channel_sidebar_vall_threads"]');
-    if (!empty || !link || empty.querySelector("#isla-empty-action"))
-        return;
+    if (!empty || !link || empty.querySelector("#isla-empty-action")) return;
     const action = button("isla-empty-action", "", () => link.click());
     action.className = "c-button c-button--primary c-button--medium";
     action.textContent = link.textContent.trim();
@@ -112,8 +111,7 @@ function sync() {
         syncNavEnd(nav);
     }
 
-    if (statusItem())
-        enhanceUserMenu();
+    if (statusItem()) enhanceUserMenu();
     placeUserMenu();
     markOpenThread();
     placeAutocomplete();
@@ -139,7 +137,11 @@ observer.observe(document, {
     subtree: true,
     characterData: true,
     attributes: true,
-    attributeFilter: ["class", "data-qa-channel-sidebar-channel-is-selected", "data-team-active", "src", "aria-label"]
+    attributeFilter: ["class", "data-qa-channel-sidebar-channel-is-selected", "data-team-active", "src", "aria-label"],
 });
-cleanups.push(() => observer.disconnect(), () => clearTimeout(scheduled), () => clearTimeout(recentsTimer));
+cleanups.push(
+    () => observer.disconnect(),
+    () => clearTimeout(scheduled),
+    () => clearTimeout(recentsTimer)
+);
 listen(window, "resize", schedule);

@@ -16,13 +16,26 @@ export function IslandLayers({ tl, time, m, act, notif, nAct, body, pillProps, d
   return (
     <Island body={body} label={`Isla, ${m.view === 'rest' ? 'at rest' : m.view}`} bodyProps={pillProps}>
       <RestLayer history={tl} time={time} state={m} act={act} />
-      {on('hub') ? <HubSheet history={tl} time={time} state={{ ...m, flying: fly > 0.002 }} width={w} act={act} /> : null}
-      {on('app') && def ? <def.Surface history={projectHistory(tl, appId)} time={time} state={p} act={aAct} body={body} /> : null}
+      {on('hub') ? (
+        <HubSheet history={tl} time={time} state={{ ...m, flying: fly > 0.002 }} width={w} act={act} />
+      ) : null}
+      {on('app') && def ? (
+        <def.Surface history={projectHistory(tl, appId)} time={time} state={p} act={aAct} body={body} />
+      ) : null}
       {on('launcher') ? <Launcher history={tl} time={time} state={m} width={w} act={act.launcher} autoFocus /> : null}
       <Layer k={nk('glance', 80)} body={body} inert={m.view !== 'notif' || notif.view !== 'glance'}>
-        <div style={{ position: 'absolute', inset: 0, opacity: fresh, transform: `translateY(${(1 - fresh) * -10}px)` }}>{notif.note ? <NoteGlance state={notif} time={time} on={nAct.glance} /> : null}</div>
+        <div
+          style={{ position: 'absolute', inset: 0, opacity: fresh, transform: `translateY(${(1 - fresh) * -10}px)` }}
+        >
+          {notif.note ? <NoteGlance state={notif} time={time} on={nAct.glance} /> : null}
+        </div>
       </Layer>
-      <Layer k={nk('banner')} width={notifSpec.banner.w} body={body} inert={m.view !== 'notif' || notif.view !== 'banner'}>
+      <Layer
+        k={nk('banner')}
+        width={notifSpec.banner.w}
+        body={body}
+        inert={m.view !== 'notif' || notif.view !== 'banner'}
+      >
         {notif.note ? <Banner state={notif} time={time} on={nAct.banner} /> : null}
       </Layer>
       <Flier state={{ ...m, apps }} p={fly} width={w} settle to={{ x: 18 - w / 2, y: 12, size: 28 }} />

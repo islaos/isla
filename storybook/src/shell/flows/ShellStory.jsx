@@ -29,4 +29,11 @@ export const scriptOf = (patch = {}, steps = []) => [{ at: 0, state: { ...shellB
 export const still = (patch, caption, height) => ({ args: { script: scriptOf(patch), caption, height } });
 
 // A scripted menu opened at (`x`, `y`) on the desk.
-export const menuAt = (kind, id, x, y, height = 640, item) => ({ kind, id, item, x, y, bounds: { width: deskWidth, height } });
+export const menuAt = (kind, id, x, y, height = 640, item) => ({
+  kind,
+  id,
+  item,
+  x,
+  y,
+  bounds: { width: deskWidth, height },
+});

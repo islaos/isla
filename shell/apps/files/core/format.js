@@ -7,8 +7,7 @@ function fileUrl(path) {
 
 // `home` shortened to "~".
 function tilde(path, home) {
-    if (path === home)
-        return "~";
+    if (path === home) return "~";
     return path.startsWith(home + "/") ? "~" + path.slice(home.length) : path;
 }
 
@@ -23,8 +22,7 @@ function parentOf(path) {
 }
 
 function formatSize(bytes) {
-    if (bytes < 1000)
-        return bytes + " B";
+    if (bytes < 1000) return bytes + " B";
     const units = ["kB", "MB", "GB", "TB"];
     let value = bytes / 1000;
     let unit = 0;
@@ -38,19 +36,14 @@ function formatSize(bytes) {
 // "09:14" today, "Yesterday", the weekday this week, "Sep 30" this
 // year, "Sep 30 2024" before.
 function formatDate(seconds) {
-    if (!seconds)
-        return "";
+    if (!seconds) return "";
     const date = new Date(seconds * 1000);
     const now = new Date();
     const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const t = date.getTime();
-    if (t >= startOfToday)
-        return Qt.formatTime(date, "hh:mm");
-    if (t >= startOfToday - 86400000)
-        return "Yesterday";
-    if (t >= startOfToday - 6 * 86400000)
-        return Qt.formatDate(date, "dddd");
-    if (date.getFullYear() === now.getFullYear())
-        return Qt.formatDate(date, "MMM d");
+    if (t >= startOfToday) return Qt.formatTime(date, "hh:mm");
+    if (t >= startOfToday - 86400000) return "Yesterday";
+    if (t >= startOfToday - 6 * 86400000) return Qt.formatDate(date, "dddd");
+    if (date.getFullYear() === now.getFullYear()) return Qt.formatDate(date, "MMM d");
     return Qt.formatDate(date, "MMM d yyyy");
 }

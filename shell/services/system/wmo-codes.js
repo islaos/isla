@@ -3,17 +3,14 @@
 
 function span(from, to) {
     const out = [];
-    for (let c = from; c <= to; c++)
-        out.push(c);
+    for (let c = from; c <= to; c++) out.push(c);
     return out;
 }
 
 // [[codes], value] pairs into one code -> value lookup.
 function table(groups) {
     const out = {};
-    for (const [codes, value] of groups)
-        for (const c of codes)
-            out[c] = value;
+    for (const [codes, value] of groups) for (const c of codes) out[c] = value;
     return out;
 }
 
@@ -28,12 +25,12 @@ const glyphs = table([
     [[66, 67], "snowyRainy"],
     [span(71, 77).concat([85, 86]), "snowy"],
     [[95], "lightning"],
-    [[96, 99], "lightningRainy"]
+    [[96, 99], "lightningRainy"],
 ]);
 
 const nightGlyphs = {
     sunny: "night",
-    partlyCloudy: "nightPartlyCloudy"
+    partlyCloudy: "nightPartlyCloudy",
 };
 
 const conditions = table([
@@ -44,13 +41,13 @@ const conditions = table([
     [[45, 48], QT_TR_NOOP("Fog")],
     [span(51, 57), QT_TR_NOOP("Drizzle")],
     [span(61, 67).concat(span(80, 82)), QT_TR_NOOP("Rain")],
-    [span(71, 77).concat([85, 86]), QT_TR_NOOP("Snow")]
+    [span(71, 77).concat([85, 86]), QT_TR_NOOP("Snow")],
 ]);
 
 // The Theme.glyph key for `code`, its night variant when not `isDay`.
 function glyphKey(code, isDay) {
     const key = glyphs[code] || "cloudy";
-    return isDay ? key : (nightGlyphs[key] || key);
+    return isDay ? key : nightGlyphs[key] || key;
 }
 
 // The English condition name for `code`, empty when unknown: the lock screen's, which is not translated yet.

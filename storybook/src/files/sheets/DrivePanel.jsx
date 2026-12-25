@@ -36,9 +36,38 @@ export function DrivePanel({ state: st, act = {} }) {
   if (!s) return null;
   const press = st.drive === 'signedOut' ? act.reconnect : act.retry;
   return (
-    <div role="status" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: `${driveSpec.top * 100}%`, gap: 18 }}>
-      <EmptyState tone={s.tone} glyph={s.glyph} title={s.title} body={s.body} action={{ label: s.action, glyph: s.actionGlyph, onPress: press }} />
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: driveSpec.noteH, padding: `0 ${driveSpec.notePadX}px`, borderRadius: driveSpec.noteR, background: 'var(--isla-fill)', color: 'var(--isla-inkDim)', fontSize: driveSpec.note }}>
+    <div
+      role="status"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        paddingTop: `${driveSpec.top * 100}%`,
+        gap: 18,
+      }}
+    >
+      <EmptyState
+        tone={s.tone}
+        glyph={s.glyph}
+        title={s.title}
+        body={s.body}
+        action={{ label: s.action, glyph: s.actionGlyph, onPress: press }}
+      />
+      <span
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 8,
+          height: driveSpec.noteH,
+          padding: `0 ${driveSpec.notePadX}px`,
+          borderRadius: driveSpec.noteR,
+          background: 'var(--isla-fill)',
+          color: 'var(--isla-inkDim)',
+          fontSize: driveSpec.note,
+        }}
+      >
         <Glyph code={0xf051f} size={14} color="var(--isla-inkDim)" />
         {s.backup}
       </span>

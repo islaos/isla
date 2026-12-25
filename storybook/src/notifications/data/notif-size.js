@@ -38,7 +38,8 @@ export const idsOf = (st) => st.items.map((item) => item.id);
 export function bannerHeight(st) {
   const b = notifSpec.banner;
   const thread = st.expanded ? threadOf(st.note, idsOf(st)).length : 0;
-  const text = b.line + 2 + bodyLines(st.note, st.expanded) * b.line + thread * (b.threadLine + b.threadGap) + (thread ? 6 : 0);
+  const text =
+    b.line + 2 + bodyLines(st.note, st.expanded) * b.line + thread * (b.threadLine + b.threadGap) + (thread ? 6 : 0);
   const below = st.reply ? b.gap + b.reply : b.gap + b.action;
   return b.pad + Math.max(b.picture, text) + below + b.pad;
 }
@@ -74,15 +75,19 @@ export function sectionsOf(st) {
   };
   const pending = st.items.filter((i) => i.unread);
   const earlier = st.items.filter((i) => !i.unread);
-  return [pending.length ? make('Pending', pending) : null, earlier.length ? make('Earlier', earlier) : null].filter(Boolean);
+  return [pending.length ? make('Pending', pending) : null, earlier.length ? make('Earlier', earlier) : null].filter(
+    Boolean,
+  );
 }
 
 // The body the island springs to for `st` at `t`.
 export function notifSizeOf(st, t) {
   const view = viewAt(st, t);
   if (view === 'glance') return { activity: 'pager', w: glanceWidth(st), h: notifSpec.glance.h, r: notifSpec.glance.r };
-  if (view === 'banner') return { activity: 'notification', w: notifSpec.banner.w, h: bannerHeight(st), r: notifSpec.banner.r };
-  if (view === 'history') return { activity: 'history', w: notifSpec.history.w, h: historyHeight(st), r: notifSpec.history.r };
+  if (view === 'banner')
+    return { activity: 'notification', w: notifSpec.banner.w, h: bannerHeight(st), r: notifSpec.banner.r };
+  if (view === 'history')
+    return { activity: 'history', w: notifSpec.history.w, h: historyHeight(st), r: notifSpec.history.r };
   const r = notifSpec.rest;
   return { activity: 'pager', w: r.pad * 2 + width(r.clock, 14, 700) + (st.dnd ? 22 : 0), h: r.h, r: r.r };
 }

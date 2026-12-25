@@ -31,7 +31,10 @@ export function progressOf(elapsed, failAt = null) {
   let stage = 0;
   for (let i = 0; i < stages.length; i += 1) {
     if (t >= from + stages[i].length && i < stages.length - 1) from += stages[i].length;
-    else { stage = i; break; }
+    else {
+      stage = i;
+      break;
+    }
   }
   return { t, stage, failed, finished: !failed && elapsed >= total, fraction: t / total, left: Math.max(0, total - t) };
 }

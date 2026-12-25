@@ -23,8 +23,8 @@ function dark(palette) {
             sheet: "#000000",
             ink: lightOf(palette),
             accent: palette.primary,
-            danger: palette.error
-        }
+            danger: palette.error,
+        },
     };
 }
 
@@ -42,8 +42,8 @@ function light(palette) {
             overlay: "#f9fafc",
             hover: "#e2e4ea",
             ink: "#474962",
-            accent: palette.primary
-        }
+            accent: palette.primary,
+        },
     };
 }
 
@@ -63,7 +63,7 @@ function ownPalette(palette, variant) {
             inkFaint: palette.outline,
             accent: palette.primary,
             inkOnAccent: palette.on_primary,
-            danger: palette.error
+            danger: palette.error,
         };
     else if (variant === "dark")
         tokens = {
@@ -71,19 +71,19 @@ function ownPalette(palette, variant) {
             raised: "#242424",
             overlay: "#2c2c2c",
             ink: "#ffffff",
-            accent: palette.primary
+            accent: palette.primary,
         };
     else
         tokens = {
             sheet: "#f3eee6",
             ink: "#031020",
-            accent: palette.primary
+            accent: palette.primary,
         };
     return {
         id: "palette",
         name: "Palette",
         variant: variant,
-        tokens: tokens
+        tokens: tokens,
     };
 }
 

@@ -1,13 +1,19 @@
 /* Key and pointer handling: shortcuts, palette keys and palette pointer picks. */
-const plainCtrl = event => event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;
-const swallow = event => {
+const plainCtrl = (event) => event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;
+const swallow = (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
 };
 
 // Back and Forward, as in a browser.
-const historyKey = event => {
-    if (event.altKey && !event.ctrlKey && !event.shiftKey && !event.metaKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+const historyKey = (event) => {
+    if (
+        event.altKey &&
+        !event.ctrlKey &&
+        !event.shiftKey &&
+        !event.metaKey &&
+        (event.key === "ArrowLeft" || event.key === "ArrowRight")
+    ) {
         swallow(event);
         walk(event.key === "ArrowLeft" ? -1 : 1);
         return true;
@@ -16,7 +22,7 @@ const historyKey = event => {
 };
 
 // Ctrl+K toggles the switcher, Ctrl+B the drawer.
-const shortcutKey = event => {
+const shortcutKey = (event) => {
     const key = event.key.toLowerCase();
     if (plainCtrl(event) && (key === "k" || event.code === "KeyK")) {
         swallow(event);
@@ -32,7 +38,7 @@ const shortcutKey = event => {
 };
 
 // While the palette is open: Esc closes, arrows move, Enter opens.
-const paletteKey = event => {
+const paletteKey = (event) => {
     if (event.key === "Escape") {
         swallow(event);
         closePalette();
@@ -45,11 +51,9 @@ const paletteKey = event => {
     }
 };
 
-const onKeydown = event => {
-    if (historyKey(event) || shortcutKey(event))
-        return;
-    if (root.classList.contains("isla-palette"))
-        paletteKey(event);
+const onKeydown = (event) => {
+    if (historyKey(event) || shortcutKey(event)) return;
+    if (root.classList.contains("isla-palette")) paletteKey(event);
 };
 
 // Capture on window runs before WhatsApp's own handlers (and before the
@@ -57,37 +61,49 @@ const onKeydown = event => {
 listen(window, "keydown", onKeydown, true);
 
 // Typing a new query highlights its first result again.
-listen(document, "input", event => {
-    if (root.classList.contains("isla-palette") && event.target === searchInput()) {
-        active = -1;
-        pane()?.scrollTo(0, 0);
-        schedule();
-    }
-}, true);
+listen(
+    document,
+    "input",
+    (event) => {
+        if (root.classList.contains("isla-palette") && event.target === searchInput()) {
+            active = -1;
+            pane()?.scrollTo(0, 0);
+            schedule();
+        }
+    },
+    true
+);
 
-listen(document, "mouseover", event => {
-    if (!root.classList.contains("isla-palette"))
-        return;
-    const row = event.target.closest?.("#pane-side [role=row]");
-    if (row && rowCell(row) && rowIndex(row) !== active) {
-        active = rowIndex(row);
-        paintActive();
-    }
-}, true);
+listen(
+    document,
+    "mouseover",
+    (event) => {
+        if (!root.classList.contains("isla-palette")) return;
+        const row = event.target.closest?.("#pane-side [role=row]");
+        if (row && rowCell(row) && rowIndex(row) !== active) {
+            active = rowIndex(row);
+            paintActive();
+        }
+    },
+    true
+);
 
-listen(document, "mousedown", event => {
-    if (!root.classList.contains("isla-palette") || !event.isTrusted)
-        return;
-    const column = listColumn();
-    // The dimmed backdrop is the list column's ::before.
-    if (event.target === column) {
-        swallow(event);
-        closePalette();
-        return;
-    }
-    // A result picked with the pointer: WhatsApp opens it on this very
-    // mousedown, then the sheet goes.
-    const row = event.target.closest?.("#pane-side [role=row]");
-    if (row && rowCell(row))
-        setTimeout(() => closePalette(false), 0);
-}, true);
+listen(
+    document,
+    "mousedown",
+    (event) => {
+        if (!root.classList.contains("isla-palette") || !event.isTrusted) return;
+        const column = listColumn();
+        // The dimmed backdrop is the list column's ::before.
+        if (event.target === column) {
+            swallow(event);
+            closePalette();
+            return;
+        }
+        // A result picked with the pointer: WhatsApp opens it on this very
+        // mousedown, then the sheet goes.
+        const row = event.target.closest?.("#pane-side [role=row]");
+        if (row && rowCell(row)) setTimeout(() => closePalette(false), 0);
+    },
+    true
+);

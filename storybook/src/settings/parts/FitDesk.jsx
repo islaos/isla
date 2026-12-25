@@ -18,7 +18,19 @@ export function FitDesk({ width, height, children }) {
   }, [width]);
   return (
     <div ref={outer} style={{ width: '100%', height: height * scale, overflow: 'hidden', position: 'relative' }}>
-      <div data-scale={scale.toFixed(3)} style={{ position: 'absolute', left: '50%', top: 0, width, height, marginLeft: -width / 2, transform: `scale(${scale})`, transformOrigin: 'top center' }}>
+      <div
+        data-scale={scale.toFixed(3)}
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: 0,
+          width,
+          height,
+          marginLeft: -width / 2,
+          transform: `scale(${scale})`,
+          transformOrigin: 'top center',
+        }}
+      >
         {children}
       </div>
     </div>

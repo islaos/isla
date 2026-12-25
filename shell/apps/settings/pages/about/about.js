@@ -6,14 +6,11 @@ function read(text) {
     const facts = { gpu: [] };
     for (const line of text.split("\n")) {
         const tab = line.indexOf("\t");
-        if (tab < 0)
-            continue;
+        if (tab < 0) continue;
         const key = line.slice(0, tab);
         const value = line.slice(tab + 1).trim();
-        if (key === "gpu")
-            facts.gpu.push(value);
-        else
-            facts[key] = value;
+        if (key === "gpu") facts.gpu.push(value);
+        else facts[key] = value;
     }
     return facts;
 }
@@ -21,11 +18,9 @@ function read(text) {
 // "2 h ago", "6 days ago", from seconds since the epoch and now (ms).
 function ago(seconds, now) {
     const m = Math.max(0, Math.round((now / 1000 - seconds) / 60));
-    if (m < 60)
-        return m <= 1 ? qsTr("just now") : qsTr("%1 min ago").arg(m);
+    if (m < 60) return m <= 1 ? qsTr("just now") : qsTr("%1 min ago").arg(m);
     const h = Math.round(m / 60);
-    if (h < 48)
-        return qsTr("%1 h ago").arg(h);
+    if (h < 48) return qsTr("%1 h ago").arg(h);
     return qsTr("%n day(s) ago", "", Math.round(h / 24));
 }
 
@@ -53,14 +48,12 @@ function quickshell(line) {
 function gpu(entry) {
     const [driver, version, model] = entry.split("|");
     const name = { nvidia: "NVIDIA", amdgpu: "AMD", i915: "Intel", xe: "Intel", nouveau: "Nouveau" }[driver] ?? driver; // i18n: not text
-    return [name + (version ? " " + version : ""), model].filter(s => !!s).join(", ");
+    return [name + (version ? " " + version : ""), model].filter((s) => !!s).join(", ");
 }
 
 function generation(f, now) {
-    if (!f.generation)
-        return qsTr("Not a NixOS system profile");
-    if (!f.switched)
-        return f.generation;
+    if (!f.generation) return qsTr("Not a NixOS system profile");
+    if (!f.switched) return f.generation;
     return Sentence.fill(qsTr("%1, switched %2"), [f.generation, ago(Number(f.switched), now)]);
 }
 
@@ -68,8 +61,7 @@ function generation(f, now) {
 // was built from: the row says what it is.
 function nixpkgs(f, now, day) {
     const date = nixpkgsDate(f.nixos);
-    if (!date)
-        return qsTr("No date from nixos-version");
+    if (!date) return qsTr("No date from nixos-version");
     return Sentence.fill(qsTr("From %1, %2"), [day(date), ago(date.getTime() / 1000, now)]);
 }
 
@@ -81,6 +73,6 @@ function rows(f, now, day) {
         { title: "Hyprland", sub: hyprland(f.hyprland ?? "") || qsTr("Not found") }, // i18n: not text
         { title: "Isla", sub: f.isla || qsTr("Unknown revision") }, // i18n: not text
         { title: "Quickshell", sub: quickshell(f.quickshell) || qsTr("Unknown") }, // i18n: not text
-        { title: qsTr("GPU driver"), sub: f.gpu.length > 0 ? f.gpu.map(gpu).join("; ") : qsTr("Not found") }
+        { title: qsTr("GPU driver"), sub: f.gpu.length > 0 ? f.gpu.map(gpu).join("; ") : qsTr("Not found") },
     ];
 }

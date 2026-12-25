@@ -81,7 +81,9 @@ html.isla-client .c-texty_autocomplete__result .c-texty_autocomplete__result_emo
   margin: 0 1px !important;
 }
 
-html.isla-client .c-texty_autocomplete__result :is(.c-member_name, .c-member__member-name, .c-texty_autocomplete__result_name, .c-base_entity__text) {
+html.isla-client
+  .c-texty_autocomplete__result
+  :is(.c-member_name, .c-member__member-name, .c-texty_autocomplete__result_name, .c-base_entity__text) {
   color: inherit !important;
   font-size: 13px !important;
   font-weight: 400 !important;
@@ -105,7 +107,15 @@ html.isla-client .c-texty_autocomplete__result strong[data-qa="member_name"] {
   font-weight: 400 !important;
 }
 
-html.isla-client .c-texty_autocomplete__result :is(.c-member__secondary-name, .c-member__display-name, .c-member__title, .c-texty_autocomplete__result_context, .c-base_list_entity__secondary_content) {
+html.isla-client
+  .c-texty_autocomplete__result
+  :is(
+    .c-member__secondary-name,
+    .c-member__display-name,
+    .c-member__title,
+    .c-texty_autocomplete__result_context,
+    .c-base_list_entity__secondary_content
+  ) {
   color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }

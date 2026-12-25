@@ -9,21 +9,24 @@ const BIG_ART = 300;
 // uri, play, open, queueable }, plus optional num, explicit, action, context,
 // side. `glyph` draws when there is no art.
 function row(kind, glyph, fields) {
-    return Object.assign({
-        kind: kind,
-        key: fields.uri,
-        title: "",
-        subtitle: "",
-        meta: "",
-        image: "",
-        mosaic: [],
-        round: false,
-        glyph: glyph,
-        uri: "",
-        play: null,
-        open: null,
-        queueable: false
-    }, fields);
+    return Object.assign(
+        {
+            kind: kind,
+            key: fields.uri,
+            title: "",
+            subtitle: "",
+            meta: "",
+            image: "",
+            mosaic: [],
+            round: false,
+            glyph: glyph,
+            uri: "",
+            play: null,
+            open: null,
+            queueable: false,
+        },
+        fields
+    );
 }
 
 // "1 song", "12 songs", "5,000 songs" (the system locale's grouping).
@@ -43,8 +46,7 @@ function shortDate(date) {
     const parts = (date || "").split("-");
     if (parts.length === 3)
         return Qt.formatDate(new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])), "MMM d");
-    if (parts.length === 2)
-        return Qt.formatDate(new Date(Number(parts[0]), Number(parts[1]) - 1, 1), "MMM yyyy");
+    if (parts.length === 2) return Qt.formatDate(new Date(Number(parts[0]), Number(parts[1]) - 1, 1), "MMM yyyy");
     return parts[0];
 }
 
@@ -53,7 +55,7 @@ function yearOf(date) {
 }
 
 function names(list) {
-    return (list || []).map(x => x.name).join(", ");
+    return (list || []).map((x) => x.name).join(", ");
 }
 
 function sumMs(list) {
@@ -66,7 +68,7 @@ function bigImage(list) {
 }
 
 function itemsOf(page) {
-    return ((page && page.items) || []).filter(x => x);
+    return ((page && page.items) || []).filter((x) => x);
 }
 
 // Drill-in target of a row or card: { kind, id, uri, title, image }.

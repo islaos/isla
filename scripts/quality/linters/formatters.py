@@ -32,6 +32,12 @@ def stylua(repo: Repo) -> Counter:
     return Counter(relative(repo, line) for line in out.splitlines() if line.endswith(".lua"))
 
 
+def prettier(repo: Repo) -> Counter:
+    files = [path for lang in ("js", "jsx", "css") for path in files_for(repo, "prettier", lang)]
+    out = run_tool(repo, ["prettier", "--list-different", *files]) if files else ""
+    return Counter(relative(repo, line) for line in out.splitlines())
+
+
 def clang_format(repo: Repo) -> Counter:
     """The C++ and shader files that .clang-format would change."""
     files = [path for lang in ("cpp", "glsl") for path in files_for(repo, "clang-format", lang)]

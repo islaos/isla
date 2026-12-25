@@ -20,7 +20,22 @@ function Pop({ p, children }) {
   const hidden = p < 0.5 ? true : undefined;
   const scale = sheetMotion.fromScale + (1 - sheetMotion.fromScale) * p;
   return (
-    <div aria-hidden={hidden} inert={hidden} style={{ position: 'absolute', top: sheetMotion.top, left: 0, right: 0, display: 'flex', justifyContent: 'center', pointerEvents: 'none', opacity: Math.min(1, p), transform: `scale(${scale})`, transformOrigin: 'top center' }}>
+    <div
+      aria-hidden={hidden}
+      inert={hidden}
+      style={{
+        position: 'absolute',
+        top: sheetMotion.top,
+        left: 0,
+        right: 0,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+        opacity: Math.min(1, p),
+        transform: `scale(${scale})`,
+        transformOrigin: 'top center',
+      }}
+    >
       <div style={{ pointerEvents: p > 0.5 ? 'auto' : 'none' }}>{children}</div>
     </div>
   );
@@ -36,11 +51,25 @@ export function SheetLayer({ history, time, state: st, act = {} }) {
   const side = frame.inset + frame.sidebar;
   return (
     <>
-      {st.sheet ? <div aria-hidden="true" onClick={act.closeSheet} style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: side }} /> : null}
+      {st.sheet ? (
+        <div
+          aria-hidden="true"
+          onClick={act.closeSheet}
+          style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: side }}
+        />
+      ) : null}
       <div style={{ position: 'absolute', top: 0, bottom: 0, right: 0, left: side, pointerEvents: 'none' }}>
         <Scrim shown={Boolean(st.sheet)} onPress={act.closeSheet} label="Close">
-          {item ? <Pop p={info}><InfoSheet item={item} where={nameOfPath(st.path)} state={st} act={act} /></Pop> : null}
-          {sheet && sheet.kind !== 'info' ? <Pop p={ask}><ForeverSheet sheet={sheet} names={(sheet.ids ?? []).map((id) => itemOf(st, id)?.name)} act={act} /></Pop> : null}
+          {item ? (
+            <Pop p={info}>
+              <InfoSheet item={item} where={nameOfPath(st.path)} state={st} act={act} />
+            </Pop>
+          ) : null}
+          {sheet && sheet.kind !== 'info' ? (
+            <Pop p={ask}>
+              <ForeverSheet sheet={sheet} names={(sheet.ids ?? []).map((id) => itemOf(st, id)?.name)} act={act} />
+            </Pop>
+          ) : null}
         </Scrim>
       </div>
     </>

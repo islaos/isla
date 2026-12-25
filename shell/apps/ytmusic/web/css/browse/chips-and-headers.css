@@ -48,7 +48,10 @@ ytmusic-card-shelf-renderer .main-card-container :is(ytmusic-thumbnail-renderer,
   border-radius: 12px !important;
 }
 
-ytmusic-card-shelf-renderer .main-card-container ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"] :is(img, yt-img-shadow) {
+ytmusic-card-shelf-renderer
+  .main-card-container
+  ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"]
+  :is(img, yt-img-shadow) {
   border-radius: 50% !important;
 }
 
@@ -60,7 +63,9 @@ ytmusic-responsive-header-renderer > ytmusic-thumbnail-renderer.thumbnail img {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
 }
 
-ytmusic-responsive-header-renderer > ytmusic-thumbnail-renderer.thumbnail[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"] img {
+ytmusic-responsive-header-renderer
+  > ytmusic-thumbnail-renderer.thumbnail[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"]
+  img {
   border-radius: 50% !important;
 }
 
@@ -98,7 +103,9 @@ ytmusic-responsive-header-renderer #action-buttons ytmusic-play-button-renderer:
   transform: scale(0.97);
 }
 
-ytmusic-responsive-header-renderer #action-buttons :is(ytmusic-toggle-button-renderer yt-icon-button, ytmusic-menu-renderer button) {
+ytmusic-responsive-header-renderer
+  #action-buttons
+  :is(ytmusic-toggle-button-renderer yt-icon-button, ytmusic-menu-renderer button) {
   background: var(--isla-fill) !important;
   border-radius: 50% !important;
 }

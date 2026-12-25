@@ -60,8 +60,12 @@ html.isla-client .p-ia4_client.p-ia4_client--with-split-view-feature .p-client_w
   column-gap: 0 !important;
 }
 
-html.isla-client.isla-has-sidebar:not(.isla-folded) .p-ia4_client:not(.p-ia4_client--with-split-view-feature) .p-client_workspace__layout,
-html.isla-client.isla-has-sidebar:not(.isla-folded) .p-ia4_client.p-ia4_client--with-split-view-feature .p-client_workspace__tabpanel {
+html.isla-client.isla-has-sidebar:not(.isla-folded)
+  .p-ia4_client:not(.p-ia4_client--with-split-view-feature)
+  .p-client_workspace__layout,
+html.isla-client.isla-has-sidebar:not(.isla-folded)
+  .p-ia4_client.p-ia4_client--with-split-view-feature
+  .p-client_workspace__tabpanel {
   grid-template-columns: var(--isla-list-width) minmax(0, 1fr) !important;
   grid-template-areas: "p-view_contents--sidebar p-view_contents--primary" !important;
   column-gap: var(--isla-gap) !important;

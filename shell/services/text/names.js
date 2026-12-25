@@ -17,7 +17,7 @@ const MAX = 48;
 const MARKS = 2;
 
 function parse(text) {
-    return text.split(",").map(r => {
+    return text.split(",").map((r) => {
         const [a, b] = r.split("-");
         return [parseInt(a, 16), parseInt(b ?? a, 16)];
     });
@@ -32,12 +32,9 @@ function within(ranges, cp) {
     let hi = ranges.length - 1;
     while (lo <= hi) {
         const mid = (lo + hi) >> 1;
-        if (cp < ranges[mid][0])
-            hi = mid - 1;
-        else if (cp > ranges[mid][1])
-            lo = mid + 1;
-        else
-            return true;
+        if (cp < ranges[mid][0]) hi = mid - 1;
+        else if (cp > ranges[mid][1]) lo = mid + 1;
+        else return true;
     }
     return false;
 }
@@ -47,8 +44,7 @@ function codePoints(text) {
     for (let i = 0; i < text.length; i++) {
         const cp = text.codePointAt(i);
         out.push(cp);
-        if (cp > 0xFFFF)
-            i++;
+        if (cp > 0xffff) i++;
     }
     return out;
 }
@@ -65,11 +61,9 @@ function safe(raw, unnamed) {
             marks = -1;
             continue;
         }
-        if (within(DROP, cp))
-            continue;
+        if (within(DROP, cp)) continue;
         const mark = within(MARK, cp);
-        if (mark && (marks < 0 || marks >= MARKS))
-            continue;
+        if (mark && (marks < 0 || marks >= MARKS)) continue;
         if (space && !mark) {
             out += " ";
             count++;
@@ -77,8 +71,7 @@ function safe(raw, unnamed) {
         }
         out += String.fromCodePoint(cp);
         marks = mark ? marks + 1 : 0;
-        if (++count >= MAX)
-            break;
+        if (++count >= MAX) break;
     }
     return count > 0 ? out : unnamed;
 }
@@ -90,9 +83,8 @@ function isolate(raw, unnamed) {
 
 // "A", "A and B", or "A, B and 3 more": at most two names, isolated.
 function list(raws, unnamed) {
-    const names = raws.slice(0, 2).map(r => isolate(r, unnamed));
+    const names = raws.slice(0, 2).map((r) => isolate(r, unnamed));
     const rest = raws.length - names.length;
-    if (rest > 0)
-        return qsTr("%1 and %n more", "", rest).arg(names.join(", "));
+    if (rest > 0) return qsTr("%1 and %n more", "", rest).arg(names.join(", "));
     return names.length < 2 ? names.join("") : Sentence.fill(qsTr("%1 and %2"), names);
 }

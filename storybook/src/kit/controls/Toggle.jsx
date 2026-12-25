@@ -43,7 +43,16 @@ export function Toggle({ checked, onChange, label, disabled = false, forced, sty
         ...style,
       }}
     >
-      <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: s.height / 2, background: 'var(--isla-accent)', opacity: on }} />
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          borderRadius: s.height / 2,
+          background: 'var(--isla-accent)',
+          opacity: on,
+        }}
+      />
       <span
         aria-hidden="true"
         style={{

@@ -7,7 +7,10 @@ html.isla-client .c-search_autocomplete__quick_message_display_name-card *:not(.
   font-weight: 700 !important;
 }
 
-html.isla-client .c-search_autocomplete__quick_message_item--card :is(.c-search_autocomplete__quick_message_thread_container, .c-search_autocomplete__quick_message_timestamp) * {
+html.isla-client
+  .c-search_autocomplete__quick_message_item--card
+  :is(.c-search_autocomplete__quick_message_thread_container, .c-search_autocomplete__quick_message_timestamp)
+  * {
   color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
   font-weight: 400 !important;

@@ -2,10 +2,12 @@
 .pragma library
 
 function headOf(d, e) {
-    return typeof d.menuHead === "function" ? d.menuHead(e) : {
-        glyph: d.glyph,
-        text: d.label
-    };
+    return typeof d.menuHead === "function"
+        ? d.menuHead(e)
+        : {
+              glyph: d.glyph,
+              text: d.label,
+          };
 }
 
 // The def's actions plus "Return to island" (on a bubble) or "Pop out as bubble".
@@ -14,17 +16,17 @@ function rowsOf(deck, d, e, where) {
     const b = deck.bubbles;
     if (where === "bubble")
         list.push({
-            glyph: String.fromCodePoint(0xF005D),
+            glyph: String.fromCodePoint(0xf005d),
             label: qsTr("Return to island"),
             hint: "Delete", // i18n: not text
-            run: (dk, en) => dk.bubbles.merge(en.key)
+            run: (dk, en) => dk.bubbles.merge(en.key),
         });
     else if (d.bubbleable && (typeof b.canBubble !== "function" || b.canBubble(e.key)))
         list.push({
-            glyph: String.fromCodePoint(0xF0403),
+            glyph: String.fromCodePoint(0xf0403),
             label: qsTr("Pop out as bubble"),
             hint: qsTr("drag %1").arg("\u2193"),
-            run: (dk, en) => dk.bubbles.detach(en.key)
+            run: (dk, en) => dk.bubbles.detach(en.key),
         });
     return list;
 }

@@ -10,7 +10,13 @@ export const surfaceLevels = {
   raised: { color: 'var(--isla-raised)', radius: 22, padding: 12 },
   tile: { color: 'var(--isla-raised)', radius: 16, padding: 0 },
   raisedHigh: { color: 'var(--isla-raisedHigh)', radius: 18, padding: 12 },
-  overlay: { color: 'var(--isla-overlay)', radius: 14, padding: 6, border: 'var(--isla-line)', shadow: '0 12px 32px var(--isla-shadow)' },
+  overlay: {
+    color: 'var(--isla-overlay)',
+    radius: 14,
+    padding: 6,
+    border: 'var(--isla-line)',
+    shadow: '0 12px 32px var(--isla-shadow)',
+  },
   input: { color: 'var(--isla-fill)', radius: 20, padding: 0 },
 };
 
@@ -31,7 +37,8 @@ export const Surface = forwardRef(function Surface(
         background: l.color,
         borderRadius: radius ?? l.radius,
         padding: padding ?? l.padding,
-        boxShadow: [shadow ?? l.shadow, line ? `inset 0 0 0 1px ${line}` : null].filter(Boolean).join(', ') || undefined,
+        boxShadow:
+          [shadow ?? l.shadow, line ? `inset 0 0 0 1px ${line}` : null].filter(Boolean).join(', ') || undefined,
         boxSizing: 'border-box',
         color: 'var(--isla-ink)',
         ...style,
@@ -57,7 +64,16 @@ export function Sheet({ width = 420, gap = 12, style, children, ...rest }) {
 // optional trailing slot (Notifications header in the hub, proposed).
 export function SectionHead({ title, trailing, style }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 28, padding: '0 4px 0 6px', ...style }}>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        minHeight: 28,
+        padding: '0 4px 0 6px',
+        ...style,
+      }}
+    >
       <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--isla-inkDim)' }}>{title}</span>
       {trailing ? <span style={{ display: 'flex', gap: 2 }}>{trailing}</span> : null}
     </div>

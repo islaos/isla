@@ -68,9 +68,9 @@ export function useShortcuts(live) {
 
 export function useAppFocus(stage, m) {
   useEffect(() => {
-    if (m.view === 'app' && !stage.current?.contains(document.activeElement)) stage.current?.focus({ preventScroll: true });
+    if (m.view === 'app' && !stage.current?.contains(document.activeElement))
+      stage.current?.focus({ preventScroll: true });
   }, [m.view, m.app]);
-
 }
 
 export function useLauncherCaret(stage, m) {

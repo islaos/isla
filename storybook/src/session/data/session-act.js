@@ -6,7 +6,21 @@ import { powerCopy } from '../parts/PowerMenu.jsx';
 
 const none = () => {};
 
-export const inert = { type: none, submit: none, escape: none, caps: none, pick: none, togglePicker: none, openMenu: none, closeMenu: none, power: none, cancelPower: none, layout: none, toast: none, reset: none };
+export const inert = {
+  type: none,
+  submit: none,
+  escape: none,
+  caps: none,
+  pick: none,
+  togglePicker: none,
+  openMenu: none,
+  closeMenu: none,
+  power: none,
+  cancelPower: none,
+  layout: none,
+  toast: none,
+  reset: none,
+};
 
 // `state` is the history's latest, `send` its writer, `stage` the desk's
 // ref (the menu's coordinates are desk pixels).
@@ -31,7 +45,13 @@ export function sessionAct(state, send, stage, pointIn) {
     togglePicker: () => send({ picker: !state.picker, text: '', ...clearAttempt }),
     openMenu: (event) => stage.current && send({ menu: pointIn(stage.current, event) }),
     closeMenu: () => send({ menu: false }),
-    power: (action) => (action === 'sleep' ? send({ menu: false, toast: { text: `${powerCopy.sleep.name}: the screen turns off, any key wakes it.`, at: now() } }) : send({ menu: false, power: { action, at: now() } })),
+    power: (action) =>
+      action === 'sleep'
+        ? send({
+            menu: false,
+            toast: { text: `${powerCopy.sleep.name}: the screen turns off, any key wakes it.`, at: now() },
+          })
+        : send({ menu: false, power: { action, at: now() } }),
     cancelPower: () => send({ power: null }),
     layout: () => send({ layout: layouts[(layouts.indexOf(state.layout) + 1) % layouts.length] }),
     toast: () => send({ toast: { text: 'Media keys work here too.', at: now() } }),

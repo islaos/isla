@@ -31,7 +31,6 @@ export function Stage({ tl, time, m, send, variant, demo, focused }) {
   const live = useRef({});
   const msend = useMemo(() => masterSend(send), [send]);
 
-
   const { act, openApp } = playAct(m, msend, stage);
   const { notif, nSend, nAct } = useNotifAct(m, msend, stage);
 
@@ -43,7 +42,15 @@ export function Stage({ tl, time, m, send, variant, demo, focused }) {
   const pillProps =
     m.view === 'rest'
       ? restProps(m, act)
-      : { onContextMenu: quiet, ...(glanceUp ? { onMouseDown: (e) => e.button === 1 && e.preventDefault(), onAuxClick: (e) => e.button === 1 && nSend({ view: 'rest', hold: false, menu: null }) } : {}) };
+      : {
+          onContextMenu: quiet,
+          ...(glanceUp
+            ? {
+                onMouseDown: (e) => e.button === 1 && e.preventDefault(),
+                onAuxClick: (e) => e.button === 1 && nSend({ view: 'rest', hold: false, menu: null }),
+              }
+            : {}),
+        };
 
   // The open app.
   const appId = m.app ? ownerOf(m.app) : null;
@@ -76,7 +83,17 @@ export function Stage({ tl, time, m, send, variant, demo, focused }) {
   );
 
   const menu = pickMenu({ m, notif, p, def, act, nAct, aAct, msend, openApp });
-  live.current = { m, act, nAct, def, p, aAct, run: shortcutRun(live, msend, openApp), escape: escapeLayer(live), menuOpen: menu.open };
+  live.current = {
+    m,
+    act,
+    nAct,
+    def,
+    p,
+    aAct,
+    run: shortcutRun(live, msend, openApp),
+    escape: escapeLayer(live),
+    menuOpen: menu.open,
+  };
 
   const sample = useDemoSample({ demo, stage, m, live, msend });
   useShortcuts(live);
@@ -97,16 +114,56 @@ export function Stage({ tl, time, m, send, variant, demo, focused }) {
   const apps = [...m.apps, controlApp];
   return (
     <>
-      <div ref={stage} tabIndex={-1} onPointerDown={outside} onKeyDown={stageKeys} style={{ position: 'absolute', inset: 0, outline: 'none' }}>
+      <div
+        ref={stage}
+        tabIndex={-1}
+        onPointerDown={outside}
+        onKeyDown={stageKeys}
+        style={{ position: 'absolute', inset: 0, outline: 'none' }}
+      >
         <StackPeek count={notif.stack?.length ?? 0} body={body} shown={m.view === 'notif' ? t.peek : 0} />
-        <IslandLayers tl={tl} time={time} m={m} act={act} notif={notif} nAct={nAct} body={body} pillProps={pillProps} def={def} p={p} appId={appId} aAct={aAct} apps={apps} t={t} />
+        <IslandLayers
+          tl={tl}
+          time={time}
+          m={m}
+          act={act}
+          notif={notif}
+          nAct={nAct}
+          body={body}
+          pillProps={pillProps}
+          def={def}
+          p={p}
+          appId={appId}
+          aAct={aAct}
+          apps={apps}
+          t={t}
+        />
         {t.backK > 0.001 ? (
-          <div style={{ position: 'absolute', top: backSpec.top, left: `calc(50% - ${w / 2 + backSpec.size + backSpec.gap + 9}px)`, zIndex: 3, opacity: t.backK, transform: `translateX(${(1 - t.backK) * 10}px)`, pointerEvents: m.view === 'app' ? 'auto' : 'none' }}>
+          <div
+            style={{
+              position: 'absolute',
+              top: backSpec.top,
+              left: `calc(50% - ${w / 2 + backSpec.size + backSpec.gap + 9}px)`,
+              zIndex: 3,
+              opacity: t.backK,
+              transform: `translateX(${(1 - t.backK) * 10}px)`,
+              pointerEvents: m.view === 'app' ? 'auto' : 'none',
+            }}
+          >
             <CircleButton glyph={glyphs.chevronLeft} label="Back to the hub" size={backSpec.size} onPress={act.back} />
           </div>
         ) : null}
         <ToastHost pick={toastPick} time={time} top={body.h + 14} />
-        <ContextMenu open={menu.open} x={menu.spot?.x} y={menu.spot?.y} bounds={menu.spot?.bounds} items={menu.items} label={menu.label} onTrigger={menu.onTrigger} onClose={menu.onClose} />
+        <ContextMenu
+          open={menu.open}
+          x={menu.spot?.x}
+          y={menu.spot?.y}
+          bounds={menu.spot?.bounds}
+          items={menu.items}
+          label={menu.label}
+          onTrigger={menu.onTrigger}
+          onClose={menu.onClose}
+        />
       </div>
       <Footer demo={demo} m={m} msend={msend} variant={variant} focused={focused} sample={sample} />
     </>

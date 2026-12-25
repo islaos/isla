@@ -30,16 +30,63 @@ export default {
   argTypes: { script: { table: { disable: true } }, interactive: { table: { disable: true } } },
 };
 
-export const Full = still(hub, 'The hub: time and weather, status, music, glances, apps, tray and tools, two notifications.');
-export const StatusCaption = still({ ...hub, hoverStatus: 1 }, 'Hovering a status button: its state replaces the date under the time.');
-export const NoMedia = still({ ...hub, media: false }, 'Nothing playing: the music card leaves and everything under it moves up.');
-export const ManyGlances = still({ ...hub, glances: moreGlances }, 'Eight glances: two rows of three, the rest folded into a "+N" tile (proposed).');
-export const TwoAppRows = still({ ...hub, apps: moreApps }, 'Twelve apps wrap to two rows; the history keeps one row beside them.', 680);
-export const Expanded = still({ ...hub, expanded: true, notes: [...shellBase.notes, { id: 'n4', app: 'Files', who: 'Download finished', body: 'harbour-sketch.png, 2.4 MB', when: '2 h', glyph: glyphs.download }] }, 'The history expanded to three rows.', 700);
-export const EmptyHistory = still({ ...hub, notes: [] }, 'No notifications: one quiet line instead of an empty box (proposed).');
-export const DoNotDisturb = still({ ...hub, dnd: true }, 'Do not disturb: the bell is crossed and lit, the title says so.');
-export const NoTray = still({ ...hub, tray: [], fresh: false }, 'No tray apps: the pill says so; the Features dot is gone once seen.');
-export const Minimal = still({ ...hub, media: false, glances: [], notes: [], tray: [] }, 'The least the hub can hold: header, apps, tools and the empty history.', 520);
+export const Full = still(
+  hub,
+  'The hub: time and weather, status, music, glances, apps, tray and tools, two notifications.',
+);
+export const StatusCaption = still(
+  { ...hub, hoverStatus: 1 },
+  'Hovering a status button: its state replaces the date under the time.',
+);
+export const NoMedia = still(
+  { ...hub, media: false },
+  'Nothing playing: the music card leaves and everything under it moves up.',
+);
+export const ManyGlances = still(
+  { ...hub, glances: moreGlances },
+  'Eight glances: two rows of three, the rest folded into a "+N" tile (proposed).',
+);
+export const TwoAppRows = still(
+  { ...hub, apps: moreApps },
+  'Twelve apps wrap to two rows; the history keeps one row beside them.',
+  680,
+);
+export const Expanded = still(
+  {
+    ...hub,
+    expanded: true,
+    notes: [
+      ...shellBase.notes,
+      {
+        id: 'n4',
+        app: 'Files',
+        who: 'Download finished',
+        body: 'harbour-sketch.png, 2.4 MB',
+        when: '2 h',
+        glyph: glyphs.download,
+      },
+    ],
+  },
+  'The history expanded to three rows.',
+  700,
+);
+export const EmptyHistory = still(
+  { ...hub, notes: [] },
+  'No notifications: one quiet line instead of an empty box (proposed).',
+);
+export const DoNotDisturb = still(
+  { ...hub, dnd: true },
+  'Do not disturb: the bell is crossed and lit, the title says so.',
+);
+export const NoTray = still(
+  { ...hub, tray: [], fresh: false },
+  'No tray apps: the pill says so; the Features dot is gone once seen.',
+);
+export const Minimal = still(
+  { ...hub, media: false, glances: [], notes: [], tray: [] },
+  'The least the hub can hold: header, apps, tools and the empty history.',
+  520,
+);
 
 const chat = appSpot(shellBase, 2);
 
@@ -70,6 +117,11 @@ export const Flow = {
 };
 
 export const Interactive = {
-  args: { script: scriptOf(hub), interactive: true, caption: 'Everything works: status buttons (wheel for volume), play, seek, tiles, apps, tray, tools, the history. Right click or Shift+F10 for menus; Esc closes.' },
+  args: {
+    script: scriptOf(hub),
+    interactive: true,
+    caption:
+      'Everything works: status buttons (wheel for volume), play, seek, tiles, apps, tray, tools, the history. Right click or Shift+F10 for menus; Esc closes.',
+  },
   parameters: { isla: { end: 1 } },
 };

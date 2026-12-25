@@ -33,7 +33,10 @@
     if (strip.scrollWidth <= strip.clientWidth) return;
     // Measured from the boxes, so it holds in right-to-left too.
     const off = a.getBoundingClientRect().left - strip.getBoundingClientRect().left;
-    strip.scrollBy({ left: off - (strip.clientWidth - a.offsetWidth) / 2, behavior: byKey || window.Motion.still() ? 'instant' : 'smooth' });
+    strip.scrollBy({
+      left: off - (strip.clientWidth - a.offsetWidth) / 2,
+      behavior: byKey || window.Motion.still() ? 'instant' : 'smooth',
+    });
   };
 
   window.Spy(links, (on, byKey) => {

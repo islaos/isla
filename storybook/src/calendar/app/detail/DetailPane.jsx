@@ -21,7 +21,16 @@ const answers = [
 
 function Line({ glyph, children, dim }) {
   return (
-    <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 13, lineHeight: '18px', color: dim ? 'var(--isla-inkDim)' : 'var(--isla-ink)' }}>
+    <div
+      style={{
+        display: 'flex',
+        gap: 10,
+        alignItems: 'flex-start',
+        fontSize: 13,
+        lineHeight: '18px',
+        color: dim ? 'var(--isla-inkDim)' : 'var(--isla-ink)',
+      }}
+    >
       <Glyph code={glyph} size={16} color="var(--isla-inkFaint)" style={{ marginTop: 1 }} />
       <span style={{ flex: 1, minWidth: 0 }}>{children}</span>
     </div>
@@ -30,14 +39,32 @@ function Line({ glyph, children, dim }) {
 
 function Body({ event: e, minutes, act }) {
   return (
-    <div style={{ flex: 1, overflow: 'auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignContent: 'start', gap: paneSpec.gap, padding: '0 6px 12px' }}>
+    <div
+      style={{
+        flex: 1,
+        overflow: 'auto',
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        alignContent: 'start',
+        gap: paneSpec.gap,
+        padding: '0 6px 12px',
+      }}
+    >
       {e.meet ? <MeetBlock event={e} minutes={minutes} act={act} /> : null}
       {e.place ? <Line glyph={0xf034e}>{e.place}</Line> : null}
       {e.guests?.length ? <Guests guests={e.guests} /> : null}
       {e.notes ? <Line glyph={0xf0279}>{e.notes}</Line> : null}
-      {e.repeat ? <Line glyph={0xf0456} dim>{e.repeat}</Line> : null}
-      <Line glyph={0xf009e} dim>{e.reminder ? `Reminder ${e.reminder}` : 'Reminder 10 minutes before'}</Line>
-      <Line glyph={glyphs.account} dim>{accountOf(e).name}, {accountOf(e).address}</Line>
+      {e.repeat ? (
+        <Line glyph={0xf0456} dim>
+          {e.repeat}
+        </Line>
+      ) : null}
+      <Line glyph={0xf009e} dim>
+        {e.reminder ? `Reminder ${e.reminder}` : 'Reminder 10 minutes before'}
+      </Line>
+      <Line glyph={glyphs.account} dim>
+        {accountOf(e).name}, {accountOf(e).address}
+      </Line>
     </div>
   );
 }
@@ -46,13 +73,40 @@ function Body({ event: e, minutes, act }) {
 export function DetailPane({ event: e, minutes, height, act = {} }) {
   const s = paneSpec;
   return (
-    <aside aria-label={`${e.title}, details`} style={{ width: s.width, height, boxSizing: 'border-box', borderRadius: s.radius, background: 'var(--isla-raised)', padding: s.pad, display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <aside
+      aria-label={`${e.title}, details`}
+      style={{
+        width: s.width,
+        height,
+        boxSizing: 'border-box',
+        borderRadius: s.radius,
+        background: 'var(--isla-raised)',
+        padding: s.pad,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 12,
+      }}
+    >
       <DetailHero event={e} minutes={minutes} act={act} />
       <Body event={e} minutes={minutes} act={act} />
       {e.guests?.length ? (
-        <div style={{ height: s.answer, display: 'flex', alignItems: 'center', gap: 10, padding: '0 6px', borderTop: '1px solid var(--isla-line)' }}>
+        <div
+          style={{
+            height: s.answer,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            padding: '0 6px',
+            borderTop: '1px solid var(--isla-line)',
+          }}
+        >
           <span style={{ flex: 1, fontSize: 13, fontWeight: 700 }}>Your answer</span>
-          <SegmentedControl options={answers} value={e.rsvp ?? 'yes'} onChange={(v) => act.answer?.(e, v)} label="Your answer" />
+          <SegmentedControl
+            options={answers}
+            value={e.rsvp ?? 'yes'}
+            onChange={(v) => act.answer?.(e, v)}
+            label="Your answer"
+          />
         </div>
       ) : null}
     </aside>

@@ -22,10 +22,22 @@ import { Toolbar } from './Toolbar.jsx';
 const modeMotion = { in: 200, out: 120, rise: 6 };
 
 function ModeLayer({ history, time, mode, children }) {
-  const p = revealAt(changesOf(history, (s) => s.mode === mode), time, { inDuration: modeMotion.in, outDuration: modeMotion.out });
+  const p = revealAt(
+    changesOf(history, (s) => s.mode === mode),
+    time,
+    { inDuration: modeMotion.in, outDuration: modeMotion.out },
+  );
   if (p <= 0.001) return null;
   const hidden = p < 0.5 ? true : undefined;
-  return <div aria-hidden={hidden} inert={hidden} style={{ position: 'absolute', inset: 0, opacity: p, transform: `translateY(${(1 - p) * modeMotion.rise}px)` }}>{children}</div>;
+  return (
+    <div
+      aria-hidden={hidden}
+      inert={hidden}
+      style={{ position: 'absolute', inset: 0, opacity: p, transform: `translateY(${(1 - p) * modeMotion.rise}px)` }}
+    >
+      {children}
+    </div>
+  );
 }
 
 // A drag the pointer drives (Interactive): it starts 8 px from the press
@@ -44,7 +56,13 @@ function useLiveDrag(app, st, act) {
       if (!last && Math.hypot(m.clientX - sx, m.clientY - sy) < 8) return;
       const hit = document.elementFromPoint(m.clientX, m.clientY)?.closest('[data-drop]');
       const over = hit && !ids.includes(hit.dataset.item) ? hit : null;
-      last = { ids, x: m.clientX - box.left, y: m.clientY - box.top, over: over?.dataset.item ?? over?.dataset.place, overPath: over?.dataset.drop };
+      last = {
+        ids,
+        x: m.clientX - box.left,
+        y: m.clientY - box.top,
+        over: over?.dataset.item ?? over?.dataset.place,
+        overPath: over?.dataset.drop,
+      };
       setLive(last);
     };
     const up = () => {
@@ -63,9 +81,17 @@ function Body({ history, time, state: st, act, items }) {
   const h = frame.bodyH;
   if (st.path === 'drive' && st.drive !== 'ready') return <DrivePanel state={st} act={act} />;
   return (
-    <div onContextMenu={act.backgroundMenu} onPointerDown={(e) => e.target === e.currentTarget && act.clear?.()} style={{ position: 'absolute', inset: 0 }}>
-      <ModeLayer history={history} time={time} mode="grid"><FileGrid items={items} state={st} act={act} height={h} /></ModeLayer>
-      <ModeLayer history={history} time={time} mode="list"><FileList items={items} state={st} act={act} height={h} /></ModeLayer>
+    <div
+      onContextMenu={act.backgroundMenu}
+      onPointerDown={(e) => e.target === e.currentTarget && act.clear?.()}
+      style={{ position: 'absolute', inset: 0 }}
+    >
+      <ModeLayer history={history} time={time} mode="grid">
+        <FileGrid items={items} state={st} act={act} height={h} />
+      </ModeLayer>
+      <ModeLayer history={history} time={time} mode="list">
+        <FileList items={items} state={st} act={act} height={h} />
+      </ModeLayer>
       <BodyState state={st} count={items.length} act={act} />
       <RubberBand history={history} time={time} />
     </div>
@@ -81,17 +107,61 @@ export function FilesApp({ history, time, state: st, width, act = {} }) {
   const open = changesOf(history, (s) => s.view === 'files');
   const items = shownOf(st);
   const main = (delay, y, height, label, children, origin = 'top') => (
-    <Section changes={open} time={time} delay={delay} x={F.mainX} y={y} width={F.mainW} height={height} origin={origin} fromScale={origin === 'top' ? 0.98 : 1} label={label}>{children}</Section>
+    <Section
+      changes={open}
+      time={time}
+      delay={delay}
+      x={F.mainX}
+      y={y}
+      width={F.mainW}
+      height={height}
+      origin={origin}
+      fromScale={origin === 'top' ? 0.98 : 1}
+      label={label}
+    >
+      {children}
+    </Section>
   );
   return (
-    <div ref={app} style={{ position: 'absolute', top: 0, left: (width - appBox.width) / 2, width: appBox.width, height: appBox.height }}>
-      <Section changes={open} time={time} delay={F.delays.sidebar} x={F.inset} y={F.inset} width={F.sidebar} height={appBox.height - F.inset * 2} origin="left" fromScale={0.97}>
+    <div
+      ref={app}
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: (width - appBox.width) / 2,
+        width: appBox.width,
+        height: appBox.height,
+      }}
+    >
+      <Section
+        changes={open}
+        time={time}
+        delay={F.delays.sidebar}
+        x={F.inset}
+        y={F.inset}
+        width={F.sidebar}
+        height={appBox.height - F.inset * 2}
+        origin="left"
+        fromScale={0.97}
+      >
         <div inert={st.sheet ? true : undefined} style={{ position: 'absolute', inset: 0 }}>
           <Sidebar state={{ ...st, drag: live ?? st.drag }} act={acts} />
         </div>
       </Section>
-      {main(F.delays.toolbar, F.toolbarY, F.toolbar, undefined, <Toolbar state={{ ...st, drag: live ?? st.drag }} count={items.length} act={acts} />)}
-      {main(F.delays.body, F.bodyY, F.bodyH, 'Files', <Body history={history} time={time} state={{ ...st, drag: live ?? st.drag }} act={acts} items={items} />)}
+      {main(
+        F.delays.toolbar,
+        F.toolbarY,
+        F.toolbar,
+        undefined,
+        <Toolbar state={{ ...st, drag: live ?? st.drag }} count={items.length} act={acts} />,
+      )}
+      {main(
+        F.delays.body,
+        F.bodyY,
+        F.bodyH,
+        'Files',
+        <Body history={history} time={time} state={{ ...st, drag: live ?? st.drag }} act={acts} items={items} />,
+      )}
       {main(F.delays.status, F.statusY, F.status, undefined, <StatusLine state={st} items={items} />, 'bottom')}
       <DragProxy state={st} live={live} />
       {clockedToast(time, st, act, { bottom: 48 })}

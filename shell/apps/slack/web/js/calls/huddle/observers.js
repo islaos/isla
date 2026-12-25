@@ -11,12 +11,17 @@ const retargetHuddle = () => {
             mountObserver.observe(doc, { childList: true, subtree: true });
             doc.addEventListener("click", noteInviteClick, true);
         }
-    if (targets.length === huddle.targets.length && targets.every((el, i) => el === huddle.targets[i]))
-        return;
+    if (targets.length === huddle.targets.length && targets.every((el, i) => el === huddle.targets[i])) return;
     huddle.targets = targets;
     partObserver.disconnect();
     for (const el of targets)
-        partObserver.observe(el, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "aria-label", "src"] });
+        partObserver.observe(el, {
+            subtree: true,
+            childList: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ["class", "aria-label", "src"],
+        });
 };
 
 const scanHuddle = () => {
@@ -31,10 +36,8 @@ const scanHuddle = () => {
 // A pending timer that is late (hidden page) does not hold a due scan.
 const scheduleHuddle = () => {
     const wait = huddle.scannedAt + HUDDLE_THROTTLE - Date.now();
-    if (wait <= 0)
-        scanHuddle();
-    else if (!huddle.timer)
-        huddle.timer = setTimeout(scanHuddle, wait);
+    if (wait <= 0) scanHuddle();
+    else if (!huddle.timer) huddle.timer = setTimeout(scanHuddle, wait);
 };
 
 const mountObserver = new MutationObserver(scheduleHuddle);
@@ -61,14 +64,12 @@ cleanups.push(() => {
     clearTimeout(huddle.timer);
     clearTimeout(huddle.gone);
     stopHuddleClock();
-    for (const doc of huddleDocs())
-        doc.removeEventListener("click", noteInviteClick, true);
+    for (const doc of huddleDocs()) doc.removeEventListener("click", noteInviteClick, true);
 });
 
-const pressHuddle = selector => {
+const pressHuddle = (selector) => {
     const el = huddleFind(selector);
-    if (!el)
-        return false;
+    if (!el) return false;
     el.click();
     return true;
 };
@@ -80,16 +81,14 @@ const huddleApi = {
     leave: () => pressHuddle(HUDDLE.leave),
     join() {
         const pressed = pressHuddle(HUDDLE.join);
-        if (pressed)
-            huddle.inviteAction = "answered";
+        if (pressed) huddle.inviteAction = "answered";
         return pressed;
     },
     decline() {
         const pressed = pressHuddle(HUDDLE.decline);
-        if (pressed)
-            huddle.inviteAction = "declined";
+        if (pressed) huddle.inviteAction = "declined";
         return pressed;
-    }
+    },
 };
 
 scheduleHuddle();

@@ -10,15 +10,14 @@ function person(p) {
         name: p.displayName || p.email,
         email: p.email,
         avatar: "",
-        self: !!p.self
+        self: !!p.self,
     };
 }
 
 function popupMinutes(e, cal) {
     const r = e.reminders || {};
-    if (r.useDefault)
-        return cal.defaultReminders.slice();
-    return (r.overrides || []).filter(o => o.method === "popup").map(o => o.minutes);
+    if (r.useDefault) return cal.defaultReminders.slice();
+    return (r.overrides || []).filter((o) => o.method === "popup").map((o) => o.minutes);
 }
 
 function attendee(a) {
@@ -26,7 +25,7 @@ function attendee(a) {
         response: a.responseStatus || "needsAction",
         organizer: !!a.organizer,
         optional: !!a.optional,
-        comment: a.comment || ""
+        comment: a.comment || "",
     });
 }
 
@@ -35,7 +34,7 @@ function meetFields(meet) {
     return {
         meetUrl: meet ? meet.uri : "",
         meetCode: meet ? meet.code : "",
-        meetSource: meet ? meet.source : ""
+        meetSource: meet ? meet.source : "",
     };
 }
 
@@ -43,41 +42,44 @@ function meetFields(meet) {
 // view, CalendarDerived). `long`: timed and 8 h or more, shown with the
 // all-day events.
 function event(e, cal, account) {
-    const me = (e.attendees || []).find(a => a.self);
+    const me = (e.attendees || []).find((a) => a.self);
     const organizer = person(e.organizer || {});
-    return Object.assign({
-        id: e.id,
-        title: e.title || "(No title)",
-        start: new Date(e.start),
-        end: new Date(e.end),
-        allDay: !!e.allDay,
-        long: !e.allDay && e.end - e.start >= LONG_MS,
-        calendar: cal.name,
-        calendarId: cal.id,
-        calendarGlyph: cal.glyph,
-        color: cal.color,
-        primary: cal.primary,
-        account: account.email,
-        accountId: account.id,
-        accountLabel: account.label,
-        accountGlyph: account.glyph,
-        location: e.location || "",
-        room: e.room || "",
-        description: e.description || "",
-        htmlLink: e.htmlLink || "",
-        organizer: organizer,
-        attendees: (e.attendees || []).map(attendee),
-        response: e.myResponse || "accepted",
-        invite: e.myResponse === "needsAction" && !organizer.self,
-        invitedAs: me ? me.email : account.email,
-        readOnly: !!e.readOnly || cal.readOnly,
-        focus: e.eventType === "focusTime",
-        free: e.transparency === "transparent",
-        recurring: !!e.recurringEventId,
-        recurringEventId: e.recurringEventId || "",
-        recurrence: e.recurrence || [],
-        recurrenceText: e.recurrenceText || "",
-        reminders: popupMinutes(e, cal),
-        overlaps: []
-    }, meetFields(e.meet));
+    return Object.assign(
+        {
+            id: e.id,
+            title: e.title || "(No title)",
+            start: new Date(e.start),
+            end: new Date(e.end),
+            allDay: !!e.allDay,
+            long: !e.allDay && e.end - e.start >= LONG_MS,
+            calendar: cal.name,
+            calendarId: cal.id,
+            calendarGlyph: cal.glyph,
+            color: cal.color,
+            primary: cal.primary,
+            account: account.email,
+            accountId: account.id,
+            accountLabel: account.label,
+            accountGlyph: account.glyph,
+            location: e.location || "",
+            room: e.room || "",
+            description: e.description || "",
+            htmlLink: e.htmlLink || "",
+            organizer: organizer,
+            attendees: (e.attendees || []).map(attendee),
+            response: e.myResponse || "accepted",
+            invite: e.myResponse === "needsAction" && !organizer.self,
+            invitedAs: me ? me.email : account.email,
+            readOnly: !!e.readOnly || cal.readOnly,
+            focus: e.eventType === "focusTime",
+            free: e.transparency === "transparent",
+            recurring: !!e.recurringEventId,
+            recurringEventId: e.recurringEventId || "",
+            recurrence: e.recurrence || [],
+            recurrenceText: e.recurrenceText || "",
+            reminders: popupMinutes(e, cal),
+            overlaps: [],
+        },
+        meetFields(e.meet)
+    );
 }

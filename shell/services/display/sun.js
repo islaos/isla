@@ -25,14 +25,13 @@ function times(dayMs, lat, lon) {
     const transit = 2451545.0 + mean + 0.0053 * Math.sin(m) - 0.0069 * Math.sin(2 * ecliptic);
     const declination = Math.asin(Math.sin(ecliptic) * Math.sin(23.4397 * rad));
     const phi = lat * rad;
-    const cosHour = (Math.sin(-0.833 * rad) - Math.sin(phi) * Math.sin(declination)) / (Math.cos(phi) * Math.cos(declination));
-    if (cosHour < -1)
-        return { polar: "day" };
-    if (cosHour > 1)
-        return { polar: "night" };
+    const cosHour =
+        (Math.sin(-0.833 * rad) - Math.sin(phi) * Math.sin(declination)) / (Math.cos(phi) * Math.cos(declination));
+    if (cosHour < -1) return { polar: "day" };
+    if (cosHour > 1) return { polar: "night" };
     const hour = Math.acos(cosHour) / rad;
     return {
         sunrise: msOf(transit - hour / 360),
-        sunset: msOf(transit + hour / 360)
+        sunset: msOf(transit + hour / 360),
     };
 }

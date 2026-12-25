@@ -1,24 +1,26 @@
 /*
  * The top bar avatar: your picture and presence, and Slack's user menu placed under it.
  */
-const initials = name => {
-    const words = name.replace(/[^\p{L}\p{N}\s]/gu, "").trim().split(/\s+/).filter(Boolean);
+const initials = (name) => {
+    const words = name
+        .replace(/[^\p{L}\p{N}\s]/gu, "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
     return ((words[0]?.[0] || "") + (words[1]?.[0] || "")).toUpperCase() || "?";
 };
 
-const presenceOf = el => {
+const presenceOf = (el) => {
     const dot = el?.querySelector(".c-presence");
-    if (!dot)
-        return "";
-    if (dot.matches("[class*='c-presence--active']"))
-        return "active";
+    if (!dot) return "";
+    if (dot.matches("[class*='c-presence--active']")) return "active";
     return "away";
 };
 
 // The picture (or initials) of Slack's own user button.
 const syncPicture = (avatar, user) => {
     const img = user?.querySelector("img");
-    const src = img && img.complete && img.naturalWidth > 0 ? (img.currentSrc || img.src) : "";
+    const src = img && img.complete && img.naturalWidth > 0 ? img.currentSrc || img.src : "";
     const current = avatar.firstElementChild;
     if (src) {
         if (current?.tagName !== "IMG" || current.src !== src) {
@@ -40,12 +42,11 @@ const syncPicture = (avatar, user) => {
     }
 };
 
-const syncAvatar = avatar => {
+const syncAvatar = (avatar) => {
     const user = userButton();
     syncPicture(avatar, user);
     const presence = presenceOf(user);
-    if (avatar.dataset.presence !== presence)
-        avatar.dataset.presence = presence;
+    if (avatar.dataset.presence !== presence) avatar.dataset.presence = presence;
     const label = user?.getAttribute("aria-label") || "";
     const title = label ? `${label} (status and notifications)` : "Status and notifications";
     if (avatar.title !== title) {
@@ -78,7 +79,7 @@ const pinMenu = (content, avatar) => {
         top: `${top}px`,
         bottom: "auto",
         "max-height": `${Math.round(window.innerHeight - top - 8)}px`,
-        "overflow-y": "auto"
+        "overflow-y": "auto",
     };
     pinStyles(content, wanted);
 };
@@ -87,8 +88,7 @@ const placeUserMenu = () => {
     const item = statusItem();
     const avatar = document.getElementById("isla-avatar");
     const content = item?.closest(".c-popover__content, .ReactModal__Content") ?? null;
-    if (!item)
-        menuFromAvatar = false;
+    if (!item) menuFromAvatar = false;
     const open = menuFromAvatar && !!avatar && !!content;
     markExpanded(avatar, open);
     if (!open) {
@@ -102,7 +102,7 @@ const placeUserMenu = () => {
         placeObserver.disconnect();
         placeObserver.observe(content, {
             attributes: true,
-            attributeFilter: ["style"]
+            attributeFilter: ["style"],
         });
         placed = content;
     }

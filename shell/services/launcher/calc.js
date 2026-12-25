@@ -25,11 +25,62 @@ function looksLikeMath(q) {
 // A quoted text at all ("..." or '...' twice) is refused too: no sum or
 // conversion needs one, while a lone ' or " after a number is feet or
 // inches (5'11", 6' to cm).
-const REFUSED = ["command", "kommando", "запустить", "команда", "export", "exportera", "exporteren", "экспорт",
-    "load", "ladda", "lees", "загрузить", "plot", "график", "диаграмма", "save", "opslaan", "spara", "сохранить",
-    "function", "función", "functie", "funktion", "функция", "calculate", "bin", "дв", "oct", "okt", "восм",
-    "dec", "дес", "hex", "base", "bas", "grondtal", "основание", "bcd", "dcb", "ддк", "float", "flyttal", "latex",
-    "awg", "акп", "дакп", "char", "tecken", "символ", "concatenate", "sammanfoga", "strcat", "конкатенация", "объединить"];
+const REFUSED = [
+    "command",
+    "kommando",
+    "запустить",
+    "команда",
+    "export",
+    "exportera",
+    "exporteren",
+    "экспорт",
+    "load",
+    "ladda",
+    "lees",
+    "загрузить",
+    "plot",
+    "график",
+    "диаграмма",
+    "save",
+    "opslaan",
+    "spara",
+    "сохранить",
+    "function",
+    "función",
+    "functie",
+    "funktion",
+    "функция",
+    "calculate",
+    "bin",
+    "дв",
+    "oct",
+    "okt",
+    "восм",
+    "dec",
+    "дес",
+    "hex",
+    "base",
+    "bas",
+    "grondtal",
+    "основание",
+    "bcd",
+    "dcb",
+    "ддк",
+    "float",
+    "flyttal",
+    "latex",
+    "awg",
+    "акп",
+    "дакп",
+    "char",
+    "tecken",
+    "символ",
+    "concatenate",
+    "sammanfoga",
+    "strcat",
+    "конкатенация",
+    "объединить",
+];
 
 // A name counts when it stands as a word (qalc also calls "hex ff" with no
 // parentheses), so units that share its letters stay usable ("decade",
@@ -37,12 +88,10 @@ const REFUSED = ["command", "kommando", "запустить", "команда", 
 // anything.
 function refused(q) {
     const t = q.toLowerCase();
-    if (/(["'‘’“”]).*\1/.test(t.replace(/(\d)\s*['"′″]/g, "$1")))
-        return true;
-    if (/command|export|load|plot|save/.test(t.replace(/\s+/g, "")))
-        return true;
+    if (/(["'‘’“”]).*\1/.test(t.replace(/(\d)\s*['"′″]/g, "$1"))) return true;
+    if (/command|export|load|plot|save/.test(t.replace(/\s+/g, ""))) return true;
     const words = t.split(/[^\p{L}\p{N}_]+/u);
-    return REFUSED.some(name => words.includes(name));
+    return REFUSED.some((name) => words.includes(name));
 }
 
 // The conversion target at the end: "42 km in mi" gives { from: "42 km",
@@ -58,8 +107,7 @@ function conversion(q) {
 // call's arguments) means a decimal, so "2,5+1" is 2.5 + 1, while
 // "1,234,567*2", "[1,2]+1" and "max(2,5)" stay as typed.
 function decimals(q) {
-    if ((q.match(/,/g) || []).length !== 1 || /[[(]/.test(q))
-        return q;
+    if ((q.match(/,/g) || []).length !== 1 || /[[(]/.test(q)) return q;
     return q.replace(/(\d),(?=\d)/, "$1.");
 }
 
@@ -82,14 +130,43 @@ function expression(q) {
 // from reading as one of qalc's options.
 function args(q, dirs, path) {
     const home = "/home/qalc";
-    const sandbox = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session",
-        "--ro-bind", "/nix/store", "/nix/store", "--proc", "/proc", "--dev", "/dev",
-        "--tmpfs", home,
-        "--ro-bind-try", dirs.config + "/qalculate", home + "/.config/qalculate",
-        "--ro-bind-try", dirs.data + "/qalculate", home + "/.local/share/qalculate",
-        "--ro-bind-try", dirs.cache + "/qalculate", home + "/.cache/qalculate",
-        "--clearenv", "--setenv", "HOME", home, "--setenv", "PATH", path, "--setenv", "LANG", "C.UTF-8",
-        "--chdir", home, "--"];
+    const sandbox = [
+        "bwrap",
+        "--unshare-all",
+        "--die-with-parent",
+        "--new-session",
+        "--ro-bind",
+        "/nix/store",
+        "/nix/store",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--tmpfs",
+        home,
+        "--ro-bind-try",
+        dirs.config + "/qalculate",
+        home + "/.config/qalculate",
+        "--ro-bind-try",
+        dirs.data + "/qalculate",
+        home + "/.local/share/qalculate",
+        "--ro-bind-try",
+        dirs.cache + "/qalculate",
+        home + "/.cache/qalculate",
+        "--clearenv",
+        "--setenv",
+        "HOME",
+        home,
+        "--setenv",
+        "PATH",
+        path,
+        "--setenv",
+        "LANG",
+        "C.UTF-8",
+        "--chdir",
+        home,
+        "--",
+    ];
     const set = ["-s", "conv none"].concat(conversion(q) ? ["-s", "maxdeci 2"] : []);
     return sandbox.concat(["qalc", "-defaults", "-m", "2000"], set, ["-t", " " + expression(q)]);
 }

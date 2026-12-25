@@ -20,7 +20,9 @@ function Shadows({ x, w, h, r, openness }) {
   return (
     <>
       <div style={{ ...base, opacity: openness, boxShadow: `0 ${o.offsetY}px ${o.blur}px var(--isla-shadow)` }} />
-      <div style={{ ...base, opacity: 1 - openness, boxShadow: `0 ${s.offsetY}px ${s.blur}px var(--isla-restShadow)` }} />
+      <div
+        style={{ ...base, opacity: 1 - openness, boxShadow: `0 ${s.offsetY}px ${s.blur}px var(--isla-restShadow)` }}
+      />
     </>
   );
 }
@@ -55,13 +57,25 @@ function Page({ row, d, travel, W, H, children }) {
 function Pager({ frame, content, time, W, H }) {
   const travel = frame.shape.w * spec.pager.travel;
   return (
-    <div style={{ position: 'absolute', inset: 0, transformOrigin: 'center', ...revealStyle(frame.pagerReveal, spec.pager.reveal.fromScale, spec.pager.reveal.blurMax) }}>
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        transformOrigin: 'center',
+        ...revealStyle(frame.pagerReveal, spec.pager.reveal.fromScale, spec.pager.reveal.blurMax),
+      }}
+    >
       {frame.rows.map((row, i) => (
         <Page key={row.key} row={row} d={i - frame.position} travel={travel} W={W} H={H}>
           {row.key === 'home' ? (
             <HomeRow clock={content.clock} slot={row.media} time={time} />
           ) : (
-            <NotificationRow summary={content.summary} app={content.app} body={content.body} remaining={frame.remaining} />
+            <NotificationRow
+              summary={content.summary}
+              app={content.app}
+              body={content.body}
+              remaining={frame.remaining}
+            />
           )}
         </Page>
       ))}
@@ -71,7 +85,16 @@ function Pager({ frame, content, time, W, H }) {
 
 // `history`/`time` from useHistory; `pairs` from pairsWith; `onPress` makes
 // the body a button (the Interactive story), `onFold` closes the card.
-export function Pill({ history, time, content, pairs, shoulder = spec.shape.shoulder, restRadius = 16, onPress, onFold }) {
+export function Pill({
+  history,
+  time,
+  content,
+  pairs,
+  shoulder = spec.shape.shoulder,
+  restRadius = 16,
+  onPress,
+  onFold,
+}) {
   const { fonts } = useIslaTheme();
   const key = `${content.clock}|${content.summary}|${content.app}|${content.body}`;
   // Measured again only when a string or the font changes.
@@ -80,7 +103,16 @@ export function Pill({ history, time, content, pairs, shoulder = spec.shape.shou
   const { w, h, r } = frame.body;
   const width = w + 2 * shoulder;
   const showCard = frame.cardReveal.some((p) => p > 0.001);
-  const button = onPress && !showCard ? { role: 'button', tabIndex: 0, 'aria-label': 'Isla island', onClick: onPress, onKeyDown: (e) => (e.key === 'Enter' || e.key === ' ') && onPress() } : {};
+  const button =
+    onPress && !showCard
+      ? {
+          role: 'button',
+          tabIndex: 0,
+          'aria-label': 'Isla island',
+          onClick: onPress,
+          onKeyDown: (e) => (e.key === 'Enter' || e.key === ' ') && onPress(),
+        }
+      : {};
   return (
     <div style={{ position: 'relative', height: 300 }}>
       <style>{press}</style>
@@ -98,7 +130,15 @@ export function Pill({ history, time, content, pairs, shoulder = spec.shape.shou
         <div
           className="isla-pill-press"
           {...button}
-          style={{ position: 'absolute', left: shoulder, top: 0, width: w, height: h, overflow: 'hidden', cursor: button.onClick ? 'pointer' : 'default' }}
+          style={{
+            position: 'absolute',
+            left: shoulder,
+            top: 0,
+            width: w,
+            height: h,
+            overflow: 'hidden',
+            cursor: button.onClick ? 'pointer' : 'default',
+          }}
         >
           <Pager frame={frame} content={content} time={time} W={w} H={h} />
           {showCard ? (

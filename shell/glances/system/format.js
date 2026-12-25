@@ -21,8 +21,7 @@ function degrees(v) {
 // Bytes in binary units as people read them: "19.6 GB", "820 MB",
 // "1.3 TB" (a 1 TB disk reads 931 GB, as file managers show it).
 function size(bytes) {
-    if (bytes === null || bytes === undefined)
-        return "";
+    if (bytes === null || bytes === undefined) return "";
     const units = ["B", "KB", "MB", "GB", "TB", "PB"]; // i18n: not text
     let v = bytes;
     let i = 0;
@@ -44,13 +43,10 @@ function sizeOf(used, total) {
 
 // Bytes per second as bits: "7.9 Mb/s", "999.9 Mb/s", "1.2 Gb/s", "84 kb/s".
 function rate(bytesPerSecond) {
-    if (bytesPerSecond === null || bytesPerSecond === undefined)
-        return "";
+    if (bytesPerSecond === null || bytesPerSecond === undefined) return "";
     const bits = bytesPerSecond * 8;
-    if (bits >= 1e9)
-        return Lang.decimal((bits / 1e9).toFixed(1)) + " Gb/s"; // i18n: not text
-    if (bits >= 1e5)
-        return Lang.decimal((bits / 1e6).toFixed(1)) + " Mb/s"; // i18n: not text
+    if (bits >= 1e9) return Lang.decimal((bits / 1e9).toFixed(1)) + " Gb/s"; // i18n: not text
+    if (bits >= 1e5) return Lang.decimal((bits / 1e6).toFixed(1)) + " Mb/s"; // i18n: not text
     return Math.round(bits / 1e3) + " kb/s"; // i18n: not text
 }
 
@@ -71,10 +67,8 @@ function uptime(seconds) {
     const min = Math.floor(seconds / 60);
     const days = Math.floor(min / 1440);
     const h = Math.floor(min / 60) % 24;
-    if (days > 0)
-        return qsTr("Up %n day(s), %1 h", "", days).arg(h);
-    if (h > 0)
-        return Fill.fill(qsTr("Up %1 h, %2 min"), [h, min % 60]);
+    if (days > 0) return qsTr("Up %n day(s), %1 h", "", days).arg(h);
+    if (h > 0) return Fill.fill(qsTr("Up %1 h, %2 min"), [h, min % 60]);
     return qsTr("Up %1 min").arg(min);
 }
 
@@ -85,32 +79,25 @@ function headLine(load) {
 
 // "54° smoothed, 4.2 GHz".
 function cpuCaption(cpu) {
-    if (!cpu)
-        return "";
+    if (!cpu) return "";
     const parts = [];
-    if (cpu.temp !== null)
-        parts.push(qsTr("%1 smoothed").arg(degrees(cpu.temp)));
-    if (cpu.mhz !== null)
-        parts.push(Lang.decimal((cpu.mhz / 1000).toFixed(1)) + " GHz"); // i18n: not text
+    if (cpu.temp !== null) parts.push(qsTr("%1 smoothed").arg(degrees(cpu.temp)));
+    if (cpu.mhz !== null) parts.push(Lang.decimal((cpu.mhz / 1000).toFixed(1)) + " GHz"); // i18n: not text
     return parts.join(", ");
 }
 
 // "RTX 3060 Ti, 61°, 3.1 of 8 GB": the vendor's prefix dropped.
 function gpuCaption(name, gpu) {
-    if (!gpu)
-        return "";
+    if (!gpu) return "";
     const parts = [name.replace(/^NVIDIA\s+(GeForce\s+)?/, "")];
-    if (gpu.temp !== null)
-        parts.push(degrees(gpu.temp));
-    if (gpu.memUsed !== null && gpu.memTotal !== null)
-        parts.push(sizeOf(gpu.memUsed, gpu.memTotal));
-    return parts.filter(p => p !== "").join(", ");
+    if (gpu.temp !== null) parts.push(degrees(gpu.temp));
+    if (gpu.memUsed !== null && gpu.memTotal !== null) parts.push(sizeOf(gpu.memUsed, gpu.memTotal));
+    return parts.filter((p) => p !== "").join(", ");
 }
 
 // "of 31 GB, swap 0".
 function memoryCaption(memory) {
-    if (!memory)
-        return "";
+    if (!memory) return "";
     const swap = memory.swapUsed > 0 ? size(memory.swapUsed) : "0";
     return Fill.fill(qsTr("of %1, swap %2"), [size(memory.total), swap]);
 }

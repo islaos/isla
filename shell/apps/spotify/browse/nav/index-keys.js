@@ -8,22 +8,18 @@ const months = {};
 
 // "1,240" in the system locale (tabular digits are the bubble's).
 function positionOf(n) {
-    while (positions.length < n)
-        positions.push(Number(positions.length + 1).toLocaleString(Qt.locale(), "f", 0));
+    while (positions.length < n) positions.push(Number(positions.length + 1).toLocaleString(Qt.locale(), "f", 0));
     return positions[n - 1];
 }
 
 // "Mar 2024" from an ISO time, in the local time zone and the system
 // locale (a song liked on 1 April 01:00 at UTC+3 reads "Apr"); "" without one.
 function monthOf(iso) {
-    if (!iso)
-        return "";
+    if (!iso) return "";
     const d = new Date(iso);
-    if (isNaN(d.getTime()))
-        return "";
+    if (isNaN(d.getTime())) return "";
     const ym = d.getFullYear() * 12 + d.getMonth();
-    if (months[ym] === undefined)
-        months[ym] = Qt.formatDate(new Date(d.getFullYear(), d.getMonth(), 1), "MMM yyyy");
+    if (months[ym] === undefined) months[ym] = Qt.formatDate(new Date(d.getFullYear(), d.getMonth(), 1), "MMM yyyy");
     return months[ym];
 }
 
@@ -31,8 +27,7 @@ function monthOf(iso) {
 // in date-added order, "order" for a list in its own order; "" for lists
 // that are neither paged nor whole (search, Home, Recent, the Queue).
 function modeOf(p) {
-    if (!p || (!p.paged && !p.natural))
-        return "";
+    if (!p || (!p.paged && !p.natural)) return "";
     return p.natural ? "name" : p.sort === "added" ? "added" : "order";
 }
 
@@ -40,21 +35,17 @@ function modeOf(p) {
 // loaded yet, and dates Spotify left out, fall back to the position.
 function keysOf(p) {
     const mode = modeOf(p);
-    if (mode === "")
-        return [];
+    if (mode === "") return [];
     const rows = p.rows;
     const keys = new Array(rows.length);
     positionOf(rows.length - p.prefix);
     for (let i = p.prefix; i < rows.length; i++) {
         const r = rows[i];
         let key = "";
-        if (mode === "name")
-            key = Paging.letterOf(r.title);
-        else if (mode === "added" && r !== Paging.BONE)
-            key = monthOf(r.addedAt);
+        if (mode === "name") key = Paging.letterOf(r.title);
+        else if (mode === "added" && r !== Paging.BONE) key = monthOf(r.addedAt);
         keys[i] = key !== "" ? key : positions[i - p.prefix];
     }
-    for (let i = 0; i < p.prefix && i < rows.length; i++)
-        keys[i] = rows.length > p.prefix ? keys[p.prefix] : "";
+    for (let i = 0; i < p.prefix && i < rows.length; i++) keys[i] = rows.length > p.prefix ? keys[p.prefix] : "";
     return keys;
 }

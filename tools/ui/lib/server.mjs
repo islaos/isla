@@ -5,9 +5,19 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
-  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2",
-  ".woff": "font/woff", ".ttf": "font/ttf", ".wasm": "application/wasm" };
+const TYPES = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".mjs": "text/javascript",
+  ".css": "text/css",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".woff2": "font/woff2",
+  ".woff": "font/woff",
+  ".ttf": "font/ttf",
+  ".wasm": "application/wasm",
+};
 
 function handler(root) {
   return async (req, res) => {
@@ -35,7 +45,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
  * Resolves { url, close() }.
  */
 export function serve(root) {
-  const child = spawn(process.execPath, [fileURLToPath(import.meta.url), root], { stdio: ["ignore", "pipe", "inherit"] });
+  const child = spawn(process.execPath, [fileURLToPath(import.meta.url), root], {
+    stdio: ["ignore", "pipe", "inherit"],
+  });
   return new Promise((done, fail) => {
     child.on("error", fail);
     child.stdout.once("data", (d) => done({ url: d.toString().trim(), close: () => child.kill() }));

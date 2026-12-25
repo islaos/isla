@@ -3,11 +3,19 @@
 (function () {
   'use strict';
 
-  const FACES = ['400 16px "Isla Heros"', '700 16px "Isla Heros"', '400 16px "Isla Instrument"', '600 16px "Isla Instrument"'];
+  const FACES = [
+    '400 16px "Isla Heros"',
+    '700 16px "Isla Heros"',
+    '400 16px "Isla Instrument"',
+    '600 16px "Isla Instrument"',
+  ];
   const GLYPH = '\u{F05A9}';
 
   async function settle() {
-    await Promise.all([...FACES.map((face) => document.fonts.load(face)), document.fonts.load('16px "Isla Glyphs"', GLYPH)]);
+    await Promise.all([
+      ...FACES.map((face) => document.fonts.load(face)),
+      document.fonts.load('16px "Isla Glyphs"', GLYPH),
+    ]);
     await document.fonts.ready;
     await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
   }
@@ -24,7 +32,8 @@
   // depth), width (stroke px).
   function contours(svg, o) {
     const art = document.querySelector('.art');
-    const W = art.offsetWidth, H = art.offsetHeight;
+    const W = art.offsetWidth,
+      H = art.offsetHeight;
     const st = Isla.S.states[o.state];
     const k = o.k || 1;
     const sc = { w: st.w * k, h: st.h * k, r: st.r * k, s: Isla.S.shoulder * k };

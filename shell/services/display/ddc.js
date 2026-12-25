@@ -13,18 +13,15 @@ function detect(text) {
             block = { ok: /^Display \d+/.test(line), bus: -1, connector: "" };
             continue;
         }
-        if (!block)
-            continue;
+        if (!block) continue;
         const bus = /I2C bus:\s*\/dev\/i2c-(\d+)/.exec(line);
-        if (bus)
-            block.bus = +bus[1];
+        if (bus) block.bus = +bus[1];
         const conn = /DRM[_ ]connector:\s*card\d+-(\S+)/.exec(line);
         if (conn) {
             block.connector = conn[1];
             // An invalid display's later lines must not undo a good one
             // on the same connector.
-            if (block.bus >= 0 && !(out[conn[1]] && out[conn[1]].ok))
-                out[conn[1]] = { bus: block.bus, ok: block.ok };
+            if (block.bus >= 0 && !(out[conn[1]] && out[conn[1]].ok)) out[conn[1]] = { bus: block.bus, ok: block.ok };
         }
     }
     return out;

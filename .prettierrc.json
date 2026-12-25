@@ -1,0 +1,10 @@
+{
+  "printWidth": 120,
+  "overrides": [
+    { "files": ["site/**", "storybook/**"], "options": { "singleQuote": true } },
+    {
+      "files": ["shell/**/*.js", "packages/isla-native/**/*.js"],
+      "options": { "parser": "qml-js", "tabWidth": 4, "trailingComma": "es5", "plugins": ["./tools/format/qml-js.mjs"] }
+    }
+  ]
+}

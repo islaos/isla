@@ -20,7 +20,7 @@ function dayOffset(name, todayWeekday) {
 function startOf(m) {
   if (!m) return null;
   if (m[1]) return Number(m[1]) * 60 + Number(m[2]);
-  const h = Number(m[3]) % 12 + (m[4].toLowerCase() === 'pm' ? 12 : 0);
+  const h = (Number(m[3]) % 12) + (m[4].toLowerCase() === 'pm' ? 12 : 0);
   return h * 60;
 }
 
@@ -34,15 +34,20 @@ function lengthOf(m) {
 // start, end, place, cal, parts} where `parts` names what was read.
 export function parseQuick(text, todayWeekday, calendars) {
   let rest = text;
-  const take = (m) => (m ? (rest = rest.replace(m[0], ' '), m) : null);
+  const take = (m) => (m ? ((rest = rest.replace(m[0], ' ')), m) : null);
   const dayM = take(rest.match(dayPattern));
   const timeM = take(rest.match(timePattern));
   const lenM = take(rest.match(lengthPattern));
   const placeM = take(rest.match(placePattern));
   const calM = take(rest.match(calendarPattern));
-  const cal = calendars.find((c) => calM && c.name.toLowerCase().startsWith(calM[1].toLowerCase()))?.id ?? (/\b(lunch|dinner|gym|doctor|dentist)\b/i.test(text) ? 'home' : 'work');
+  const cal =
+    calendars.find((c) => calM && c.name.toLowerCase().startsWith(calM[1].toLowerCase()))?.id ??
+    (/\b(lunch|dinner|gym|doctor|dentist)\b/i.test(text) ? 'home' : 'work');
   const start = startOf(timeM);
-  const title = rest.replace(/\s+/g, ' ').replace(/\s+(on|at|in)\s*$/i, '').trim();
+  const title = rest
+    .replace(/\s+/g, ' ')
+    .replace(/\s+(on|at|in)\s*$/i, '')
+    .trim();
   return {
     title,
     day: dayM ? dayOffset(dayM[1], todayWeekday) : 0,
@@ -50,11 +55,17 @@ export function parseQuick(text, todayWeekday, calendars) {
     end: start == null ? null : start + lengthOf(lenM),
     place: placeM?.[1] ?? null,
     cal,
-    parts: { day: Boolean(dayM), time: Boolean(timeM), place: Boolean(placeM), cal: Boolean(calM) || /\b(lunch|dinner|gym|doctor|dentist)\b/i.test(text) },
+    parts: {
+      day: Boolean(dayM),
+      time: Boolean(timeM),
+      place: Boolean(placeM),
+      cal: Boolean(calM) || /\b(lunch|dinner|gym|doctor|dentist)\b/i.test(text),
+    },
   };
 }
 
-export const quickDayText = (draft) => (draft.day === 0 ? 'Today' : draft.day === 1 ? 'Tomorrow' : weekdayOf(draft.day));
+export const quickDayText = (draft) =>
+  draft.day === 0 ? 'Today' : draft.day === 1 ? 'Tomorrow' : weekdayOf(draft.day);
 
 export function conflictsOf(draft, events) {
   if (draft.start == null) return [];

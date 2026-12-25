@@ -12,25 +12,25 @@ function albumHero(a, saved) {
     const tracks = a.tracks || {};
     const n = a.total_tracks || tracks.total || 0;
     // The total time adds up only when every track is on the first page.
-    const songs = Base.count(n, "song") + (tracks.next || !tracks.items ? "" : ", " + Base.mins(Base.sumMs(tracks.items)));
+    const songs =
+        Base.count(n, "song") + (tracks.next || !tracks.items ? "" : ", " + Base.mins(Base.sumMs(tracks.items)));
     return Layout.hero({
         kindLabel: Items.albumLabel(a),
         title: a.name,
-        facts: [Base.names(a.artists), Base.yearOf(a.release_date), songs].filter(x => x).join(" \u00b7 "),
+        facts: [Base.names(a.artists), Base.yearOf(a.release_date), songs].filter((x) => x).join(" \u00b7 "),
         image: Base.bigImage(a.images),
         glyph: "album",
         uri: a.uri,
         play: { context_uri: a.uri },
         shuffle: true,
-        save: { uri: a.uri, saved: saved }
+        save: { uri: a.uri, saved: saved },
     });
 }
 
 function loadAlbum(env, arg, cb) {
     const uri = Uri.uriOf("album", arg);
-    Join.gets(env.api, { album: { path: "/albums/" + arg.id }, saved: Join.contains(uri) }, res => {
-        if (!res.album.ok)
-            return Join.fail(cb, res.album.error, res.album.status);
+    Join.gets(env.api, { album: { path: "/albums/" + arg.id }, saved: Join.contains(uri) }, (res) => {
+        if (!res.album.ok) return Join.fail(cb, res.album.error, res.album.status);
         const a = res.album.body;
         const rows = Lists.albumTrackRows(a.tracks, a.uri || uri, Format.imageOf(a.images, 64) || arg.image || "");
         const total = a.tracks && typeof a.tracks.total === "number" ? a.tracks.total : rows.length;

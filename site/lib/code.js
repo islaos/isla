@@ -39,7 +39,8 @@ function block(lang, attrs, body, t) {
   const source = decode(body);
   const hl = marked(attr(attrs, 'data-mark'));
   const rows = lines(source, lang).map((html, i) => `<span class="ln${hl.has(i + 1) ? ' hl' : ''}">${html}</span>`);
-  if (decode(rows.join('').replace(/<[^>]*>/g, '')) !== source) throw new Error(`code: ${id} lost text while highlighting`);
+  if (decode(rows.join('').replace(/<[^>]*>/g, '')) !== source)
+    throw new Error(`code: ${id} lost text while highlighting`);
   const name = attr(attrs, 'data-name') || (lang === 'sh' ? 'shell' : 'nix');
   const tag = lang === 'nix' ? '<span class="code-lang">Nix</span>' : '';
   const wrap = / data-wrap\b/.test(attrs) ? ' code-wrap' : '';
@@ -47,6 +48,9 @@ function block(lang, attrs, body, t) {
 <pre id="${id}" tabindex="0"><code>${rows.join('')}</code></pre></div>`;
 }
 
-const codeBlocks = (html, t) => html.replace(/<pre data-code="(\w+)"([^>]*)>([\s\S]*?)<\/pre>/g, (_, lang, attrs, body) => block(lang, attrs, body, t));
+const codeBlocks = (html, t) =>
+  html.replace(/<pre data-code="(\w+)"([^>]*)>([\s\S]*?)<\/pre>/g, (_, lang, attrs, body) =>
+    block(lang, attrs, body, t),
+  );
 
 module.exports = { codeBlocks };

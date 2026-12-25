@@ -10,7 +10,19 @@ import { Button } from '../buttons/Button.jsx';
 // each side; rises 8 px over 200 ms OutCubic and fades in over 180 ms;
 // shows for 2.6 s. The action (proposed) sits 4 px from the right edge as
 // a small quiet button and adds 3 s to the dwell, since it needs reading.
-export const toastSpec = { height: 36, radius: 18, padX: 16, text: 13, glyph: 16, rise: 8, riseMs: 200, fadeMs: 180, outMs: 140, dwell: 2.6, actionDwell: 5.6 };
+export const toastSpec = {
+  height: 36,
+  radius: 18,
+  padX: 16,
+  text: 13,
+  glyph: 16,
+  rise: 8,
+  riseMs: 200,
+  fadeMs: 180,
+  outMs: 140,
+  dwell: 2.6,
+  actionDwell: 5.6,
+};
 
 const n = (changes) => changes.map((c) => ({ at: c.at, target: c.target ? 1 : 0 }));
 
@@ -19,8 +31,14 @@ const n = (changes) => changes.map((c) => ({ at: c.at, target: c.target ? 1 : 0 
 // onPress}) and `appear` (rise in from the instant it mounts).
 export function Toast({ shown = true, text, glyph, tone = 'neutral', action, appear = false, style }) {
   const { changes, time } = useTrack(shown, appear ? false : undefined);
-  const rise = tweenAt(n(changes), time, (_from, to) => ({ duration: (to ? toastSpec.riseMs : toastSpec.outMs) / 1000, ease: to ? curves.outCubic : curves.inQuad }));
-  const fade = tweenAt(n(changes), time, (_from, to) => ({ duration: (to ? toastSpec.fadeMs : toastSpec.outMs) / 1000, ease: to ? curves.outCubic : curves.inQuad }));
+  const rise = tweenAt(n(changes), time, (_from, to) => ({
+    duration: (to ? toastSpec.riseMs : toastSpec.outMs) / 1000,
+    ease: to ? curves.outCubic : curves.inQuad,
+  }));
+  const fade = tweenAt(n(changes), time, (_from, to) => ({
+    duration: (to ? toastSpec.fadeMs : toastSpec.outMs) / 1000,
+    ease: to ? curves.outCubic : curves.inQuad,
+  }));
   if (fade <= 0.001) return null;
   const ink = { neutral: 'var(--isla-inkDim)', success: 'var(--isla-success)', danger: 'var(--isla-danger)' }[tone];
   return (
@@ -63,5 +81,10 @@ export function useToast() {
   const [toast, setToast] = useState(null);
   const dwell = toast?.action ? toastSpec.actionDwell : toastSpec.dwell;
   const shown = Boolean(toast) && time - toast.at < dwell;
-  return { toast, shown, show: (t) => setToast({ ...t, at: time }), dismiss: () => setToast((t) => t && { ...t, at: -99 }) };
+  return {
+    toast,
+    shown,
+    show: (t) => setToast({ ...t, at: time }),
+    dismiss: () => setToast((t) => t && { ...t, at: -99 }),
+  };
 }

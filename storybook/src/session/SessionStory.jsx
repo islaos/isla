@@ -13,7 +13,17 @@ export function SessionStory({ script, interactive = false, caption }) {
   const stage = useRef(null);
   const act = interactive ? sessionAct(state, send, stage, pointIn) : inert;
   return (
-    <div style={{ display: 'grid', gap: 14, justifyItems: 'center', paddingBottom: 16, width: '100%', maxWidth: deskSpec.width, margin: '0 auto' }}>
+    <div
+      style={{
+        display: 'grid',
+        gap: 14,
+        justifyItems: 'center',
+        paddingBottom: 16,
+        width: '100%',
+        maxWidth: deskSpec.width,
+        margin: '0 auto',
+      }}
+    >
       <FitDesk width={deskSpec.width} height={deskSpec.height}>
         <SessionScreen state={state} time={time} history={history} act={act} live={interactive} stage={stage} />
       </FitDesk>

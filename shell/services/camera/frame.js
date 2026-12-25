@@ -25,7 +25,7 @@ function radius(shape, corners, width, height) {
 
 // The screen holding the point, else null.
 function screenAt(screens, x, y) {
-    return screens.find(s => x >= s.x && x < s.x + s.width && y >= s.y && y < s.y + s.height) ?? null;
+    return screens.find((s) => x >= s.x && x < s.x + s.width && y >= s.y && y < s.y + s.height) ?? null;
 }
 
 // The largest shorter side that fits `screen` with the margins.
@@ -43,7 +43,7 @@ function placed(place, width, height, screens, fallback) {
     const at = on ? place : { x: s.x + s.width - width - MARGIN, y: s.y + s.height - height - MARGIN };
     return {
         x: Math.round(clamp(at.x, s.x, Math.max(s.x, s.x + s.width - width))),
-        y: Math.round(clamp(at.y, s.y, Math.max(s.y, s.y + s.height - height)))
+        y: Math.round(clamp(at.y, s.y, Math.max(s.y, s.y + s.height - height))),
     };
 }
 
@@ -66,10 +66,8 @@ function depth(x, y, width, height, r) {
 // it resizes from ("top-left", ...), the one nearest the press.
 function grip(x, y, width, height, r) {
     const d = depth(x, y, width, height, r);
-    if (d < 0)
-        return "";
-    if (d > GRIP)
-        return "move";
+    if (d < 0) return "";
+    if (d > GRIP) return "move";
     return (y < height / 2 ? "top" : "bottom") + (x < width / 2 ? "-left" : "-right");
 }
 
@@ -79,12 +77,12 @@ function cover(source, width, height, zoom, x, y) {
     const r = source.width > 0 && source.height > 0 ? source.width / source.height : width / height;
     const w = Math.max(width, height * r) * zoom;
     const h = w / r;
-    return { x: (width - w) * (1 + x) / 2, y: (height - h) * (1 + y) / 2, width: w, height: h };
+    return { x: ((width - w) * (1 + x)) / 2, y: ((height - h) * (1 + y)) / 2, width: w, height: h };
 }
 
 // How much x or y changes for `pixels` of drag, the picture under the
 // pointer; 0 where nothing overflows.
 function panStep(pixels, frameSize, pictureSize) {
     const spare = pictureSize - frameSize;
-    return spare < 1 ? 0 : -2 * pixels / spare;
+    return spare < 1 ? 0 : (-2 * pixels) / spare;
 }

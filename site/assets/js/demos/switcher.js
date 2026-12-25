@@ -17,7 +17,11 @@
     at = (i + tiles.length) % tiles.length;
     const tile = tiles[at];
     ring.classList.toggle('jump', Boolean(instant));
-    Object.assign(ring.style, { width: `${tile.offsetWidth}px`, height: `${tile.offsetHeight}px`, transform: `translate(${tile.offsetLeft}px, ${tile.offsetTop}px)` });
+    Object.assign(ring.style, {
+      width: `${tile.offsetWidth}px`,
+      height: `${tile.offsetHeight}px`,
+      transform: `translate(${tile.offsetLeft}px, ${tile.offsetTop}px)`,
+    });
     tiles.forEach((t, n) => t.setAttribute('aria-pressed', String(n === at)));
     title.textContent = tile.textContent.trim();
   }

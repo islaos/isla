@@ -31,65 +31,92 @@ async function key(sb, combo, pause = 400) {
 }
 
 export const FLOWS = [
-  { name: "flow-esc-one-layer", async run(sb) {
-    await key(sb, "super+i");
-    await deckIs(sb, panel, "Super+I did not open the hub");
-    sb.ipc("isladevpanel", "control", SCREEN, "network");
-    await deckIs(sb, control, "the Control center did not open over the hub");
-    await key(sb, "Escape");
-    await deckIs(sb, panel, "Esc did not close only the Control center");
-    await key(sb, "Escape");
-    await deckIs(sb, closed, "the second Esc did not close the hub");
-  } },
-  { name: "flow-super-tap-launcher", async run(sb) {
-    await key(sb, "super");
-    await deckIs(sb, launcher, "a Super tap did not open the launcher");
-    await key(sb, "Escape");
-    await deckIs(sb, closed, "Esc did not close the launcher");
-  } },
-  { name: "flow-super-shortcuts", async run(sb) {
-    for (const [combo, test, what] of [["super+i", panel, "the hub"], ["super+c", control, "the Control center"],
-      ["super+v", clipboard, "the clipboard"]]) {
-      await key(sb, combo);
-      await deckIs(sb, test, `${combo} did not open ${what}`);
+  {
+    name: "flow-esc-one-layer",
+    async run(sb) {
+      await key(sb, "super+i");
+      await deckIs(sb, panel, "Super+I did not open the hub");
+      sb.ipc("isladevpanel", "control", SCREEN, "network");
+      await deckIs(sb, control, "the Control center did not open over the hub");
       await key(sb, "Escape");
-      await deckIs(sb, closed, `Esc did not close ${what}`);
-    }
-  } },
-  { name: "flow-super-grave-overview", async run(sb) {
-    const shown = () => sb.json("isla-overview", "status").shown;
-    await key(sb, "super+grave", 800);
-    expect(shown(), "Super+` did not open the workspace overview");
-    await key(sb, "Escape", 800);
-    expect(!shown(), "Esc did not close the workspace overview");
-  } },
-  { name: "flow-right-click-pill-menu", async run(sb) {
-    sb.sb("move", ...PILL);
-    await sleep(500);
-    sb.sb("click", "right");
-    await deckIs(sb, (d) => d.menu !== "", "a right click on the pill did not open the glance menu");
-    await key(sb, "Escape");
-    await deckIs(sb, (d) => d.menu === "", "Esc did not close the glance menu");
-  } },
-  { name: "flow-hover-does-not-expand", async run(sb) {
-    sb.sb("move", ...PILL);
-    await sleep(1800);
-    const rest = sb.deck(SCREEN);
-    expect(rest.h === 32 && rest.openView === "", `hover expanded the pill by default (${rest.w}x${rest.h})`);
-    sb.sb("move", 2400, 1350);
-    await sleep(1500);
-    sb.ipc("isladevstate", "setPref", "hover", "expand");
-    // The date is always there; the default event and weather may not be, and the clock alone is as wide as the resting pill.
-    sb.ipc("isladevstate", "setPref", "expandWith", "clock date");
-    sb.sb("move", ...PILL);
-    await deckIs(sb, (d) => d.openView === "panel" || d.h > 32 || d.w > rest.w + 20,
-      "with hover=expand the pill did not grow (the positive control)");
-  } },
-  { name: "flow-notification-clear-all", async run(sb) {
+      await deckIs(sb, panel, "Esc did not close only the Control center");
+      await key(sb, "Escape");
+      await deckIs(sb, closed, "the second Esc did not close the hub");
+    },
+  },
+  {
+    name: "flow-super-tap-launcher",
+    async run(sb) {
+      await key(sb, "super");
+      await deckIs(sb, launcher, "a Super tap did not open the launcher");
+      await key(sb, "Escape");
+      await deckIs(sb, closed, "Esc did not close the launcher");
+    },
+  },
+  {
+    name: "flow-super-shortcuts",
+    async run(sb) {
+      for (const [combo, test, what] of [
+        ["super+i", panel, "the hub"],
+        ["super+c", control, "the Control center"],
+        ["super+v", clipboard, "the clipboard"],
+      ]) {
+        await key(sb, combo);
+        await deckIs(sb, test, `${combo} did not open ${what}`);
+        await key(sb, "Escape");
+        await deckIs(sb, closed, `Esc did not close ${what}`);
+      }
+    },
+  },
+  {
+    name: "flow-super-grave-overview",
+    async run(sb) {
+      const shown = () => sb.json("isla-overview", "status").shown;
+      await key(sb, "super+grave", 800);
+      expect(shown(), "Super+` did not open the workspace overview");
+      await key(sb, "Escape", 800);
+      expect(!shown(), "Esc did not close the workspace overview");
+    },
+  },
+  {
+    name: "flow-right-click-pill-menu",
+    async run(sb) {
+      sb.sb("move", ...PILL);
+      await sleep(500);
+      sb.sb("click", "right");
+      await deckIs(sb, (d) => d.menu !== "", "a right click on the pill did not open the glance menu");
+      await key(sb, "Escape");
+      await deckIs(sb, (d) => d.menu === "", "Esc did not close the glance menu");
+    },
+  },
+  {
+    name: "flow-hover-does-not-expand",
+    async run(sb) {
+      sb.sb("move", ...PILL);
+      await sleep(1800);
+      const rest = sb.deck(SCREEN);
+      expect(rest.h === 32 && rest.openView === "", `hover expanded the pill by default (${rest.w}x${rest.h})`);
+      sb.sb("move", 2400, 1350);
+      await sleep(1500);
+      sb.ipc("isladevstate", "setPref", "hover", "expand");
+      // The date is always there; the default event and weather may not be, and the clock alone is as wide as the resting pill.
+      sb.ipc("isladevstate", "setPref", "expandWith", "clock date");
+      sb.sb("move", ...PILL);
+      await deckIs(
+        sb,
+        (d) => d.openView === "panel" || d.h > 32 || d.w > rest.w + 20,
+        "with hover=expand the pill did not grow (the positive control)",
+      );
+    },
+  },
+  {
+    name: "flow-notification-clear-all",
+    async run(sb) {
       for (const n of [1, 2, 3]) sb.ipc("isladevnotif", "notify", "Mail", `Mail ${n}`, "Body");
       await sleep(1200);
       const hub = () => sb.json("isladevpanel", "hub", SCREEN);
-      const count = () => Number((hub().sections.find((s) => s.startsWith("notifications")) || "notifications:0").split(":")[1]);
+      const count = () =>
+        Number((hub().sections.find((s) => s.startsWith("notifications")) || "notifications:0").split(":")[1]);
       const before = count();
       expect(before >= 1, `the notifications did not arrive in the history (${before})`);
       sb.ipc("isladevpanel", "clearUndoable");
@@ -101,7 +128,8 @@ export const FLOWS = [
       sb.ipc("isladevpanel", "clearHistory");
       await sleep(600);
       expect(count() <= 1, `the final Clear all left ${count()} notification rows`);
-    } },
+    },
+  },
   cameraFlow,
   pluginFlow,
 ];

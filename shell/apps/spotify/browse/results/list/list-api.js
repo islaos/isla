@@ -4,8 +4,7 @@
 
 function scrollTo(pane, scroll, v, snap) {
     scroll.target = Math.max(0, Math.min(v, pane.total - pane.height));
-    if (snap)
-        scroll.snap();
+    if (snap) scroll.snap();
 }
 
 function ensureVisible(pane, scroll, i) {
@@ -15,8 +14,7 @@ function ensureVisible(pane, scroll, i) {
 
 function edgeRow(pane, down) {
     const w = pane.window;
-    if (!w || pane.rows.length === 0)
-        return -1;
+    if (!w || pane.rows.length === 0) return -1;
     return down ? w.rowAt(pane.offset() + 1) - 1 : w.rowAt(pane.offset() + pane.height - 1) + 1;
 }
 
@@ -27,10 +25,14 @@ function slotAt(pane, repeater, i) {
 }
 
 function flashRow(slot) {
-    if (slot && slot.itemRow)
-        slot.itemRow.flash();
+    if (slot && slot.itemRow) slot.itemRow.flash();
 }
 
 function isPlaying(row, playingUri, contextUri) {
-    return row.uri !== undefined && row.uri !== "" && playingUri !== "" && (row.uri === playingUri || row.uri === contextUri);
+    return (
+        row.uri !== undefined &&
+        row.uri !== "" &&
+        playingUri !== "" &&
+        (row.uri === playingUri || row.uri === contextUri)
+    );
 }

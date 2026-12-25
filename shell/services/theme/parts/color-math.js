@@ -9,30 +9,27 @@ function rgba(r, g, b, a) {
         r: r,
         g: g,
         b: b,
-        a: a === undefined ? 1 : a
+        a: a === undefined ? 1 : a,
     };
 }
 
 // "#rgb", "#rrggbb", "#rrggbbaa" (CSS order) or "rgba(r, g, b, a)"
 // (channels 0 to 255, alpha 0 to 1); null when it is none of them.
 function parse(text) {
-    if (typeof text !== "string")
-        return null;
+    if (typeof text !== "string") return null;
     const s = text.trim().toLowerCase();
     let m = /^#([0-9a-f]{3})$/.exec(s);
-    if (m)
-        return rgba(...m[1].split("").map(h => parseInt(h + h, 16) / 255), 1);
+    if (m) return rgba(...m[1].split("").map((h) => parseInt(h + h, 16) / 255), 1);
     m = /^#([0-9a-f]{6})([0-9a-f]{2})?$/.exec(s);
     if (m) {
-        const v = [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16) / 255);
+        const v = [0, 2, 4].map((i) => parseInt(m[1].substr(i, 2), 16) / 255);
         return rgba(v[0], v[1], v[2], m[2] ? parseInt(m[2], 16) / 255 : 1);
     }
     m = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(s);
     if (m) {
         const ch = [m[1], m[2], m[3]].map(Number);
         const a = m[4] === undefined ? 1 : Number(m[4]);
-        if (ch.some(v => v > 255) || a > 1)
-            return null;
+        if (ch.some((v) => v > 255) || a > 1) return null;
         return rgba(ch[0] / 255, ch[1] / 255, ch[2] / 255, a);
     }
     return null;
@@ -54,8 +51,7 @@ function qt(c) {
 
 // "#rrggbb" or "rgba(r, g, b, a)", the form CSS reads.
 function css(c) {
-    if (c.a >= 0.999)
-        return "#" + hex2(c.r) + hex2(c.g) + hex2(c.b);
+    if (c.a >= 0.999) return "#" + hex2(c.r) + hex2(c.g) + hex2(c.b);
     return `rgba(${byte(c.r)}, ${byte(c.g)}, ${byte(c.b)}, ${Math.round(c.a * 1000) / 1000})`;
 }
 
@@ -79,7 +75,7 @@ function over(c, bg) {
 }
 
 function luminance(c) {
-    const lin = v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    const lin = (v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
     return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
 }
 
@@ -92,5 +88,5 @@ function contrast(a, b) {
 
 // The lowest contrast of `c` over any of `bgs`.
 function worst(c, bgs) {
-    return Math.min(...bgs.map(bg => contrast(c, bg)));
+    return Math.min(...bgs.map((bg) => contrast(c, bg)));
 }

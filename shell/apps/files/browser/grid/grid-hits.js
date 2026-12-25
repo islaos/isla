@@ -5,8 +5,8 @@
 // cell size and the column count. A tile counts when the band meets it
 // inside the gaps around it.
 function indexesIn(band, grid) {
-    const {x, y, w, h} = band;
-    const {n, cw, ch, cols} = grid;
+    const { x, y, w, h } = band;
+    const { n, cw, ch, cols } = grid;
     const hits = [];
     const r1 = Math.floor((y + h) / ch);
     const c1 = Math.min(cols - 1, Math.floor((x + w) / cw));
@@ -15,8 +15,7 @@ function indexesIn(band, grid) {
             const i = r * cols + c;
             const tx = c * cw + 8;
             const ty = r * ch + 4;
-            if (i < n && x < tx + cw - 16 && x + w > tx && y < ty + ch - 4 && y + h > ty)
-                hits.push(i);
+            if (i < n && x < tx + cw - 16 && x + w > tx && y < ty + ch - 4 && y + h > ty) hits.push(i);
         }
     }
     return hits;

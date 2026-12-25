@@ -8,7 +8,7 @@ function byStrength(list) {
 // While a row is open (`frozen` holds the names in their order as it opened,
 // new networks after it) nothing moves under the pointer or the form.
 function sorted(list, frozen) {
-    const at = n => {
+    const at = (n) => {
         const i = frozen.indexOf(n.name);
         return i < 0 ? frozen.length : i;
     };

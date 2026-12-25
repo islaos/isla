@@ -6,9 +6,18 @@ import { revealAt } from '../../pill/motion/tween.js';
 export const toHub = { view: 'hub', launchFrom: null, menu: null };
 
 export const Fade = ({ history, time, view, children, delay = 120 }) => {
-  const p = revealAt(changesOf(history, (s) => s.view === view), time, { delay, inDuration: 200, outDuration: 110 });
+  const p = revealAt(
+    changesOf(history, (s) => s.view === view),
+    time,
+    { delay, inDuration: 200, outDuration: 110 },
+  );
   if (p <= 0) return null;
   return <div style={{ position: 'absolute', inset: 0, opacity: p }}>{children}</div>;
 };
 
-export const alive = (history, time, view) => revealAt(changesOf(history, (s) => s.view === view), time, { inDuration: 1, outDuration: 300 }) > 0;
+export const alive = (history, time, view) =>
+  revealAt(
+    changesOf(history, (s) => s.view === view),
+    time,
+    { inDuration: 1, outDuration: 300 },
+  ) > 0;

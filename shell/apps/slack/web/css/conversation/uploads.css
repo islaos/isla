@@ -58,7 +58,10 @@ html.isla-client .c-wysiwyg_container .p-pending_file :is(.c-pillow_file__icon, 
   box-shadow: none !important;
 }
 
-html.isla-client .c-wysiwyg_container .p-pending_image_file__btn :is(.p-pending_image_file__thumbnail, .p-pending_image_file__thumbnail::after) {
+html.isla-client
+  .c-wysiwyg_container
+  .p-pending_image_file__btn
+  :is(.p-pending_image_file__thumbnail, .p-pending_image_file__thumbnail::after) {
   border-radius: var(--isla-r-menu-row) !important;
 }
 
@@ -74,7 +77,10 @@ html.isla-client .c-wysiwyg_container .p-pending_file :is(.c-pillow_file__title,
   white-space: nowrap !important;
 }
 
-html.isla-client .c-wysiwyg_container .p-pending_file :is(.c-pillow_file__description, .c-pillow_file__meta, .c-file_entity-user-timestamp) {
+html.isla-client
+  .c-wysiwyg_container
+  .p-pending_file
+  :is(.c-pillow_file__description, .c-pillow_file__meta, .c-file_entity-user-timestamp) {
   color: var(--isla-ink-dim) !important;
   font-size: 12.5px !important;
   font-weight: 400 !important;

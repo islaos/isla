@@ -12,7 +12,13 @@
   function ease(wrap, panel, from, side) {
     const to = wrap.offsetHeight;
     const timing = { duration: 280, easing: M.token('--ease-drawer') };
-    panel.animate([{ opacity: 0, transform: `translateX(${side * 12}px)` }, { opacity: 1, transform: 'none' }], timing);
+    panel.animate(
+      [
+        { opacity: 0, transform: `translateX(${side * 12}px)` },
+        { opacity: 1, transform: 'none' },
+      ],
+      timing,
+    );
     if (Math.abs(to - from) > innerHeight * 1.5) return null;
     wrap.classList.add('moving');
     const run = wrap.animate([{ height: `${from}px` }, { height: `${to}px` }], timing);

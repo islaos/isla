@@ -58,14 +58,45 @@ export const moods = [
 ];
 
 // A card for a shelf: what it opens and what it shows.
-const albumCard = (id) => ({ key: id, open: { kind: 'album', id }, title: albums[id].title, sub: `${albums[id].kind}, ${albums[id].artist}`, cover: albums[id].cover });
-const playlistCard = (id) => ({ key: id, open: { kind: 'playlist', id }, title: playlists[id].title, sub: `Playlist, ${playlists[id].artist}`, cover: playlists[id].cover });
-const artistCard = (name) => ({ key: name, open: { kind: 'artist', id: name }, title: name, sub: 'Artist', cover: albums[artists[name].albums[0]].cover, round: true });
+const albumCard = (id) => ({
+  key: id,
+  open: { kind: 'album', id },
+  title: albums[id].title,
+  sub: `${albums[id].kind}, ${albums[id].artist}`,
+  cover: albums[id].cover,
+});
+const playlistCard = (id) => ({
+  key: id,
+  open: { kind: 'playlist', id },
+  title: playlists[id].title,
+  sub: `Playlist, ${playlists[id].artist}`,
+  cover: playlists[id].cover,
+});
+const artistCard = (name) => ({
+  key: name,
+  open: { kind: 'artist', id: name },
+  title: name,
+  sub: 'Artist',
+  cover: albums[artists[name].albums[0]].cover,
+  round: true,
+});
 
 export const shelves = {
-  again: { title: 'Listen again', cards: [albumCard('glassHorizon'), playlistCard('estrada'), albumCard('correnteza'), albumCard('quietWeather'), albumCard('cafeFrio')] },
+  again: {
+    title: 'Listen again',
+    cards: [
+      albumCard('glassHorizon'),
+      playlistCard('estrada'),
+      albumCard('correnteza'),
+      albumCard('quietWeather'),
+      albumCard('cafeFrio'),
+    ],
+  },
   artists: { title: 'Artists for you', cards: Object.keys(artists).map(artistCard) },
-  releases: { title: 'New releases', cards: [albumCard('mareCheia'), albumCard('cafeFrio'), albumCard('weightless'), albumCard('glassHorizon')] },
+  releases: {
+    title: 'New releases',
+    cards: [albumCard('mareCheia'), albumCard('cafeFrio'), albumCard('weightless'), albumCard('glassHorizon')],
+  },
   playlists: { title: 'Your playlists', cards: [playlistCard('liked'), playlistCard('estrada')] },
 };
 
@@ -80,9 +111,15 @@ export function searchOf(query) {
   if (!q) return { songs: [], albums: [], artists: [], top: null };
   const hit = (...fields) => fields.some((f) => fold(f).includes(q));
   const found = {
-    artists: Object.keys(artists).filter((n) => hit(n)).map(artistCard),
-    albums: Object.keys(albums).filter((id) => hit(albums[id].title, albums[id].artist)).map(albumCard),
-    songs: Object.values(tracks).filter((t) => hit(t.title, t.artist)).map((t) => t.id),
+    artists: Object.keys(artists)
+      .filter((n) => hit(n))
+      .map(artistCard),
+    albums: Object.keys(albums)
+      .filter((id) => hit(albums[id].title, albums[id].artist))
+      .map(albumCard),
+    songs: Object.values(tracks)
+      .filter((t) => hit(t.title, t.artist))
+      .map((t) => t.id),
   };
   const top = found.artists[0] ?? found.albums[0] ?? (found.songs[0] ? { song: found.songs[0] } : null);
   return { ...found, top };

@@ -83,10 +83,20 @@ function album(id) {
         return null;
     }
     var o = albumSimple(def);
-    var list = def.tracks.map(function (t, i) { return trackOf(def, i, true); });
+    var list = def.tracks.map(function (t, i) {
+        return trackOf(def, i, true);
+    });
     o.label = "Isla Records";
     o.genres = [];
-    o.tracks = { href: o.href + "/tracks", items: list, limit: 50, offset: 0, total: list.length, next: null, previous: null };
+    o.tracks = {
+        href: o.href + "/tracks",
+        items: list,
+        limit: 50,
+        offset: 0,
+        total: list.length,
+        next: null,
+        previous: null,
+    };
     return o;
 }
 
@@ -118,13 +128,17 @@ function item(id) {
 }
 
 function idOf(uri) {
-    return String(uri || "").split(":").pop();
+    return String(uri || "")
+        .split(":")
+        .pop();
 }
 
 function allTracks() {
     var out = [];
     Catalog.albumDefs.forEach(function (def) {
-        def.tracks.forEach(function (t, i) { out.push(trackOf(def, i, false)); });
+        def.tracks.forEach(function (t, i) {
+            out.push(trackOf(def, i, false));
+        });
     });
     return out;
 }

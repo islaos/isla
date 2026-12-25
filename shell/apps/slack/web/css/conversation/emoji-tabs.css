@@ -15,7 +15,9 @@ html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_cl
 }
 
 /* display wins over tabs.css, which hides every tab menu's ::before. */
-html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"])::before {
+html.isla-client
+  .p-emoji_and_gif_pickers_container
+  [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"])::before {
   content: "";
   display: block !important;
   position: absolute;
@@ -28,11 +30,16 @@ html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_cl
   pointer-events: none;
 }
 
-html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="gifs_tab"][aria-selected="true"])::before {
+html.isla-client
+  .p-emoji_and_gif_pickers_container
+  [data-qa="tabs_full_width_class"]:has(> [data-qa="gifs_tab"][aria-selected="true"])::before {
   transform: translateX(100%);
 }
 
-html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"]) > .c-tabs__tab {
+html.isla-client
+  .p-emoji_and_gif_pickers_container
+  [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"])
+  > .c-tabs__tab {
   position: relative !important;
   z-index: 1 !important;
   flex: 1 1 0 !important;
@@ -49,20 +56,31 @@ html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_cl
   font-weight: 600 !important;
 }
 
-html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"]) > .c-tabs__tab:is(:hover, [aria-selected="true"]) {
+html.isla-client
+  .p-emoji_and_gif_pickers_container
+  [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"])
+  > .c-tabs__tab:is(:hover, [aria-selected="true"]) {
   color: var(--isla-ink) !important;
 }
 
-html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"]) > .c-tabs__tab::after {
+html.isla-client
+  .p-emoji_and_gif_pickers_container
+  [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"])
+  > .c-tabs__tab::after {
   display: none !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"])::before {
+  html.isla-client
+    .p-emoji_and_gif_pickers_container
+    [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"])::before {
     transition: transform 220ms var(--isla-ease);
   }
 
-  html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"]) > .c-tabs__tab {
+  html.isla-client
+    .p-emoji_and_gif_pickers_container
+    [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"])
+    > .c-tabs__tab {
     transition: color var(--isla-t-hover) var(--isla-out-cubic) !important;
   }
 }

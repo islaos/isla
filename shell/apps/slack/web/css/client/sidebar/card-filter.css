@@ -66,7 +66,9 @@ html.isla-client .p-view_contents--sidebar .p-browse_all_sidebar__icon {
 }
 
 /* Faint keeps AA on the bare card only: on a hovered row it reads dim. */
-html.isla-client :is(.p-channel_sidebar__channel, .p-channel_sidebar__link):hover :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon),
+html.isla-client
+  :is(.p-channel_sidebar__channel, .p-channel_sidebar__link):hover
+  :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon),
 html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item:hover .p-browse_all_sidebar__icon {
   color: var(--isla-ink-dim) !important;
 }
@@ -97,7 +99,9 @@ html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item--selected:hov
   font-weight: 700 !important;
 }
 
-html.isla-client :is(.p-channel_sidebar__channel--selected, .p-channel_sidebar__link--selected) :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon, .p-channel_sidebar__member_label),
+html.isla-client
+  :is(.p-channel_sidebar__channel--selected, .p-channel_sidebar__link--selected)
+  :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon, .p-channel_sidebar__member_label),
 html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item--selected .p-browse_all_sidebar__icon {
   color: var(--isla-ink) !important;
 }

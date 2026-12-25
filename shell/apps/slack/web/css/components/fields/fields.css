@@ -21,7 +21,8 @@ html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input) {
 }
 
 /* Fields with a leading icon keep Slack's left inset for it. */
-html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input):not(.c-input_text--with_icon, .c-select_input--with_icon_left) {
+html.isla-client
+  :is(.c-input_text, .c-filter_input, .c-select_input):not(.c-input_text--with_icon, .c-select_input--with_icon_left) {
   padding-left: 14px !important;
 }
 
@@ -58,26 +59,63 @@ html.isla-client :is(.c-input_text, .c-input_textarea, .c-filter_input__input)::
 }
 
 /* On an overlay (a modal, a popover) the field is the raised well. */
-html.isla-client :is(.c-sk-modal, .ReactModal__Content, .c-popover__content) :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea, .c-select_button:not(.c-select_button--text-select)) {
+html.isla-client
+  :is(.c-sk-modal, .ReactModal__Content, .c-popover__content)
+  :is(
+    .c-input_text,
+    .c-filter_input,
+    .c-select_input,
+    .c-search__input_box,
+    .c-input_textarea,
+    .c-select_button:not(.c-select_button--text-select)
+  ) {
   background-color: var(--isla-raised) !important;
 }
 
 /* Inside an inset group on an overlay (already the raised well), the
  * field is the ink fill again, as the mock's .on-raised .k-group fields. */
-html.isla-client :is(.c-sk-modal, .ReactModal__Content, .c-popover__content) .p-field_group :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea, .c-select_button:not(.c-select_button--text-select)) {
+html.isla-client
+  :is(.c-sk-modal, .ReactModal__Content, .c-popover__content)
+  .p-field_group
+  :is(
+    .c-input_text,
+    .c-filter_input,
+    .c-select_input,
+    .c-search__input_box,
+    .c-input_textarea,
+    .c-select_button:not(.c-select_button--text-select)
+  ) {
   background-color: var(--isla-fill) !important;
 }
 
-html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea):not(:focus, :focus-within, .c-filter_input--active, :disabled):hover {
+html.isla-client
+  :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea):not(
+    :focus,
+    :focus-within,
+    .c-filter_input--active,
+    :disabled
+  ):hover {
   background-color: var(--isla-fill-hover) !important;
 }
 
-html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea):is(:focus, :focus-within),
+html.isla-client
+  :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea):is(
+    :focus,
+    :focus-within
+  ),
 html.isla-client .c-filter_input.c-filter_input--active {
   box-shadow: var(--isla-field-focus) !important;
 }
 
-html.isla-client :is(.c-input_text--with_error, .c-input_textarea--with_error, .c-input_text--with_inline_alert, .c-input_textarea--with_inline_alert, .c-select_input--invalid, .c-select_button--invalid),
+html.isla-client
+  :is(
+    .c-input_text--with_error,
+    .c-input_textarea--with_error,
+    .c-input_text--with_inline_alert,
+    .c-input_textarea--with_inline_alert,
+    .c-select_input--invalid,
+    .c-select_button--invalid
+  ),
 html.isla-client :is(.c-input_text, .c-input_textarea)[aria-invalid="true"] {
   box-shadow: var(--isla-field-error) !important;
 }
@@ -90,7 +128,8 @@ html.isla-client .c-inline_alert {
   line-height: 1.4 !important;
 }
 
-html.isla-client :is(.c-input_text, .c-input_textarea, .c-select_input--disabled):is(:disabled, .c-select_input--disabled) {
+html.isla-client
+  :is(.c-input_text, .c-input_textarea, .c-select_input--disabled):is(:disabled, .c-select_input--disabled) {
   opacity: 0.5;
 }
 
@@ -117,7 +156,8 @@ html.isla-client .c-select_button.c-select_button--large {
   font-size: 14.5px !important;
 }
 
-html.isla-client .c-select_button:not(.c-select_button--text-select, .c-select_button--disabled):is(:hover, [aria-expanded="true"]) {
+html.isla-client
+  .c-select_button:not(.c-select_button--text-select, .c-select_button--disabled):is(:hover, [aria-expanded="true"]) {
   background-color: var(--isla-fill-hover) !important;
 }
 

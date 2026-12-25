@@ -9,7 +9,19 @@ import { useTween } from '../core/use-track.js';
 // title 12 bold, the hint 11 at 70% of the tip ink, 7 apart; 6 px above
 // its button. Motion: x 160 ms OutCubic, opacity 120 ms, scale 0.94 to 1
 // over 160 ms from the bottom. HoverTip.qml: 300 ms before a fresh tip.
-export const tipSpec = { height: 26, radius: 13, padX: 10, title: 12, hint: 11, gap: 7, lift: 6, delay: 0.3, slideMs: 160, fadeMs: 120, fromScale: 0.94 };
+export const tipSpec = {
+  height: 26,
+  radius: 13,
+  padX: 10,
+  title: 12,
+  hint: 11,
+  gap: 7,
+  lift: 6,
+  delay: 0.3,
+  slideMs: 160,
+  fadeMs: 120,
+  fromScale: 0.94,
+};
 
 export function tipWidth(title, hint, family) {
   const t = textWidth(title, { size: tipSpec.title, weight: 700, family });
@@ -39,7 +51,11 @@ export function Tooltip({ title, hint, id, style }) {
       }}
     >
       <span style={{ fontSize: tipSpec.title, fontWeight: 700 }}>{title}</span>
-      {hint ? <span style={{ fontSize: tipSpec.hint, color: 'color-mix(in srgb, var(--isla-tipInk) 70%, var(--isla-tip))' }}>{hint}</span> : null}
+      {hint ? (
+        <span style={{ fontSize: tipSpec.hint, color: 'color-mix(in srgb, var(--isla-tipInk) 70%, var(--isla-tip))' }}>
+          {hint}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -59,7 +75,15 @@ export function useHoverTip() {
   const show = (id, text, el) => {
     const box = group.current.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    setTip((t) => ({ id, ...text, x: r.left + r.width / 2 - box.left, y: r.top - box.top, width: box.width, at: time, warm: warmNow(t) }));
+    setTip((t) => ({
+      id,
+      ...text,
+      x: r.left + r.width / 2 - box.left,
+      y: r.top - box.top,
+      width: box.width,
+      at: time,
+      warm: warmNow(t),
+    }));
   };
   const leave = (id) => setTip((t) => (t?.id === id ? { ...t, gone: true, goneAt: time } : t));
   const bind = (id, text) => ({
@@ -90,7 +114,16 @@ export function HoverTip({ tip, shown }) {
       id="isla-hover-tip"
       title={t.title}
       hint={t.hint}
-      style={{ position: 'absolute', left: 0, top: t.y - tipSpec.height - tipSpec.lift, width: w, transform: `translateX(${x}px) scale(${scale})`, transformOrigin: '50% 100%', opacity: fade, zIndex: 30 }}
+      style={{
+        position: 'absolute',
+        left: 0,
+        top: t.y - tipSpec.height - tipSpec.lift,
+        width: w,
+        transform: `translateX(${x}px) scale(${scale})`,
+        transformOrigin: '50% 100%',
+        opacity: fade,
+        zIndex: 30,
+      }}
     />
   );
 }

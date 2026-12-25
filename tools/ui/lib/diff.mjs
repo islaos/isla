@@ -33,7 +33,8 @@ export function compare(a, b, tolerance = 12) {
 
 /** Crops an RGBA image to { x, y, width, height } (clamped to its bounds). */
 export function crop(img, x, y, width, height) {
-  const w = Math.min(width, img.width - x), h = Math.min(height, img.height - y);
+  const w = Math.min(width, img.width - x),
+    h = Math.min(height, img.height - y);
   const data = Buffer.alloc(w * h * 4);
   for (let row = 0; row < h; row++) {
     img.data.copy(data, row * w * 4, ((y + row) * img.width + x) * 4, ((y + row) * img.width + x + w) * 4);

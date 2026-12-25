@@ -6,8 +6,14 @@
  * So the workspace becomes one column for the search view (the contract's
  * fallback), on the sheet like the primary view, folded or not. */
 
-html.isla-client.isla-has-sidebar .p-ia4_client.p-ia4_client--with-split-view-feature .p-client_workspace:has([data-qa="search_view"]) .p-client_workspace__tabpanel,
-html.isla-client.isla-has-sidebar .p-ia4_client:not(.p-ia4_client--with-split-view-feature) .p-client_workspace:has([data-qa="search_view"]) .p-client_workspace__layout {
+html.isla-client.isla-has-sidebar
+  .p-ia4_client.p-ia4_client--with-split-view-feature
+  .p-client_workspace:has([data-qa="search_view"])
+  .p-client_workspace__tabpanel,
+html.isla-client.isla-has-sidebar
+  .p-ia4_client:not(.p-ia4_client--with-split-view-feature)
+  .p-client_workspace:has([data-qa="search_view"])
+  .p-client_workspace__layout {
   grid-template-columns: minmax(0, 1fr) !important;
   grid-template-areas: "p-view_contents--sidebar" !important;
   column-gap: 0 !important;
@@ -57,7 +63,9 @@ html.isla-client [data-qa="search_view"] [data-qa="search_filters"] {
  * Slack's cards (a hairline on a raw gray) give way to the pill rows of
  * lists.css: the card around each hit is bare. */
 
-html.isla-client [data-qa="search_view"] div:has(> .c-message_kit__hover > .c-message_kit__actions > [data-qa="search_result"]) {
+html.isla-client
+  [data-qa="search_view"]
+  div:has(> .c-message_kit__hover > .c-message_kit__actions > [data-qa="search_result"]) {
   margin: 0 0 2px !important;
   border: 0 !important;
   border-radius: 0 !important;

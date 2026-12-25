@@ -10,7 +10,19 @@ function Lead({ item, ink }) {
   if (code == null) return null;
   const color = item.checked ? 'var(--isla-accent)' : ink;
   return (
-    <span aria-hidden="true" style={{ position: 'absolute', left: s.glyphX, top: 0, bottom: 0, width: s.glyphBox, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <span
+      aria-hidden="true"
+      style={{
+        position: 'absolute',
+        left: s.glyphX,
+        top: 0,
+        bottom: 0,
+        width: s.glyphBox,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
       <Glyph code={code} size={s.glyph} color={color} />
     </span>
   );
@@ -20,9 +32,27 @@ function Lead({ item, ink }) {
 // ink that brightens to inkDim on the lit row (MenuPanel.qml).
 function Trail({ item, lit, disabled }) {
   const off = 'var(--isla-inkDisabled)';
-  if (item.sub) return <Glyph code={glyphs.chevronRight} size={s.chevron} color={disabled ? off : lit ? 'var(--isla-ink)' : 'var(--isla-inkDim)'} />;
+  if (item.sub)
+    return (
+      <Glyph
+        code={glyphs.chevronRight}
+        size={s.chevron}
+        color={disabled ? off : lit ? 'var(--isla-ink)' : 'var(--isla-inkDim)'}
+      />
+    );
   if (!item.shortcut) return null;
-  return <span style={{ fontSize: s.shortcut, color: disabled ? off : lit ? 'var(--isla-inkDim)' : 'var(--isla-inkFaint)', fontVariantNumeric: 'tabular-nums', letterSpacing: 0.2 }}>{item.shortcut}</span>;
+  return (
+    <span
+      style={{
+        fontSize: s.shortcut,
+        color: disabled ? off : lit ? 'var(--isla-inkDim)' : 'var(--isla-inkFaint)',
+        fontVariantNumeric: 'tabular-nums',
+        letterSpacing: 0.2,
+      }}
+    >
+      {item.shortcut}
+    </span>
+  );
 }
 
 function roleOf(item) {
@@ -61,7 +91,18 @@ function MenuRow({ id, item, lit, lead, onLight, onTrigger }) {
       }}
     >
       <Lead item={item} ink={!enabled || item.danger ? ink : 'var(--isla-inkDim)'} />
-      <span style={{ flex: 1, minWidth: 0, fontSize: s.text, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.text}</span>
+      <span
+        style={{
+          flex: 1,
+          minWidth: 0,
+          fontSize: s.text,
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        }}
+      >
+        {item.text}
+      </span>
       <Trail item={item} lit={lit && enabled} disabled={!enabled} />
     </div>
   );
@@ -76,7 +117,22 @@ function Rule() {
 }
 
 function Header({ text }) {
-  return <div style={{ height: s.header, display: 'flex', alignItems: 'flex-end', padding: '0 12px 4px', fontSize: 11, fontWeight: 700, color: 'var(--isla-inkFaint)', letterSpacing: 0.3 }}>{text}</div>;
+  return (
+    <div
+      style={{
+        height: s.header,
+        display: 'flex',
+        alignItems: 'flex-end',
+        padding: '0 12px 4px',
+        fontSize: 11,
+        fontWeight: 700,
+        color: 'var(--isla-inkFaint)',
+        letterSpacing: 0.3,
+      }}
+    >
+      {text}
+    </div>
+  );
 }
 
 // `items`, `lit` (the lit row index), `idBase` (for aria-activedescendant),
@@ -106,7 +162,17 @@ export function MenuPanel({ items, lit, idBase, label, onLight, onTrigger, style
         const key = `${i}-${item.text ?? item.header ?? 'rule'}`;
         if (item.separator) return <Rule key={key} />;
         if (item.header) return <Header key={key} text={item.header} />;
-        return <MenuRow key={key} id={`${idBase}-${i}`} item={item} lit={lit === i} lead={lead} onLight={() => onLight(i)} onTrigger={() => onTrigger(i)} />;
+        return (
+          <MenuRow
+            key={key}
+            id={`${idBase}-${i}`}
+            item={item}
+            lit={lit === i}
+            lead={lead}
+            onLight={() => onLight(i)}
+            onTrigger={() => onTrigger(i)}
+          />
+        );
       })}
     </div>
   );

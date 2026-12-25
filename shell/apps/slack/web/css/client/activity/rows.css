@@ -99,7 +99,10 @@ html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item__actions .
 }
 
 /* Previews: one line, ellipsized (Slack clamps to two), small and dim. */
-html.isla-client .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activity-item-container"], .p-activity_ia4_page__item) .c-truncate {
+html.isla-client
+  .p-view_contents--sidebar
+  :is(.p-dms_channel, [data-qa="activity-item-container"], .p-activity_ia4_page__item)
+  .c-truncate {
   -webkit-line-clamp: 1 !important;
   --lines: 1 !important;
   color: var(--isla-ink-dim) !important;
@@ -108,14 +111,25 @@ html.isla-client .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activit
   line-height: 1.4 !important;
 }
 
-html.isla-client .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activity-item-container"]) :is(.c-timestamp, .p-dms_channel__timestamp, [class*="row_content__timestamp__"]) {
+html.isla-client
+  .p-view_contents--sidebar
+  :is(.p-dms_channel, [data-qa="activity-item-container"])
+  :is(.c-timestamp, .p-dms_channel__timestamp, [class*="row_content__timestamp__"]) {
   color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }
 
 /* Names: 14 bold in ink; a DM already read is regular and softer, its
  * preview too stays dim while an unread one rises to ink-2. */
-html.isla-client .p-view_contents--sidebar :is(.p-dms_channel__name, [class*="sender_name__"], [class*="participant_count__"], [class*="participant_name__"], .p-activity_ia4_page__item__senders [data-qa="message_sender_name"]) {
+html.isla-client
+  .p-view_contents--sidebar
+  :is(
+    .p-dms_channel__name,
+    [class*="sender_name__"],
+    [class*="participant_count__"],
+    [class*="participant_name__"],
+    .p-activity_ia4_page__item__senders [data-qa="message_sender_name"]
+  ) {
   color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
@@ -126,7 +140,11 @@ html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item--read--dm 
   font-weight: 400 !important;
 }
 
-html.isla-client .p-view_contents--sidebar .p-dms_channel .p-activity_ia4_page__item:not(.p-activity_ia4_page__item--read--dm) .c-truncate {
+html.isla-client
+  .p-view_contents--sidebar
+  .p-dms_channel
+  .p-activity_ia4_page__item:not(.p-activity_ia4_page__item--read--dm)
+  .c-truncate {
   color: var(--isla-ink) !important;
 }
 

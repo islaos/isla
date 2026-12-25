@@ -14,7 +14,7 @@ function parseFile(...a) {
 // extend it, and a saved choice read before its migration, find "palette".
 function find(entries, id, variant) {
     const want = id === "noctalia" ? "palette" : id;
-    return entries.find(e => e.id === want && e.variant === variant) || entries.find(e => e.id === want) || null;
+    return entries.find((e) => e.id === want && e.variant === variant) || entries.find((e) => e.id === want) || null;
 }
 
 // The entry's `extends` chain, child first, and the variant it ends up
@@ -30,16 +30,14 @@ function chain(entries, entry, errors) {
         }
         layers.push(at);
         variant = variant || at.variant;
-        if (!at.extends)
-            break;
+        if (!at.extends) break;
         const parent = find(entries, at.extends, variant);
-        if (!parent)
-            errors.push(`${at.file || at.id}: extends "${at.extends}", which is no theme`);
+        if (!parent) errors.push(`${at.file || at.id}: extends "${at.extends}", which is no theme`);
         at = parent;
     }
     return {
         layers: layers,
-        variant: variant || "dark"
+        variant: variant || "dark",
     };
 }
 
@@ -57,12 +55,12 @@ function value(text, palette) {
 // value taken instead.
 function pick(layers, name, palette, errors) {
     for (const layer of layers) {
-        if (!(name in layer.tokens))
-            continue;
+        if (!(name in layer.tokens)) continue;
         const c = value(layer.tokens[name], palette);
-        if (c)
-            return c;
-        errors.push(`${layer.file || layer.id}: token "${name}" is not a color (${JSON.stringify(layer.tokens[name])}), falls back`);
+        if (c) return c;
+        errors.push(
+            `${layer.file || layer.id}: token "${name}" is not a color (${JSON.stringify(layer.tokens[name])}), falls back`
+        );
     }
     return null;
 }
@@ -73,22 +71,23 @@ function resolve(entries, entry, palette, errors) {
     const given = {};
     for (const layer of merged.layers)
         for (const name of Object.keys(layer.tokens))
-            if (D.names.indexOf(name) < 0)
-                errors.push(`${layer.file || layer.id}: unknown token "${name}" ignored`);
+            if (D.names.indexOf(name) < 0) errors.push(`${layer.file || layer.id}: unknown token "${name}" ignored`);
     for (const name of D.names) {
         const c = pick(merged.layers, name, palette, errors);
-        if (c)
-            given[name] = c;
+        if (c) given[name] = c;
     }
     for (const seed of ["sheet", "ink"])
         if (!given[seed]) {
-            errors.push(`${entry.file || entry.id}: no usable "${seed}", falls back to the built-in ${merged.variant} theme's`);
+            errors.push(
+                `${entry.file || entry.id}: no usable "${seed}", falls back to the built-in ${merged.variant} theme's`
+            );
             const fallback = merged.variant === "light" ? B.light(palette) : B.dark(palette);
-            given[seed] = value(fallback.tokens[seed], palette) || C.parse(merged.variant === "light" ? "#eff1f5" : "#000000");
+            given[seed] =
+                value(fallback.tokens[seed], palette) || C.parse(merged.variant === "light" ? "#eff1f5" : "#000000");
         }
     return {
         variant: merged.variant,
-        tokens: D.derive(merged.variant, given, entry.ladder, entry.contrast !== "exact")
+        tokens: D.derive(merged.variant, given, entry.ladder, entry.contrast !== "exact"),
     };
 }
 
@@ -99,7 +98,9 @@ function corrections(entry, palette, resolved) {
     for (const name of ["ink", "inkDim", "inkFaint", "inkDisabled", "accent", "danger", "success", "warning"]) {
         const given = value(entry.tokens[name], palette);
         if (given && C.qt(given) !== C.qt(resolved.tokens[name]))
-            out.push(`${entry.file}: "${name}" ${C.css(given)} moved to ${C.css(resolved.tokens[name])} to hold its contrast`);
+            out.push(
+                `${entry.file}: "${name}" ${C.css(given)} moved to ${C.css(resolved.tokens[name])} to hold its contrast`
+            );
     }
     return out;
 }

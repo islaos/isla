@@ -8,4 +8,13 @@ import { Partitions } from './Partitions.jsx';
 import { Summary } from './Summary.jsx';
 import { TimeZone } from './TimeZone.jsx';
 
-export const pages = { language: Language, keyboard: Keyboard, timezone: TimeZone, network: Network, disk: Disk, partitions: Partitions, account: Account, summary: Summary };
+export const pages = {
+  language: Language,
+  keyboard: Keyboard,
+  timezone: TimeZone,
+  network: Network,
+  disk: Disk,
+  partitions: Partitions,
+  account: Account,
+  summary: Summary,
+};

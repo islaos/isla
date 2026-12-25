@@ -24,18 +24,14 @@ function change(state, text) {
 
 // Leaves search for the previous mode, on the chosen event's day (silent: just leave).
 function close(state, silent) {
-    if (!state.searchOpen)
-        return false;
+    if (!state.searchOpen) return false;
     state.searchOpen = false;
     state.search = "";
     state.mode = state.prevMode;
-    if (silent)
-        return true;
+    if (silent) return true;
     const picked = state.selected;
-    if (picked)
-        state.day = Days.dayOf(picked.start);
-    else
-        state.selectedId = state.prevSelectedId;
+    if (picked) state.day = Days.dayOf(picked.start);
+    else state.selectedId = state.prevSelectedId;
     state.cursorId = state.selectedId;
     state.revealed(state.selectedId);
     return true;

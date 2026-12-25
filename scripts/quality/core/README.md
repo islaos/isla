@@ -8,6 +8,7 @@ The repository model the rules read (config, file list, languages, exemptions) a
 
 ## Files
 
+- `baseline.py`: The commands that write the baseline: create it, shrink it, or adopt a newly listed language.
 - `languages.py`: Languages by file extension or shebang: which files the checker treats as which source language.
 - `ratchet.py`: Ratchet: compare current violations with quality-baseline.json, which may only shrink.
 - `repo.py`: Repository model for the quality checker: config, file list, languages, exemptions.

@@ -535,7 +535,7 @@ Landlock has no right for it: its mode (`chmod`, `fchmod`, `fchmodat`,
 or `FS_IOC_ENABLE_VERITY`, compared on the request's low 32 bits, as the
 kernel reads it). `ftruncate` and `fallocate` stay allowed: the frame
 memfds need them, and Landlock already stops them on the video. The
-flake check `isla-wallpaper-player-fuzz` also runs `fuzz/seccomp_test.cpp`,
+flake check `isla-wallpaper-player-fuzz` also runs `fuzz/seccomp-test.cpp`,
 which installs this filter and checks each of these fails with `EPERM`
 and that what the modes use (`fstat`, `mmap`, `memfd_create`, `ftruncate`
 and `fallocate` on a memfd, its seals) still works. Before the filter,

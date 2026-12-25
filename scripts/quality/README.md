@@ -6,10 +6,11 @@ The baseline path is the one `.quality.toml` names. The checker is shared byte f
 
 ## Gates
 
-- Size: `file-size` (120 code lines), `loose-files`, `function-size` (60 lines), `complexity` (15), `params` (6), `nesting` (6), across QML, Rust, JS, JSX, CSS, Nix, shell and Python.
+- Size: `file-size`, `loose-files`, `function-size`, `complexity`, `params` and `nesting`, across the `languages` of `.quality.toml`, with its `[limits]`.
 - Content: `file-header`, `no-dash` (em and en dashes), `qml-hardcoded-color`, `story-hardcoded-color`, `duplicates` (12-line windows).
 - Linters: qmllint and clippy (slow, CI only), rustfmt, statix, deadnix, shellcheck.
 - `--fast` skips the slow linters (pre-commit). Update the ratchet with `--update-baseline`; never edit `quality-baseline.json` by hand.
+- A language newly added to `languages` brings its debt in once with `--adopt <language>`; the checker refuses a second time.
 - Tests: `python3 -m unittest discover -s tests -t .` here, or `nix build .#checks.x86_64-linux.quality-tests`.
 
 The UI regression gates (storybook render check, shell goldens, flows) live in `tools/ui/`, see its README.

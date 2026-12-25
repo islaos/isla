@@ -7,6 +7,9 @@ import subprocess
 PATH = "@path@"
 FLAKE_SRC = "/etc/islaos/flake"
 
+# What graphics.qml sets, and the summary shows.
+NVIDIA_CHOICE = "NVIDIA driver"
+
 FLAKE_NIX = """{
   inputs.islaos.url = "path:/mnt/etc/islaos/flake";
   outputs = { islaos, ... }: {
@@ -25,7 +28,7 @@ LOCAL_NIX = """{{
   i18n.defaultLocale = "{locale}";
   services.xserver.xkb.layout = "{layout}";
   services.xserver.xkb.variant = "{variant}";
-{bios}}}
+{bios}{nvidia}}}
 """
 
 
@@ -53,6 +56,12 @@ def machine_choices(gs):
         "layout": choose(gs.value("keyboardLayout"), r"[a-z]{2,8}", "us"),
         "variant": choose(gs.value("keyboardVariant"), r"[a-z0-9_-]{1,32}", ""),
     }
+
+
+def nvidia_line(gs):
+    """The local.nix line that installs NVIDIA's driver, empty unless the Graphics page chose it."""
+    chosen = gs.value("packagechooser_graphics") == NVIDIA_CHOICE
+    return "  islaos.nvidia.enable = true;\n" if chosen else ""
 
 
 def run_tool(cmd, cwd=None):

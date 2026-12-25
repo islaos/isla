@@ -10,6 +10,8 @@ let
   inherit (config.islaos) biosDisk;
 in
 {
+  imports = [ ./nvidia ];
+
   options.islaos.biosDisk = lib.mkOption {
     type = lib.types.nullOr lib.types.str;
     default = null;

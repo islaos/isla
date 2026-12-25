@@ -55,23 +55,21 @@ read -r -p "Keyboard layout (e.g. br, us) [us]: " layout
 layout=${layout:-us}
 [[ $layout =~ ^[a-z]{2,8}$ ]] || die 2 "bad keyboard layout: $layout"
 
+# NVIDIA's own driver, offered only for a card it supports.
+nvidia=
+if islaos-nvidia-check; then
+  read -r -p "Install NVIDIA's own driver? It is not open source. [Y/n]: " answer
+  [[ $answer =~ ^[Nn] ]] || nvidia="  islaos.nvidia.enable = true;"
+fi
+
 # nvme0n1p1 and sda1 name their partitions differently.
 part() { case "$disk" in *[0-9]) echo "${disk}p$1" ;; *) echo "${disk}$1" ;; esac }
-
-# GRUB's disk under BIOS: the by-id name stays put when disks are reordered.
-stable_disk() {
-  local id
-  for id in /dev/disk/by-id/*; do
-    if [ "$(readlink -f "$id")" = "$(readlink -f "$1")" ]; then echo "$id" && return; fi
-  done
-  echo "$1"
-}
 
 if [ -d /sys/firmware/efi ]; then
   bios=
   table=(mkpart ESP fat32 1MiB 513MiB set 1 esp on mkpart root ext4 513MiB 100%)
 else
-  bios="  islaos.biosDisk = \"$(stable_disk "$disk")\";"
+  bios="  islaos.biosDisk = \"$(islaos-stable-disk "$disk")\";"
   table=(mkpart bios 1MiB 2MiB set 1 bios_grub on mkpart root ext4 2MiB 100%)
 fi
 
@@ -108,6 +106,7 @@ cat >/mnt/etc/nixos/local.nix <<EOF
   i18n.defaultLocale = "$locale";
   services.xserver.xkb.layout = "$layout";
 $bios
+$nvidia
 }
 EOF
 # Flakes read tracked files only, and a path input needs a lock. The input is

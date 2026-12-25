@@ -86,6 +86,7 @@ system: pkgs: {
       ''
         cp -r ${../modules/islaos/calamares} calamares
         cd calamares
+        export ISLAOS_NVIDIA_CHECK=${../modules/islaos/nvidia/check.sh}
         python3 -B -m unittest discover -s tests >$out 2>&1 || { cat $out; exit 1; }
         cat $out
       '';

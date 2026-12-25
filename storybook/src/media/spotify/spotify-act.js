@@ -44,7 +44,8 @@ function playerAct(st, send) {
     shuffle: () => send({ shuffle: !st.shuffle }),
     repeat: () => send({ repeat: repeats[st.repeat ?? 'off'] }),
     seek: (pos) => send(seekPatch(pos, now())),
-    like: () => send({ liked: st.liked.includes(st.track) ? st.liked.filter((x) => x !== st.track) : [...st.liked, st.track] }),
+    like: () =>
+      send({ liked: st.liked.includes(st.track) ? st.liked.filter((x) => x !== st.track) : [...st.liked, st.track] }),
     volume: (v) => send({ volume: v, muted: false }),
     mute: () => send({ muted: !st.muted }),
     lyrics: () => send({ view: 'lyrics', menu: null }),
@@ -65,16 +66,36 @@ function browseAct(st, send, stage) {
     select: (i) => send({ selected: i }),
     open: (target) => send(drillTo(st, target.kind, target.id)),
     play: (item) => send(playPatch(item.trackId, now(), item.context ?? tracks[item.trackId].album)),
-    unqueue: (i) => send({ queue: st.queue.filter((_, j) => j !== i), ...toast(`Removed ${tracks[st.queue[i]].title} from the queue`, glyphs.close, 'neutral'), undo: { queue: st.queue } }),
+    unqueue: (i) =>
+      send({
+        queue: st.queue.filter((_, j) => j !== i),
+        ...toast(`Removed ${tracks[st.queue[i]].title} from the queue`, glyphs.close, 'neutral'),
+        undo: { queue: st.queue },
+      }),
     retry: () => send({ load: 'loading' }),
     menu: (e, item) => {
       e.preventDefault();
       send({ menu: { item, ...menuSpot(e, stage.current) } });
     },
     hero: {
-      play: (item) => send(st.context === item.context && !st.nothing ? togglePatch(st, now()) : playPatch(item.first, now(), item.context)),
+      play: (item) =>
+        send(
+          st.context === item.context && !st.nothing
+            ? togglePatch(st, now())
+            : playPatch(item.first, now(), item.context),
+        ),
       shuffle: (item) => send({ ...playPatch(item.first, now(), item.context), shuffle: true }),
-      save: (item) => send({ saved: (st.saved ?? []).includes(item.title) ? st.saved.filter((x) => x !== item.title) : [...(st.saved ?? []), item.title], ...toast(item.kind === 'Artist' ? `Following ${item.title}` : `Saved ${item.title}`, mediaGlyphs.heart, 'neutral') }),
+      save: (item) =>
+        send({
+          saved: (st.saved ?? []).includes(item.title)
+            ? st.saved.filter((x) => x !== item.title)
+            : [...(st.saved ?? []), item.title],
+          ...toast(
+            item.kind === 'Artist' ? `Following ${item.title}` : `Saved ${item.title}`,
+            mediaGlyphs.heart,
+            'neutral',
+          ),
+        }),
     },
   };
 }

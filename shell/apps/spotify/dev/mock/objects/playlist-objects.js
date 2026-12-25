@@ -20,21 +20,23 @@ function readable(p) {
 // or more albums, else the first album's cover, none while empty. Generated
 // playlists carry theirs in `cover`.
 function playlistCover(p) {
-    if (p.cover !== undefined)
-        return p.cover;
+    if (p.cover !== undefined) return p.cover;
     var albums = [];
     p.tracks.forEach(function (id) {
         var a = id.substring(0, id.lastIndexOf("-"));
-        if (albums.indexOf(a) < 0)
-            albums.push(a);
+        if (albums.indexOf(a) < 0) albums.push(a);
     });
-    if (albums.length >= 4)
-        return "playlist-" + p.id;
+    if (albums.length >= 4) return "playlist-" + p.id;
     return albums.length > 0 ? "album-" + albums[0] : "";
 }
 
 function playlistItem(id) {
-    return { added_at: "2026-09-20T18:00:00Z", added_by: { id: Catalog.me.id, type: "user" }, is_local: false, item: Objects.item(id) };
+    return {
+        added_at: "2026-09-20T18:00:00Z",
+        added_by: { id: Catalog.me.id, type: "user" },
+        is_local: false,
+        item: Objects.item(id),
+    };
 }
 
 // A playlist; `full` adds the first items page of 100 (only when Spotify lists them).
@@ -61,7 +63,13 @@ function playlist(p, full) {
 function device(d, activeId, volume) {
     var active = d.id === activeId;
     return {
-        id: d.id, name: d.name, type: d.type, is_active: active, is_private_session: false, is_restricted: !!d.restricted,
-        supports_volume: d.supportsVolume !== false, volume_percent: d.supportsVolume === false ? null : active ? volume : d.volume
+        id: d.id,
+        name: d.name,
+        type: d.type,
+        is_active: active,
+        is_private_session: false,
+        is_restricted: !!d.restricted,
+        supports_volume: d.supportsVolume !== false,
+        volume_percent: d.supportsVolume === false ? null : active ? volume : d.volume,
     };
 }

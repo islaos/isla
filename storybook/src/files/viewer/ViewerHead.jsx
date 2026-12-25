@@ -15,15 +15,48 @@ export const headSpec = { disc: 40, glyph: 20, name: 15, meta: 12, action: 36, g
 export function ViewerHead({ item, index, count, where, info, act = {} }) {
   const s = headSpec;
   const k = kindOf(item);
-  const btn = (glyph, label, onPress, variant = 'quiet', key) => <CircleButton key={label} glyph={glyph} label={key ? `${label} (${key})` : label} size={s.action} variant={variant} onPress={onPress} />;
+  const btn = (glyph, label, onPress, variant = 'quiet', key) => (
+    <CircleButton
+      key={label}
+      glyph={glyph}
+      label={key ? `${label} (${key})` : label}
+      size={s.action}
+      variant={variant}
+      onPress={onPress}
+    />
+  );
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12, height: s.disc }}>
-      <span aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: s.disc, height: s.disc, flex: 'none', borderRadius: '50%', background: 'var(--isla-accentTint)' }}>
+      <span
+        aria-hidden="true"
+        style={{
+          display: 'grid',
+          placeItems: 'center',
+          width: s.disc,
+          height: s.disc,
+          flex: 'none',
+          borderRadius: '50%',
+          background: 'var(--isla-accentTint)',
+        }}
+      >
         <Glyph code={k.glyph} size={s.glyph} color="var(--isla-accent)" />
       </span>
       <span style={{ flex: 1, minWidth: 0, display: 'grid', gap: 1 }}>
-        <span style={{ fontSize: s.name, fontWeight: 700, color: 'var(--isla-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.name}</span>
-        <span style={{ fontSize: s.meta, color: 'var(--isla-inkDim)', fontVariantNumeric: 'tabular-nums' }}>{`${index + 1} of ${count} in ${where}`}</span>
+        <span
+          style={{
+            fontSize: s.name,
+            fontWeight: 700,
+            color: 'var(--isla-ink)',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          }}
+        >
+          {item.name}
+        </span>
+        <span
+          style={{ fontSize: s.meta, color: 'var(--isla-inkDim)', fontVariantNumeric: 'tabular-nums' }}
+        >{`${index + 1} of ${count} in ${where}`}</span>
       </span>
       <span role="toolbar" aria-label="Picture actions" style={{ display: 'flex', alignItems: 'center', gap: s.gap }}>
         {btn(glyphs.copy, 'Copy', act.copy, 'quiet', 'Ctrl C')}

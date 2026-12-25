@@ -8,13 +8,28 @@ html.isla-demo {
   --isla-demo-title: blur(8px);
   --isla-demo-text-opacity: 0.85;
   --isla-demo-media: blur(18px) saturate(0.7);
-  --isla-demo-disc: linear-gradient(var(--isla-fill-hover, rgba(128, 128, 128, 0.35)), var(--isla-fill-hover, rgba(128, 128, 128, 0.35)));
+  --isla-demo-disc: linear-gradient(
+    var(--isla-fill-hover, rgba(128, 128, 128, 0.35)),
+    var(--isla-fill-hover, rgba(128, 128, 128, 0.35))
+  );
 }
 
 /* Pictures of people: the image swapped for a disc in the fill, the
  * element's own size and corners kept. Slack's own icons (Slackbot, apps
  * it ships) come from a.slack-edge.com and stay. */
-html.isla-demo :is(.c-avatar, .c-base_icon, .c-base_icon__width_only_container, .p-avatar_stack__stack__avatars, .c-message__reply_bar_avatar, .p-r_member_profile__avatar__img_container, .p-browse_page_member_card_entity__avatar, .p-huddle_peer_tile__avatar, .p-all_unreads_header_team_icon) img:not([src^="https://a.slack-edge.com/"]),
+html.isla-demo
+  :is(
+    .c-avatar,
+    .c-base_icon,
+    .c-base_icon__width_only_container,
+    .p-avatar_stack__stack__avatars,
+    .c-message__reply_bar_avatar,
+    .p-r_member_profile__avatar__img_container,
+    .p-browse_page_member_card_entity__avatar,
+    .p-huddle_peer_tile__avatar,
+    .p-all_unreads_header_team_icon
+  )
+  img:not([src^="https://a.slack-edge.com/"]),
 html.isla-demo img:is(.c-base_icon, .c-avatar__image):not([src^="https://a.slack-edge.com/"]) {
   content: var(--isla-demo-disc) !important;
   filter: none !important;
@@ -35,7 +50,23 @@ html.isla-demo .c-avatar :is(span, div):not(:has(img)) {
 
 /* Names and entities wherever Slack lists them: people, channels, files,
  * mentions. */
-html.isla-demo :is(.c-base_entity__text-contents, .c-base_entity__text, .c-channel_entity__name, .c-inline_channel_entity__content, .c-member_slug, .c-member_name, .c-member__secondary-name, .c-member__title, .c-custom_status, .c-file_entity__text, .c-file_name, .c-mrkdwn__broadcast, [data-qa="file_name"], [data-qa="inline_channel_entity__name"]) {
+html.isla-demo
+  :is(
+    .c-base_entity__text-contents,
+    .c-base_entity__text,
+    .c-channel_entity__name,
+    .c-inline_channel_entity__content,
+    .c-member_slug,
+    .c-member_name,
+    .c-member__secondary-name,
+    .c-member__title,
+    .c-custom_status,
+    .c-file_entity__text,
+    .c-file_name,
+    .c-mrkdwn__broadcast,
+    [data-qa="file_name"],
+    [data-qa="inline_channel_entity__name"]
+  ) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }

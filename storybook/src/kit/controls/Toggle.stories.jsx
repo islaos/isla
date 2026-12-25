@@ -45,7 +45,10 @@ function FlowStory() {
   const { state } = useHistory(script);
   return (
     <Stage>
-      <Hint>The knob widens by 4 px while held (proposed), then slides 14 px over 200 ms OutCubic as the accent fades in under it.</Hint>
+      <Hint>
+        The knob widens by 4 px while held (proposed), then slides 14 px over 200 ms OutCubic as the accent fades in
+        under it.
+      </Hint>
       <Group>
         <div style={{ transform: 'scale(2.5)', transformOrigin: 'left center', padding: '20px 0' }}>
           <Toggle checked={state.on} label="Night light" forced={{ pressed: state.pressed }} />
@@ -63,9 +66,23 @@ function Live() {
   return (
     <Stage width={520}>
       <OnSheet width={420}>
-        <Row density="setting" title="Night light" detail="Warmer colours after sunset" trailing={<Toggle checked={prefs.night} onChange={set('night')} label="Night light" />} />
-        <Row density="setting" title="Do not disturb" detail="Banners wait in the history" trailing={<Toggle checked={prefs.dnd} onChange={set('dnd')} label="Do not disturb" />} />
-        <Row density="setting" title="Sounds" trailing={<Toggle checked={prefs.sounds} onChange={set('sounds')} label="Sounds" />} />
+        <Row
+          density="setting"
+          title="Night light"
+          detail="Warmer colours after sunset"
+          trailing={<Toggle checked={prefs.night} onChange={set('night')} label="Night light" />}
+        />
+        <Row
+          density="setting"
+          title="Do not disturb"
+          detail="Banners wait in the history"
+          trailing={<Toggle checked={prefs.dnd} onChange={set('dnd')} label="Do not disturb" />}
+        />
+        <Row
+          density="setting"
+          title="Sounds"
+          trailing={<Toggle checked={prefs.sounds} onChange={set('sounds')} label="Sounds" />}
+        />
       </OnSheet>
       <Hint>Click or Tab to a switch and press Space.</Hint>
     </Stage>

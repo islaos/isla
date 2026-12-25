@@ -18,19 +18,44 @@ export const settings = {
   name: 'Settings',
   glyph: glyphs.settings,
   tone: 2,
-  base: (variant = 'dark') => ({ ...settingsBase, view: 'rest', prefs: { ...settingsBase.prefs, scheme: variant }, tiles: { ...settingsBase.tiles, dark: variant === 'dark' } }),
+  base: (variant = 'dark') => ({
+    ...settingsBase,
+    view: 'rest',
+    prefs: { ...settingsBase.prefs, scheme: variant },
+    tiles: { ...settingsBase.tiles, dark: variant === 'dark' },
+  }),
   view: (sub, open) => ({ view: open ? (sub.view === 'rest' ? 'settings' : sub.view) : 'rest' }),
-  opened: (sub, id, page) => (id === 'control' ? { ...sub, view: 'control', cpage: 'front', menu: null } : { ...sub, view: 'settings', page: page ?? sub.page, menu: null }),
+  opened: (sub, id, page) =>
+    id === 'control'
+      ? { ...sub, view: 'control', cpage: 'front', menu: null }
+      : { ...sub, view: 'settings', page: page ?? sub.page, menu: null },
   closes: (patch) => (patch.view === 'rest' ? toHub : {}),
-  size: (p) => (p.view === 'control' ? cardSize(p) : p.view === 'pairing' ? { activity: 'app', w: pairingSpec.width, h: pairingHeight(p.pairing?.kind), r: pairingSpec.radius } : settingsSize()),
+  size: (p) =>
+    p.view === 'control'
+      ? cardSize(p)
+      : p.view === 'pairing'
+        ? { activity: 'app', w: pairingSpec.width, h: pairingHeight(p.pairing?.kind), r: pairingSpec.radius }
+        : settingsSize(),
   act: (p, send, stage) => {
     const base = settingsAct(p, send, stage);
     // Dark and Light are one switch with two faces: the Appearance page's scheme and the Control center's Dark tile.
     return {
       ...base,
       hosted: true,
-      pref: (key, value) => (key === 'scheme' ? send((cur) => ({ prefs: { ...cur.prefs, scheme: value }, tiles: { ...cur.tiles, dark: value === 'auto' ? cur.tiles.dark : value === 'dark' } })) : base.pref(key, value)),
-      tile: (key) => (key === 'dark' ? send((cur) => ({ tiles: { ...cur.tiles, dark: !cur.tiles.dark }, prefs: { ...cur.prefs, scheme: cur.tiles.dark ? 'light' : 'dark' } })) : base.tile(key)),
+      pref: (key, value) =>
+        key === 'scheme'
+          ? send((cur) => ({
+              prefs: { ...cur.prefs, scheme: value },
+              tiles: { ...cur.tiles, dark: value === 'auto' ? cur.tiles.dark : value === 'dark' },
+            }))
+          : base.pref(key, value),
+      tile: (key) =>
+        key === 'dark'
+          ? send((cur) => ({
+              tiles: { ...cur.tiles, dark: !cur.tiles.dark },
+              prefs: { ...cur.prefs, scheme: cur.tiles.dark ? 'light' : 'dark' },
+            }))
+          : base.tile(key),
     };
   },
   keys: () => () => {},
@@ -40,11 +65,27 @@ export const settings = {
   toast: (p, time) => toastAt(p, time ?? 0),
   Surface: ({ history, time, state: st, act, body }) => (
     <>
-      {alive(history, time, 'settings') ? <Fade history={history} time={time} view="settings"><SettingsApp history={history} time={time} state={st} act={act} width={body.w} /></Fade> : null}
-      {alive(history, time, 'control') ? <Fade history={history} time={time} view="control"><ControlCard history={history} time={time} state={st} act={act} width={body.w} /></Fade> : null}
+      {alive(history, time, 'settings') ? (
+        <Fade history={history} time={time} view="settings">
+          <SettingsApp history={history} time={time} state={st} act={act} width={body.w} />
+        </Fade>
+      ) : null}
+      {alive(history, time, 'control') ? (
+        <Fade history={history} time={time} view="control">
+          <ControlCard history={history} time={time} state={st} act={act} width={body.w} />
+        </Fade>
+      ) : null}
       {alive(history, time, 'pairing') && st.pairing ? (
         <Fade history={history} time={time} view="pairing">
-          <div style={{ position: 'absolute', top: 0, bottom: 0, left: (body.w - pairingSpec.width) / 2, width: pairingSpec.width }}>
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              left: (body.w - pairingSpec.width) / 2,
+              width: pairingSpec.width,
+            }}
+          >
             <PairingCard pairing={st.pairing} time={time} act={act} />
           </div>
         </Fade>

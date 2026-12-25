@@ -12,8 +12,20 @@ function Strip({ quote, editing, onCancel }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '0 4px 8px' }}>
       <Glyph code={editing ? g.pencil : g.reply} size={18} color="var(--isla-accent)" />
-      <div style={{ flex: 1, minWidth: 0 }}>{editing ? <ReplyQuote who="Editing" text={editing} compact /> : <ReplyQuote who={`Replying to ${quote.who}`} text={quote.text} compact />}</div>
-      <CircleButton glyph={g.close} label={editing ? 'Cancel edit' : 'Cancel reply'} size={28} variant="quiet" onPress={onCancel} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        {editing ? (
+          <ReplyQuote who="Editing" text={editing} compact />
+        ) : (
+          <ReplyQuote who={`Replying to ${quote.who}`} text={quote.text} compact />
+        )}
+      </div>
+      <CircleButton
+        glyph={g.close}
+        label={editing ? 'Cancel edit' : 'Cancel reply'}
+        size={28}
+        variant="quiet"
+        onPress={onCancel}
+      />
     </div>
   );
 }
@@ -35,7 +47,21 @@ function Field({ draft, placeholder, onDraft, onSend, onCancel, layered, autoFoc
         // Esc closes the reply or edit strip only; the app-level Esc must not also fire.
         if (e.key === 'Escape' && onCancel && layered) (e.preventDefault(), e.stopPropagation(), onCancel());
       }}
-      style={{ ...bare, cursor: 'text', flex: 1, minWidth: 0, height: s.height, padding: '0 16px', borderRadius: s.radius, background: 'var(--isla-chip)', color: 'var(--isla-ink)', fontSize: s.text, caretColor: 'var(--isla-accent)', boxShadow: focused ? '0 0 0 2px var(--isla-accent)' : 'none', transition: 'box-shadow 120ms' }}
+      style={{
+        ...bare,
+        cursor: 'text',
+        flex: 1,
+        minWidth: 0,
+        height: s.height,
+        padding: '0 16px',
+        borderRadius: s.radius,
+        background: 'var(--isla-chip)',
+        color: 'var(--isla-ink)',
+        fontSize: s.text,
+        caretColor: 'var(--isla-accent)',
+        boxShadow: focused ? '0 0 0 2px var(--isla-accent)' : 'none',
+        transition: 'box-shadow 120ms',
+      }}
     />
   );
 }
@@ -43,10 +69,51 @@ function Field({ draft, placeholder, onDraft, onSend, onCancel, layered, autoFoc
 // `draft`, `placeholder`, `quote` ({who, text}) or `editing` (the text),
 // `onDraft`, `onSend`, `onCancel`, `voice` (a microphone when empty,
 // WhatsApp and Telegram), `boxed` (Slack and Discord's box with tools).
-export function Composer({ draft = '', placeholder = 'Type a message', quote, editing, onDraft, onSend, onCancel, onAttach, onEmoji, voice = true, boxed = false, autoFocus }) {
+export function Composer({
+  draft = '',
+  placeholder = 'Type a message',
+  quote,
+  editing,
+  onDraft,
+  onSend,
+  onCancel,
+  onAttach,
+  onEmoji,
+  voice = true,
+  boxed = false,
+  autoFocus,
+}) {
   const ready = draft.trim().length > 0;
-  const field = <Field draft={draft} placeholder={placeholder} onDraft={onDraft} onSend={onSend} onCancel={onCancel} layered={Boolean(quote || editing)} autoFocus={autoFocus} />;
-  const sendButton = ready || !voice ? <CircleButton glyph={g.send} label="Send" size={s.button} variant={ready ? 'on' : 'dim'} disabled={!ready} onPress={onSend} /> : <CircleButton glyph={g.microphone} label="Record a voice note" size={s.button} variant="quiet" onPress={onAttach} />;
+  const field = (
+    <Field
+      draft={draft}
+      placeholder={placeholder}
+      onDraft={onDraft}
+      onSend={onSend}
+      onCancel={onCancel}
+      layered={Boolean(quote || editing)}
+      autoFocus={autoFocus}
+    />
+  );
+  const sendButton =
+    ready || !voice ? (
+      <CircleButton
+        glyph={g.send}
+        label="Send"
+        size={s.button}
+        variant={ready ? 'on' : 'dim'}
+        disabled={!ready}
+        onPress={onSend}
+      />
+    ) : (
+      <CircleButton
+        glyph={g.microphone}
+        label="Record a voice note"
+        size={s.button}
+        variant="quiet"
+        onPress={onAttach}
+      />
+    );
   if (boxed) {
     return (
       <div style={{ padding: '0 16px 14px' }}>
@@ -58,7 +125,9 @@ export function Composer({ draft = '', placeholder = 'Type a message', quote, ed
             <CircleButton glyph={g.smile} label="Emoji" size={30} variant="quiet" onPress={onEmoji} />
             <CircleButton glyph={g.at} label="Mention someone" size={30} variant="quiet" onPress={onEmoji} />
             <span style={{ flex: 1 }} />
-            <span style={{ fontSize: 11.5, color: 'var(--isla-inkFaint)', marginRight: 8 }}>{ready ? 'Enter to send · Shift Enter for a new line' : ''}</span>
+            <span style={{ fontSize: 11.5, color: 'var(--isla-inkFaint)', marginRight: 8 }}>
+              {ready ? 'Enter to send · Shift Enter for a new line' : ''}
+            </span>
             {sendButton}
           </div>
         </div>

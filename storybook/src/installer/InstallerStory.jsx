@@ -3,7 +3,14 @@ import { Hint } from '../kit/core/Specimen.jsx';
 import { Installer } from './Installer.jsx';
 
 // What a person has typed by the time they reach the later steps.
-export const typed = { fullName: 'Ada Lovelace', user: 'ada', userEdited: false, pass: 'Isla-2026!', pass2: 'Isla-2026!', wifi: 'Home 5G' };
+export const typed = {
+  fullName: 'Ada Lovelace',
+  user: 'ada',
+  userEdited: false,
+  pass: 'Isla-2026!',
+  pass2: 'Isla-2026!',
+  wifi: 'Home 5G',
+};
 
 export const scenarios = {
   normal: {},

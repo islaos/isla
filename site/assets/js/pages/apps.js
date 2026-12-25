@@ -18,5 +18,7 @@
 
   const chips = [...document.querySelectorAll('.chips a')];
   if (!chips.length) return;
-  window.Spy(chips, (on) => chips.forEach((a) => (a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))));
+  window.Spy(chips, (on) =>
+    chips.forEach((a) => (a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))),
+  );
 })();

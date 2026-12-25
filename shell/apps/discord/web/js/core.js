@@ -8,8 +8,7 @@
  * ../css; the script only adds key handling (the shared zoom keys), and
  * leaves Discord as it ships otherwise.
  */
-if (window.__isla)
-    window.__isla.dispose();
+if (window.__isla) window.__isla.dispose();
 
 const cleanups = [];
 

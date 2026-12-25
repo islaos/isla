@@ -5,7 +5,9 @@
   'use strict';
 
   if (window.Motion.still() || !('IntersectionObserver' in window)) return;
-  const items = [...document.querySelectorAll('[data-reveal]')].filter((el) => el.getBoundingClientRect().top > innerHeight);
+  const items = [...document.querySelectorAll('[data-reveal]')].filter(
+    (el) => el.getBoundingClientRect().top > innerHeight,
+  );
   if (!items.length) return;
 
   const show = (el, step) => {

@@ -16,14 +16,30 @@ export const fieldSizes = {
   md: { height: 36, radius: 18, padL: 14, padR: 6, gap: 10, glyph: 16, text: 13, placeholder: 13 },
 };
 
-const css = '.isla-field::placeholder{color:var(--isla-inkFaint);opacity:1}.isla-field::selection{background:var(--isla-accentTint2);color:var(--isla-ink)}';
+const css =
+  '.isla-field::placeholder{color:var(--isla-inkFaint);opacity:1}.isla-field::selection{background:var(--isla-accentTint2);color:var(--isla-ink)}';
 
 // `value`, `onChange(text)`, `placeholder`, `label` (accessible name),
 // `glyph`, `size`, `clearable`, `trailing` (chips), `error` (a message
 // under it, the ring in danger), `disabled`, `forced` ({focus}),
 // `onKeyDown`, `autoFocus`. The ring shows on focus from any input, as a
 // field takes typing either way.
-export function TextField({ value, onChange, placeholder, label, glyph, size = 'md', clearable = false, trailing, error, disabled = false, forced = {}, onKeyDown, autoFocus, style }) {
+export function TextField({
+  value,
+  onChange,
+  placeholder,
+  label,
+  glyph,
+  size = 'md',
+  clearable = false,
+  trailing,
+  error,
+  disabled = false,
+  forced = {},
+  onKeyDown,
+  autoFocus,
+  style,
+}) {
   const s = fieldSizes[size];
   const id = useId();
   const input = useRef(null);
@@ -34,7 +50,18 @@ export function TextField({ value, onChange, placeholder, label, glyph, size = '
       <style>{css}</style>
       <div
         onPointerDown={(e) => e.target === e.currentTarget && (e.preventDefault(), input.current?.focus())}
-        style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: s.gap, height: s.height, padding: `0 ${s.padR}px 0 ${s.padL}px`, borderRadius: s.radius, background: 'var(--isla-chip)', boxShadow: 'inset 0 0 0 1px var(--isla-chipEdge)', cursor: 'text' }}
+        style={{
+          position: 'relative',
+          display: 'flex',
+          alignItems: 'center',
+          gap: s.gap,
+          height: s.height,
+          padding: `0 ${s.padR}px 0 ${s.padL}px`,
+          borderRadius: s.radius,
+          background: 'var(--isla-chip)',
+          boxShadow: 'inset 0 0 0 1px var(--isla-chipEdge)',
+          cursor: 'text',
+        }}
       >
         {glyph ? <Glyph code={glyph} size={s.glyph} color="var(--isla-inkDim)" /> : null}
         <input
@@ -53,14 +80,38 @@ export function TextField({ value, onChange, placeholder, label, glyph, size = '
           onKeyDown={onKeyDown}
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
-          style={{ flex: 1, minWidth: 0, height: '100%', border: 0, padding: 0, background: 'transparent', outline: 'none', font: 'inherit', fontSize: value ? s.text : s.placeholder, color: 'var(--isla-ink)', caretColor: 'var(--isla-accent)' }}
+          style={{
+            flex: 1,
+            minWidth: 0,
+            height: '100%',
+            border: 0,
+            padding: 0,
+            background: 'transparent',
+            outline: 'none',
+            font: 'inherit',
+            fontSize: value ? s.text : s.placeholder,
+            color: 'var(--isla-ink)',
+            caretColor: 'var(--isla-accent)',
+          }}
         />
-        {clearable && value ? <CircleButton glyph={glyphs.close} label="Clear" size={28} variant="quiet" onPress={() => (onChange?.(''), input.current?.focus())} /> : null}
+        {clearable && value ? (
+          <CircleButton
+            glyph={glyphs.close}
+            label="Clear"
+            size={28}
+            variant="quiet"
+            onPress={() => (onChange?.(''), input.current?.focus())}
+          />
+        ) : null}
         {trailing ? <span style={{ display: 'flex', gap: 4 }}>{trailing}</span> : null}
         <FocusRing level={error ? 1 : ring} radius={s.radius} color={error ? 'var(--isla-danger)' : undefined} />
       </div>
       {error ? (
-        <span id={`${id}-error`} role="alert" style={{ fontSize: 12, color: 'var(--isla-danger)', paddingLeft: s.padL }}>
+        <span
+          id={`${id}-error`}
+          role="alert"
+          style={{ fontSize: 12, color: 'var(--isla-danger)', paddingLeft: s.padL }}
+        >
           {error}
         </span>
       ) : null}

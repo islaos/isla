@@ -14,20 +14,24 @@ function rainy(code) {
 function parse(data, count) {
     const h = data.hourly;
     const now = data.current ? data.current.time : "";
-    let first = h.time.findIndex(t => t > now);
-    if (first < 0)
-        first = 0;
+    let first = h.time.findIndex((t) => t > now);
+    if (first < 0) first = 0;
     const hours = [];
     let rainHour = -1;
     let rainChance = 0;
     for (let i = first; i < Math.min(h.time.length, first + 12); i++) {
-        const chance = h.precipitation_probability ? (h.precipitation_probability[i] || 0) : 0;
+        const chance = h.precipitation_probability ? h.precipitation_probability[i] || 0 : 0;
         const hour = parseInt(h.time[i].slice(11, 13));
         rainChance = Math.max(rainChance, chance);
-        if (rainHour < 0 && (chance >= 50 || rainy(h.weather_code[i])))
-            rainHour = hour;
+        if (rainHour < 0 && (chance >= 50 || rainy(h.weather_code[i]))) rainHour = hour;
         if (hours.length < count)
-            hours.push({ hour: hour, code: h.weather_code[i], day: h.is_day ? h.is_day[i] === 1 : true, temp: h.temperature_2m[i], chance: chance });
+            hours.push({
+                hour: hour,
+                code: h.weather_code[i],
+                day: h.is_day ? h.is_day[i] === 1 : true,
+                temp: h.temperature_2m[i],
+                chance: chance,
+            });
     }
     const d = data.daily;
     return {
@@ -35,6 +39,6 @@ function parse(data, count) {
         rainHour: rainHour,
         rainChance: rainChance,
         min: d && d.temperature_2m_min ? d.temperature_2m_min[0] : NaN,
-        max: d && d.temperature_2m_max ? d.temperature_2m_max[0] : NaN
+        max: d && d.temperature_2m_max ? d.temperature_2m_max[0] : NaN,
     };
 }

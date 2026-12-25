@@ -16,7 +16,13 @@ export function ErrorLine({ text, action, style }) {
       <Glyph code={g.alert} size={16} color="var(--isla-danger)" style={{ marginTop: 1, flex: 'none' }} />
       <span style={{ flex: 1, fontSize: 12, lineHeight: '18px', color: 'var(--isla-danger)' }}>{text}</span>
       {action ? (
-        <Button variant="quiet" size="sm" glyph={action.glyph} onPress={action.onPress} style={{ marginTop: -7, marginRight: -6 }}>
+        <Button
+          variant="quiet"
+          size="sm"
+          glyph={action.glyph}
+          onPress={action.onPress}
+          style={{ marginTop: -7, marginRight: -6 }}
+        >
           {action.label}
         </Button>
       ) : null}

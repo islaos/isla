@@ -19,14 +19,9 @@ function reset(view, now) {
 
 // IslaState.calendarRequest: { day, mode, eventId, compose, search }.
 function apply(view, r) {
-    if (r.mode)
-        view.setMode(r.mode);
-    if (r.day)
-        view.setDay(r.day);
-    if (r.eventId)
-        view.open(r.eventId);
-    if (r.search)
-        view.openSearch(r.search);
-    if (r.compose)
-        view.compose(r.compose);
+    if (r.mode) view.setMode(r.mode);
+    if (r.day) view.setDay(r.day);
+    if (r.eventId) view.open(r.eventId);
+    if (r.search) view.openSearch(r.search);
+    if (r.compose) view.compose(r.compose);
 }

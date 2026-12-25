@@ -35,14 +35,40 @@ export function Thumb({ item, width, height, radius = 10 }) {
       <span style={{ position: 'relative', display: 'block', width, height }}>
         <Photo photo={item.photo} width={width} height={height} radius={radius} />
         {item.kind === 'video' && item.duration ? (
-          <span style={{ position: 'absolute', right: 6, bottom: 6, height: 18, padding: '0 6px', borderRadius: 9, background: 'var(--isla-overlay)', color: 'var(--isla-ink)', fontSize: 11, fontWeight: 700, lineHeight: '18px', fontVariantNumeric: 'tabular-nums' }}>{clockOf(item.duration)}</span>
+          <span
+            style={{
+              position: 'absolute',
+              right: 6,
+              bottom: 6,
+              height: 18,
+              padding: '0 6px',
+              borderRadius: 9,
+              background: 'var(--isla-overlay)',
+              color: 'var(--isla-ink)',
+              fontSize: 11,
+              fontWeight: 700,
+              lineHeight: '18px',
+              fontVariantNumeric: 'tabular-nums',
+            }}
+          >
+            {clockOf(item.duration)}
+          </span>
         ) : null}
       </span>
     );
   }
   const folder = item.kind === 'folder';
   return (
-    <span style={{ display: 'grid', placeItems: 'center', width, height, borderRadius: radius, background: folder ? 'transparent' : 'var(--isla-fill)' }}>
+    <span
+      style={{
+        display: 'grid',
+        placeItems: 'center',
+        width,
+        height,
+        borderRadius: radius,
+        background: folder ? 'transparent' : 'var(--isla-fill)',
+      }}
+    >
       <KindIcon item={item} size={folder ? Math.round(height * 0.62) : Math.round(height * 0.4)} />
     </span>
   );

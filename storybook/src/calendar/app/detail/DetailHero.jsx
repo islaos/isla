@@ -10,7 +10,8 @@ import { toneOf } from '../../parts/tone.js';
 // when line 13 inkDim and the status pill 22 on accentTint.
 export const heroSpec = { radius: 20, pad: [14, 16, 16], chip: 24, title: 19, pill: 22 };
 
-const dayWords = (d) => (d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : d === -1 ? 'Yesterday' : `${weekdayLongOf(d)} ${dayMonthOf(d)}`);
+const dayWords = (d) =>
+  d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : d === -1 ? 'Yesterday' : `${weekdayLongOf(d)} ${dayMonthOf(d)}`;
 
 export function DetailHero({ event: e, minutes, act = {} }) {
   const s = heroSpec;
@@ -18,9 +19,30 @@ export function DetailHero({ event: e, minutes, act = {} }) {
   const tone = toneOf(cal.tone);
   const soon = soonText(e, minutes);
   return (
-    <div style={{ borderRadius: s.radius, background: tone.tint, padding: `${s.pad[0]}px ${s.pad[1]}px ${s.pad[2]}px`, display: 'grid', gap: 8 }}>
+    <div
+      style={{
+        borderRadius: s.radius,
+        background: tone.tint,
+        padding: `${s.pad[0]}px ${s.pad[1]}px ${s.pad[2]}px`,
+        display: 'grid',
+        gap: 8,
+      }}
+    >
       <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: s.chip, padding: '0 10px', borderRadius: s.chip / 2, background: 'var(--isla-fill)', fontSize: 12, fontWeight: 600, marginRight: 'auto' }}>
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            height: s.chip,
+            padding: '0 10px',
+            borderRadius: s.chip / 2,
+            background: 'var(--isla-fill)',
+            fontSize: 12,
+            fontWeight: 600,
+            marginRight: 'auto',
+          }}
+        >
           <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 4, background: tone.ink }} />
           {cal.name}
         </span>
@@ -29,12 +51,40 @@ export function DetailHero({ event: e, minutes, act = {} }) {
         <CircleButton glyph={glyphs.dotsVertical} label="More actions" size={30} variant="quiet" onPress={act.more} />
         <CircleButton glyph={glyphs.close} label="Close details" size={30} variant="quiet" onPress={act.close} />
       </div>
-      <h3 style={{ margin: 0, fontSize: s.title, fontWeight: 700, lineHeight: '24px', textWrap: 'balance' }}>{e.title}</h3>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 13, color: 'var(--isla-inkDim)' }}>
-        <span>{dayWords(e.day)}, {rangeText(e)}</span>
+      <h3 style={{ margin: 0, fontSize: s.title, fontWeight: 700, lineHeight: '24px', textWrap: 'balance' }}>
+        {e.title}
+      </h3>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8,
+          flexWrap: 'wrap',
+          fontSize: 13,
+          color: 'var(--isla-inkDim)',
+        }}
+      >
+        <span>
+          {dayWords(e.day)}, {rangeText(e)}
+        </span>
         <span aria-hidden="true">/</span>
         <span>{lengthText(e)}</span>
-        {soon ? <span style={{ height: s.pill, lineHeight: `${s.pill}px`, padding: '0 9px', borderRadius: s.pill / 2, background: soon === 'Now' ? 'var(--isla-successTint)' : 'var(--isla-accentTint)', color: soon === 'Now' ? 'var(--isla-success)' : 'var(--isla-accent)', fontSize: 12, fontWeight: 700 }}>{soon}</span> : null}
+        {soon ? (
+          <span
+            style={{
+              height: s.pill,
+              lineHeight: `${s.pill}px`,
+              padding: '0 9px',
+              borderRadius: s.pill / 2,
+              background: soon === 'Now' ? 'var(--isla-successTint)' : 'var(--isla-accentTint)',
+              color: soon === 'Now' ? 'var(--isla-success)' : 'var(--isla-accent)',
+              fontSize: 12,
+              fontWeight: 700,
+            }}
+          >
+            {soon}
+          </span>
+        ) : null}
       </div>
     </div>
   );

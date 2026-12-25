@@ -15,9 +15,32 @@ function MuteButton({ glyph, label, onPress, tint }) {
   const { handlers, look } = usePressable({ disabled: !onPress }, 'circle');
   const Tag = onPress ? 'button' : 'span';
   return (
-    <Tag type={onPress ? 'button' : undefined} aria-label={onPress ? label : undefined} aria-hidden={onPress ? undefined : true} onClick={onPress} {...handlers} style={{ ...bare, width: sliderRowSpec.button, height: sliderRowSpec.button, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', transform: `scale(${look.scale})`, cursor: onPress ? 'pointer' : 'default' }}>
+    <Tag
+      type={onPress ? 'button' : undefined}
+      aria-label={onPress ? label : undefined}
+      aria-hidden={onPress ? undefined : true}
+      onClick={onPress}
+      {...handlers}
+      style={{
+        ...bare,
+        width: sliderRowSpec.button,
+        height: sliderRowSpec.button,
+        borderRadius: 16,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 'none',
+        transform: `scale(${look.scale})`,
+        cursor: onPress ? 'pointer' : 'default',
+      }}
+    >
       <StateFills hover={look.hover} press={look.press} radius={16} />
-      <Glyph code={glyph} size={18} color={tint ? `var(--isla-${tint})` : 'var(--isla-ink)'} style={{ position: 'relative' }} />
+      <Glyph
+        code={glyph}
+        size={18}
+        color={tint ? `var(--isla-${tint})` : 'var(--isla-ink)'}
+        style={{ position: 'relative' }}
+      />
       <FocusRing level={look.focus} radius={16} />
     </Tag>
   );
@@ -26,10 +49,44 @@ function MuteButton({ glyph, label, onPress, tint }) {
 function Link({ text, onPress }) {
   const { handlers, look } = usePressable({}, 'capsule');
   return (
-    <button type="button" onClick={onPress} {...handlers} style={{ ...bare, width: sliderRowSpec.link, height: 32, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4, padding: '0 6px 0 10px', boxSizing: 'border-box', flex: 'none', transform: `scale(${look.scale})` }}>
+    <button
+      type="button"
+      onClick={onPress}
+      {...handlers}
+      style={{
+        ...bare,
+        width: sliderRowSpec.link,
+        height: 32,
+        borderRadius: 16,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        gap: 4,
+        padding: '0 6px 0 10px',
+        boxSizing: 'border-box',
+        flex: 'none',
+        transform: `scale(${look.scale})`,
+      }}
+    >
       <StateFills hover={look.hover} press={look.press} radius={16} />
-      <span style={{ position: 'relative', fontSize: 12, color: 'var(--isla-inkDim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{text}</span>
-      <Glyph code={g.chevronRight} size={14} color="var(--isla-inkFaint)" style={{ position: 'relative', flex: 'none' }} />
+      <span
+        style={{
+          position: 'relative',
+          fontSize: 12,
+          color: 'var(--isla-inkDim)',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        }}
+      >
+        {text}
+      </span>
+      <Glyph
+        code={g.chevronRight}
+        size={14}
+        color="var(--isla-inkFaint)"
+        style={{ position: 'relative', flex: 'none' }}
+      />
       <FocusRing level={look.focus} radius={16} />
     </button>
   );
@@ -38,18 +95,49 @@ function Link({ text, onPress }) {
 // `glyph`, `label` (the slider's name), `value`, `onChange`, `onMute`
 // (with `muteLabel`), `link` ({text, onPress}) instead of the value,
 // `width` of the row, `disabled` (an unread level fades the slider only).
-export function SliderRow({ glyph, tint, label, value, onChange, onMute, muteLabel, link, width = 380, disabled = false }) {
+export function SliderRow({
+  glyph,
+  tint,
+  label,
+  value,
+  onChange,
+  onMute,
+  muteLabel,
+  link,
+  width = 380,
+  disabled = false,
+}) {
   const s = sliderRowSpec;
   const tail = link ? s.link : s.value;
   const sliderWidth = width - 2 * s.padX - s.button - tail - 2 * s.gap;
   return (
-    <div style={{ minHeight: s.minHeight, display: 'flex', alignItems: 'center', gap: s.gap, padding: `4px ${s.padX - 4}px 4px ${s.padX - 4}px`, boxSizing: 'border-box' }}>
+    <div
+      style={{
+        minHeight: s.minHeight,
+        display: 'flex',
+        alignItems: 'center',
+        gap: s.gap,
+        padding: `4px ${s.padX - 4}px 4px ${s.padX - 4}px`,
+        boxSizing: 'border-box',
+      }}
+    >
       <MuteButton glyph={glyph} tint={tint} label={muteLabel} onPress={onMute} />
       <Slider value={value} onChange={onChange} label={label} width={sliderWidth + 8} disabled={disabled} />
       {link ? (
         <Link text={link.text} onPress={link.onPress} />
       ) : (
-        <span style={{ width: s.value, textAlign: 'right', fontSize: 12, color: 'var(--isla-inkDim)', fontVariantNumeric: 'tabular-nums', flex: 'none' }}>{Math.round(value * 100)}%</span>
+        <span
+          style={{
+            width: s.value,
+            textAlign: 'right',
+            fontSize: 12,
+            color: 'var(--isla-inkDim)',
+            fontVariantNumeric: 'tabular-nums',
+            flex: 'none',
+          }}
+        >
+          {Math.round(value * 100)}%
+        </span>
       )}
     </div>
   );

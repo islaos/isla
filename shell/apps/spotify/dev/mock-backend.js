@@ -19,23 +19,25 @@
 // Account and network failures, before any route: they hit every request.
 function failure(method, path) {
     var s = State.store;
-    if (!s.online)
-        return Responses.offline();
-    if (s.authReason === "expired")
-        return Responses.expired();
-    if (s.rateLimited)
-        return Responses.rateLimited(s.retryAfter);
-    if (method !== "GET")
-        return null;
-    if (!s.stateKnown && (path === "/me/player" || path === "/me/player/currently-playing"))
+    if (!s.online) return Responses.offline();
+    if (s.authReason === "expired") return Responses.expired();
+    if (s.rateLimited) return Responses.rateLimited(s.retryAfter);
+    if (method !== "GET") return null;
+    if (!s.stateKnown && (path === "/me/player" || path === "/me/player/currently-playing")) return Responses.hang();
+    if (
+        s.hold.some(function (p) {
+            return p === "*" || path.indexOf(p) === 0;
+        })
+    )
         return Responses.hang();
-    if (s.hold.some(function (p) { return p === "*" || path.indexOf(p) === 0; }))
-        return Responses.hang();
-    var prefix = Object.keys(s.errors).filter(function (p) { return path.indexOf(p) === 0; })[0];
-    if (!prefix)
-        return null;
+    var prefix = Object.keys(s.errors).filter(function (p) {
+        return path.indexOf(p) === 0;
+    })[0];
+    if (!prefix) return null;
     // A 429 on one path carries the Retry-After the client backs off by.
-    return s.errors[prefix] === 429 ? Responses.rateLimited(s.retryAfter) : Responses.error(s.errors[prefix], "Server error");
+    return s.errors[prefix] === 429
+        ? Responses.rateLimited(s.retryAfter)
+        : Responses.error(s.errors[prefix], "Server error");
 }
 
 function setScenario(name) {
@@ -57,17 +59,13 @@ function handle(method, path, query, body) {
     // Library requests per path (the player's polls left out), for counting
     // what a step costs: `spotifydev state` shows them, a set of
     // {"calls":{}} clears them.
-    if (path.indexOf("/me/player") !== 0)
-        State.store.calls[path] = (State.store.calls[path] || 0) + 1;
+    if (path.indexOf("/me/player") !== 0) State.store.calls[path] = (State.store.calls[path] || 0) + 1;
     var fail = failure(method, path);
-    if (fail)
-        return fail;
-    if (path.indexOf("/me/player") === 0)
-        return PlayerRoutes.handle(method, path, query, body);
+    if (fail) return fail;
+    if (path.indexOf("/me/player") === 0) return PlayerRoutes.handle(method, path, query, body);
     for (var i = 0; i < CatalogRoutes.routes.length; i++) {
         var m = path.match(CatalogRoutes.routes[i].pattern);
-        if (m)
-            return CatalogRoutes.routes[i].handler(method, query, m, body);
+        if (m) return CatalogRoutes.routes[i].handler(method, query, m, body);
     }
     return Responses.error(404, "Service not found");
 }

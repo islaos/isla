@@ -17,12 +17,19 @@ function lineOf(n, net) {
 
 function Body({ n, net, act }) {
   if (net.connected === n.id) return <DetailsGrid id={n.id} act={act} />;
-  if (n.security !== 'Open' && !net.saved.includes(n.id)) return <PasswordForm network={n} net={net} act={act} autoFocus={act.live} />;
+  if (n.security !== 'Open' && !net.saved.includes(n.id))
+    return <PasswordForm network={n} net={net} act={act} autoFocus={act.live} />;
   const busy = net.outcome === 'connecting';
   return (
     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: '0 12px 12px 48px' }}>
-      {net.saved.includes(n.id) ? <Button variant="quiet" size="sm" onPress={() => act.forget(n.id)}>Forget</Button> : null}
-      <Button variant="primary" size="sm" disabled={busy} onPress={() => act.join(n.id)}>{busy ? 'Connecting' : 'Connect'}</Button>
+      {net.saved.includes(n.id) ? (
+        <Button variant="quiet" size="sm" onPress={() => act.forget(n.id)}>
+          Forget
+        </Button>
+      ) : null}
+      <Button variant="primary" size="sm" disabled={busy} onPress={() => act.join(n.id)}>
+        {busy ? 'Connecting' : 'Connect'}
+      </Button>
     </div>
   );
 }
@@ -35,7 +42,13 @@ export function NetworkRow({ n, net, act }) {
   const locked = n.security !== 'Open';
   const lead = <RowLead glyph={wifiGlyph(n.signal, locked)} tint={tint === 'accent' ? 'accent' : 'ink'} />;
   return (
-    <div style={{ borderRadius: 16, background: open ? 'var(--isla-fill)' : 'transparent', transition: 'background-color 160ms ease-out' }}>
+    <div
+      style={{
+        borderRadius: 16,
+        background: open ? 'var(--isla-fill)' : 'transparent',
+        transition: 'background-color 160ms ease-out',
+      }}
+    >
       <Row
         title={n.name}
         detail={<span style={{ color: tint ? `var(--isla-${tint})` : undefined }}>{line}</span>}

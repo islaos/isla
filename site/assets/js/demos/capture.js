@@ -23,7 +23,8 @@
     clearInterval(timer);
     let s = 0;
     clock.textContent = '0:00';
-    if (on && allows('shimmer')) timer = setInterval(() => (clock.textContent = `0:${String((s = (s + 1) % 60)).padStart(2, '0')}`), 1000);
+    if (on && allows('shimmer'))
+      timer = setInterval(() => (clock.textContent = `0:${String((s = (s + 1) % 60)).padStart(2, '0')}`), 1000);
   }
 
   function choose(tool) {

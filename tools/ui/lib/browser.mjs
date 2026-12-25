@@ -23,7 +23,8 @@ export class Browser {
       const page = this.eval("[innerWidth, innerHeight]");
       return page?.[0] === width && page?.[1] === height;
     };
-    if (!(await until(fits, tries * step, step))) throw new Error(`${this.name}: viewport not set: ${last.err || last.out}`);
+    if (!(await until(fits, tries * step, step)))
+      throw new Error(`${this.name}: viewport not set: ${last.err || last.out}`);
   }
 
   /** Evaluates JS in the page; `expr` must return a JSON-able value. */
@@ -42,10 +43,14 @@ export class Browser {
     const globals = encodeURIComponent(`islaTheme:${theme};islaTime:0.4`);
     this.cmd("open", `${base}/iframe.html?id=${id}&viewMode=story&globals=${globals}`);
     const probe = "({n: document.querySelector('#storybook-root')?.children.length ?? 0, c: document.body.className})";
-    const state = await until(() => {
-      const s = this.eval(probe);
-      return s && (s.n > 0 || /sb-show-(errordisplay|nopreview)/.test(s.c)) ? s : null;
-    }, 8000, 150);
+    const state = await until(
+      () => {
+        const s = this.eval(probe);
+        return s && (s.n > 0 || /sb-show-(errordisplay|nopreview)/.test(s.c)) ? s : null;
+      },
+      8000,
+      150,
+    );
     await sleep(300);
     return state || { n: 0, c: "timeout" };
   }

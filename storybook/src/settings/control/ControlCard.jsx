@@ -13,11 +13,34 @@ import { PowerPage } from './pages/PowerPage.jsx';
 import { SoundPage } from './pages/SoundPage.jsx';
 import { g } from '../parts/glyphs-extra.js';
 
-export const controlPages = { front: FrontPage, network: NetworkPage, bluetooth: BluetoothPage, sound: SoundPage, display: DisplayPage, power: PowerPage, wallpaper: WallpaperPage };
+export const controlPages = {
+  front: FrontPage,
+  network: NetworkPage,
+  bluetooth: BluetoothPage,
+  sound: SoundPage,
+  display: DisplayPage,
+  power: PowerPage,
+  wallpaper: WallpaperPage,
+};
 
 function trailingOf(page, st, act) {
-  if (page === 'front') return <LayoutChip code={layouts.find((l) => l.id === st.prefs.layouts[0])?.code ?? 'US'} onPress={() => act.pref('layouts', [...st.prefs.layouts.slice(1), st.prefs.layouts[0]])} />;
-  if (page === 'wallpaper') return <CircleButton glyph={g.appCog} label="Open in Settings" size={40} variant="quiet" onPress={() => act.openSettings('wallpaper')} />;
+  if (page === 'front')
+    return (
+      <LayoutChip
+        code={layouts.find((l) => l.id === st.prefs.layouts[0])?.code ?? 'US'}
+        onPress={() => act.pref('layouts', [...st.prefs.layouts.slice(1), st.prefs.layouts[0]])}
+      />
+    );
+  if (page === 'wallpaper')
+    return (
+      <CircleButton
+        glyph={g.appCog}
+        label="Open in Settings"
+        size={40}
+        variant="quiet"
+        onPress={() => act.openSettings('wallpaper')}
+      />
+    );
   return null;
 }
 
@@ -35,11 +58,33 @@ function PageLayer({ id, history, time, st, act, width }) {
   const h = cardSize({ ...st, cpage: id }).h;
   const inner = width - 2 * cardSpec.padX;
   return (
-    <div aria-hidden={on(st) ? undefined : true} style={{ position: 'absolute', left: 0, top: 0, width, height: h, ...pageStyle(p, id === 'front' ? -1 : 1) }}>
+    <div
+      aria-hidden={on(st) ? undefined : true}
+      style={{ position: 'absolute', left: 0, top: 0, width, height: h, ...pageStyle(p, id === 'front' ? -1 : 1) }}
+    >
       <div style={{ position: 'absolute', left: cardSpec.padX, right: cardSpec.padX, top: cardSpec.pad }}>
-        <ControlHead title={head.title} sub={head.sub} glyph={head.glyph} onBack={id === 'front' ? undefined : () => act.cpage('front')} trailing={trailingOf(id, st, act)} look={look(-2)} />
+        <ControlHead
+          title={head.title}
+          sub={head.sub}
+          glyph={head.glyph}
+          onBack={id === 'front' ? undefined : () => act.cpage('front')}
+          trailing={trailingOf(id, st, act)}
+          look={look(-2)}
+        />
       </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: cardSpec.pad + cardSpec.head + cardSpec.gap, bottom: 0, overflowY: id === 'front' ? 'visible' : 'auto', scrollbarGutter: id === 'front' ? undefined : 'stable', padding: `0 ${id === 'front' ? cardSpec.padX : cardSpec.padX - SCROLLBAR}px ${cardSpec.gap}px ${cardSpec.padX}px`, boxSizing: 'border-box' }}>
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: cardSpec.pad + cardSpec.head + cardSpec.gap,
+          bottom: 0,
+          overflowY: id === 'front' ? 'visible' : 'auto',
+          scrollbarGutter: id === 'front' ? undefined : 'stable',
+          padding: `0 ${id === 'front' ? cardSpec.padX : cardSpec.padX - SCROLLBAR}px ${cardSpec.gap}px ${cardSpec.padX}px`,
+          boxSizing: 'border-box',
+        }}
+      >
         <Page st={st} time={time} act={act} look={look} width={inner} />
       </div>
     </div>

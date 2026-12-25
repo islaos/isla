@@ -31,7 +31,9 @@ export const calendar = {
     return { open: Boolean(event), items: event ? eventMenu(event) : [], label: event?.title ?? 'Event' };
   },
   toast: (p) => p.toast ?? null,
-  Surface: ({ history, time, state, act, body }) => <CalendarApp history={history} time={time} state={state} width={body.w} act={act} />,
+  Surface: ({ history, time, state, act, body }) => (
+    <CalendarApp history={history} time={time} state={state} width={body.w} act={act} />
+  ),
 };
 
 export const files = {
@@ -45,7 +47,8 @@ export const files = {
   size: (p, family) => filesSizer(family)(p),
   act: (p, send, stage) => filesAct(p, send, stage),
   keys: (p, act) => filesKeys(p, act),
-  layered: (p) => p.view === 'viewer' || Boolean(p.search) || p.selected.length > 0 || Boolean(p.sheet || p.renaming || p.menu),
+  layered: (p) =>
+    p.view === 'viewer' || Boolean(p.search) || p.selected.length > 0 || Boolean(p.sheet || p.renaming || p.menu),
   menu: (p) => {
     const items = filesMenu(p);
     return { open: items.length > 0, items, label: items[0]?.header ?? 'Actions' };
@@ -53,8 +56,12 @@ export const files = {
   toast: (p) => p.toast ?? null,
   Surface: ({ history, time, state, act, body }) => (
     <>
-      {alive(history, time, 'files') ? <FilesApp history={history} time={time} state={state} width={body.w} act={act} /> : null}
-      {alive(history, time, 'viewer') ? <ViewerApp history={history} time={time} state={state} body={body} act={act} /> : null}
+      {alive(history, time, 'files') ? (
+        <FilesApp history={history} time={time} state={state} width={body.w} act={act} />
+      ) : null}
+      {alive(history, time, 'viewer') ? (
+        <ViewerApp history={history} time={time} state={state} body={body} act={act} />
+      ) : null}
     </>
   ),
 };

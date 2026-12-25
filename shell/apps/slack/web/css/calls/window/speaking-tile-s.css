@@ -14,7 +14,9 @@ html.isla-popup .p-huddle_window .p-huddle_peer_tile:has(.p-huddle_peer_tile__ac
 }
 
 html.isla-popup .p-huddle_window .p-huddle_peer_tile__active_speaker {
-  box-shadow: 0 0 0 4px var(--isla-raised-high), 0 0 0 7px var(--isla-success-fill) !important;
+  box-shadow:
+    0 0 0 4px var(--isla-raised-high),
+    0 0 0 7px var(--isla-success-fill) !important;
 }
 
 /* The name chip at the bottom left (radius 10, 12.5 bold); muted, it leads
@@ -43,7 +45,9 @@ html.isla-popup .p-huddle_window .p-huddle_peer_tile__mic_overlay:not(.p-huddle_
   color: color-mix(in srgb, var(--isla-danger) 35%, rgb(255, 255, 255)) !important;
 }
 
-html.isla-popup .p-huddle_window .p-huddle_peer_tile__name_overlay:not(.p-huddle_peer_tile__name_overlay--unmuted)::before {
+html.isla-popup
+  .p-huddle_window
+  .p-huddle_peer_tile__name_overlay:not(.p-huddle_peer_tile__name_overlay--unmuted)::before {
   content: "";
   width: 13px;
   height: 13px;
@@ -53,7 +57,10 @@ html.isla-popup .p-huddle_window .p-huddle_peer_tile__name_overlay:not(.p-huddle
 }
 
 html.isla-popup .p-huddle_window .p-huddle_peer_tile__overlay--active_speaker,
-html.isla-popup .p-huddle_window .p-huddle_peer_tile:has(.p-huddle_peer_tile__name_overlay) .p-huddle_peer_tile__mic_overlay {
+html.isla-popup
+  .p-huddle_window
+  .p-huddle_peer_tile:has(.p-huddle_peer_tile__name_overlay)
+  .p-huddle_peer_tile__mic_overlay {
   display: none !important;
 }
 

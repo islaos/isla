@@ -13,21 +13,16 @@ function said(error) {
 
 // 0 switched, 4 switched with failed services, 126 the password dismissed.
 function resultOf(r) {
-    if (r.cancelled)
-        return "cancelled"; // i18n: not text
-    if (r.code === 126)
-        return "dismissed"; // i18n: not text
+    if (r.cancelled) return "cancelled"; // i18n: not text
+    if (r.code === 126) return "dismissed"; // i18n: not text
     return r.code === 0 ? "done" : r.code === 4 ? "units" : "failed"; // i18n: not text
 }
 
 // The run's own error, else update-sys's words for 127 (not authorized or
 // no pkexec) and 2 (refused); "" when it has none.
 function errorOf(r) {
-    if (r.error)
-        return r.error;
-    if (r.code === 127)
-        return NOT_AUTHORIZED;
-    if (r.code === 2)
-        return REFUSED;
+    if (r.error) return r.error;
+    if (r.code === 127) return NOT_AUTHORIZED;
+    if (r.code === 2) return REFUSED;
     return "";
 }

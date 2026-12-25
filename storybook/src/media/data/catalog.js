@@ -63,9 +63,33 @@ export const albums = {
       t('mirror', 'Mirror Lake', 'Lumen Drift', 'glassHorizon', 207),
     ],
   },
-  cafeFrio: { id: 'cafeFrio', kind: 'Single', title: 'Café Frio', artist: 'Vera Sol', year: 2025, cover: covers.cafeFrio, tracks: [t('cafe', 'Café Frio', 'Vera Sol', 'cafeFrio', 198)] },
-  weightless: { id: 'weightless', kind: 'Single', title: 'Weightless', artist: 'Nadia Kroll', year: 2024, cover: covers.weightless, tracks: [t('weightless', 'Weightless', 'Nadia Kroll', 'weightless', 226)] },
-  mareCheia: { id: 'mareCheia', kind: 'Single', title: 'Maré Cheia', artist: 'Maré Alta', year: 2025, cover: covers.mareCheia, tracks: [t('mare', 'Maré Cheia', 'Maré Alta', 'mareCheia', 189)] },
+  cafeFrio: {
+    id: 'cafeFrio',
+    kind: 'Single',
+    title: 'Café Frio',
+    artist: 'Vera Sol',
+    year: 2025,
+    cover: covers.cafeFrio,
+    tracks: [t('cafe', 'Café Frio', 'Vera Sol', 'cafeFrio', 198)],
+  },
+  weightless: {
+    id: 'weightless',
+    kind: 'Single',
+    title: 'Weightless',
+    artist: 'Nadia Kroll',
+    year: 2024,
+    cover: covers.weightless,
+    tracks: [t('weightless', 'Weightless', 'Nadia Kroll', 'weightless', 226)],
+  },
+  mareCheia: {
+    id: 'mareCheia',
+    kind: 'Single',
+    title: 'Maré Cheia',
+    artist: 'Maré Alta',
+    year: 2025,
+    cover: covers.mareCheia,
+    tracks: [t('mare', 'Maré Cheia', 'Maré Alta', 'mareCheia', 189)],
+  },
 };
 
 export const tracks = Object.fromEntries(Object.values(albums).flatMap((a) => a.tracks.map((tr) => [tr.id, tr])));
@@ -82,15 +106,46 @@ export const playlists = {
     cover: covers.estrada,
     trackIds: ['farol', 'satellite', 'weightless', 'cafe', 'lanterns', 'noite', 'afterglow', 'mare'],
   },
-  liked: { id: 'liked', kind: 'Playlist', title: 'Liked Songs', artist: 'You', cover: covers.liked, trackIds: ['sal', 'cafe', 'weightless', 'still', 'prism'] },
+  liked: {
+    id: 'liked',
+    kind: 'Playlist',
+    title: 'Liked Songs',
+    artist: 'You',
+    cover: covers.liked,
+    trackIds: ['sal', 'cafe', 'weightless', 'still', 'prism'],
+  },
 };
 
-export const podcast = { id: 'varanda', kind: 'Podcast', title: 'Conversa de varanda', artist: 'Two neighbours talk', cover: covers.varanda };
+export const podcast = {
+  id: 'varanda',
+  kind: 'Podcast',
+  title: 'Conversa de varanda',
+  artist: 'Two neighbours talk',
+  cover: covers.varanda,
+};
 
 export const artists = {
-  'Maré Alta': { name: 'Maré Alta', listeners: '412,880 monthly listeners', albums: ['correnteza'], singles: ['mareCheia'], top: ['sal', 'farol', 'mare', 'noite'] },
-  'Hollow Pines': { name: 'Hollow Pines', listeners: '98,204 monthly listeners', albums: ['quietWeather'], singles: [], top: ['still', 'frost'] },
-  'Lumen Drift': { name: 'Lumen Drift', listeners: '1,204,377 monthly listeners', albums: ['glassHorizon'], singles: [], top: ['satellite', 'prism'] },
+  'Maré Alta': {
+    name: 'Maré Alta',
+    listeners: '412,880 monthly listeners',
+    albums: ['correnteza'],
+    singles: ['mareCheia'],
+    top: ['sal', 'farol', 'mare', 'noite'],
+  },
+  'Hollow Pines': {
+    name: 'Hollow Pines',
+    listeners: '98,204 monthly listeners',
+    albums: ['quietWeather'],
+    singles: [],
+    top: ['still', 'frost'],
+  },
+  'Lumen Drift': {
+    name: 'Lumen Drift',
+    listeners: '1,204,377 monthly listeners',
+    albums: ['glassHorizon'],
+    singles: [],
+    top: ['satellite', 'prism'],
+  },
 };
 
 // An artist's portrait: their first album's cover recipe, drawn round.

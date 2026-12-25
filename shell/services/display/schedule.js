@@ -7,8 +7,7 @@ const day = 86400000;
 // "21:30" -> 1290 minutes, null when it is not a time of day.
 function minutes(hm) {
     const m = /^(\d{1,2}):(\d{2})$/.exec(String(hm).trim());
-    if (!m || +m[1] > 23 || +m[2] > 59)
-        return null;
+    if (!m || +m[1] > 23 || +m[2] > 59) return null;
     return +m[1] * 60 + +m[2];
 }
 
@@ -41,10 +40,8 @@ function at(start, days, mins) {
 // rises some time in that day.
 function sunSpan(start, place) {
     const today = Sun.times(start + day / 2, place.latitude, place.longitude);
-    if (today.polar === "night")
-        return [start, at(start, 1, 0)];
-    if (today.polar === "day")
-        return null;
+    if (today.polar === "night") return [start, at(start, 1, 0)];
+    if (today.polar === "day") return null;
     const tomorrow = Sun.times(start + day * 1.5, place.latitude, place.longitude);
     return [today.sunset, tomorrow.polar ? at(start, 1, 0) : tomorrow.sunrise];
 }
@@ -58,22 +55,19 @@ function customSpan(start, from, to) {
 // place: { latitude, longitude } (sun), from, to (custom, "HH:mm") }.
 // Empty when the schedule cannot run (no place, bad times).
 function spans(now, opts) {
-    const from = minutes(opts.from), to = minutes(opts.to);
+    const from = minutes(opts.from),
+        to = minutes(opts.to);
     if (opts.schedule === "sun" && (!opts.place || isNaN(opts.place.latitude) || isNaN(opts.place.longitude)))
         return [];
-    if (opts.schedule === "custom" && (from === null || to === null || from === to))
-        return [];
+    if (opts.schedule === "custom" && (from === null || to === null || from === to)) return [];
     const out = [];
     for (let i = -1; i <= 2; i++) {
         const start = midnight(now, i);
         const s = opts.schedule === "sun" ? sunSpan(start, opts.place) : customSpan(start, from, to);
-        if (!s)
-            continue;
+        if (!s) continue;
         const last = out[out.length - 1];
-        if (last && s[0] <= last[1])
-            last[1] = Math.max(last[1], s[1]);
-        else
-            out.push(s);
+        if (last && s[0] <= last[1]) last[1] = Math.max(last[1], s[1]);
+        else out.push(s);
     }
     return out;
 }
@@ -83,18 +77,16 @@ function spans(now, opts) {
 // (`changed`: { at, on }, or null), for the ease after it.
 function plan(now, opts) {
     const all = spans(now, opts);
-    const current = all.find(s => s[0] <= now && now < s[1]) ?? null;
-    const next = all.find(s => s[0] > now) ?? null;
+    const current = all.find((s) => s[0] <= now && now < s[1]) ?? null;
+    const next = all.find((s) => s[0] > now) ?? null;
     let changed = null;
     for (const s of all) {
-        if (s[0] <= now)
-            changed = { at: s[0], on: true };
-        if (s[1] <= now)
-            changed = { at: s[1], on: false };
+        if (s[0] <= now) changed = { at: s[0], on: true };
+        if (s[1] <= now) changed = { at: s[1], on: false };
     }
     return {
         on: current !== null,
         span: current ?? next,
-        changed: changed
+        changed: changed,
     };
 }

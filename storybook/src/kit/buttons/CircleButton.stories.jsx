@@ -50,10 +50,20 @@ export const SizesRingAndBadge = {
           <CircleButton glyph={glyphs.volumeHigh} label="Volume" variant="default" level={0.8} />
         </Cell>
         <Cell label="badge">
-          <CircleButton glyph={glyphs.tray} label="Notifications, 4 new" variant="quiet" badge={<Badge count={4} ring="var(--isla-desk)" />} />
+          <CircleButton
+            glyph={glyphs.tray}
+            label="Notifications, 4 new"
+            variant="quiet"
+            badge={<Badge count={4} ring="var(--isla-desk)" />}
+          />
         </Cell>
         <Cell label="dot">
-          <CircleButton glyph={glyphs.grid} label="Features, new" variant="quiet" badge={<Badge dot ring="var(--isla-desk)" />} />
+          <CircleButton
+            glyph={glyphs.grid}
+            label="Features, new"
+            variant="quiet"
+            badge={<Badge dot ring="var(--isla-desk)" />}
+          />
         </Cell>
       </Group>
     </Stage>
@@ -67,15 +77,32 @@ function Live() {
   return (
     <Stage width={520}>
       <OnSheet style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <CircleButton glyph={wifi ? glyphs.wifi : glyphs.wifiOff} label="Wi-Fi" variant={wifi ? 'on' : 'default'} onPress={() => setWifi(!wifi)} />
-        <CircleButton glyph={bt ? glyphs.bluetooth : glyphs.bluetoothOff} label="Bluetooth" variant={bt ? 'on' : 'default'} onPress={() => setBt(!bt)} />
-        <CircleButton glyph={glyphs.volumeHigh} label="Volume" level={vol} onPress={() => setVol(vol >= 1 ? 0.2 : Math.min(1, vol + 0.2))} />
+        <CircleButton
+          glyph={wifi ? glyphs.wifi : glyphs.wifiOff}
+          label="Wi-Fi"
+          variant={wifi ? 'on' : 'default'}
+          onPress={() => setWifi(!wifi)}
+        />
+        <CircleButton
+          glyph={bt ? glyphs.bluetooth : glyphs.bluetoothOff}
+          label="Bluetooth"
+          variant={bt ? 'on' : 'default'}
+          onPress={() => setBt(!bt)}
+        />
+        <CircleButton
+          glyph={glyphs.volumeHigh}
+          label="Volume"
+          level={vol}
+          onPress={() => setVol(vol >= 1 ? 0.2 : Math.min(1, vol + 0.2))}
+        />
         <span style={{ flex: 1 }} />
         <CircleButton glyph={glyphs.search} label="Search apps" variant="quiet" size={32} />
         <CircleButton glyph={glyphs.settings} label="Settings" variant="quiet" size={32} />
         <CircleButton glyph={glyphs.power} label="Power" variant="quiet" size={32} />
       </OnSheet>
-      <Hint>Wi-Fi and Bluetooth toggle; volume steps its ring by 20% on its spring. Circles sink to 0.92 on press.</Hint>
+      <Hint>
+        Wi-Fi and Bluetooth toggle; volume steps its ring by 20% on its spring. Circles sink to 0.92 on press.
+      </Hint>
     </Stage>
   );
 }

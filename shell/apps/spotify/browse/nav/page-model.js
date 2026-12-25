@@ -21,8 +21,8 @@ function make(spec, sorts) {
         paged: false,
         prefix: 0,
         total: 0,
-        fetched: ({}),
-        pending: ({}),
+        fetched: {},
+        pending: {},
         natural: null,
         progress: -1,
         gen: 0,
@@ -30,7 +30,7 @@ function make(spec, sorts) {
         waiting: false,
         gap: 0,
         stale: false,
-        restored: false
+        restored: false,
     };
 }
 
@@ -51,13 +51,20 @@ function take(p, res) {
     p.pending = {};
     p.natural = null;
     p.progress = -1;
-    if (p.paged)
-        p.rows = Paging.withBones(p.rows, p.prefix, p.total);
+    if (p.paged) p.rows = Paging.withBones(p.rows, p.prefix, p.total);
 }
 
 // The cache entry of a page: a copy with no loads in flight.
 function entry(p) {
-    return { page: Object.assign({}, p, { fetched: Object.assign({}, p.fetched), pending: {}, pendingPlace: false, stale: false }), at: Date.now() };
+    return {
+        page: Object.assign({}, p, {
+            fetched: Object.assign({}, p.fetched),
+            pending: {},
+            pendingPlace: false,
+            stale: false,
+        }),
+        at: Date.now(),
+    };
 }
 
 // Lists fetched whole (A to Z) stay ten minutes, the rest one.

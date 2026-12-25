@@ -82,7 +82,10 @@
     if (byClick) frame.focus();
   });
 
-  new MutationObserver(() => send({ type: 'isla-theme', theme: theme() })).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(() => send({ type: 'isla-theme', theme: theme() })).observe(root, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
 
   go.addEventListener('click', () => {
     byClick = true;
@@ -102,10 +105,13 @@
       document.exitFullscreen();
       return;
     }
-    stage.requestFullscreen().then(() => {
-      if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {});
-      if (frame) frame.focus();
-    }).catch(() => {});
+    stage
+      .requestFullscreen()
+      .then(() => {
+        if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {});
+        if (frame) frame.focus();
+      })
+      .catch(() => {});
   });
   document.addEventListener('fullscreenchange', () => {
     const on = document.fullscreenElement === stage;
@@ -124,7 +130,7 @@
         io.disconnect();
         start();
       },
-      { rootMargin: '600px 0px' }
+      { rootMargin: '600px 0px' },
     );
     io.observe(stage);
   }

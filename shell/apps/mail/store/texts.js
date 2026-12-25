@@ -9,7 +9,7 @@ const ROLE_NAMES = {
     drafts: "Drafts",
     spam: "Spam",
     trash: "Trash",
-    all: "All mail"
+    all: "All mail",
 };
 
 const ERRORS = {
@@ -20,12 +20,12 @@ const ERRORS = {
     invalid: "Gmail didn't accept it",
     imap: "Gmail didn't answer",
     smtp: "Gmail didn't take the message",
-    goa: "Online Accounts didn't answer"
+    goa: "Online Accounts didn't answer",
 };
 
 // Boxes with their names in the island's terms; labels keep their own.
 function boxes(list) {
-    return list.map(b => ROLE_NAMES[b.role] ? Object.assign({}, b, { name: ROLE_NAMES[b.role] }) : b);
+    return list.map((b) => (ROLE_NAMES[b.role] ? Object.assign({}, b, { name: ROLE_NAMES[b.role] }) : b));
 }
 
 // `code` and the helper's message as one line for a toast or a callback.

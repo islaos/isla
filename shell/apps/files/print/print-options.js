@@ -3,14 +3,13 @@
 
 // The first of `wanted` that `list` has, else its first item, else "".
 function preferred(list, wanted) {
-    return list.includes(wanted) ? wanted : (list[0] || "");
+    return list.includes(wanted) ? wanted : list[0] || "";
 }
 
 // The "Normal" quality if the printer has it, else its first, else none.
 function defaultQuality(qualities) {
-    const normal = qualities.find(q => PrintNames.qualityName(q) === "Normal");
-    if (normal !== undefined)
-        return normal;
+    const normal = qualities.find((q) => PrintNames.qualityName(q) === "Normal");
+    if (normal !== undefined) return normal;
     return qualities.length > 0 ? qualities[0] : null;
 }
 

@@ -19,12 +19,24 @@ export function createPart(st) {
   const n = st.manual.filter((p) => p.fresh).length + 1;
   const part = needsEsp
     ? { id: `n${n}`, name: 'EFI', fs: 'fat32', size: espSize, mount: '/boot', fresh: true, format: true }
-    : { id: `n${n}`, name: 'islaOS', fs: 'ext4', size: free, mount: st.manual.some((p) => p.mount === '/') ? '' : '/', fresh: true, format: true };
+    : {
+        id: `n${n}`,
+        name: 'islaOS',
+        fs: 'ext4',
+        size: free,
+        mount: st.manual.some((p) => p.mount === '/') ? '' : '/',
+        fresh: true,
+        format: true,
+      };
   return { manual: [...st.manual, part], sel: part.id };
 }
 
 export function changePart(st, id, patch) {
-  return { manual: st.manual.map((p) => (p.id === id ? { ...p, ...patch } : p.mount && patch.mount && p.mount === patch.mount ? { ...p, mount: '' } : p)) };
+  return {
+    manual: st.manual.map((p) =>
+      p.id === id ? { ...p, ...patch } : p.mount && patch.mount && p.mount === patch.mount ? { ...p, mount: '' } : p,
+    ),
+  };
 }
 
 export const resetManual = (st) => ({ manual: manualOf(st.disk), wiped: [], sel: null });

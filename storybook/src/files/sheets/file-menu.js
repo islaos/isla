@@ -8,16 +8,36 @@ import { countOf } from '../data/format.js';
 // first and Delete forever in danger.
 export function itemMenu(items, inTrash = false) {
   const head = { header: items.length === 1 ? items[0].name : countOf(items.length) };
-  const props = { text: 'Properties', glyph: glyphs.information, shortcut: 'Alt Enter', action: 'info', enabled: items.length === 1 };
+  const props = {
+    text: 'Properties',
+    glyph: glyphs.information,
+    shortcut: 'Alt Enter',
+    action: 'info',
+    enabled: items.length === 1,
+  };
   if (inTrash) {
-    return [head, { text: 'Restore', glyph: 0xf099b, action: 'restore' }, { text: 'Delete forever', glyph: 0xf05e8, danger: true, action: 'forever' }, { separator: true }, props];
+    return [
+      head,
+      { text: 'Restore', glyph: 0xf099b, action: 'restore' },
+      { text: 'Delete forever', glyph: 0xf05e8, danger: true, action: 'forever' },
+      { separator: true },
+      props,
+    ];
   }
   const one = items.length === 1;
   const media = one && (items[0].kind === 'image' || items[0].kind === 'video');
   return [
     head,
     { text: 'Open', glyph: glyphs.openInNew, shortcut: 'Enter', action: 'open', enabled: one },
-    { text: 'Open with', glyph: 0xf03cc, enabled: one, sub: [{ text: media ? 'Isla Viewer' : 'Text Editor', checked: true, action: 'open' }, { text: 'Other app', action: 'other' }] },
+    {
+      text: 'Open with',
+      glyph: 0xf03cc,
+      enabled: one,
+      sub: [
+        { text: media ? 'Isla Viewer' : 'Text Editor', checked: true, action: 'open' },
+        { text: 'Other app', action: 'other' },
+      ],
+    },
     { text: 'Quick Look', glyph: 0xf0208, shortcut: 'Space', action: 'look', enabled: one },
     { separator: true },
     { text: 'Copy', glyph: 0xf018f, shortcut: 'Ctrl C', action: 'copy' },
@@ -36,7 +56,13 @@ export function itemMenu(items, inTrash = false) {
 export function backgroundMenu(st, count) {
   return [
     { header: 'This folder' },
-    { text: 'New folder', glyph: 0xf0257, shortcut: 'Ctrl Shift N', action: 'newFolder', enabled: st.path !== 'trash' && st.path !== 'recent' },
+    {
+      text: 'New folder',
+      glyph: 0xf0257,
+      shortcut: 'Ctrl Shift N',
+      action: 'newFolder',
+      enabled: st.path !== 'trash' && st.path !== 'recent',
+    },
     { text: 'Paste', glyph: 0xf0192, shortcut: 'Ctrl V', action: 'paste', enabled: false },
     { text: 'Select all', glyph: glyphs.check, shortcut: 'Ctrl A', action: 'selectAll', enabled: count > 0 },
     { separator: true },

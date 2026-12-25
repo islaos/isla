@@ -8,7 +8,7 @@ function event(name) {
     const parts = name.length > 1 ? name.split("+") : [name];
     const rest = parts.pop() || "+";
     let modifiers = 0;
-    parts.forEach(m => modifiers |= MODS[m.toLowerCase()] || 0);
+    parts.forEach((m) => (modifiers |= MODS[m.toLowerCase()] || 0));
     const single = rest.length === 1;
     const code = single ? rest.toUpperCase().charCodeAt(0) : Qt["Key_" + rest];
     const text = single ? rest : rest === "Space" ? " " : "";
@@ -21,7 +21,6 @@ function press(v, name) {
     const inField = v.browserView.inField;
     const handled = v.handleKey(ev, inField);
     // What a focused TextInput would do with keys the view passes on.
-    if (!handled && inField && ev.single && ev.modifiers === 0)
-        v.browserView.focusField(v.browserView.query + name);
+    if (!handled && inField && ev.single && ev.modifiers === 0) v.browserView.focusField(v.browserView.query + name);
     return handled ? "handled" : "passed";
 }

@@ -6,7 +6,11 @@ import { Erase } from './partitions/Erase.jsx';
 import { Manual } from './partitions/Manual.jsx';
 import { Options } from './partitions/Options.jsx';
 
-const modes = [{ value: 'erase', label: 'Erase disk and install' }, { value: 'alongside', label: 'Install alongside' }, { value: 'manual', label: 'Manual' }];
+const modes = [
+  { value: 'erase', label: 'Erase disk and install' },
+  { value: 'alongside', label: 'Install alongside' },
+  { value: 'manual', label: 'Manual' },
+];
 const says = {
   erase: 'The simplest way. The whole disk becomes islaOS.',
   alongside: 'Keep the system you have and add islaOS next to it.',
@@ -16,7 +20,13 @@ const says = {
 export function Partitions({ st, set }) {
   const d = diskById(st.disk);
   const alongside = d.resizable;
-  const pick = (mode) => set({ mode, ...(mode === 'manual' && !st.manual ? { manual: d.parts.map((p) => ({ ...p, mount: p.mount ?? '', keep: true })) } : {}) });
+  const pick = (mode) =>
+    set({
+      mode,
+      ...(mode === 'manual' && !st.manual
+        ? { manual: d.parts.map((p) => ({ ...p, mount: p.mount ?? '', keep: true })) }
+        : {}),
+    });
   const options = modes.filter((m) => m.value !== 'alongside' || alongside);
   return (
     <>

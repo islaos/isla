@@ -35,17 +35,23 @@ export const nowLabel = '14:32';
 export const chatOf = (st, id) => st.chats.find((c) => c.id === id);
 export const messagesOf = (st, id = st.chat) => st.messages[id] ?? [];
 export const messageOf = (st, id, chat = st.chat) => messagesOf(st, chat).find((m) => m.id === id);
-export const unreadTotal = (st) => st.chats.reduce((n, c) => n + (c.muted ? 0 : c.unread ?? 0), 0);
+export const unreadTotal = (st) => st.chats.reduce((n, c) => n + (c.muted ? 0 : (c.unread ?? 0)), 0);
 
 const mapChat = (st, id, fn) => st.chats.map((c) => (c.id === id ? { ...c, ...fn(c) } : c));
-const mapMessage = (st, chat, id, fn) => ({ ...st.messages, [chat]: messagesOf(st, chat).map((m) => (m.id === id ? { ...m, ...fn(m) } : m)) });
+const mapMessage = (st, chat, id, fn) => ({
+  ...st.messages,
+  [chat]: messagesOf(st, chat).map((m) => (m.id === id ? { ...m, ...fn(m) } : m)),
+});
 
 // Opening a chat reads it and remembers the one before for Alt+Left.
 export function openChat(st, id) {
   const back = st.chat && st.chat !== id ? [...st.back, st.chat].slice(-8) : st.back;
   return {
     chat: id,
-    cursor: Math.max(0, st.chats.findIndex((c) => c.id === id)),
+    cursor: Math.max(
+      0,
+      st.chats.findIndex((c) => c.id === id),
+    ),
     chats: mapChat(st, id, () => ({ unread: 0, mentions: 0, marked: false })),
     back,
     replyTo: null,
@@ -56,7 +62,8 @@ export function openChat(st, id) {
   };
 }
 
-export const goBack = (st) => (st.back.length ? { ...openChat(st, st.back[st.back.length - 1]), back: st.back.slice(0, -1) } : { chat: null });
+export const goBack = (st) =>
+  st.back.length ? { ...openChat(st, st.back[st.back.length - 1]), back: st.back.slice(0, -1) } : { chat: null };
 
 export const toast = (text, glyph, at) => ({ toast: { text, glyph, at } });
 
@@ -64,7 +71,15 @@ export const toast = (text, glyph, at) => ({ toast: { text, glyph, at } });
 export function sendText(st, at, text = st.draft) {
   const body = text.trim();
   if (!body || !st.chat) return {};
-  const message = { id: `me-${Math.round(at * 1000)}`, from: 'me', text: body, time: nowLabel, at, reply: st.replyTo ?? undefined, status: 'sent' };
+  const message = {
+    id: `me-${Math.round(at * 1000)}`,
+    from: 'me',
+    text: body,
+    time: nowLabel,
+    at,
+    reply: st.replyTo ?? undefined,
+    status: 'sent',
+  };
   return {
     messages: { ...st.messages, [st.chat]: [...messagesOf(st), message] },
     chats: mapChat(st, st.chat, () => ({ preview: `You: ${body}`, time: nowLabel })),
@@ -79,7 +94,11 @@ export function receive(st, chat, message, at) {
   const open = st.chat === chat;
   return {
     messages: { ...st.messages, [chat]: [...messagesOf(st, chat), { time: nowLabel, ...message, at }] },
-    chats: mapChat(st, chat, (c) => ({ preview: message.text, time: nowLabel, unread: open ? 0 : (c.unread ?? 0) + 1 })),
+    chats: mapChat(st, chat, (c) => ({
+      preview: message.text,
+      time: nowLabel,
+      unread: open ? 0 : (c.unread ?? 0) + 1,
+    })),
     typing: st.typing?.chat === chat ? null : st.typing,
   };
 }
@@ -90,7 +109,10 @@ export function toggleReaction(st, id, emoji, at, chat = st.chat) {
     messages: mapMessage(st, chat, id, (m) => {
       const list = m.reactions ?? [];
       const hit = list.find((r) => r.e === emoji);
-      if (hit?.mine) return { reactions: list.map((r) => (r.e === emoji ? { ...r, n: r.n - 1, mine: false } : r)).filter((r) => r.n > 0) };
+      if (hit?.mine)
+        return {
+          reactions: list.map((r) => (r.e === emoji ? { ...r, n: r.n - 1, mine: false } : r)).filter((r) => r.n > 0),
+        };
       if (hit) return { reactions: list.map((r) => (r.e === emoji ? { ...r, n: r.n + 1, mine: true, at } : r)) };
       return { reactions: [...list, { e: emoji, n: 1, mine: true, at }] };
     }),
@@ -98,11 +120,26 @@ export function toggleReaction(st, id, emoji, at, chat = st.chat) {
   };
 }
 
-export const pinMessage = (st, id, at) => ({ messages: mapMessage(st, st.chat, id, (m) => ({ pinned: !m.pinned })), menu: null, ...toast(messageOf(st, id)?.pinned ? 'Unpinned' : 'Pinned to the chat', 0xf0403, at) });
-export const deleteMessage = (st, id, at) => ({ messages: { ...st.messages, [st.chat]: messagesOf(st).filter((m) => m.id !== id) }, menu: null, ...toast('Message deleted', 0xf0a7a, at) });
-export const markChat = (st, id, unread) => ({ chats: mapChat(st, id, (c) => ({ unread: unread ? Math.max(1, c.unread ?? 0) : 0, marked: unread })), menu: null });
+export const pinMessage = (st, id, at) => ({
+  messages: mapMessage(st, st.chat, id, (m) => ({ pinned: !m.pinned })),
+  menu: null,
+  ...toast(messageOf(st, id)?.pinned ? 'Unpinned' : 'Pinned to the chat', 0xf0403, at),
+});
+export const deleteMessage = (st, id, at) => ({
+  messages: { ...st.messages, [st.chat]: messagesOf(st).filter((m) => m.id !== id) },
+  menu: null,
+  ...toast('Message deleted', 0xf0a7a, at),
+});
+export const markChat = (st, id, unread) => ({
+  chats: mapChat(st, id, (c) => ({ unread: unread ? Math.max(1, c.unread ?? 0) : 0, marked: unread })),
+  menu: null,
+});
 export const pinChat = (st, id) => ({ chats: mapChat(st, id, (c) => ({ pinned: !c.pinned })), menu: null });
-export const muteChat = (st, id, at) => ({ chats: mapChat(st, id, (c) => ({ muted: !c.muted })), menu: null, ...toast(chatOf(st, id)?.muted ? 'Notifications on' : 'Muted for 8 hours', 0xf009b, at) });
+export const muteChat = (st, id, at) => ({
+  chats: mapChat(st, id, (c) => ({ muted: !c.muted })),
+  menu: null,
+  ...toast(chatOf(st, id)?.muted ? 'Notifications on' : 'Muted for 8 hours', 0xf009b, at),
+});
 
 // The list a chip and the search show: pinned first, then as given.
 export function visibleChats(st) {

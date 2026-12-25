@@ -11,7 +11,14 @@ export function Footer({ demo, m, msend, variant, focused, sample }) {
       variant={variant}
       onNotify={(id) => msend((cur) => arrivalPatch(cur, id))}
       onReset={() => msend(() => initialState(variant))}
-      onTheme={() => msend((cur) => ({ sub: { ...cur.sub, settings: { ...cur.sub.settings, ...schemePatch(cur, variant === 'dark' ? 'light' : 'dark') } } }))}
+      onTheme={() =>
+        msend((cur) => ({
+          sub: {
+            ...cur.sub,
+            settings: { ...cur.sub.settings, ...schemePatch(cur, variant === 'dark' ? 'light' : 'dark') },
+          },
+        }))
+      }
     />
   );
 }

@@ -14,14 +14,12 @@ function lanes(evs) {
     const flush = () => {
         const free = [];
         for (const e of cluster) {
-            let i = free.findIndex(t => t <= +e.start);
-            if (i < 0)
-                i = free.push(0) - 1;
+            let i = free.findIndex((t) => t <= +e.start);
+            if (i < 0) i = free.push(0) - 1;
             free[i] = +e.end;
             out[e.id] = { lane: i, lanes: 0 };
         }
-        for (const e of cluster)
-            out[e.id].lanes = free.length;
+        for (const e of cluster) out[e.id].lanes = free.length;
         cluster = [];
     };
     const sorted = evs.slice().sort((a, b) => a.start - b.start || b.end - a.end);
@@ -44,14 +42,13 @@ function blocks(day, evs) {
     for (const e of evs) {
         const s = Math.max(H0 * 60, Days.minutesOf(e.start));
         const en = Math.min(H1 * 60, Days.sameDay(e.end, day) ? Days.minutesOf(e.end) : H1 * 60);
-        if (en <= H0 * 60 || s >= H1 * 60)
-            continue;
+        if (en <= H0 * 60 || s >= H1 * 60) continue;
         out.push({
             event: e,
-            top: (s - H0 * 60) / 60 * HH,
-            height: Math.max(18, (en - s) / 60 * HH - 2),
+            top: ((s - H0 * 60) / 60) * HH,
+            height: Math.max(18, ((en - s) / 60) * HH - 2),
             lane: pos[e.id].lane,
-            lanes: pos[e.id].lanes
+            lanes: pos[e.id].lanes,
         });
     }
     return out;
@@ -64,14 +61,12 @@ function band(days, allDayOn) {
     const out = [];
     days.forEach((d, i) => {
         for (const e of allDayOn(d)) {
-            if (seen[e.id])
-                continue;
+            if (seen[e.id]) continue;
             seen[e.id] = true;
             const span = Math.max(1, Math.round((e.end - Math.max(+e.start, +d)) / 86400000));
             const to = Math.min(6, i + span - 1);
-            let lane = free.findIndex(l => l < i);
-            if (lane < 0)
-                lane = free.push(-1) - 1;
+            let lane = free.findIndex((l) => l < i);
+            if (lane < 0) lane = free.push(-1) - 1;
             free[lane] = to;
             out.push({ event: e, from: i, to, lane });
         }

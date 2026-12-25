@@ -12,7 +12,11 @@ export default {
   argTypes: { script: { table: { disable: true } }, interactive: { table: { disable: true } } },
 };
 
-export const Pill = still({ view: 'rest' }, 'The glance in the pill: the next event\'s calendar dot, its title and how soon, sized to its words.', 140);
+export const Pill = still(
+  { view: 'rest' },
+  "The glance in the pill: the next event's calendar dot, its title and how soon, sized to its words.",
+  140,
+);
 export const PillNow = still({ view: 'rest', minutes: 11 * 60 + 12 }, 'During the event the "when" reads Now.', 140);
 
 const tiles = [
@@ -28,7 +32,9 @@ export const HubTileStory = {
     <div style={{ display: 'grid', gap: 14, justifyItems: 'center', padding: 24 }}>
       <Sheet width={560}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-          {tiles.map((g) => <HubTile key={g.id} glance={g} width="100%" onOpen={() => {}} />)}
+          {tiles.map((g) => (
+            <HubTile key={g.id} glance={g} width="100%" onOpen={() => {}} />
+          ))}
         </div>
       </Sheet>
       <Hint>The hub tile names the next event and how soon, the same words as the pill.</Hint>
@@ -36,8 +42,20 @@ export const HubTileStory = {
   ),
 };
 
-export const Card = still({ view: 'card' }, 'Today\'s card: the day tile, how many are left, past events dimmed and the now line between past and coming.');
-export const JoinSoon = still({ view: 'card', minutes: 10 * 60 + 52 }, 'Ten minutes before a call its row grows a Join pill.');
-export const Loading = still({ view: 'card', load: 'loading' }, 'Syncing: placeholder rows where the events will land, no spinner over the card.');
+export const Card = still(
+  { view: 'card' },
+  "Today's card: the day tile, how many are left, past events dimmed and the now line between past and coming.",
+);
+export const JoinSoon = still(
+  { view: 'card', minutes: 10 * 60 + 52 },
+  'Ten minutes before a call its row grows a Join pill.',
+);
+export const Loading = still(
+  { view: 'card', load: 'loading' },
+  'Syncing: placeholder rows where the events will land, no spinner over the card.',
+);
 export const Empty = still({ view: 'card', load: 'empty' }, 'A free day says so, and points at the next event.');
-export const Offline = still({ view: 'card', load: 'offline' }, 'Offline: a warning strip says how old the events are; the list stays.');
+export const Offline = still(
+  { view: 'card', load: 'offline' },
+  'Offline: a warning strip says how old the events are; the list stays.',
+);

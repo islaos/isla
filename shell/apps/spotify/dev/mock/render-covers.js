@@ -54,23 +54,41 @@ function render(tmp, name, dataUri) {
 function mosaic(name, albumIds) {
     const tiles = albumIds.map((id) => coverFile("album-" + id, 300));
     const big = coverFile(name, 300);
-    magick([...tiles, "-resize", "150x150!", "-background", "none", "(", "-clone", "0,1", "+append", ")", "(", "-clone", "2,3", "+append", ")", "-delete", "0-3", "-append", "-strip", big]);
+    magick([
+        ...tiles,
+        "-resize",
+        "150x150!",
+        "-background",
+        "none",
+        "(",
+        "-clone",
+        "0,1",
+        "+append",
+        ")",
+        "(",
+        "-clone",
+        "2,3",
+        "+append",
+        ")",
+        "-delete",
+        "0-3",
+        "-append",
+        "-strip",
+        big,
+    ]);
     magick([big, "-resize", "64x64", "-strip", coverFile(name, 64)]);
 }
 
 function main() {
     const D = loadData();
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "isla-covers-"));
-    for (const a of Object.values(D.ALBUMS))
-        render(tmp, "album-" + a.id, a.image);
-    for (const a of Object.values(D.ARTISTS))
-        render(tmp, "artist-" + a.id, a.image);
+    for (const a of Object.values(D.ALBUMS)) render(tmp, "album-" + a.id, a.image);
+    for (const a of Object.values(D.ARTISTS)) render(tmp, "artist-" + a.id, a.image);
     render(tmp, "show-" + D.SHOW.id, D.SHOW.image);
     render(tmp, "liked", D.LIKED_COVER);
     for (const p of D.PLAYLISTS) {
         const albums = [...new Set(p.tracks.map((t) => t.album.id))];
-        if (albums.length >= 4)
-            mosaic("playlist-" + p.id, albums.slice(0, 4));
+        if (albums.length >= 4) mosaic("playlist-" + p.id, albums.slice(0, 4));
     }
     fs.rmSync(tmp, { recursive: true, force: true });
     console.log("covers written to " + outDir);

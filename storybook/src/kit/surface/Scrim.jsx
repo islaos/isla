@@ -27,7 +27,12 @@ export function Scrim({ shown, onPress, label = 'Dismiss', children }) {
   if (level <= 0.001) return null;
   return (
     <div style={{ position: 'absolute', inset: 0, opacity: level, pointerEvents: shown ? 'auto' : 'none' }}>
-      <div data-probe="scrim" aria-label={onPress ? label : undefined} onClick={onPress} style={{ position: 'absolute', inset: 0, background: 'var(--isla-scrim)' }} />
+      <div
+        data-probe="scrim"
+        aria-label={onPress ? label : undefined}
+        onClick={onPress}
+        style={{ position: 'absolute', inset: 0, background: 'var(--isla-scrim)' }}
+      />
       {children}
     </div>
   );

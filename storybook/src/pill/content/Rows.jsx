@@ -64,7 +64,14 @@ export function NotificationRow({ summary, app, body, remaining }) {
   return (
     <div
       data-probe="notification-row"
-      style={{ display: 'flex', alignItems: 'center', gap: n.gap, height: 56, paddingLeft: n.paddingLeft, paddingRight: n.paddingRight }}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: n.gap,
+        height: 56,
+        paddingLeft: n.paddingLeft,
+        paddingRight: n.paddingRight,
+      }}
     >
       <Artwork size={n.face} fallback={glyphs.bell} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: n.columnSpacing, flex: 'none' }}>
@@ -74,7 +81,9 @@ export function NotificationRow({ summary, app, body, remaining }) {
         </div>
         <span style={{ ...text(12, 400, 'var(--isla-inkDim)'), ...ellipsis(n.textMax) }}>{body}</span>
       </div>
-      <span style={{ ...text(12, 400, 'var(--isla-inkFaint)'), paddingLeft: n.now.leftPadding, flex: 'none' }}>now</span>
+      <span style={{ ...text(12, 400, 'var(--isla-inkFaint)'), paddingLeft: n.now.leftPadding, flex: 'none' }}>
+        now
+      </span>
       <LifeRing size={n.lifeRing.size} stroke={n.lifeRing.stroke} value={remaining} />
     </div>
   );

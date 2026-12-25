@@ -20,52 +20,68 @@ function itemsOf(answer, n) {
 }
 
 function topSongs(answer) {
-    const list = itemsOf(answer, 4).filter(t => t.uri);
-    const uris = list.map(t => t.uri);
-    if (list.length === 0)
-        return [];
-    return [Layout.header("Your top songs this month", "only you see this"), ...list.map((t, i) => Items.trackRow(t, Base.listPlay(uris, i)))];
+    const list = itemsOf(answer, 4).filter((t) => t.uri);
+    const uris = list.map((t) => t.uri);
+    if (list.length === 0) return [];
+    return [
+        Layout.header("Your top songs this month", "only you see this"),
+        ...list.map((t, i) => Items.trackRow(t, Base.listPlay(uris, i))),
+    ];
 }
 
 function homeRows(env, res, contexts) {
     const total = likedTotal(res.liked);
     const rows = [];
     if (contexts.length > 0)
-        rows.push(Layout.header("Jump back in"), Layout.cards("c:jump", contexts.map(info => Contexts.card(info, total, env.me))));
+        rows.push(
+            Layout.header("Jump back in"),
+            Layout.cards(
+                "c:jump",
+                contexts.map((info) => Contexts.card(info, total, env.me))
+            )
+        );
     rows.push(...topSongs(res.top));
     const artists = itemsOf(res.artists, 5);
     if (artists.length > 0)
         rows.push(Layout.header("Your artists"), Layout.cards("c:artists", artists.map(Layout.artistCard)));
     const lists = itemsOf(res.playlists, 4);
-    if (lists.length > 0)
-        rows.push(Layout.header("Your playlists"), ...lists.map(p => Items.playlistRow(p, env.me)));
+    if (lists.length > 0) rows.push(Layout.header("Your playlists"), ...lists.map((p) => Items.playlistRow(p, env.me)));
     return rows;
 }
 
 // Every section is its own request; a failed or empty one is left out, and
 // the page errors only when all of them failed.
 function loadHome(env, arg, cb) {
-    Join.gets(env.api, {
-        recent: RECENT,
-        liked: LIKED_TOTAL,
-        top: { path: "/me/top/tracks", query: { time_range: "short_term", limit: 4 } },
-        artists: { path: "/me/top/artists", query: { limit: 5 } },
-        playlists: { path: "/me/playlists", query: { limit: 4 } }
-    }, res => {
-        if (Object.keys(res).every(k => !res[k].ok))
-            return Join.fail(cb, res.recent.error);
-        Contexts.recent(env, res.recent, 5, contexts => cb(Join.page(homeRows(env, res, contexts), "")));
-    });
+    Join.gets(
+        env.api,
+        {
+            recent: RECENT,
+            liked: LIKED_TOTAL,
+            top: { path: "/me/top/tracks", query: { time_range: "short_term", limit: 4 } },
+            artists: { path: "/me/top/artists", query: { limit: 5 } },
+            playlists: { path: "/me/playlists", query: { limit: 4 } },
+        },
+        (res) => {
+            if (Object.keys(res).every((k) => !res[k].ok)) return Join.fail(cb, res.recent.error);
+            Contexts.recent(env, res.recent, 5, (contexts) => cb(Join.page(homeRows(env, res, contexts), "")));
+        }
+    );
 }
 
 // Up to three recently played contexts as rows { kind (album | playlist |
 // artist | show | liked), key, title, subtitle, image, mosaic, round, glyph,
 // uri, play, open }.
 function loadResume(env, arg, cb) {
-    Join.gets(env.api, { recent: RECENT, liked: LIKED_TOTAL }, res => {
-        if (!res.recent.ok)
-            return Join.fail(cb, res.recent.error);
+    Join.gets(env.api, { recent: RECENT, liked: LIKED_TOTAL }, (res) => {
+        if (!res.recent.ok) return Join.fail(cb, res.recent.error);
         const total = likedTotal(res.liked);
-        Contexts.recent(env, res.recent, 3, contexts => cb(Join.page(contexts.map(info => Contexts.resumeRow(info, total, env.me)), "")));
+        Contexts.recent(env, res.recent, 3, (contexts) =>
+            cb(
+                Join.page(
+                    contexts.map((info) => Contexts.resumeRow(info, total, env.me)),
+                    ""
+                )
+            )
+        );
     });
 }

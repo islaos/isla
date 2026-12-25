@@ -10,7 +10,24 @@ const clip = { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis
 
 function Count({ n }) {
   return (
-    <span aria-label={`${n} more`} style={{ flex: 'none', minWidth: notifSpec.glance.count, height: 20, padding: '0 6px', boxSizing: 'border-box', borderRadius: 10, background: 'var(--isla-fill)', color: 'var(--isla-ink)', fontSize: 11.5, fontWeight: 700, display: 'grid', placeItems: 'center', fontVariantNumeric: 'tabular-nums' }}>
+    <span
+      aria-label={`${n} more`}
+      style={{
+        flex: 'none',
+        minWidth: notifSpec.glance.count,
+        height: 20,
+        padding: '0 6px',
+        boxSizing: 'border-box',
+        borderRadius: 10,
+        background: 'var(--isla-fill)',
+        color: 'var(--isla-ink)',
+        fontSize: 11.5,
+        fontWeight: 700,
+        display: 'grid',
+        placeItems: 'center',
+        fontVariantNumeric: 'tabular-nums',
+      }}
+    >
       +{n}
     </span>
   );
@@ -34,7 +51,19 @@ export function NoteGlance({ state: st, time, on = {} }) {
       onBlur={on.release}
       onContextMenu={on.menu}
       {...handlers}
-      style={{ ...bare, position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', gap: g.gap, padding: `0 ${g.padR}px 0 ${g.padL}px`, cursor: 'pointer', borderRadius: g.r, transform: `scale(${look.scale})`, textAlign: 'left' }}
+      style={{
+        ...bare,
+        position: 'absolute',
+        inset: 0,
+        display: 'flex',
+        alignItems: 'center',
+        gap: g.gap,
+        padding: `0 ${g.padR}px 0 ${g.padL}px`,
+        cursor: 'pointer',
+        borderRadius: g.r,
+        transform: `scale(${look.scale})`,
+        textAlign: 'left',
+      }}
     >
       <FocusRing level={look.focus} radius={g.r - 2} offset={-2} />
       <NoteFace id={st.note} size={g.face} />
@@ -48,7 +77,12 @@ export function NoteGlance({ state: st, time, on = {} }) {
       {st.stack.length ? <Count n={st.stack.length} /> : null}
       <span style={{ flex: 'none', paddingLeft: 4, fontSize: 12, color: 'var(--isla-inkFaint)' }}>now</span>
       <span title={st.hold ? 'Paused while you read' : undefined} style={{ flex: 'none', display: 'block' }}>
-        <LifeRing size={18} stroke={2.5} value={remainingAt(st, time)} color={st.hold ? 'var(--isla-inkDim)' : 'var(--isla-accent)'} />
+        <LifeRing
+          size={18}
+          stroke={2.5}
+          value={remainingAt(st, time)}
+          color={st.hold ? 'var(--isla-inkDim)' : 'var(--isla-accent)'}
+        />
       </span>
     </button>
   );
@@ -66,7 +100,20 @@ export function StackPeek({ count, body, shown }) {
       <div
         key={i}
         aria-hidden="true"
-        style={{ position: 'absolute', top: body.h - 12, left: '50%', width: w, marginLeft: -w / 2, height: 12 + s.peek * (i + 1), borderRadius: `0 0 ${16 - i * 2}px ${16 - i * 2}px`, background: 'var(--isla-raised)', opacity: shown * (0.9 - i * 0.3), zIndex: 1 - i, transform: `translateY(${(1 - shown) * -6}px)`, boxShadow: 'inset 0 -1px 0 var(--isla-line), 0 4px 12px var(--isla-shadow)' }}
+        style={{
+          position: 'absolute',
+          top: body.h - 12,
+          left: '50%',
+          width: w,
+          marginLeft: -w / 2,
+          height: 12 + s.peek * (i + 1),
+          borderRadius: `0 0 ${16 - i * 2}px ${16 - i * 2}px`,
+          background: 'var(--isla-raised)',
+          opacity: shown * (0.9 - i * 0.3),
+          zIndex: 1 - i,
+          transform: `translateY(${(1 - shown) * -6}px)`,
+          boxShadow: 'inset 0 -1px 0 var(--isla-line), 0 4px 12px var(--isla-shadow)',
+        }}
       />
     );
   });

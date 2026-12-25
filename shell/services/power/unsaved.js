@@ -9,15 +9,16 @@
 // too is a buffer name, not a mark (Emacs' "*scratch* - GNU Emacs").
 function mark(title) {
     const t = String(title || "");
-    if (t.startsWith("● "))
-        return t.slice(2);
-    if (t.startsWith("*") && t.length > 1)
-        return t.slice(1);
+    if (t.startsWith("● ")) return t.slice(2);
+    if (t.startsWith("*") && t.length > 1) return t.slice(1);
     return null;
 }
 
 function file(rest) {
-    return rest.split(" - ")[0].replace(/\s*\([^)]*\)\s*$/, "").trim();
+    return rest
+        .split(" - ")[0]
+        .replace(/\s*\([^)]*\)\s*$/, "")
+        .trim();
 }
 
 // [{title, cls}] to [{cls, file}], one per marked window.
@@ -29,7 +30,7 @@ function scan(windows) {
         if (name !== "" && !name.endsWith("*"))
             found.push({
                 cls: w.cls,
-                file: name
+                file: name,
             });
     }
     return found;

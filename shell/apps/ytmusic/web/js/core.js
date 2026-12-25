@@ -10,8 +10,7 @@
  * hands the stylesheet the playing cover and the names of the now playing
  * tabs. Everything it starts is undone through `cleanups`.
  */
-if (window.__isla)
-    window.__isla.dispose();
+if (window.__isla) window.__isla.dispose();
 
 const cleanups = [];
 

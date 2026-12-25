@@ -63,8 +63,19 @@ export const networks = [
 
 // Disks: `parts` are sizes in GB, `used` what the system on the partition holds.
 export const disks = [
-  { id: 'nvme0n1', model: 'Northwind NVMe', size: 512, bus: 'NVMe SSD', note: 'Windows and 2 other partitions', resizable: true,
-    parts: [{ id: 'p1', name: 'EFI', fs: 'fat32', size: 0.5, mount: '/boot' }, { id: 'p2', name: 'Windows', fs: 'ntfs', size: 509, used: 214 }, { id: 'p3', name: 'Recovery', fs: 'ntfs', size: 2.5 }] },
+  {
+    id: 'nvme0n1',
+    model: 'Northwind NVMe',
+    size: 512,
+    bus: 'NVMe SSD',
+    note: 'Windows and 2 other partitions',
+    resizable: true,
+    parts: [
+      { id: 'p1', name: 'EFI', fs: 'fat32', size: 0.5, mount: '/boot' },
+      { id: 'p2', name: 'Windows', fs: 'ntfs', size: 509, used: 214 },
+      { id: 'p3', name: 'Recovery', fs: 'ntfs', size: 2.5 },
+    ],
+  },
   { id: 'sda', model: 'Harbor SATA', size: 256, bus: 'SATA SSD', note: 'Empty', parts: [] },
   { id: 'sdb', model: 'Pocket USB', size: 64, bus: 'USB', note: 'islaOS live medium, in use', busy: true, parts: [] },
   { id: 'mmcblk0', model: 'Tiny eMMC', size: 16, bus: 'eMMC', note: 'Empty', parts: [] },
@@ -73,4 +84,5 @@ export const disks = [
 export const minRoot = 20;
 export const espSize = 0.5;
 export const diskById = (id) => disks.find((d) => d.id === id) ?? disks[0];
-export const diskIssue = (d) => (d.busy ? 'In use as the install medium' : d.size < minRoot + espSize ? `Too small, islaOS needs ${minRoot} GB` : null);
+export const diskIssue = (d) =>
+  d.busy ? 'In use as the install medium' : d.size < minRoot + espSize ? `Too small, islaOS needs ${minRoot} GB` : null;

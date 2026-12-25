@@ -24,12 +24,27 @@ function Meta({ st, hot, on }) {
     <span style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 2, height: b.line, marginTop: -2 }}>
       {more ? (
         <span style={{ transform: `rotate(${turn * 180}deg)` }}>
-          <CircleButton glyph={glyphs.chevronDown} label={st.expanded ? 'Show less' : 'Show the whole conversation'} size={28} variant="quiet" onPress={on.expand} />
+          <CircleButton
+            glyph={glyphs.chevronDown}
+            label={st.expanded ? 'Show less' : 'Show the whole conversation'}
+            size={28}
+            variant="quiet"
+            onPress={on.expand}
+          />
         </span>
       ) : null}
       <span style={{ position: 'relative', width: 30, height: 28, display: 'grid', placeItems: 'center' }}>
         <span style={{ fontSize: 12, color: 'var(--isla-inkFaint)', opacity: 1 - swap }}>now</span>
-        <span style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', opacity: swap, pointerEvents: hot ? 'auto' : 'none' }}>
+        <span
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'grid',
+            placeItems: 'center',
+            opacity: swap,
+            pointerEvents: hot ? 'auto' : 'none',
+          }}
+        >
           <CircleButton glyph={glyphs.close} label="Dismiss" size={28} variant="quiet" onPress={on.dismiss} />
         </span>
       </span>
@@ -42,7 +57,17 @@ function Thread({ ids }) {
   return (
     <span style={{ display: 'grid', gap: b.threadGap, paddingBottom: 6 }}>
       {ids.map((id) => (
-        <span key={id} style={{ display: 'flex', gap: 8, height: b.threadLine, lineHeight: `${b.threadLine}px`, fontSize: 12.5, color: 'var(--isla-inkFaint)' }}>
+        <span
+          key={id}
+          style={{
+            display: 'flex',
+            gap: 8,
+            height: b.threadLine,
+            lineHeight: `${b.threadLine}px`,
+            fontSize: 12.5,
+            color: 'var(--isla-inkFaint)',
+          }}
+        >
           <span style={{ ...clip, flex: 1 }}>{notes[id].body}</span>
           <span style={{ flex: 'none' }}>{agoText(notes[id].ago)}</span>
         </span>
@@ -53,11 +78,20 @@ function Thread({ ids }) {
 
 function Actions({ st, on }) {
   const n = notes[st.note];
-  const list = [...(canReply(st.note) ? [{ label: 'Reply', glyph: reply, press: on.reply }] : []), ...n.actions.map((label) => ({ label, press: () => on.action?.(label) }))].slice(0, 3);
+  const list = [
+    ...(canReply(st.note) ? [{ label: 'Reply', glyph: reply, press: on.reply }] : []),
+    ...n.actions.map((label) => ({ label, press: () => on.action?.(label) })),
+  ].slice(0, 3);
   return (
     <div style={{ display: 'flex', gap: 6, marginTop: b.gap }}>
       {list.map((a) => (
-        <Button key={a.label} size="sm" glyph={a.glyph} onPress={a.press} style={{ flex: 1, height: b.action, minWidth: 0 }}>
+        <Button
+          key={a.label}
+          size="sm"
+          glyph={a.glyph}
+          onPress={a.press}
+          style={{ flex: 1, height: b.action, minWidth: 0 }}
+        >
           {a.label}
         </Button>
       ))}
@@ -92,13 +126,35 @@ export function Banner({ state: st, time, on = {}, forced = {} }) {
             <Meta st={st} hot={hot} on={on} />
           </div>
           {thread.length ? <Thread ids={thread} /> : null}
-          <p style={{ margin: 0, height: lines * b.line, fontSize: 13, lineHeight: `${b.line}px`, color: 'var(--isla-inkDim)', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: lines, overflow: 'hidden' }}>{n.body}</p>
+          <p
+            style={{
+              margin: 0,
+              height: lines * b.line,
+              fontSize: 13,
+              lineHeight: `${b.line}px`,
+              color: 'var(--isla-inkDim)',
+              display: '-webkit-box',
+              WebkitBoxOrient: 'vertical',
+              WebkitLineClamp: lines,
+              overflow: 'hidden',
+            }}
+          >
+            {n.body}
+          </p>
         </div>
       </div>
       <div style={{ marginLeft: b.picture + b.textX }}>
         {st.reply ? (
           <div style={{ marginTop: b.gap }}>
-            <ReplyField value={st.reply.text} status={status} to={n.face ?? n.from} focus={Boolean(on.draft)} onChange={on.draft} onSend={on.send} onCancel={on.cancel} />
+            <ReplyField
+              value={st.reply.text}
+              status={status}
+              to={n.face ?? n.from}
+              focus={Boolean(on.draft)}
+              onChange={on.draft}
+              onSend={on.send}
+              onCancel={on.cancel}
+            />
           </div>
         ) : (
           <Actions st={st} on={on} />

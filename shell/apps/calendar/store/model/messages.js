@@ -8,7 +8,7 @@ function setAccounts(model, list) {
 
 function setCalendars(model, accountId, list) {
     model.rawCalendars = Object.assign({}, model.rawCalendars, {
-        [accountId]: list || []
+        [accountId]: list || [],
     });
     model.changed();
 }
@@ -19,41 +19,44 @@ function setSnapshot(model, m) {
         [m.account]: {
             from: m.from,
             to: m.to,
-            events: m.events || []
-        }
+            events: m.events || [],
+        },
     });
 }
 
 function synced(model, m) {
-    model.rawAccounts = model.rawAccounts.map(a => a.id === m.account ? Object.assign({}, a, {
-                syncedAt: m.at
-            }) : a);
+    model.rawAccounts = model.rawAccounts.map((a) =>
+        a.id === m.account
+            ? Object.assign({}, a, {
+                  syncedAt: m.at,
+              })
+            : a
+    );
     model.synced(m.account);
     return model.changed();
 }
 
 function handle(model, m) {
     switch (m.event) {
-    case "accountsChanged":
-        return setAccounts(model, m.accounts);
-    case "calendars":
-        return setCalendars(model, m.account, m.calendars);
-    case "snapshot":
-        return setSnapshot(model, m);
-    case "synced":
-        return synced(model, m);
-    case "offline":
-        model.offline = true;
-        model.offlineSince = m.since || 0;
-        return;
-    case "online":
-        model.offline = false;
-        return;
-    case "invite":
-        return Qt.callLater(() => model.announce(m.invite));
-    default:
-        if (model.derived.handle(m))
-            model.changed();
+        case "accountsChanged":
+            return setAccounts(model, m.accounts);
+        case "calendars":
+            return setCalendars(model, m.account, m.calendars);
+        case "snapshot":
+            return setSnapshot(model, m);
+        case "synced":
+            return synced(model, m);
+        case "offline":
+            model.offline = true;
+            model.offlineSince = m.since || 0;
+            return;
+        case "online":
+            model.offline = false;
+            return;
+        case "invite":
+            return Qt.callLater(() => model.announce(m.invite));
+        default:
+            if (model.derived.handle(m)) model.changed();
     }
 }
 
@@ -65,12 +68,14 @@ function notice(connected, offline, offlineSince) {
                 kind: a.state,
                 account: a.label,
                 accountId: a.id,
-                at: a.syncedAt
+                at: a.syncedAt,
             };
-    return offline ? {
-        kind: "offline",
-        account: "",
-        accountId: "",
-        at: offlineSince > 0 ? new Date(offlineSince) : null
-    } : null;
+    return offline
+        ? {
+              kind: "offline",
+              account: "",
+              accountId: "",
+              at: offlineSince > 0 ? new Date(offlineSince) : null,
+          }
+        : null;
 }

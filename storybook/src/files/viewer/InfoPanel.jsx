@@ -13,9 +13,30 @@ export function InfoPanel({ item, where, act = {} }) {
   const s = panelSpec;
   const facts = [['Name', item.name], ...factsOf(item, where)];
   return (
-    <section aria-label="Info" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', boxSizing: 'border-box', padding: s.pad, borderRadius: s.radius, background: 'var(--isla-raised)' }}>
+    <section
+      aria-label="Info"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        display: 'flex',
+        flexDirection: 'column',
+        boxSizing: 'border-box',
+        padding: s.pad,
+        borderRadius: s.radius,
+        background: 'var(--isla-raised)',
+      }}
+    >
       <h2 style={{ margin: '0 0 10px', fontSize: 15, fontWeight: 700, color: 'var(--isla-ink)' }}>Info</h2>
-      <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: `${s.label}px 1fr`, rowGap: 8, columnGap: 8, fontSize: s.text }}>
+      <dl
+        style={{
+          margin: 0,
+          display: 'grid',
+          gridTemplateColumns: `${s.label}px 1fr`,
+          rowGap: 8,
+          columnGap: 8,
+          fontSize: s.text,
+        }}
+      >
         {facts.map(([k, v]) => (
           <div key={k} style={{ display: 'contents' }}>
             <dt style={{ color: 'var(--isla-inkDim)', fontSize: s.small, lineHeight: '18px' }}>{k}</dt>
@@ -25,8 +46,12 @@ export function InfoPanel({ item, where, act = {} }) {
       </dl>
       <div style={{ flex: 1 }} />
       <div style={{ display: 'flex', gap: 8 }}>
-        <Button size="sm" variant="secondary" glyph={glyphs.folder} onPress={act.showInFiles}>Show in Isla Files</Button>
-        <Button size="sm" variant="quiet" glyph={glyphs.copy} onPress={act.copyPath}>Copy path</Button>
+        <Button size="sm" variant="secondary" glyph={glyphs.folder} onPress={act.showInFiles}>
+          Show in Isla Files
+        </Button>
+        <Button size="sm" variant="quiet" glyph={glyphs.copy} onPress={act.copyPath}>
+          Copy path
+        </Button>
       </div>
     </section>
   );

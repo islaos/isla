@@ -8,14 +8,14 @@
 function accounts(list) {
     const count = {};
     let other = 0;
-    return list.map(a => {
+    return list.map((a) => {
         const kind = a.kind === "workspace" ? "work" : "personal";
         count[kind] = (count[kind] || 0) + 1;
         const user = count[kind] > 1 ? "you" + count[kind] : "you";
         const generic = a.label === "Work" || a.label === "Personal";
         return Object.assign({}, a, {
             email: user + "@" + kind + ".example",
-            label: generic ? a.label : Words.LABELS[other++ % Words.LABELS.length]
+            label: generic ? a.label : Words.LABELS[other++ % Words.LABELS.length],
         });
     });
 }
@@ -23,33 +23,33 @@ function accounts(list) {
 // What the events need: invented address and name per real account
 // address, and each account's real address (links open as it).
 function mask(real, shown) {
-    const emails = {}, owners = {};
+    const emails = {},
+        owners = {};
     real.forEach((a, i) => {
         emails[a.email.toLowerCase()] = shown[i].email;
         owners[a.id] = a.email;
     });
     return {
         emails: emails,
-        owners: owners
+        owners: owners,
     };
 }
 
 // A calendar named after its account (Google's primary is the address)
 // or with an invented name; birthdays and holidays keep theirs.
 function calendar(c, account) {
-    if (Words.GENERIC.test(c.id) || Words.GENERIC.test(c.name))
-        return c;
+    if (Words.GENERIC.test(c.id) || Words.GENERIC.test(c.name)) return c;
     return Object.assign({}, c, {
-        name: c.primary ? account.label : Words.pick(Words.CALENDARS, c.id)
+        name: c.primary ? account.label : Words.pick(Words.CALENDARS, c.id),
     });
 }
 
 // People to invite (the guests autocomplete), none of them real.
 function guests() {
-    return Words.PEOPLE.map(name => ({
-                name: name,
-                email: Words.mailOf(name)
-            }));
+    return Words.PEOPLE.map((name) => ({
+        name: name,
+        email: Words.mailOf(name),
+    }));
 }
 
 function event(e, m) {

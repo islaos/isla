@@ -11,7 +11,7 @@ const AREAS = [
     { id: "desktop", title: QT_TR_NOOP("Desktop") },
     { id: "system", title: QT_TR_NOOP("System") },
     { id: "session", title: QT_TR_NOOP("Session") },
-    { id: "island", title: QT_TR_NOOP("Island") }
+    { id: "island", title: QT_TR_NOOP("Island") },
 ];
 const COLUMNS = [["apps", "launcher", "session"], ["screen", "desktop"], ["system"], ["island"]];
 
@@ -40,8 +40,7 @@ function needs(entry) {
 
 // `entry` with the configured keys in place of its defaults.
 function rebound(entry, keys) {
-    if (!entry.keys.some(k => k in keys))
-        return entry;
+    if (!entry.keys.some((k) => k in keys)) return entry;
     return Object.assign({}, entry, { keys: entry.keys.reduce((out, k) => out.concat(k in keys ? keys[k] : [k]), []) });
 }
 
@@ -49,13 +48,12 @@ function rebound(entry, keys) {
 // the whole of it with the default keys without one (IslaState.featureView;
 // the site reads the defaults).
 function all(view) {
-    if (!view)
-        return FEATURES;
-    return FEATURES.filter(e => !view.off.includes(needs(e))).map(e => rebound(e, view.keys));
+    if (!view) return FEATURES;
+    return FEATURES.filter((e) => !view.off.includes(needs(e))).map((e) => rebound(e, view.keys));
 }
 
 function areas() {
-    return AREAS.map(a => ({ id: a.id, title: qsTr(a.title) }));
+    return AREAS.map((a) => ({ id: a.id, title: qsTr(a.title) }));
 }
 
 // A feature's name, line, words or hint in the chosen language; the
@@ -69,22 +67,39 @@ function columns() {
 }
 
 function byId(id, view) {
-    return all(view).find(e => e.id === id) ?? null;
+    return all(view).find((e) => e.id === id) ?? null;
 }
 
 // The newest `added` day, "YYYY-MM-DD".
 function newest(view) {
-    return all(view).reduce((top, e) => e.added > top ? e.added : top, "");
+    return all(view).reduce((top, e) => (e.added > top ? e.added : top), "");
 }
 
 const MODS = { SUPER: "Super", CTRL: "Ctrl", ALT: "Alt", SHIFT: "Shift" }; // i18n: not text
-const NAMES = { grave: "`", comma: ",", "code:61": "/", "code:97": "/", bracketleft: "[", bracketright: "]", equal: "=", minus: "-", BackSpace: "Backspace", Super_L: "", down: "Down", up: "Up", home: "Home" }; // i18n: not text
+const NAMES = {
+    grave: "`",
+    comma: ",",
+    "code:61": "/",
+    "code:97": "/",
+    bracketleft: "[",
+    bracketright: "]",
+    equal: "=",
+    minus: "-",
+    BackSpace: "Backspace", // i18n: not text
+    Super_L: "",
+    down: "Down", // i18n: not text
+    up: "Up", // i18n: not text
+    home: "Home", // i18n: not text
+};
 
 // A bind's keys as keycap words: "SUPER SHIFT, D" is ["Super", "Shift",
 // "D"]; a tap of Super alone is ["Super"].
 function caps(bind) {
-    const [mods, key] = bind.split(",").map(s => s.trim()); // i18n: not text
-    const out = mods.split(" ").filter(m => m !== "").map(m => MODS[m] ?? m); // i18n: not text
+    const [mods, key] = bind.split(",").map((s) => s.trim());
+    const out = mods
+        .split(" ")
+        .filter((m) => m !== "")
+        .map((m) => MODS[m] ?? m);
     const name = key in NAMES ? NAMES[key] : key.length === 1 ? key.toUpperCase() : key;
     return name === "" ? out : out.concat([name]);
 }
@@ -92,35 +107,38 @@ function caps(bind) {
 // The first bind's keycaps; a typed prefix ("=") as one cap; [] when it
 // has neither, or shows words instead (`hint`).
 function keycaps(entry) {
-    if (entry.keys.length === 0)
-        return entry.hint && entry.hint.length === 1 ? [entry.hint] : [];
+    if (entry.keys.length === 0) return entry.hint && entry.hint.length === 1 ? [entry.hint] : [];
     return entry.hint ? [] : caps(entry.keys[0]);
 }
 
 // "Super+Shift+D", for a line or a tooltip; "" without a bind.
 function keyText(entry) {
-    return entry.keys.length > 0 && !entry.hint ? caps(entry.keys[0]).join("+") : ""; // i18n: not text
+    return entry.keys.length > 0 && !entry.hint ? caps(entry.keys[0]).join("+") : "";
 }
 
 // Lower case without accents, so "musica" finds "Música".
 function fold(value) {
-    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); // i18n: not text
+    return value
+        .normalize("NFD") // i18n: not text
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
 }
 
 // The searched strings folded once each, in every language they were asked in.
 const FOLDED = new Map();
 
 function folded(source) {
-    if (!FOLDED.has(source))
-        FOLDED.set(source, fold(source));
+    if (!FOLDED.has(source)) FOLDED.set(source, fold(source));
     return FOLDED.get(source);
 }
 
 // Whether `entry` holds every word of `query` in its name, line or words,
 // in English or in the chosen language, accents aside.
 function matches(entry, query) {
-    const terms = fold(String(query ?? "")).split(/\s+/).filter(t => t !== ""); // i18n: not text
+    const terms = fold(String(query ?? ""))
+        .split(/\s+/)
+        .filter((t) => t !== "");
     const source = [entry.name, entry.line, entry.words];
-    const hay = source.concat(source.map(text)).map(folded).join(" "); // i18n: not text
-    return terms.every(t => hay.includes(t));
+    const hay = source.concat(source.map(text)).map(folded).join(" ");
+    return terms.every((t) => hay.includes(t));
 }

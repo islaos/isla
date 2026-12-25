@@ -2,7 +2,9 @@
 
 /* Row 3: Slack fits as many buttons as the bar's width allows and folds
  * the rest into its "more" menu; with leave they make one row. */
-html.isla-client [data-qa="huddle_sidebar_footer"] :is(.p-huddle_sidebar_footer_buttons__outer, .p-huddle_sidebar_footer_buttons__inner) {
+html.isla-client
+  [data-qa="huddle_sidebar_footer"]
+  :is(.p-huddle_sidebar_footer_buttons__outer, .p-huddle_sidebar_footer_buttons__inner) {
   display: flex !important;
   align-items: center !important;
   width: 100% !important;
@@ -42,7 +44,10 @@ html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_butt
   background: var(--isla-fill) !important;
   box-shadow: none !important;
   color: var(--isla-ink) !important;
-  transition: background var(--isla-t-hover) var(--isla-out-cubic), color var(--isla-t-hover), transform var(--isla-t-hover) var(--isla-out-cubic) !important;
+  transition:
+    background var(--isla-t-hover) var(--isla-out-cubic),
+    color var(--isla-t-hover),
+    transform var(--isla-t-hover) var(--isla-out-cubic) !important;
 }
 
 html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button svg {
@@ -60,13 +65,15 @@ html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_butt
 }
 
 /* Muted: Slack drops --mic-unmuted from its mic button. */
-html.isla-client [data-qa="huddle_sidebar_footer_mute_button"]:not(.p-huddle_sidebar_footer_buttons__button--mic-unmuted) {
+html.isla-client
+  [data-qa="huddle_sidebar_footer_mute_button"]:not(.p-huddle_sidebar_footer_buttons__button--mic-unmuted) {
   background: var(--isla-danger-tint) !important;
   /* Danger as text on its tint moves toward ink to keep AA. */
   color: color-mix(in srgb, var(--isla-danger) 65%, var(--isla-ink)) !important;
 }
 
-html.isla-client [data-qa="huddle_sidebar_footer_mute_button"]:not(.p-huddle_sidebar_footer_buttons__button--mic-unmuted):hover {
+html.isla-client
+  [data-qa="huddle_sidebar_footer_mute_button"]:not(.p-huddle_sidebar_footer_buttons__button--mic-unmuted):hover {
   background: rgba(var(--isla-danger-rgb), 0.26) !important;
   /* Danger as text on its tint moves toward ink to keep AA. */
   color: color-mix(in srgb, var(--isla-danger) 65%, var(--isla-ink)) !important;
@@ -112,7 +119,9 @@ html.isla-client [data-qa="huddle_sidebar_footer"] .c-button.p-huddle_toggle_but
   box-shadow: none !important;
   color: transparent !important;
   font-size: 0 !important;
-  transition: filter var(--isla-t-hover), transform var(--isla-t-hover) var(--isla-out-cubic) !important;
+  transition:
+    filter var(--isla-t-hover),
+    transform var(--isla-t-hover) var(--isla-out-cubic) !important;
 }
 
 html.isla-client .p-huddle_toggle_button--leave_button::before {

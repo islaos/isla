@@ -33,7 +33,9 @@ export const calBase = {
 };
 
 export function eventsOf(st) {
-  const kept = seed.filter((e) => !st.removed?.includes(e.id)).map((e) => (st.rsvp?.[e.id] ? { ...e, rsvp: st.rsvp[e.id] } : e));
+  const kept = seed
+    .filter((e) => !st.removed?.includes(e.id))
+    .map((e) => (st.rsvp?.[e.id] ? { ...e, rsvp: st.rsvp[e.id] } : e));
   return [...kept, ...(st.added ?? [])];
 }
 
@@ -50,10 +52,13 @@ export const reminderBox = { width: 404, height: 56, radius: 26 };
 export function calendarSizer(family) {
   return (st) => {
     if (st.view === 'app') return { activity: 'app', w: appBox.width, h: appBox.height, r: appBox.radius };
-    if (st.view === 'card') return { activity: 'card', w: cardSpec.width, h: cardHeight(st, eventsOn(eventsOf(st), 0)), r: cardSpec.radius };
-    if (st.view === 'waiting') return { activity: 'waiting', w: waitingBox.width, h: waitingBox.height, r: cardSpec.radius };
+    if (st.view === 'card')
+      return { activity: 'card', w: cardSpec.width, h: cardHeight(st, eventsOn(eventsOf(st), 0)), r: cardSpec.radius };
+    if (st.view === 'waiting')
+      return { activity: 'waiting', w: waitingBox.width, h: waitingBox.height, r: cardSpec.radius };
     if (st.view === 'call') return { activity: 'call', w: callBox.width, h: callBox.height, r: cardSpec.radius };
-    if (st.view === 'reminder') return { activity: 'reminder', w: reminderBox.width, h: reminderBox.height, r: reminderBox.radius };
+    if (st.view === 'reminder')
+      return { activity: 'reminder', w: reminderBox.width, h: reminderBox.height, r: reminderBox.radius };
     const next = nextEvent(st);
     return { activity: 'pager', w: next ? glanceWidth(next, st.minutes, family) : 120, h: 32, r: 16 };
   };

@@ -20,7 +20,12 @@ test("the sandbox gets the fixture home and a fake disk size", () => {
   const before = process.env.ISLA_FILES_BIN;
   try {
     delete process.env.ISLA_FILES_BIN;
-    assert.deepEqual(hostFreeEnv("/h"), ["--env", "HOME=/h", "--env", "ISLA_FILES_FAKE_SPACE=320000000000:500000000000"]);
+    assert.deepEqual(hostFreeEnv("/h"), [
+      "--env",
+      "HOME=/h",
+      "--env",
+      "ISLA_FILES_FAKE_SPACE=320000000000:500000000000",
+    ]);
     process.env.ISLA_FILES_BIN = "/bin/files";
     assert.equal(hostFreeEnv("/h").at(-1), "ISLA_FILES_BIN=/bin/files");
   } finally {

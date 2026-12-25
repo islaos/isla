@@ -16,16 +16,42 @@ const words = {
 };
 
 const hints = {
-  app: [['N', 'New'], ['T', 'Today'], [['1', '2', '3'], 'Views'], ['Esc', 'Close']],
-  selected: [['E', 'Edit'], ['Del', 'Delete'], ['J', 'Join'], ['Esc', 'Deselect']],
+  app: [
+    ['N', 'New'],
+    ['T', 'Today'],
+    [['1', '2', '3'], 'Views'],
+    ['Esc', 'Close'],
+  ],
+  selected: [
+    ['E', 'Edit'],
+    ['Del', 'Delete'],
+    ['J', 'Join'],
+    ['Esc', 'Deselect'],
+  ],
 };
 
 export function StatusLine({ state }) {
   const w = words[state.load] ?? words.ready;
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: statusSpec.height, padding: '0 8px', fontSize: 12, color: 'var(--isla-inkDim)' }}>
-      {state.load === 'loading' ? <LoadingBar width={64} label="Syncing" /> : <Glyph code={w.glyph} size={14} color={w.ink} />}
-      <span role="status" style={{ flex: 1, color: state.load === 'offline' ? 'var(--isla-ink)' : undefined }}>{w.text}</span>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
+        height: statusSpec.height,
+        padding: '0 8px',
+        fontSize: 12,
+        color: 'var(--isla-inkDim)',
+      }}
+    >
+      {state.load === 'loading' ? (
+        <LoadingBar width={64} label="Syncing" />
+      ) : (
+        <Glyph code={w.glyph} size={14} color={w.ink} />
+      )}
+      <span role="status" style={{ flex: 1, color: state.load === 'offline' ? 'var(--isla-ink)' : undefined }}>
+        {w.text}
+      </span>
       <KeyHints hints={state.selected ? hints.selected : hints.app} />
     </div>
   );

@@ -22,23 +22,22 @@ function crumbs(path, label, glyph) {
     const root = "drive:" + remoteOf(path);
     const list = [
         {
-            "name": label,
-            "path": root,
-            "glyph": glyph
+            name: label,
+            path: root,
+            glyph: glyph,
         },
         {
-            "name": "My Drive",
-            "path": root
-        }
+            name: "My Drive",
+            path: root,
+        },
     ];
     let at = root;
     for (const part of path.slice(root.length).split("/")) {
-        if (part === "")
-            continue;
+        if (part === "") continue;
         at += "/" + part;
         list.push({
-            "name": part,
-            "path": at
+            name: part,
+            path: at,
         });
     }
     return list;

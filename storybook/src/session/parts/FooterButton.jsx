@@ -16,7 +16,19 @@ export function FooterButton({ glyph, label, onPress, forced, disabled = false, 
       disabled={disabled}
       onClick={onPress}
       {...mergeHandlers(handlers, rest)}
-      style={{ ...bare, width: footer.button[0], height: footer.button[1], borderRadius: footer.radius, display: 'grid', alignContent: 'center', justifyItems: 'center', gap: 4, color: 'var(--isla-ink)', opacity: disabled ? 0.34 : 1, transform: `scale(${look.scale})` }}
+      style={{
+        ...bare,
+        width: footer.button[0],
+        height: footer.button[1],
+        borderRadius: footer.radius,
+        display: 'grid',
+        alignContent: 'center',
+        justifyItems: 'center',
+        gap: 4,
+        color: 'var(--isla-ink)',
+        opacity: disabled ? 0.34 : 1,
+        transform: `scale(${look.scale})`,
+      }}
     >
       <StateFills hover={look.hover} press={look.press} radius={footer.radius} />
       <Glyph code={glyph} size={footer.glyph} style={{ position: 'relative' }} />

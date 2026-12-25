@@ -8,23 +8,53 @@ html.isla-demo {
   --isla-demo-title: blur(8px);
   --isla-demo-text-opacity: 0.85;
   --isla-demo-media: blur(18px) saturate(0.7);
-  --isla-demo-disc: linear-gradient(var(--isla-fill-hover, rgba(128, 128, 128, 0.35)), var(--isla-fill-hover, rgba(128, 128, 128, 0.35)));
+  --isla-demo-disc: linear-gradient(
+    var(--isla-fill-hover, rgba(128, 128, 128, 0.35)),
+    var(--isla-fill-hover, rgba(128, 128, 128, 0.35))
+  );
 }
 
 /* Profile pictures anywhere (the chat list and its Ctrl+K results, the
  * chat's header, senders in groups, contact info, your own in the side
  * rail, the recents strip) and stickers. */
-html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid="group-chat-profile-picture"], [data-testid="drawer-right"], [data-testid="navbar-footer-section"], #isla-recents, [data-testid="author"]) img,
+html.isla-demo
+  :is(
+    #pane-side,
+    [data-testid="conversation-header"],
+    [data-testid="group-chat-profile-picture"],
+    [data-testid="drawer-right"],
+    [data-testid="navbar-footer-section"],
+    #isla-recents,
+    [data-testid="author"]
+  )
+  img,
 html.isla-demo #main [data-testid="sticker-container"] img {
   content: var(--isla-demo-disc) !important;
 }
 
 /* A picture with a status ring is an SVG <image>: hidden, its SVG a disc. */
-html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid="drawer-left"], [data-testid="drawer-right"], [data-testid="navbar-footer-section"]) svg image {
+html.isla-demo
+  :is(
+    #pane-side,
+    [data-testid="conversation-header"],
+    [data-testid="drawer-left"],
+    [data-testid="drawer-right"],
+    [data-testid="navbar-footer-section"]
+  )
+  svg
+  image {
   opacity: 0;
 }
 
-html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid="drawer-left"], [data-testid="drawer-right"], [data-testid="navbar-footer-section"]) svg:has(image) {
+html.isla-demo
+  :is(
+    #pane-side,
+    [data-testid="conversation-header"],
+    [data-testid="drawer-left"],
+    [data-testid="drawer-right"],
+    [data-testid="navbar-footer-section"]
+  )
+  svg:has(image) {
   border-radius: 50%;
   background: var(--isla-fill-hover, rgba(128, 128, 128, 0.35));
 }
@@ -32,7 +62,14 @@ html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid
 /* The chat list and the Ctrl+K results: names and last messages; times,
  * ticks and badges stay. The user's own lists among the filter chips
  * (label_item_*), and the recents strip's initials too. */
-html.isla-demo #pane-side :is([data-testid="cell-frame-title"], [data-testid="last-msg-status"] > span, [data-testid="last-msg-status"] > div:not([data-testid="chat-msg-symbol"]), .copyable-text),
+html.isla-demo
+  #pane-side
+  :is(
+    [data-testid="cell-frame-title"],
+    [data-testid="last-msg-status"] > span,
+    [data-testid="last-msg-status"] > div:not([data-testid="chat-msg-symbol"]),
+    .copyable-text
+  ),
 html.isla-demo #side [id^="label_item_"],
 html.isla-demo .isla-recent > .isla-initials {
   filter: var(--isla-demo-text) !important;
@@ -53,14 +90,34 @@ html.isla-demo #main [data-testid="conversation-subheader"] :is(code, .copyable-
 
 /* Messages: who wrote, what, captions and quoted replies; times and
  * ticks stay. */
-html.isla-demo #main [data-testid="msg-container"] :is([data-testid="author"], .copyable-text, [data-testid="quoted-message"], [data-testid^="image-caption"], [aria-label="Quoted message"]) {
+html.isla-demo
+  #main
+  [data-testid="msg-container"]
+  :is(
+    [data-testid="author"],
+    .copyable-text,
+    [data-testid="quoted-message"],
+    [data-testid^="image-caption"],
+    [aria-label="Quoted message"]
+  ) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }
 
 /* Pictures, videos, link previews and documents in messages. */
-html.isla-demo #main [data-testid="msg-container"] :is(img, video, canvas, [style*="background-image"]):not(.selectable-text *, [data-testid="author"] *),
-html.isla-demo #main [data-testid="msg-container"] :is([data-testid="image-thumb"], [data-testid="media-url-provider"], [data-testid="link-preview"], [data-testid="document-thumb"]) {
+html.isla-demo
+  #main
+  [data-testid="msg-container"]
+  :is(img, video, canvas, [style*="background-image"]):not(.selectable-text *, [data-testid="author"] *),
+html.isla-demo
+  #main
+  [data-testid="msg-container"]
+  :is(
+    [data-testid="image-thumb"],
+    [data-testid="media-url-provider"],
+    [data-testid="link-preview"],
+    [data-testid="document-thumb"]
+  ) {
   filter: var(--isla-demo-media) !important;
   clip-path: inset(0 round 8px);
 }
@@ -74,11 +131,21 @@ html.isla-demo #main footer [contenteditable="true"] {
 
 /* Contact or group info: names, about, phone, members, media. Section
  * titles and buttons stay. The name on top is larger: a stronger blur. */
-html.isla-demo [data-testid="drawer-right"] :is(.selectable-text, .copyable-text, [data-testid="cell-frame-title"], [data-testid="cell-frame-secondary"], [title]) {
+html.isla-demo
+  [data-testid="drawer-right"]
+  :is(
+    .selectable-text,
+    .copyable-text,
+    [data-testid="cell-frame-title"],
+    [data-testid="cell-frame-secondary"],
+    [title]
+  ) {
   filter: var(--isla-demo-text) !important;
 }
 
-html.isla-demo [data-testid="drawer-right"] :is([data-testid*="subject"], [data-testid*="contact-info"] [data-testid*="title"], [data-testid*="name-input"]) {
+html.isla-demo
+  [data-testid="drawer-right"]
+  :is([data-testid*="subject"], [data-testid*="contact-info"] [data-testid*="title"], [data-testid*="name-input"]) {
   filter: var(--isla-demo-title) !important;
 }
 
@@ -89,7 +156,9 @@ html.isla-demo [data-testid="drawer-right"] :is(img, video, [style*="background-
 
 /* The left column's other views, which only WhatsApp's own look reaches
  * (the nav rail shows there): status, channels, communities. */
-html.isla-demo [data-testid="drawer-left"] :is(.selectable-text, .copyable-text, [data-testid="cell-frame-title"], [data-testid="cell-frame-secondary"]) {
+html.isla-demo
+  [data-testid="drawer-left"]
+  :is(.selectable-text, .copyable-text, [data-testid="cell-frame-title"], [data-testid="cell-frame-secondary"]) {
   filter: var(--isla-demo-text) !important;
 }
 

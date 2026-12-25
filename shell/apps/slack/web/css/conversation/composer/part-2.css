@@ -66,14 +66,22 @@ html.isla-client .c-wysiwyg_container__send_button--with_options .c-wysiwyg_cont
   color: var(--isla-ink-faint) !important;
 }
 
-html.isla-client .c-wysiwyg_container__suffix .c-wysiwyg_container__button--send:not(.c-wysiwyg_container__button--disabled),
-html.isla-client .c-wysiwyg_container__send_button--with_options:not(.c-wysiwyg_container__send_button--with_options_disabled) .c-wysiwyg_container__button--send_options {
+html.isla-client
+  .c-wysiwyg_container__suffix
+  .c-wysiwyg_container__button--send:not(.c-wysiwyg_container__button--disabled),
+html.isla-client
+  .c-wysiwyg_container__send_button--with_options:not(.c-wysiwyg_container__send_button--with_options_disabled)
+  .c-wysiwyg_container__button--send_options {
   background: var(--isla-accent) !important;
   color: var(--isla-ink-on-accent) !important;
 }
 
-html.isla-client .c-wysiwyg_container__suffix .c-wysiwyg_container__button--send:not(.c-wysiwyg_container__button--disabled):hover,
-html.isla-client .c-wysiwyg_container__send_button--with_options:not(.c-wysiwyg_container__send_button--with_options_disabled) .c-wysiwyg_container__button--send_options:hover {
+html.isla-client
+  .c-wysiwyg_container__suffix
+  .c-wysiwyg_container__button--send:not(.c-wysiwyg_container__button--disabled):hover,
+html.isla-client
+  .c-wysiwyg_container__send_button--with_options:not(.c-wysiwyg_container__send_button--with_options_disabled)
+  .c-wysiwyg_container__button--send_options:hover {
   background: color-mix(in srgb, var(--isla-accent) 88%, var(--isla-ink-on-accent)) !important;
   color: var(--isla-ink-on-accent) !important;
 }

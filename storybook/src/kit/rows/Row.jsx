@@ -16,20 +16,74 @@ export const rowDensities = {
 };
 
 function Lead({ glyph, leading, d, danger }) {
-  if (leading) return <span style={{ position: 'absolute', left: d.leadX, top: '50%', transform: 'translateY(-50%)', display: 'flex' }}>{leading}</span>;
+  if (leading)
+    return (
+      <span style={{ position: 'absolute', left: d.leadX, top: '50%', transform: 'translateY(-50%)', display: 'flex' }}>
+        {leading}
+      </span>
+    );
   if (!glyph || !d.lead) return null;
   return (
-    <span style={{ position: 'absolute', left: d.leadX, top: '50%', width: d.lead, height: d.lead, marginTop: -d.lead / 2, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <Glyph code={glyph} size={Math.round(d.lead * 0.64)} color={danger ? 'var(--isla-danger)' : 'var(--isla-inkDim)'} />
+    <span
+      style={{
+        position: 'absolute',
+        left: d.leadX,
+        top: '50%',
+        width: d.lead,
+        height: d.lead,
+        marginTop: -d.lead / 2,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <Glyph
+        code={glyph}
+        size={Math.round(d.lead * 0.64)}
+        color={danger ? 'var(--isla-danger)' : 'var(--isla-inkDim)'}
+      />
     </span>
   );
 }
 
 function Texts({ title, detail, d, danger }) {
   return (
-    <span style={{ display: 'flex', flexDirection: 'column', gap: d === rowDensities.setting ? 2 : 4, minWidth: 0, flex: 1, position: 'relative' }}>
-      <span style={{ fontSize: d.title, fontWeight: 700, color: danger ? 'var(--isla-danger)' : 'var(--isla-ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</span>
-      {detail ? <span style={{ fontSize: d.detail, lineHeight: '16px', color: 'var(--isla-inkDim)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: d === rowDensities.setting ? 'normal' : 'nowrap' }}>{detail}</span> : null}
+    <span
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: d === rowDensities.setting ? 2 : 4,
+        minWidth: 0,
+        flex: 1,
+        position: 'relative',
+      }}
+    >
+      <span
+        style={{
+          fontSize: d.title,
+          fontWeight: 700,
+          color: danger ? 'var(--isla-danger)' : 'var(--isla-ink)',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {title}
+      </span>
+      {detail ? (
+        <span
+          style={{
+            fontSize: d.detail,
+            lineHeight: '16px',
+            color: 'var(--isla-inkDim)',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: d === rowDensities.setting ? 'normal' : 'nowrap',
+          }}
+        >
+          {detail}
+        </span>
+      ) : null}
     </span>
   );
 }
@@ -39,7 +93,23 @@ function Texts({ title, detail, d, danger }) {
 // AppRow.qml:96 fades it in 140 ms), `selected` (the `selected` fill),
 // `marked` (the 4 px accent dot of an app with a window), `danger`,
 // `disabled`, `density`, `onPress`. Without `onPress` it is static.
-export function Row({ title, detail, glyph, leading, trailing, hint, selected = false, marked = false, danger = false, disabled = false, density = 'list', forced, onPress, style, ...rest }) {
+export function Row({
+  title,
+  detail,
+  glyph,
+  leading,
+  trailing,
+  hint,
+  selected = false,
+  marked = false,
+  danger = false,
+  disabled = false,
+  density = 'list',
+  forced,
+  onPress,
+  style,
+  ...rest
+}) {
   const d = rowDensities[density];
   const { handlers, look } = usePressable({ disabled: disabled || !onPress, forced }, 'row');
   const sel = useTween(selected);
@@ -68,18 +138,58 @@ export function Row({ title, detail, glyph, leading, trailing, hint, selected = 
         ...style,
       }}
     >
-      {sel > 0.001 ? <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: d.radius, background: 'var(--isla-selected)', opacity: sel }} /> : null}
+      {sel > 0.001 ? (
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            borderRadius: d.radius,
+            background: 'var(--isla-selected)',
+            opacity: sel,
+          }}
+        />
+      ) : null}
       <StateFills hover={selected ? 0 : look.hover} press={look.press} radius={d.radius} />
-      {marked ? <span aria-hidden="true" style={{ position: 'absolute', left: 2, top: '50%', width: 4, height: 4, marginTop: -2, borderRadius: 2, background: 'var(--isla-accent)' }} /> : null}
+      {marked ? (
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: 2,
+            top: '50%',
+            width: 4,
+            height: 4,
+            marginTop: -2,
+            borderRadius: 2,
+            background: 'var(--isla-accent)',
+          }}
+        />
+      ) : null}
       <Lead glyph={glyph} leading={leading} d={d} danger={danger} />
       <Texts title={title} detail={detail} d={d} danger={danger} />
       {hint ? (
-        <span style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 8, opacity: sel, fontSize: 12, color: 'var(--isla-inkDim)', whiteSpace: 'nowrap' }}>
+        <span
+          style={{
+            position: 'relative',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            opacity: sel,
+            fontSize: 12,
+            color: 'var(--isla-inkDim)',
+            whiteSpace: 'nowrap',
+          }}
+        >
           {hint}
           <Glyph code={0xf0311} size={16} color="var(--isla-inkDim)" />
         </span>
       ) : null}
-      {trailing ? <span style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>{trailing}</span> : null}
+      {trailing ? (
+        <span style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
+          {trailing}
+        </span>
+      ) : null}
       <FocusRing level={look.focus} radius={d.radius} offset={0} />
     </Tag>
   );

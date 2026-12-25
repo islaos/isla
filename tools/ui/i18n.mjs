@@ -9,18 +9,26 @@ const CUSTOM = [1420, 446]; // the schedule's Custom segment
 const PAGES = ["front", "network", "bluetooth", "sound", "display", "power"];
 
 const open = (sb, page) => sb.ipc("isladevpanel", "control", SCREEN, page);
-const inPortuguese = (name, setup) => ({ name, async setup({ sb }) {
-  language(sb, "pt_BR");
-  setup(sb);
-}, settle: 2500 });
+const inPortuguese = (name, setup) => ({
+  name,
+  async setup({ sb }) {
+    language(sb, "pt_BR");
+    setup(sb);
+  },
+  settle: 2500,
+});
 
 // Opens a surface in pt-BR and types into it once it has the keyboard.
-const typed = (name, show, text) => ({ name, async setup({ sb }) {
-  language(sb, "pt_BR");
-  show(sb);
-  await sleep(1500);
-  sb.sb("type", text);
-}, settle: 2500 });
+const typed = (name, show, text) => ({
+  name,
+  async setup({ sb }) {
+    language(sb, "pt_BR");
+    show(sb);
+    await sleep(1500);
+    sb.sb("type", text);
+  },
+  settle: 2500,
+});
 
 // The Features map, with nothing new on it: its own look marks everything seen,
 // so it is closed again and the mark cleared for the states that follow.
@@ -29,10 +37,13 @@ const showMap = (sb) => {
   seen(sb, "2999-01-01");
   sb.ipc("isla-guide", "toggle");
 };
-const onTheMap = (state) => ({ ...state, teardown({ sb }) {
-  sb.ipc("isla-guide", "close");
-  seen(sb, "");
-} });
+const onTheMap = (state) => ({
+  ...state,
+  teardown({ sb }) {
+    sb.ipc("isla-guide", "close");
+    seen(sb, "");
+  },
+});
 
 export const I18N_STATES = [
   ...PAGES.map((page) => inPortuguese(`pt-br-control-${page}`, (sb) => open(sb, page))),
@@ -42,14 +53,16 @@ export const I18N_STATES = [
     open(sb, "power");
   }),
   // The language row is the page's last card: scroll the content down to it.
-  { ...inPortuguese("pt-br-settings-island", (sb) => sb.ipc("isla-settings", "open", "island")),
+  {
+    ...inPortuguese("pt-br-settings-island", (sb) => sb.ipc("isla-settings", "open", "island")),
     async setup({ sb }) {
       language(sb, "pt_BR");
       sb.ipc("isla-settings", "open", "island");
       await sleep(2000);
       sb.sb("move", 1400, 450);
       sb.sb("scroll", 3000);
-    } },
+    },
+  },
   inPortuguese("pt-br-launcher", (sb) => sb.ipc("isla", "openLauncher")),
   typed("pt-br-launcher-results", (sb) => sb.ipc("isla", "openLauncher"), "grav"),
   inPortuguese("pt-br-clipboard", (sb) => sb.ipc("isla", "toggleClipboard")),
@@ -64,8 +77,10 @@ export const I18N_STATES = [
 ];
 
 // Filled rows, shot in a sandbox of their own with the fake BlueZ and NetworkManager.
-const BT = [["Fones de ouvido sem fio da sala", "--kind", "headphones", "--paired", "--connected", "--battery", "40"],
-  ["Teclado sem fio", "--kind", "keyboard", "--paired"]];
+const BT = [
+  ["Fones de ouvido sem fio da sala", "--kind", "headphones", "--paired", "--connected", "--battery", "40"],
+  ["Teclado sem fio", "--kind", "keyboard", "--paired"],
+];
 
 export const I18N_FAKE_STATES = [
   inPortuguese("pt-br-filled-bluetooth", (sb) => {
@@ -74,28 +89,35 @@ export const I18N_FAKE_STATES = [
   }),
   inPortuguese("pt-br-filled-network", (sb) => open(sb, "network")),
   // Custom times, then off: the state line reads the same at any hour.
-  { name: "pt-br-filled-schedule", async setup({ sb }) {
-    language(sb, "pt_BR");
-    open(sb, "display");
-    await sleep(2000);
-    sb.sb("move", ...CUSTOM);
-    sb.sb("click");
-    await sleep(500);
-    sb.ipc("isla-night", "off");
-    sb.sb("move", 2400, 1350);
-  }, settle: 2500 },
+  {
+    name: "pt-br-filled-schedule",
+    async setup({ sb }) {
+      language(sb, "pt_BR");
+      open(sb, "display");
+      await sleep(2000);
+      sb.sb("move", ...CUSTOM);
+      sb.sb("click");
+      await sleep(500);
+      sb.ipc("isla-night", "off");
+      sb.sb("move", 2400, 1350);
+    },
+    settle: 2500,
+  },
 ];
 
 export const I18N_FLOWS = [
-  { name: "flow-language-switch", async run(sb) {
-    const english = join(sb.dir, "i18n-english.png");
-    open(sb, "front");
-    await sleep(2500);
-    sb.shot(english, WINDOW);
-    language(sb, "pt_BR");
-    await looks(sb, english, 0.3, "choosing pt_BR changed no text on the open Control center", true);
-    await golden(sb, "pt-br-control-front", "the open Control center does not read as its pt-BR golden");
-    language(sb, "system");
-    await looks(sb, english, 0.1, "going back to System did not bring the English text back");
-  } },
+  {
+    name: "flow-language-switch",
+    async run(sb) {
+      const english = join(sb.dir, "i18n-english.png");
+      open(sb, "front");
+      await sleep(2500);
+      sb.shot(english, WINDOW);
+      language(sb, "pt_BR");
+      await looks(sb, english, 0.3, "choosing pt_BR changed no text on the open Control center", true);
+      await golden(sb, "pt-br-control-front", "the open Control center does not read as its pt-BR golden");
+      language(sb, "system");
+      await looks(sb, english, 0.1, "going back to System did not bring the English text back");
+    },
+  },
 ];

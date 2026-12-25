@@ -32,17 +32,13 @@ function sync() {
             bar?.remove();
             bar = recentsBar();
             renderRecents(bar);
-            if (actions && actions !== toggle)
-                actions.before(bar);
-            else
-                header.append(bar);
+            if (actions && actions !== toggle) actions.before(bar);
+            else header.append(bar);
         }
     }
     if (root.classList.contains("isla-palette")) {
-        if (!searchInput())
-            closePalette(false);
-        else
-            paintActive();
+        if (!searchInput()) closePalette(false);
+        else paintActive();
     }
     addMenuItems();
 }
@@ -65,9 +61,12 @@ observer.observe(document, {
     subtree: true,
     characterData: true,
     attributes: true,
-    attributeFilter: ["aria-selected", "aria-expanded", "src"]
+    attributeFilter: ["aria-selected", "aria-expanded", "src"],
 });
-cleanups.push(() => observer.disconnect(), () => clearTimeout(recentsTimer));
+cleanups.push(
+    () => observer.disconnect(),
+    () => clearTimeout(recentsTimer)
+);
 
 // The island's mode for WhatsApp's older styles (scrollbars, voice note
 // tracks, placeholder avatars, plain selects): they read a `dark` class
@@ -79,11 +78,9 @@ cleanups.push(() => observer.disconnect(), () => clearTimeout(recentsTimer));
 // mode, and only the class moves: nothing reloads.
 function applyScheme() {
     const body = document.body;
-    if (!body)
-        return;
+    if (!body) return;
     const dark = getComputedStyle(root).getPropertyValue("--isla-scheme").trim() !== "light";
-    if (body.classList.contains("dark") !== dark)
-        body.classList.toggle("dark", dark);
+    if (body.classList.contains("dark") !== dark) body.classList.toggle("dark", dark);
 }
 
 // <html>'s children (a new palette <style>, a new <body>), the palette's
@@ -96,19 +93,19 @@ const schemeObserver = new MutationObserver(() => {
 function watchScheme() {
     schemeObserver.disconnect();
     schemeObserver.observe(root, {
-        childList: true
+        childList: true,
     });
     const colors = document.getElementById("isla-colors");
     if (colors)
         schemeObserver.observe(colors, {
             childList: true,
             characterData: true,
-            subtree: true
+            subtree: true,
         });
     if (document.body)
         schemeObserver.observe(document.body, {
             attributes: true,
-            attributeFilter: ["class"]
+            attributeFilter: ["class"],
         });
 }
 

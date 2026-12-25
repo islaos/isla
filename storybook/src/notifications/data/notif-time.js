@@ -5,7 +5,8 @@ import { notifSpec } from './notif-spec.js';
 // holds it (proposed: hover pauses the ring, as a reader needs).
 export function viewAt(st, t) {
   if (st.view === 'glance' && !st.hold && t >= st.arrivedAt + notifSpec.glance.dwell) return 'rest';
-  if (st.view === 'banner' && st.reply?.status === 'sending' && t >= st.reply.at + replyTimes.send + replyTimes.close) return 'rest';
+  if (st.view === 'banner' && st.reply?.status === 'sending' && t >= st.reply.at + replyTimes.send + replyTimes.close)
+    return 'rest';
   return st.view;
 }
 
@@ -34,7 +35,16 @@ export function arrive(st, id, at) {
   const showing = viewAt(st, at) === 'glance' ? [st.note, ...st.stack] : [];
   const items = [{ id, unread: true }, ...st.items.filter((i) => i.id !== id)];
   if (st.dnd) return { items };
-  return { view: 'glance', note: id, arrivedAt: at, stack: showing.slice(0, 3), hold: false, expanded: false, reply: null, items };
+  return {
+    view: 'glance',
+    note: id,
+    arrivedAt: at,
+    stack: showing.slice(0, 3),
+    hold: false,
+    expanded: false,
+    reply: null,
+    items,
+  };
 }
 
 // The history as the island lives it: a glance that ran out, or a banner
@@ -45,9 +55,15 @@ export function timelineOf(history) {
   history.forEach((entry, i) => {
     const st = { ...entry.state, view: viewAt(entry.state, entry.at) };
     out.push({ at: entry.at, state: st });
-    const due = st.view === 'glance' && !st.hold ? st.arrivedAt + notifSpec.glance.dwell : st.view === 'banner' && st.reply?.status === 'sending' && st.reply.at != null ? st.reply.at + replyTimes.send + replyTimes.close : null;
+    const due =
+      st.view === 'glance' && !st.hold
+        ? st.arrivedAt + notifSpec.glance.dwell
+        : st.view === 'banner' && st.reply?.status === 'sending' && st.reply.at != null
+          ? st.reply.at + replyTimes.send + replyTimes.close
+          : null;
     const next = history[i + 1];
-    if (due != null && due > entry.at && (!next || next.at > due)) out.push({ at: due, state: { ...st, view: 'rest', hold: false } });
+    if (due != null && due > entry.at && (!next || next.at > due))
+      out.push({ at: due, state: { ...st, view: 'rest', hold: false } });
   });
   return out;
 }

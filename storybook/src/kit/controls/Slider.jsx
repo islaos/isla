@@ -62,15 +62,54 @@ export function Slider({ value, onChange, label, width = 240, disabled = false, 
       onPointerMove={(e) => drag && follow(e)}
       onPointerUp={() => setDrag(false)}
       onPointerCancel={() => setDrag(false)}
-      style={{ position: 'relative', width, height: s.height, flex: 'none', outline: 'none', touchAction: 'none', cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.34 : 1, ...style }}
+      style={{
+        position: 'relative',
+        width,
+        height: s.height,
+        flex: 'none',
+        outline: 'none',
+        touchAction: 'none',
+        cursor: disabled ? 'default' : 'pointer',
+        opacity: disabled ? 0.34 : 1,
+        ...style,
+      }}
     >
-      <div ref={track} style={{ position: 'absolute', left: s.inset, width: span, top: (s.height - s.track) / 2, height: s.track, borderRadius: s.track / 2, background: 'var(--isla-fillHover)' }}>
-        {v > 0 ? <div style={{ width: Math.max(s.track, span * v), height: '100%', borderRadius: s.track / 2, background: 'var(--isla-ink)' }} /> : null}
+      <div
+        ref={track}
+        style={{
+          position: 'absolute',
+          left: s.inset,
+          width: span,
+          top: (s.height - s.track) / 2,
+          height: s.track,
+          borderRadius: s.track / 2,
+          background: 'var(--isla-fillHover)',
+        }}
+      >
+        {v > 0 ? (
+          <div
+            style={{
+              width: Math.max(s.track, span * v),
+              height: '100%',
+              borderRadius: s.track / 2,
+              background: 'var(--isla-ink)',
+            }}
+          />
+        ) : null}
       </div>
       <div
         aria-hidden="true"
         data-probe="slider-thumb"
-        style={{ position: 'absolute', left: s.inset + span * v - s.thumb / 2, top: (s.height - s.thumb) / 2, width: s.thumb, height: s.thumb, borderRadius: s.thumb / 2, background: 'var(--isla-ink)', transform: `scale(${grow})` }}
+        style={{
+          position: 'absolute',
+          left: s.inset + span * v - s.thumb / 2,
+          top: (s.height - s.thumb) / 2,
+          width: s.thumb,
+          height: s.thumb,
+          borderRadius: s.thumb / 2,
+          background: 'var(--isla-ink)',
+          transform: `scale(${grow})`,
+        }}
       />
       <FocusRing level={focus} radius={12} offset={0} />
     </div>

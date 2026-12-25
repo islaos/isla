@@ -9,7 +9,11 @@ import { coverSpot, spotifySpec } from './spotify-model.js';
 
 function springOf(history, time, pick) {
   const params = prefersReducedMotion() ? { response: 0.01, dampingFraction: 1 } : spotifySpec.springs.cover;
-  return springAt(changesOf(history, (st) => pick(coverSpot(st))), time, params).value;
+  return springAt(
+    changesOf(history, (st) => pick(coverSpot(st))),
+    time,
+    params,
+  ).value;
 }
 
 // The track before the last change and how far its crossfade has run.
@@ -28,7 +32,10 @@ export function FlyingCover({ history, time, state, bodyWidth }) {
   if (state.nothing) return null;
   const x = springOf(history, time, (p) => p.x);
   const y = springOf(history, time, (p) => p.y);
-  const size = Math.max(1, springOf(history, time, (p) => p.size));
+  const size = Math.max(
+    1,
+    springOf(history, time, (p) => p.size),
+  );
   const r = springOf(history, time, (p) => p.r);
   const { before, k } = crossfadeAt(history, time);
   const from = prefersReducedMotion() ? 1 : spotifySpec.crossfadeFrom;
@@ -38,9 +45,32 @@ export function FlyingCover({ history, time, state, bodyWidth }) {
   const scale = size / base;
   const radius = r / scale;
   return (
-    <div data-probe="flying-cover" style={{ position: 'absolute', left: bodyWidth / 2, top: 0, width: base, height: base, zIndex: 3, pointerEvents: 'none', borderRadius: radius, overflow: 'hidden', transformOrigin: '0 0', transform: `translate(${x}px, ${y}px) scale(${scale})`, boxShadow: size > 60 ? '0 10px 28px rgba(0,0,0,0.35)' : 'none' }}>
-      {before && k < 1 ? <Cover cover={coverOf(before)} size={base} radius={radius} style={{ position: 'absolute', inset: 0 }} /> : null}
-      <Cover cover={coverOf(state.track)} size={base} radius={radius} style={{ position: 'absolute', inset: 0, opacity: k, transform: `scale(${from + (1 - from) * k})` }} />
+    <div
+      data-probe="flying-cover"
+      style={{
+        position: 'absolute',
+        left: bodyWidth / 2,
+        top: 0,
+        width: base,
+        height: base,
+        zIndex: 3,
+        pointerEvents: 'none',
+        borderRadius: radius,
+        overflow: 'hidden',
+        transformOrigin: '0 0',
+        transform: `translate(${x}px, ${y}px) scale(${scale})`,
+        boxShadow: size > 60 ? '0 10px 28px rgba(0,0,0,0.35)' : 'none',
+      }}
+    >
+      {before && k < 1 ? (
+        <Cover cover={coverOf(before)} size={base} radius={radius} style={{ position: 'absolute', inset: 0 }} />
+      ) : null}
+      <Cover
+        cover={coverOf(state.track)}
+        size={base}
+        radius={radius}
+        style={{ position: 'absolute', inset: 0, opacity: k, transform: `scale(${from + (1 - from) * k})` }}
+      />
     </div>
   );
 }

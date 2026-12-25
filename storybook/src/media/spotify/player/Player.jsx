@@ -12,12 +12,37 @@ import { Transport, mediaGlyphs } from '../../parts/Transport.jsx';
 import { elapsedAt, spotifySpec } from '../spotify-model.js';
 import { Volume } from './Volume.jsx';
 
-export const playerSpec = { padX: 20, textX: 108, title: 18, titleLine: 24, byline: 13, heart: 28, chip: 24, strip: 15, scrubY: 100, scrubYStrip: 138 };
+export const playerSpec = {
+  padX: 20,
+  textX: 108,
+  title: 18,
+  titleLine: 24,
+  byline: 13,
+  heart: 28,
+  chip: 24,
+  strip: 15,
+  scrubY: 100,
+  scrubYStrip: 138,
+};
 
 function Aura({ cover }) {
   const { variant } = useIslaTheme();
   const glow = glowOf(cover);
-  return <div aria-hidden="true" style={{ position: 'absolute', left: -120, top: -140, width: 420, height: 360, background: `radial-gradient(closest-side, ${glow}, transparent)`, opacity: variant === 'dark' ? 0.26 : 0.18, pointerEvents: 'none' }} />;
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: 'absolute',
+        left: -120,
+        top: -140,
+        width: 420,
+        height: 360,
+        background: `radial-gradient(closest-side, ${glow}, transparent)`,
+        opacity: variant === 'dark' ? 0.26 : 0.18,
+        pointerEvents: 'none',
+      }}
+    />
+  );
 }
 
 function Head({ track, album, liked, on }) {
@@ -25,18 +50,59 @@ function Head({ track, album, liked, on }) {
   return (
     <div style={{ position: 'absolute', left: p.textX, right: p.padX, top: 22, display: 'grid', gap: 4 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
-        <h2 style={{ margin: 0, fontSize: p.title, lineHeight: `${p.titleLine}px`, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', letterSpacing: -0.2 }}>{track.title}</h2>
+        <h2
+          style={{
+            margin: 0,
+            fontSize: p.title,
+            lineHeight: `${p.titleLine}px`,
+            fontWeight: 700,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            letterSpacing: -0.2,
+          }}
+        >
+          {track.title}
+        </h2>
         <LikeButton liked={liked} onPress={on.like} size={playerSpec.heart} />
         <span style={{ flex: 1 }} />
-        <span style={{ height: p.chip, padding: '0 10px', borderRadius: p.chip / 2, background: 'var(--isla-fill)', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--isla-inkDim)', flex: 'none' }}>
-          <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 3, background: 'var(--isla-success)' }} />
+        <span
+          style={{
+            height: p.chip,
+            padding: '0 10px',
+            borderRadius: p.chip / 2,
+            background: 'var(--isla-fill)',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            fontSize: 12,
+            color: 'var(--isla-inkDim)',
+            flex: 'none',
+          }}
+        >
+          <span
+            aria-hidden="true"
+            style={{ width: 6, height: 6, borderRadius: 3, background: 'var(--isla-success)' }}
+          />
           This computer
         </span>
       </div>
-      <div style={{ fontSize: p.byline, color: 'var(--isla-inkDim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-        <button type="button" onClick={on.artist} style={{ all: 'unset', cursor: 'pointer', color: 'var(--isla-ink)' }}>{track.artist}</button>
+      <div
+        style={{
+          fontSize: p.byline,
+          color: 'var(--isla-inkDim)',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        }}
+      >
+        <button type="button" onClick={on.artist} style={{ all: 'unset', cursor: 'pointer', color: 'var(--isla-ink)' }}>
+          {track.artist}
+        </button>
         <span style={{ color: 'var(--isla-inkFaint)' }}> · </span>
-        <button type="button" onClick={on.album} style={{ all: 'unset', cursor: 'pointer' }}>{album.title}</button>
+        <button type="button" onClick={on.album} style={{ all: 'unset', cursor: 'pointer' }}>
+          {album.title}
+        </button>
       </div>
     </div>
   );
@@ -51,8 +117,38 @@ function Strip({ trackId, elapsed, onOpen }) {
   const age = i < 0 || prefersReducedMotion() ? 1 : Math.min(1, (elapsed - lines[i].at) / 0.3);
   const k = 1 - (1 - age) ** 3;
   return (
-    <button type="button" onClick={onOpen} aria-label={`Lyrics: ${text}. Open lyrics`} style={{ all: 'unset', cursor: 'pointer', position: 'absolute', left: playerSpec.padX, right: playerSpec.padX, top: 100, height: 26, display: 'flex', alignItems: 'center', gap: 8, fontSize: playerSpec.strip, fontWeight: 700, color: lines ? 'var(--isla-ink)' : 'var(--isla-inkFaint)' }}>
-      <span key={i} style={{ transform: `translateY(${(1 - k) * 14}px)`, opacity: k, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{text}</span>
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`Lyrics: ${text}. Open lyrics`}
+      style={{
+        all: 'unset',
+        cursor: 'pointer',
+        position: 'absolute',
+        left: playerSpec.padX,
+        right: playerSpec.padX,
+        top: 100,
+        height: 26,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8,
+        fontSize: playerSpec.strip,
+        fontWeight: 700,
+        color: lines ? 'var(--isla-ink)' : 'var(--isla-inkFaint)',
+      }}
+    >
+      <span
+        key={i}
+        style={{
+          transform: `translateY(${(1 - k) * 14}px)`,
+          opacity: k,
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        }}
+      >
+        {text}
+      </span>
     </button>
   );
 }
@@ -72,9 +168,25 @@ export function Player({ state, time, on = {}, forced = {} }) {
       <Head track={track} album={album} liked={state.liked.includes(state.track)} on={on} />
       {state.strip ? <Strip trackId={state.track} elapsed={elapsed} onOpen={on.lyrics} /> : null}
       <div style={{ position: 'absolute', left: p.padX - 6, right: p.padX - 6, top: scrubY }}>
-        <Scrubber elapsed={elapsed} length={track.length} onSeek={on.seek} forced={forced.scrub} label={`Seek in ${track.title}`} />
+        <Scrubber
+          elapsed={elapsed}
+          length={track.length}
+          onSeek={on.seek}
+          forced={forced.scrub}
+          label={`Seek in ${track.title}`}
+        />
       </div>
-      <div style={{ position: 'absolute', left: p.padX, right: p.padX, top: scrubY + 28, height: 52, display: 'flex', alignItems: 'center' }}>
+      <div
+        style={{
+          position: 'absolute',
+          left: p.padX,
+          right: p.padX,
+          top: scrubY + 28,
+          height: 52,
+          display: 'flex',
+          alignItems: 'center',
+        }}
+      >
         <div style={{ flex: 1, display: 'flex', gap: 4 }}>
           <CircleButton glyph={glyphs.search} label="Search" size={36} variant="quiet" onPress={on.search} />
           <CircleButton glyph={mediaGlyphs.queue} label="Queue" size={36} variant="quiet" onPress={on.queue} />

@@ -52,7 +52,9 @@ html.isla-client :is(.p-huddle_invite__avatar_container, .p-huddle_invite_window
   height: 44px !important;
   margin: 2px 0 0 !important;
   border-radius: 50% !important;
-  box-shadow: 0 0 0 2px var(--isla-overlay), 0 0 0 4px var(--isla-success-fill) !important;
+  box-shadow:
+    0 0 0 2px var(--isla-overlay),
+    0 0 0 4px var(--isla-success-fill) !important;
 }
 
 html.isla-client :is(.p-huddle_invite__avatar_container, .p-huddle_invite_window_avatar) img,

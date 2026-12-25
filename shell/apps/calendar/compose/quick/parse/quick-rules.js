@@ -18,10 +18,8 @@ function take(s, re, accept) {
 // 12 h clock: "9pm" is 21, "12am" is 0.
 function hour(h, ampm) {
     const a = (ampm || "").toLowerCase();
-    if (a === "pm" && h < 12)
-        return h + 12;
-    if (a === "am" && h === 12)
-        return 0;
+    if (a === "pm" && h < 12) return h + 12;
+    if (a === "am" && h === 12) return 0;
     return h;
 }
 
@@ -29,9 +27,8 @@ function hour(h, ampm) {
 // one that matches is cut out of the sentence and its `make` answers.
 function first(s, rules, ctx) {
     for (const r of rules) {
-        const m = take(s, r.re, r.accept ? x => r.accept(x, ctx) : null);
-        if (m)
-            return r.make(m, ctx);
+        const m = take(s, r.re, r.accept ? (x) => r.accept(x, ctx) : null);
+        if (m) return r.make(m, ctx);
     }
     return null;
 }

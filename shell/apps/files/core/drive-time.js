@@ -12,10 +12,8 @@ function when(seconds) {
     const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const t = date.getTime();
     const at = " at " + time(seconds);
-    if (t >= start && t < start + 86400000)
-        return "today" + at;
-    if (t >= start + 86400000 && t < start + 2 * 86400000)
-        return "tomorrow" + at;
+    if (t >= start && t < start + 86400000) return "today" + at;
+    if (t >= start + 86400000 && t < start + 2 * 86400000) return "tomorrow" + at;
     return "on " + Qt.formatDate(date, "MMM d") + at;
 }
 
@@ -24,18 +22,15 @@ function day(seconds) {
     const date = new Date(seconds * 1000);
     const now = new Date();
     const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    if (date.getTime() >= start)
-        return "today";
-    if (date.getTime() >= start - 86400000)
-        return "yesterday";
+    if (date.getTime() >= start) return "today";
+    if (date.getTime() >= start - 86400000) return "yesterday";
     return Qt.formatDate(date, date.getFullYear() === now.getFullYear() ? "MMM d" : "MMM d yyyy");
 }
 
 // "just now", "at 14:05", "yesterday", "Oct 30".
 function ago(seconds) {
     const passed = Date.now() / 1000 - seconds;
-    if (passed < 120)
-        return "just now";
+    if (passed < 120) return "just now";
     const d = day(seconds);
     return d === "today" ? "at " + time(seconds) : d;
 }

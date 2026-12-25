@@ -30,7 +30,19 @@ html.isla-client .c-menu:not(.p-emoji_picker, .p-gif_picker) {
   font-size: 13px !important;
 }
 
-html.isla-client .c-menu:not(.p-emoji_picker, .p-gif_picker, .p-message_actions_menu, .p-ia__main_menu, .p-ia4_home_header_menu__menu, .p-more_menu, .p-peek_card, .c-menu--alternate, .p-team_switcher_menu, .p-r_member_profile__overflow-menu) {
+html.isla-client
+  .c-menu:not(
+    .p-emoji_picker,
+    .p-gif_picker,
+    .p-message_actions_menu,
+    .p-ia__main_menu,
+    .p-ia4_home_header_menu__menu,
+    .p-more_menu,
+    .p-peek_card,
+    .c-menu--alternate,
+    .p-team_switcher_menu,
+    .p-r_member_profile__overflow-menu
+  ) {
   width: max-content !important;
   min-width: var(--isla-menu-width) !important;
   max-width: min(300px, 100vw) !important;
@@ -95,7 +107,9 @@ html.isla-client .c-menu .c-menu_item__button > .c-menu_item__checkmark ~ .c-men
 }
 
 /* Rows without a glyph keep the column empty, so labels align. */
-html.isla-client .c-menu:not(.p-ia__main_menu, .p-ia4_home_header_menu__menu, .p-more_menu, .p-team_switcher_menu) .c-menu_item__button:not(:has(> .c-menu_item__icon, > .c-menu_item__checkmark))::before {
+html.isla-client
+  .c-menu:not(.p-ia__main_menu, .p-ia4_home_header_menu__menu, .p-more_menu, .p-team_switcher_menu)
+  .c-menu_item__button:not(:has(> .c-menu_item__icon, > .c-menu_item__checkmark))::before {
   content: "";
   flex: none;
   width: 20px;

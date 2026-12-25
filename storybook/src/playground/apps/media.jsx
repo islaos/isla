@@ -24,7 +24,9 @@ export const spotify = {
   escape: (_p, act) => act.escape?.(),
   menu: (p) => ({ open: Boolean(p.menu), items: songMenu(p), label: 'Song actions' }),
   toast: (p) => (p.toast ? { ...p.toast, undo: Boolean(p.undo) } : null),
-  Surface: ({ history, time, state, act, body }) => <SpotifySurface history={history} time={time} state={state} act={act} body={body} glance={false} />,
+  Surface: ({ history, time, state, act, body }) => (
+    <SpotifySurface history={history} time={time} state={state} act={act} body={body} glance={false} />
+  ),
 };
 
 export const ytmusic = {
@@ -42,5 +44,7 @@ export const ytmusic = {
   escape: (_p, act) => act.escape?.(),
   menu: (p) => ({ open: Boolean(p.menu), items: songMenu(p), label: 'Song actions' }),
   toast: (p) => (p.toast ? { ...p.toast, undo: Boolean(p.undo) } : null),
-  Surface: ({ history, time, state, act, body }) => <YtSurface history={history} time={time} state={state} act={act} body={body} glance={false} />,
+  Surface: ({ history, time, state, act, body }) => (
+    <YtSurface history={history} time={time} state={state} act={act} body={body} glance={false} />
+  ),
 };

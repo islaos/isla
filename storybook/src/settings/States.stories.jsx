@@ -8,16 +8,33 @@ export default {
   argTypes: { script: { table: { disable: true } }, interactive: { table: { disable: true } } },
 };
 
-const app = (page, load, caption, patch = {}) => still({ view: 'settings', page, load: { [page]: load }, ...patch }, caption);
-const card = (cpage, load, caption, patch = {}) => still({ view: 'control', cpage, load: { [cpage]: load }, ...patch }, caption);
+const app = (page, load, caption, patch = {}) =>
+  still({ view: 'settings', page, load: { [page]: load }, ...patch }, caption);
+const card = (cpage, load, caption, patch = {}) =>
+  still({ view: 'control', cpage, load: { [cpage]: load }, ...patch }, caption);
 
-export const WifiLoading = card('network', 'loading', 'The Wi-Fi list while the first scan runs: a bar over row shapes, never a blank.');
+export const WifiLoading = card(
+  'network',
+  'loading',
+  'The Wi-Fi list while the first scan runs: a bar over row shapes, never a blank.',
+);
 export const WifiError = card('network', 'error', 'NetworkManager did not answer: the line says so, with Retry.');
 export const WifiEmpty = card('network', 'empty', 'No network in range.');
-export const BrightnessError = card('display', 'error', 'ddcutil did not answer: the monitors keep their own brightness, with Retry.');
+export const BrightnessError = card(
+  'display',
+  'error',
+  'ddcutil did not answer: the monitors keep their own brightness, with Retry.',
+);
 export const BrightnessLoading = card('display', 'loading', 'Reading the monitors.');
-export const BluetoothNothingFound = card('bluetooth', 'empty', 'A scan that found nothing after 4 s.', btOf({ scan: -5 }));
-export const BluetoothOff = card('bluetooth', undefined, 'Bluetooth off: one switch, and what it hides.', { ...btOf({ on: false }) });
+export const BluetoothNothingFound = card(
+  'bluetooth',
+  'empty',
+  'A scan that found nothing after 4 s.',
+  btOf({ scan: -5 }),
+);
+export const BluetoothOff = card('bluetooth', undefined, 'Bluetooth off: one switch, and what it hides.', {
+  ...btOf({ on: false }),
+});
 export const SoundNoApps = card('sound', 'empty', 'No app is playing.');
 export const AboutLoading = app('about', 'loading', 'About while facts.sh runs.');
 export const AboutError = app('about', 'error', 'nixos-version did not answer.');

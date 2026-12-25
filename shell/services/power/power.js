@@ -7,10 +7,8 @@ function modeName(m) {
 }
 
 function modeHint(m) {
-    if (m === "power-saver")
-        return qsTr("Lower clocks and quieter fans.");
-    if (m === "performance")
-        return qsTr("Full clocks for games and builds. The GPU stays awake.");
+    if (m === "power-saver") return qsTr("Lower clocks and quieter fans.");
+    if (m === "performance") return qsTr("Full clocks for games and builds. The GPU stays awake.");
     return qsTr("The default for daily work.");
 }
 
@@ -31,24 +29,23 @@ function minutesLeft(until, now) {
 function span(minutes) {
     const h = Math.floor(minutes / 60);
     const m = minutes % 60;
-    if (h === 0)
-        return qsTr("%1 min").arg(m);
+    if (h === 0) return qsTr("%1 min").arg(m);
     return m === 0 ? qsTr("%1 h").arg(h) : qsTr("%1 h %2 min").arg(h).arg(m);
 }
 
 // Keep awake's line on the Power page; `minutes` is -1 until turned off.
 function awakeLine(minutes) {
-    if (minutes < 0)
-        return qsTr("No lock and no monitors off until you turn it off");
-    if (minutes < 60)
-        return qsTr("No lock and no monitors off for %n more minute(s)", "", minutes);
+    if (minutes < 0) return qsTr("No lock and no monitors off until you turn it off");
+    if (minutes < 60) return qsTr("No lock and no monitors off for %n more minute(s)", "", minutes);
     return qsTr("No lock and no monitors off for %1 more").arg(span(minutes));
 }
 
 // Keep awake's line while off: when the screen locks on idle (`seconds`,
 // 0 while nothing locks on idle: another locker, or Never).
 function awakeOffLine(seconds) {
-    return seconds > 0 ? qsTr("Off: the screen locks after %1 idle").arg(span(Math.max(1, Math.round(seconds / 60)))) : qsTr("Off");
+    return seconds > 0
+        ? qsTr("Off: the screen locks after %1 idle").arg(span(Math.max(1, Math.round(seconds / 60))))
+        : qsTr("Off");
 }
 
 // The Keep awake tile's state.

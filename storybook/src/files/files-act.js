@@ -16,7 +16,12 @@ export { toastOf };
 export function fromOf(st, index) {
   if (st.mode === 'grid') return thumbFromCentre(index);
   const r = rowOf(index);
-  return { dx: frame.mainX + listSpec.iconX - appBox.width / 2, y: frame.bodyY + r.y + 10, w: listSpec.icon, h: listSpec.icon };
+  return {
+    dx: frame.mainX + listSpec.iconX - appBox.width / 2,
+    y: frame.bodyY + r.y + 10,
+    w: listSpec.icon,
+    h: listSpec.icon,
+  };
 }
 
 // `st` the state now, `send` from useHistory, `stage` the menu's ref.
@@ -25,9 +30,19 @@ export function filesAct(st, send, stage) {
   all.openItem = (id, index = shownOf(st).findIndex((i) => i.id === id)) => {
     const item = itemOf(st, id);
     if (item.kind === 'folder') return all.go(pathOfFolder[id] ?? (item.parent ? `${item.parent}/${item.name}` : id));
-    if (item.kind === 'image' || item.kind === 'video') return send({ view: 'viewer', open: id, from: fromOf(st, index), selected: [id], anchor: id, info: false, menu: null, position: 0, playing: item.kind === 'video' ? { at: clock.get().time, from: 0 } : null });
+    if (item.kind === 'image' || item.kind === 'video')
+      return send({
+        view: 'viewer',
+        open: id,
+        from: fromOf(st, index),
+        selected: [id],
+        anchor: id,
+        info: false,
+        menu: null,
+        position: 0,
+        playing: item.kind === 'video' ? { at: clock.get().time, from: 0 } : null,
+      });
     return send({ menu: null, ...toastOf(`${item.name} opens in its own app`, glyphs.openInNew, 'neutral') });
   };
   return { ...all, ...menuAct(st, send, stage, all), ...viewerAct(st, send, all) };
 }
-

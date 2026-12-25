@@ -3,12 +3,12 @@
 
 // The head's title for `phase`, with the account's `name`.
 function title(phase, name) {
-    return ({
-            "name": "Connect Google account",
-            "waiting": "Continue in your browser",
-            "done": name + " is connected",
-            "failed": "Could not connect " + name
-        })[phase];
+    return {
+        name: "Connect Google account",
+        waiting: "Continue in your browser",
+        done: name + " is connected",
+        failed: "Could not connect " + name,
+    }[phase];
 }
 
 // The head's line under the title.

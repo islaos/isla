@@ -32,7 +32,20 @@ export function dateOf({ ago = 0, at = '09:00' } = {}) {
 export function longDateOf({ ago = 0, at = '09:00' } = {}) {
   const d = new Date(Date.UTC(today.year, today.month, today.day - ago));
   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const full = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const full = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
   return `${days[d.getUTCDay()]} ${d.getUTCDate()} ${full[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${at}`;
 }
 

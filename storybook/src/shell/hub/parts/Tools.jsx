@@ -26,10 +26,35 @@ function TrayPill({ apps, width, onOpen, onMenu, item, bind }) {
   const t = s.tray;
   const w = apps.length ? 2 * t.inset + apps.length * t.button + (apps.length - 1) * t.spacing : width;
   return (
-    <div role="group" aria-label="Tray" style={{ position: 'relative', width: w, height: hubSpec.tray, borderRadius: hubSpec.tray / 2, background: 'var(--isla-raised)', display: 'flex', alignItems: 'center', gap: t.spacing, padding: `0 ${t.inset}px`, boxSizing: 'border-box' }}>
+    <div
+      role="group"
+      aria-label="Tray"
+      style={{
+        position: 'relative',
+        width: w,
+        height: hubSpec.tray,
+        borderRadius: hubSpec.tray / 2,
+        background: 'var(--isla-raised)',
+        display: 'flex',
+        alignItems: 'center',
+        gap: t.spacing,
+        padding: `0 ${t.inset}px`,
+        boxSizing: 'border-box',
+      }}
+    >
       {apps.length ? (
         apps.map((app, i) => (
-          <CircleButton key={app.id} glyph={app.glyph} label={app.name} size={t.button} variant="quiet" onPress={() => onOpen?.(app)} onContextMenu={(e) => onMenu?.(e, app)} {...bind(`tray-${app.id}`, { title: app.name })} {...item(i)} />
+          <CircleButton
+            key={app.id}
+            glyph={app.glyph}
+            label={app.name}
+            size={t.button}
+            variant="quiet"
+            onPress={() => onOpen?.(app)}
+            onContextMenu={(e) => onMenu?.(e, app)}
+            {...bind(`tray-${app.id}`, { title: app.name })}
+            {...item(i)}
+          />
         ))
       ) : (
         <span style={{ fontSize: 13, color: 'var(--isla-inkFaint)', paddingLeft: 4 }}>No tray apps running</span>
@@ -41,11 +66,31 @@ function TrayPill({ apps, width, onOpen, onMenu, item, bind }) {
 // `tray` apps, `fresh` (the Features dot), `onTray(app)`, `onTrayMenu(e,
 // app)`, `onTool(id)`, `trayItem(i)` and `toolItem(i)` roving props,
 // `menuOpen` hides the tip.
-export function Tools({ tray, width, fresh = true, onTray, onTrayMenu, onTool, trayItem = () => ({}), toolItem = () => ({}), menuOpen = false }) {
+export function Tools({
+  tray,
+  width,
+  fresh = true,
+  onTray,
+  onTrayMenu,
+  onTool,
+  trayItem = () => ({}),
+  toolItem = () => ({}),
+  menuOpen = false,
+}) {
   const tips = useHoverTip();
   const toolsW = panelTools.length * s.button + (panelTools.length - 1) * s.spacing;
   return (
-    <div ref={tips.group} style={{ position: 'relative', width, height: hubSpec.tray, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <div
+      ref={tips.group}
+      style={{
+        position: 'relative',
+        width,
+        height: hubSpec.tray,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+      }}
+    >
       <TrayPill
         apps={tray}
         width={width - toolsW - 12}

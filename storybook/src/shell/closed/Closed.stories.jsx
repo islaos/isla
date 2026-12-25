@@ -4,7 +4,17 @@ import { Hint } from '../../kit/core/Specimen.jsx';
 import { now, workspaces } from '../data/fixtures.js';
 import { ClosedIsland } from './ClosedIsland.jsx';
 
-const base = { form: 'minimal', workspaces, active: 2, media: false, inUse: [], micMuted: false, awake: false, dnd: false, game: false };
+const base = {
+  form: 'minimal',
+  workspaces,
+  active: 2,
+  media: false,
+  inUse: [],
+  micMuted: false,
+  awake: false,
+  dnd: false,
+  game: false,
+};
 
 const states = {
   minimal: base,
@@ -20,7 +30,11 @@ function Frame({ children, caption }) {
   return (
     <div style={{ display: 'grid', gap: 16, paddingBottom: 24 }}>
       <div style={{ position: 'relative', height: 96 }}>{children}</div>
-      {caption ? <div style={{ textAlign: 'center' }}><Hint>{caption}</Hint></div> : null}
+      {caption ? (
+        <div style={{ textAlign: 'center' }}>
+          <Hint>{caption}</Hint>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -28,7 +42,11 @@ function Frame({ children, caption }) {
 function ClosedStory({ script, interactive, caption }) {
   const { history, time, state, send } = useHistory(script);
   const live = interactive
-    ? { onHover: (hot) => send({ form: hot ? 'full' : 'minimal' }), onPick: (id) => send({ active: id, workspaces: state.workspaces.map((w) => (w.id === id ? { ...w, urgent: false } : w)) }) }
+    ? {
+        onHover: (hot) => send({ form: hot ? 'full' : 'minimal' }),
+        onPick: (id) =>
+          send({ active: id, workspaces: state.workspaces.map((w) => (w.id === id ? { ...w, urgent: false } : w)) }),
+      }
     : {};
   return (
     <Frame caption={caption}>
@@ -46,7 +64,10 @@ export default {
 const still = (state, caption) => ({ args: { script: [{ at: 0, state }], caption } });
 
 export const Minimal = still(states.minimal, 'At rest: the workspace on screen and the time.');
-export const Workspaces = still(states.workspaces, 'Hovered: the full strip, the lens on workspace 2, 4 asks for attention, 5 is empty.');
+export const Workspaces = still(
+  states.workspaces,
+  'Hovered: the full strip, the lens on workspace 2, 4 asks for attention, 5 is empty.',
+);
 export const Media = still(states.media, 'Music playing: the art and the wave slots.');
 export const InUse = still(states.inUse, 'The microphone and the camera in use.');
 export const MicMuted = still(states.micMuted, 'The camera in use with the microphone muted.');
@@ -73,6 +94,10 @@ export const Flow = {
 };
 
 export const Interactive = {
-  args: { script: [{ at: 0, state: states.media }], interactive: true, caption: 'Hover the island for the strip; click a workspace.' },
+  args: {
+    script: [{ at: 0, state: states.media }],
+    interactive: true,
+    caption: 'Hover the island for the strip; click a workspace.',
+  },
   parameters: { isla: { end: 2 } },
 };

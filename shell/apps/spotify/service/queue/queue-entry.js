@@ -9,7 +9,7 @@ function make(row, serial) {
         title: row.title || "",
         subtitle: row.subtitle || "",
         image: row.image || "",
-        meta: row.meta || ""
+        meta: row.meta || "",
     };
 }
 
@@ -17,7 +17,7 @@ function make(row, serial) {
 function parse(text) {
     try {
         const saved = JSON.parse(text);
-        return Array.isArray(saved.rows) ? saved.rows.filter(r => r && r.uri) : [];
+        return Array.isArray(saved.rows) ? saved.rows.filter((r) => r && r.uri) : [];
     } catch (e) {
         return [];
     }

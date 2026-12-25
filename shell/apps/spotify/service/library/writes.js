@@ -9,18 +9,15 @@
 // saved flag). Any change to /playlists/{id}/items changes that playlist.
 // Home reads the same lists, so it goes too.
 function staleKeys(method, path, query) {
-    if (method === "GET")
-        return [];
+    if (method === "GET") return [];
     if (path === "/me/library") {
         const keys = ["home"];
         const lists = { track: "liked", episode: "liked", album: "albums", artist: "artists", playlist: "playlists" };
         for (const uri of String((query && query.uris) || "").split(",")) {
             const parts = uri.split(":");
             const kind = parts[1] || "";
-            if (lists[kind] && keys.indexOf(lists[kind]) < 0)
-                keys.push(lists[kind]);
-            if (["album", "artist", "playlist", "show"].indexOf(kind) >= 0)
-                keys.push(kind + ":" + parts[2]);
+            if (lists[kind] && keys.indexOf(lists[kind]) < 0) keys.push(lists[kind]);
+            if (["album", "artist", "playlist", "show"].indexOf(kind) >= 0) keys.push(kind + ":" + parts[2]);
         }
         return keys;
     }

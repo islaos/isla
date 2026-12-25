@@ -5,17 +5,27 @@
 // its variable or the home's own name) and the folder under it; the first
 // is the default.
 const choices = {
-    shot: [["screenshots", "PICTURES", "Pictures", "Screenshots"], ["pictures", "PICTURES", "Pictures", ""], ["desktop", "DESKTOP", "Desktop", ""], ["downloads", "DOWNLOAD", "Downloads", ""]],
-    record: [["isla", "VIDEOS", "Videos", "Isla"], ["videos", "VIDEOS", "Videos", ""], ["desktop", "DESKTOP", "Desktop", ""], ["downloads", "DOWNLOAD", "Downloads", ""]]
+    shot: [
+        ["screenshots", "PICTURES", "Pictures", "Screenshots"],
+        ["pictures", "PICTURES", "Pictures", ""],
+        ["desktop", "DESKTOP", "Desktop", ""],
+        ["downloads", "DOWNLOAD", "Downloads", ""],
+    ],
+    record: [
+        ["isla", "VIDEOS", "Videos", "Isla"],
+        ["videos", "VIDEOS", "Videos", ""],
+        ["desktop", "DESKTOP", "Desktop", ""],
+        ["downloads", "DOWNLOAD", "Downloads", ""],
+    ],
 };
 
 function choice(kind, key) {
     const list = choices[kind];
-    return list.find(c => c[0] === key) || list[0];
+    return list.find((c) => c[0] === key) || list[0];
 }
 
 function keys(kind) {
-    return choices[kind].map(c => c[0]);
+    return choices[kind].map((c) => c[0]);
 }
 
 // "Pictures/Screenshots", "Desktop".

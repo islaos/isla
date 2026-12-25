@@ -19,20 +19,23 @@ function begin(ctrl, files) {
     ctrl.raw = [];
     ctrl.loading = true;
     const asked = ctrl.request;
-    files.request("recents", {
-        "limit": 200,
-        "sort": ctrl.newest
-    }, (ok, result) => {
-        if (ctrl.request !== asked || ctrl.folder !== "recent:")
-            return;
-        ctrl.loading = false;
-        if (ok && result.entries.some(e => !e.dir && ctrl.matches(e))) {
-            ctrl.raw = result.entries;
-            return;
+    files.request(
+        "recents",
+        {
+            limit: 200,
+            sort: ctrl.newest,
+        },
+        (ok, result) => {
+            if (ctrl.request !== asked || ctrl.folder !== "recent:") return;
+            ctrl.loading = false;
+            if (ok && result.entries.some((e) => !e.dir && ctrl.matches(e))) {
+                ctrl.raw = result.entries;
+                return;
+            }
+            const pictures = files.places.find((p) => p.icon === "pictures" && p.path !== "");
+            ctrl.go(pictures ? pictures.path : files.home);
         }
-        const pictures = files.places.find(p => p.icon === "pictures" && p.path !== "");
-        ctrl.go(pictures ? pictures.path : files.home);
-    });
+    );
 }
 
 // Lists the controller's folder; `focusPath` puts the cursor back on the
@@ -49,24 +52,34 @@ function load(ctrl, files, focusPath) {
     ctrl.raw = [];
     ctrl.loading = true;
     const done = (ok, result) => {
-        if (ctrl.folder !== target)
-            return;
+        if (ctrl.folder !== target) return;
         ctrl.loading = false;
         ctrl.raw = ok ? result.entries : [];
         ctrl.error = ok ? "" : String(result);
         if (focusPath)
-            ctrl.cursor = Math.max(0, ctrl.entries.findIndex(e => e.path === focusPath));
+            ctrl.cursor = Math.max(
+                0,
+                ctrl.entries.findIndex((e) => e.path === focusPath)
+            );
         ctrl.scrollRequested(ctrl.cursor);
     };
     if (target === "recent:")
-        files.request("recents", {
-            "limit": 200,
-            "sort": ctrl.newest
-        }, done);
+        files.request(
+            "recents",
+            {
+                limit: 200,
+                sort: ctrl.newest,
+            },
+            done
+        );
     else
-        files.request("list", {
-            "path": target,
-            "hidden": false,
-            "sort": ctrl.newest
-        }, done);
+        files.request(
+            "list",
+            {
+                path: target,
+                hidden: false,
+                sort: ctrl.newest,
+            },
+            done
+        );
 }

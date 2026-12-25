@@ -7,7 +7,11 @@ const exitMarker = "isla-exit:";
 // The CLI's output as trimmed lines, without ANSI colors, spinner frames
 // ("-", "\", "|", "/") and blank lines.
 function lines(text) {
-    return String(text || "").replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "").split(/[\r\n]+/).map(l => l.trim()).filter(l => l !== "" && !/^[-\\|/]+$/.test(l));
+    return String(text || "")
+        .replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "")
+        .split(/[\r\n]+/)
+        .map((l) => l.trim())
+        .filter((l) => l !== "" && !/^[-\\|/]+$/.test(l));
 }
 
 // Splits the wrapper's output into the command's text and its exit code
@@ -18,11 +22,11 @@ function result(text) {
     if (at < 0)
         return {
             out: s,
-            code: -1
+            code: -1,
         };
     return {
         out: s.slice(0, at),
-        code: parseInt(s.slice(at + exitMarker.length), 10)
+        code: parseInt(s.slice(at + exitMarker.length), 10),
     };
 }
 
@@ -31,8 +35,7 @@ function fields(text) {
     const f = {};
     for (const l of lines(text)) {
         const m = /^([^:]+):\s*(.*)$/.exec(l);
-        if (m)
-            f[m[1].trim().toLowerCase()] = m[2].trim();
+        if (m) f[m[1].trim().toLowerCase()] = m[2].trim();
     }
     return f;
 }
@@ -43,13 +46,12 @@ function uptime(text) {
         day: 86400,
         hour: 3600,
         minute: 60,
-        second: 1
+        second: 1,
     };
     let total = 0;
     const re = /(\d+)\s*(day|hour|minute|second)s?/gi;
     let m;
-    while ((m = re.exec(String(text || ""))) !== null)
-        total += Number(m[1]) * unit[m[2].toLowerCase()];
+    while ((m = re.exec(String(text || ""))) !== null) total += Number(m[1]) * unit[m[2].toLowerCase()];
     return total;
 }
 
@@ -57,12 +59,9 @@ function uptime(text) {
 // "disconnecting" or "off".
 function stateOf(status) {
     const s = String(status || "").toLowerCase();
-    if (s.startsWith("connected"))
-        return "on";
-    if (s.startsWith("connecting") || s.startsWith("reconnecting"))
-        return "connecting";
-    if (s.startsWith("disconnecting"))
-        return "disconnecting";
+    if (s.startsWith("connected")) return "on";
+    if (s.startsWith("connecting") || s.startsWith("reconnecting")) return "connecting";
+    if (s.startsWith("disconnecting")) return "disconnecting";
     return "off";
 }
 
@@ -73,7 +72,7 @@ function transfer(text) {
     const t = /([\d.,]+\s*[A-Za-z]+)\s+sent/i.exec(s);
     return {
         received: r ? r[1] : "",
-        sent: t ? t[1] : ""
+        sent: t ? t[1] : "",
     };
 }
 
@@ -93,7 +92,7 @@ function status(text) {
         ip: on ? f["ip"] || f["your new ip"] || "" : "",
         received: t.received,
         sent: t.sent,
-        uptime: on ? uptime(f["uptime"]) : 0
+        uptime: on ? uptime(f["uptime"]) : 0,
     };
 }
 
@@ -101,7 +100,10 @@ function status(text) {
 // joining words in lowercase as status prints them ("Bosnia and
 // Herzegovina", "Isle of Man").
 function displayName(id) {
-    return String(id || "").split("_").map((w, i) => i > 0 && /^(and|of|the)$/i.test(w) ? w.toLowerCase() : w).join(" ");
+    return String(id || "")
+        .split("_")
+        .map((w, i) => (i > 0 && /^(and|of|the)$/i.test(w) ? w.toLowerCase() : w))
+        .join(" ");
 }
 
 // `nordvpn countries` (one per line, or comma or tab separated columns)
@@ -111,12 +113,11 @@ function countries(text) {
     const list = [];
     for (const l of lines(text))
         for (const word of l.split(/[\s,]+/)) {
-            if (!/^[A-Za-z][A-Za-z_'.()-]*$/.test(word) || seen[word])
-                continue;
+            if (!/^[A-Za-z][A-Za-z_'.()-]*$/.test(word) || seen[word]) continue;
             seen[word] = true;
             list.push({
                 id: word,
-                name: displayName(word)
+                name: displayName(word),
             });
         }
     return list.sort((a, b) => a.name.localeCompare(b.name));
@@ -145,6 +146,6 @@ function notice(line) {
 
 // The last meaningful line of a failed command's output.
 function errorLine(text) {
-    const ls = lines(text).filter(l => !notice(l));
+    const ls = lines(text).filter((l) => !notice(l));
     return ls.length ? ls[ls.length - 1] : "";
 }

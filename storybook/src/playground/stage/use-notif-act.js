@@ -15,7 +15,11 @@ export function useNotifAct(m, msend, stage) {
     const note = noteData[notif.note];
     const target = note?.app === 'system' ? 'settings' : note?.app === 'mail' ? null : note?.app;
     const read = notif.items.map((i) => (i.id === notif.note ? { ...i, unread: false } : i));
-    if (!target) return msend((cur) => ({ ...toast('Mail opens in its own window', glyphs.openInNew, 'neutral'), sub: { ...cur.sub, notif: idleNotif({ ...cur.sub.notif, items: read }) } }));
+    if (!target)
+      return msend((cur) => ({
+        ...toast('Mail opens in its own window', glyphs.openInNew, 'neutral'),
+        sub: { ...cur.sub, notif: idleNotif({ ...cur.sub.notif, items: read }) },
+      }));
     return msend((cur) => {
       const open = openPatch(cur, target, 'direct');
       return { ...open, sub: { ...open.sub, notif: idleNotif({ ...open.sub.notif, items: read }) } };

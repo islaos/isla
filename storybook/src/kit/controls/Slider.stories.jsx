@@ -41,7 +41,17 @@ function Line({ glyph, label, value, onChange }) {
     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
       <Glyph code={glyph} size={18} color="var(--isla-inkDim)" />
       <Slider value={value} onChange={onChange} label={label} width={300} />
-      <span style={{ width: 36, textAlign: 'right', fontSize: 12, fontVariantNumeric: 'tabular-nums', color: 'var(--isla-inkDim)' }}>{Math.round(value * 100)}%</span>
+      <span
+        style={{
+          width: 36,
+          textAlign: 'right',
+          fontSize: 12,
+          fontVariantNumeric: 'tabular-nums',
+          color: 'var(--isla-inkDim)',
+        }}
+      >
+        {Math.round(value * 100)}%
+      </span>
     </div>
   );
 }
@@ -52,10 +62,18 @@ function Live() {
   return (
     <Stage width={520}>
       <OnSheet width={420} style={{ display: 'grid', gap: 12 }}>
-        <Line glyph={volume === 0 ? glyphs.volumeOff : glyphs.volumeHigh} label="Volume" value={volume} onChange={setVolume} />
+        <Line
+          glyph={volume === 0 ? glyphs.volumeOff : glyphs.volumeHigh}
+          label="Volume"
+          value={volume}
+          onChange={setVolume}
+        />
         <Line glyph={glyphs.brightness} label="Brightness" value={light} onChange={setLight} />
       </OnSheet>
-      <Hint>Drag anywhere on the track (the thumb grows to 1.25 while held), or Tab in and use the arrows (5%), Page Up and Down (10%), Home and End.</Hint>
+      <Hint>
+        Drag anywhere on the track (the thumb grows to 1.25 while held), or Tab in and use the arrows (5%), Page Up and
+        Down (10%), Home and End.
+      </Hint>
     </Stage>
   );
 }

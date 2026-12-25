@@ -19,14 +19,51 @@ const typingOf = (who, chat) => (chat.kind === 'group' ? `${who.split(' ')[0]} i
 
 function ListCard({ state: st, act }) {
   const chats = visibleChats({ ...st, filter: 'all' }).filter(inFolder(st.filter));
-  const chips = tgFolders.map((f) => ({ ...f, count: f.id === 'all' ? undefined : st.chats.filter((c) => !c.muted && (c.unread || c.marked) && inFolder(f.id)(c)).length || undefined }));
-  const none = st.filter === 'unread' ? 'Nothing unread. You are all caught up.' : st.search ? `No chat matches “${st.search}”.` : 'No chats in this folder yet.';
+  const chips = tgFolders.map((f) => ({
+    ...f,
+    count:
+      f.id === 'all'
+        ? undefined
+        : st.chats.filter((c) => !c.muted && (c.unread || c.marked) && inFolder(f.id)(c)).length || undefined,
+  }));
+  const none =
+    st.filter === 'unread'
+      ? 'Nothing unread. You are all caught up.'
+      : st.search
+        ? `No chat matches “${st.search}”.`
+        : 'No chats in this folder yet.';
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', borderRadius: 22, background: 'var(--isla-raised)', overflow: 'hidden' }}>
-      <ListHead title="Chats" actions={[{ glyph: g.pencil, label: 'New message', onPress: act.switcher?.open }]} search={st.search} onSearch={act.search ?? null} placeholder="Search" />
+    <div
+      style={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        borderRadius: 22,
+        background: 'var(--isla-raised)',
+        overflow: 'hidden',
+      }}
+    >
+      <ListHead
+        title="Chats"
+        actions={[{ glyph: g.pencil, label: 'New message', onPress: act.switcher?.open }]}
+        search={st.search}
+        onSearch={act.search ?? null}
+        placeholder="Search"
+      />
       <Chips chips={chips} value={st.filter} onPick={act.filter} label="Folders" />
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
-        {st.loading ? <ListLoading /> : <ChatList chats={chats} selected={st.chat} typing={st.typing} typingText={(who) => `${who.split(' ')[0]} is typing…`} onOpen={act.openChat} onMenu={act.menu ? (e, id) => act.menu(e, 'chat', id) : undefined} />}
+        {st.loading ? (
+          <ListLoading />
+        ) : (
+          <ChatList
+            chats={chats}
+            selected={st.chat}
+            typing={st.typing}
+            typingText={(who) => `${who.split(' ')[0]} is typing…`}
+            onOpen={act.openChat}
+            onMenu={act.menu ? (e, id) => act.menu(e, 'chat', id) : undefined}
+          />
+        )}
         {!st.loading && !chats.length ? <Note>{none}</Note> : null}
       </div>
     </div>
@@ -39,7 +76,23 @@ function ChannelBar({ chat, act }) {
   const flip = act.patch ? () => act.patch((s, at) => muteChat(s, chat.id, at)) : undefined;
   return (
     <div style={{ padding: '8px 14px 12px' }}>
-      <button type="button" onClick={flip} style={{ ...bare, width: '100%', height: 44, borderRadius: 22, background: 'var(--isla-fill)', color: 'var(--isla-accent)', fontSize: 14, fontWeight: 700, cursor: flip ? 'pointer' : 'default' }}>{chat.muted ? 'Unmute' : 'Mute'}</button>
+      <button
+        type="button"
+        onClick={flip}
+        style={{
+          ...bare,
+          width: '100%',
+          height: 44,
+          borderRadius: 22,
+          background: 'var(--isla-fill)',
+          color: 'var(--isla-accent)',
+          fontSize: 14,
+          fontWeight: 700,
+          cursor: flip ? 'pointer' : 'default',
+        }}
+      >
+        {chat.muted ? 'Unmute' : 'Mute'}
+      </button>
     </div>
   );
 }
@@ -53,8 +106,25 @@ function detailOf(chat) {
 function Body({ state: st, act, time, chat, typing }) {
   const list = messagesOf(st);
   if (st.loading) return <ThreadLoading />;
-  if (!list.length && chat.id === 'saved') return <EmptyState glyph={g.bookmark} title="Your cloud space" body="Forward messages here to keep them, or jot down notes. They sync to every device." />;
-  return <Thread list={list} group={chat.kind === 'group'} typing={typing} echo={act.menu ? chat.echo : null} state={st} act={act} time={time} />;
+  if (!list.length && chat.id === 'saved')
+    return (
+      <EmptyState
+        glyph={g.bookmark}
+        title="Your cloud space"
+        body="Forward messages here to keep them, or jot down notes. They sync to every device."
+      />
+    );
+  return (
+    <Thread
+      list={list}
+      group={chat.kind === 'group'}
+      typing={typing}
+      echo={act.menu ? chat.echo : null}
+      state={st}
+      act={act}
+      time={time}
+    />
+  );
 }
 
 function Conversation({ state: st, act, time }) {
@@ -63,14 +133,43 @@ function Conversation({ state: st, act, time }) {
   const typing = st.typing?.chat === chat.id ? st.typing.who : null;
   const actions = [
     { glyph: g.search, label: 'Search in chat (Ctrl F)', onPress: act.switcher?.open },
-    ...(chat.kind === 'dm' && chat.id !== 'saved' ? [{ glyph: g.phone, label: 'Call', onPress: act.call ? () => act.call('voice') : undefined }] : []),
-    { glyph: g.dotsVertical, label: 'More', onPress: act.tip ? () => act.tip('Chat info, mute, clear history', g.dotsVertical) : undefined },
+    ...(chat.kind === 'dm' && chat.id !== 'saved'
+      ? [{ glyph: g.phone, label: 'Call', onPress: act.call ? () => act.call('voice') : undefined }]
+      : []),
+    {
+      glyph: g.dotsVertical,
+      label: 'More',
+      onPress: act.tip ? () => act.tip('Chat info, mute, clear history', g.dotsVertical) : undefined,
+    },
   ];
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <ChatHeader name={chat.name} detail={detailOf(chat)} typing={typing ? typingOf(typing, chat) : null} glyph={chat.glyph} actions={actions} />
-      <div style={{ flex: 1, minHeight: 0 }}><Body state={st} act={act} time={time} chat={chat} typing={typing} /></div>
-      {chat.kind === 'channel' ? <ChannelBar chat={chat} act={act} /> : <Composer draft={st.draft} placeholder="Write a message…" quote={quoted ? { who: quoted.from === 'me' ? 'yourself' : quoted.from, text: quoted.text ?? 'Attachment' } : null} editing={st.editing ? st.draft : null} onDraft={act.draft} onSend={act.send} onCancel={act.cancelReply} onAttach={act.tip ? () => act.tip('Attach opens the file picker', g.paperclip) : undefined} />}
+      <ChatHeader
+        name={chat.name}
+        detail={detailOf(chat)}
+        typing={typing ? typingOf(typing, chat) : null}
+        glyph={chat.glyph}
+        actions={actions}
+      />
+      <div style={{ flex: 1, minHeight: 0 }}>
+        <Body state={st} act={act} time={time} chat={chat} typing={typing} />
+      </div>
+      {chat.kind === 'channel' ? (
+        <ChannelBar chat={chat} act={act} />
+      ) : (
+        <Composer
+          draft={st.draft}
+          placeholder="Write a message…"
+          quote={
+            quoted ? { who: quoted.from === 'me' ? 'yourself' : quoted.from, text: quoted.text ?? 'Attachment' } : null
+          }
+          editing={st.editing ? st.draft : null}
+          onDraft={act.draft}
+          onSend={act.send}
+          onCancel={act.cancelReply}
+          onAttach={act.tip ? () => act.tip('Attach opens the file picker', g.paperclip) : undefined}
+        />
+      )}
     </div>
   );
 }
@@ -81,9 +180,33 @@ export function TelegramPage({ history, time, state: st, act }) {
   const open = st.chat && chatOf(st, st.chat);
   return (
     <>
-      <Region history={history} time={time} delay={120} x={0} y={0} width={P.list} height={P.h} origin="left" label="Chat list"><ListCard state={st} act={act} /></Region>
+      <Region
+        history={history}
+        time={time}
+        delay={120}
+        x={0}
+        y={0}
+        width={P.list}
+        height={P.h}
+        origin="left"
+        label="Chat list"
+      >
+        <ListCard state={st} act={act} />
+      </Region>
       <Region history={history} time={time} delay={170} x={x} y={0} width={P.w - x} height={P.h} label="Conversation">
-        {open ? <Conversation state={st} act={act} time={time} /> : <EmptyPane glyph={g.telegram} title={unreadTotal(st) ? `${unreadTotal(st)} unread messages` : 'Select a chat to start messaging'} keys={[['Ctrl K', 'find a chat'], ['Esc', 'close the chat'], ['Alt ←', 'last chat']]} />}
+        {open ? (
+          <Conversation state={st} act={act} time={time} />
+        ) : (
+          <EmptyPane
+            glyph={g.telegram}
+            title={unreadTotal(st) ? `${unreadTotal(st)} unread messages` : 'Select a chat to start messaging'}
+            keys={[
+              ['Ctrl K', 'find a chat'],
+              ['Esc', 'close the chat'],
+              ['Alt ←', 'last chat'],
+            ]}
+          />
+        )}
       </Region>
       <Switcher history={history} time={time} state={st} act={act.switcher} width={P.w} height={P.h} />
       <CallCard history={history} time={time} state={st} act={act} width={P.w} height={P.h} />

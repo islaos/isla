@@ -32,7 +32,7 @@ export function pillAt(time, targetAt, pairs) {
   let activity = first.activity;
   let pair = pairs.shrinking;
   let morphing = false;
-  for (let t = 0; t < time; ) {
+  for (let t = 0; t < time;) {
     const step = Math.min(dt, time - t);
     t += step;
     const target = targetAt(t);

@@ -27,7 +27,10 @@ html.isla-palette [data-testid="wa-web-main-screen"] > div > div:has(> #side) {
  * the recent searches strip the empty box shows. */
 html.isla-palette [data-testid="wa-web-main-screen"] > div > div:has(> #side) > header,
 html.isla-palette #side > [role="tablist"],
-html.isla-palette #side > div:has(> [data-testid="chat-list-search-container"]) > :not([data-testid="chat-list-search-container"]) {
+html.isla-palette
+  #side
+  > div:has(> [data-testid="chat-list-search-container"])
+  > :not([data-testid="chat-list-search-container"]) {
   display: none !important;
 }
 

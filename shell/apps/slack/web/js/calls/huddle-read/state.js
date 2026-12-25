@@ -10,20 +10,19 @@ const huddlePerson = (tile, self) => {
         avatar: httpsOnly(tile.querySelector("img")?.src),
         speaking: !!tile.querySelector(".p-huddle_peer_tile__active_speaker"),
         muted: /Muted/.test(note) || !!tile.querySelector("[data-qa='huddle_mic_icon_unmute']"),
-        me: id !== "" && id === self
+        me: id !== "" && id === self,
     };
 };
 
 // Everyone shown (the sidebar shows three at most; the window, all), once.
-const huddlePeople = team => {
+const huddlePeople = (team) => {
     const tiles = huddleFindAll(HUDDLE.tile);
-    learnNameFrame([...new Set(tiles.map(tile => tile.getAttribute("aria-label") || ""))].filter(Boolean));
+    learnNameFrame([...new Set(tiles.map((tile) => tile.getAttribute("aria-label") || ""))].filter(Boolean));
     const self = huddleSelf(team);
     const seen = new Map();
     for (const tile of tiles) {
         const person = huddlePerson(tile, self);
-        if (!seen.has(person.id))
-            seen.set(person.id, person);
+        if (!seen.has(person.id)) seen.set(person.id, person);
     }
     return Array.from(seen.values());
 };
@@ -31,7 +30,7 @@ const huddlePeople = team => {
 const huddleIsLive = () => !!(huddleFind(HUDDLE.controls) || huddleFind(HUDDLE.inHeader) || huddleFind(HUDDLE.window));
 
 // The huddle as the shell reads it (SlackCalls.reportHuddle).
-const huddleState = lastChannel => {
+const huddleState = (lastChannel) => {
     const team = huddleTeam();
     const people = huddlePeople(team);
     const mic = huddleFind(HUDDLE.mic);
@@ -43,9 +42,14 @@ const huddleState = lastChannel => {
         team,
         channel: title || lastChannel,
         people,
-        muted: mic ? !mic.classList.contains("p-huddle_sidebar_footer_buttons__button--mic-unmuted") : people.some(p => p.me && p.muted),
-        video: !!camera && (camera.classList.contains("p-huddle_sidebar_footer_buttons--active") || camera.classList.contains("p-huddle_camera_button--toggled_on")),
-        sharing: !!share && share.classList.contains("p-huddle_sidebar_footer_buttons__button--screen-share-active")
+        muted: mic
+            ? !mic.classList.contains("p-huddle_sidebar_footer_buttons__button--mic-unmuted")
+            : people.some((p) => p.me && p.muted),
+        video:
+            !!camera &&
+            (camera.classList.contains("p-huddle_sidebar_footer_buttons--active") ||
+                camera.classList.contains("p-huddle_camera_button--toggled_on")),
+        sharing: !!share && share.classList.contains("p-huddle_sidebar_footer_buttons__button--screen-share-active"),
     };
 };
 
@@ -60,9 +64,9 @@ const huddleInviteOf = (el, id) => {
         id,
         from: {
             name: (sender?.textContent || "").replace(/\s+\S+\s+#.*$/, "").trim(),
-            avatar: httpsOnly(img?.src)
+            avatar: httpsOnly(img?.src),
         },
         channel: channel ? channel[1] : "",
-        team: huddleTeam()
+        team: huddleTeam(),
     };
 };

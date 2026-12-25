@@ -4,19 +4,19 @@
 .import "media-words.js" as Words
 
 const pictures = {
-    "png": "image/png",
-    "jpg": "image/jpeg",
-    "jpeg": "image/jpeg",
-    "webp": "image/webp",
-    "gif": "image/gif",
-    "avif": "image/avif"
+    png: "image/png",
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    webp: "image/webp",
+    gif: "image/gif",
+    avif: "image/avif",
 };
 const videos = {
-    "mp4": "video/mp4",
-    "m4v": "video/mp4",
-    "webm": "video/webm",
-    "mkv": "video/x-matroska",
-    "mov": "video/quicktime"
+    mp4: "video/mp4",
+    m4v: "video/mp4",
+    webm: "video/webm",
+    mkv: "video/x-matroska",
+    mov: "video/quicktime",
 };
 const labels = {
     "image/png": "PNG image",
@@ -27,7 +27,7 @@ const labels = {
     "video/mp4": "MP4 video",
     "video/webm": "WebM video",
     "video/x-matroska": "MKV video",
-    "video/quicktime": "MOV video"
+    "video/quicktime": "MOV video",
 };
 
 function extension(path) {
@@ -64,13 +64,13 @@ function typeLabel(entry) {
 function stub(path) {
     const mime = mimeOfPath(path);
     return {
-        "path": path,
-        "name": path.slice(path.lastIndexOf("/") + 1),
-        "dir": false,
-        "size": -1,
-        "mtime": 0,
-        "kind": mime.startsWith("video/") ? "video" : "image",
-        "mime": mime
+        path: path,
+        name: path.slice(path.lastIndexOf("/") + 1),
+        dir: false,
+        size: -1,
+        mtime: 0,
+        kind: mime.startsWith("video/") ? "video" : "image",
+        mime: mime,
     };
 }
 

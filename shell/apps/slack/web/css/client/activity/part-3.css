@@ -16,7 +16,10 @@ html.isla-client .p-view_contents--sidebar [class*="sender__name_and_destination
  * grandchildren do not (registered as not inherited): its own spans (the
  * label, Slack's wide and narrow variants) keep their width, 4 apart,
  * with no selector keyed on the class attribute above them. */
-@property --isla-row-part { syntax: "*"; inherits: false; }
+@property --isla-row-part {
+  syntax: "*";
+  inherits: false;
+}
 
 html.isla-client .p-view_contents--sidebar [class*="sender__destination__"] {
   --isla-row-part: destination;
@@ -78,6 +81,9 @@ html.isla-client .p-view_contents--sidebar .c-inline_channel_entity .c-channel_e
   white-space: nowrap !important;
 }
 
-html.isla-client .p-view_contents--sidebar :is(.p-activity_ia4_page__item, .p-dms_channel) :is(.c-avatar, .c-base_icon) {
+html.isla-client
+  .p-view_contents--sidebar
+  :is(.p-activity_ia4_page__item, .p-dms_channel)
+  :is(.c-avatar, .c-base_icon) {
   border-radius: var(--isla-r-avatar) !important;
 }

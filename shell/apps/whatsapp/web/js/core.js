@@ -33,8 +33,7 @@
  *   Scheme   WhatsApp's legacy `dark` class on <body> follows the
  *            island's mode (--isla-scheme), live on a restyle.
  */
-if (window.__isla)
-    window.__isla.dispose();
+if (window.__isla) window.__isla.dispose();
 
 const root = document.documentElement;
 const RECENT_COUNT = 4;
@@ -45,10 +44,13 @@ const listen = (target, type, handler, options) => {
     cleanups.push(() => target.removeEventListener(type, handler, options));
 };
 
-const svg = (paths) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const svg = (paths) =>
+    `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const ICON_SIDEBAR = svg('<rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M9.5 5v14"/>');
 const ICON_QUIT = svg('<path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>');
-const ICON_SETTINGS = svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>');
+const ICON_SETTINGS = svg(
+    '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+);
 
 const side = () => document.getElementById("side");
 const pane = () => document.getElementById("pane-side");
@@ -67,21 +69,23 @@ const settingsButton = () => {
 // Rows of the list, or of the search results (chats, messages,
 // contacts), in list order. A row is gridcell > focusable > cell; the
 // section headings ("Chats", "Messages") have no focusable part.
-const rowIndex = row => Number((row.dataset.testid || "").replace("list-item-", ""));
-const rowCell = row => row.querySelector(":scope > [role=gridcell] > [tabindex] > div");
-const chatRows = () => Array.from(pane()?.querySelectorAll("[role=row]") ?? []).filter(row => rowCell(row) && !Number.isNaN(rowIndex(row))).sort((a, b) => rowIndex(a) - rowIndex(b));
+const rowIndex = (row) => Number((row.dataset.testid || "").replace("list-item-", ""));
+const rowCell = (row) => row.querySelector(":scope > [role=gridcell] > [tabindex] > div");
+const chatRows = () =>
+    Array.from(pane()?.querySelectorAll("[role=row]") ?? [])
+        .filter((row) => rowCell(row) && !Number.isNaN(rowIndex(row)))
+        .sort((a, b) => rowIndex(a) - rowIndex(b));
 
 // WhatsApp opens a chat on mousedown of the cell inside the row.
-const openRow = row => {
+const openRow = (row) => {
     const cell = rowCell(row);
-    if (!cell)
-        return false;
+    if (!cell) return false;
     const init = {
         bubbles: true,
         cancelable: true,
         view: window,
         button: 0,
-        buttons: 1
+        buttons: 1,
     };
     cell.dispatchEvent(new MouseEvent("mousedown", init));
     cell.dispatchEvent(new MouseEvent("mouseup", init));
@@ -89,21 +93,22 @@ const openRow = row => {
     return true;
 };
 
-const rowName = row => {
+const rowName = (row) => {
     const title = row.querySelector("[data-testid=cell-frame-title] span[title]");
     return (title?.getAttribute("title") || title?.textContent || "").trim();
 };
 
 // Writes the search box the way typing would, so WhatsApp's own state
 // follows.
-const setSearch = text => {
+const setSearch = (text) => {
     const input = searchInput();
-    if (!input || input.value === text)
-        return;
+    if (!input || input.value === text) return;
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, text);
-    input.dispatchEvent(new Event("input", {
-        bubbles: true
-    }));
+    input.dispatchEvent(
+        new Event("input", {
+            bubbles: true,
+        })
+    );
 };
 
 const focusComposer = () => document.querySelector("#main footer [contenteditable=true]")?.focus();

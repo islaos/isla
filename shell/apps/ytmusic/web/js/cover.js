@@ -12,29 +12,27 @@
 const coverSize = 1200;
 
 // The largest thumbnail of the playing track, sized up when it can be.
-const coverOf = state => {
+const coverOf = (state) => {
     const thumbs = state?.player?.playerResponse?.videoDetails?.thumbnail?.thumbnails ?? [];
-    const best = thumbs.reduce((a, b) => (b.width ?? 0) * (b.height ?? 0) > (a?.width ?? 0) * (a?.height ?? 0) ? b : a, null);
-    if (!best?.url)
-        return "";
+    const best = thumbs.reduce(
+        (a, b) => ((b.width ?? 0) * (b.height ?? 0) > (a?.width ?? 0) * (a?.height ?? 0) ? b : a),
+        null
+    );
+    if (!best?.url) return "";
     return best.url.replace(/=w\d+-h\d+(-[^/?#]*)?$/, `=w${coverSize}-h${coverSize}-l90-rj`);
 };
 
 let coverShown = "";
 
-const showCover = url => {
-    if (url === coverShown)
-        return;
+const showCover = (url) => {
+    if (url === coverShown) return;
     coverShown = url;
     // The site's own look draws its own cover; only media-art reads this.
-    if (window.__islaOriginal)
-        return;
+    if (window.__islaOriginal) return;
     const root = document.documentElement;
-    if (url)
-        root.style.setProperty("--isla-cover", `url(${JSON.stringify(url)})`);
-    else
-        root.style.removeProperty("--isla-cover");
+    if (url) root.style.setProperty("--isla-cover", `url(${JSON.stringify(url)})`);
+    else root.style.removeProperty("--isla-cover");
 };
 cleanups.push(() => showCover(""));
 
-watchStore(state => showCover(coverOf(state)));
+watchStore((state) => showCover(coverOf(state)));

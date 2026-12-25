@@ -5,8 +5,7 @@ reportCounts();
 
 window.__isla = {
     dispose() {
-        for (const cleanup of cleanups.splice(0))
-            cleanup();
+        for (const cleanup of cleanups.splice(0)) cleanup();
         delete window.__isla;
     },
     back: () => walk("back"),
@@ -14,7 +13,9 @@ window.__isla = {
     switchTeam,
     huddle: huddleApi,
     // Dev only (ISLA_SLACK_DEV=1): the fake huddle.
-    ...(state.dev ? {
-        huddleTest
-    } : {})
+    ...(state.dev
+        ? {
+              huddleTest,
+          }
+        : {}),
 };

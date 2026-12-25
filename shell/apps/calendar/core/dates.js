@@ -14,18 +14,18 @@ function loc() {
 
 // Weekday names from Sunday (index 0) and month names from January, in the
 // system locale; WD_LETTER is the narrow form ("S", "M", ...).
-const WD = [0, 1, 2, 3, 4, 5, 6].map(i => loc().dayName(i, LONG));
-const WD_SHORT = [0, 1, 2, 3, 4, 5, 6].map(i => loc().dayName(i, SHORT));
-const WD_LETTER = [0, 1, 2, 3, 4, 5, 6].map(i => loc().dayName(i, NARROW));
-const MONTHS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => loc().monthName(i, LONG));
-const MONTHS_SHORT = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => loc().monthName(i, SHORT));
+const WD = [0, 1, 2, 3, 4, 5, 6].map((i) => loc().dayName(i, LONG));
+const WD_SHORT = [0, 1, 2, 3, 4, 5, 6].map((i) => loc().dayName(i, SHORT));
+const WD_LETTER = [0, 1, 2, 3, 4, 5, 6].map((i) => loc().dayName(i, NARROW));
+const MONTHS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => loc().monthName(i, LONG));
+const MONTHS_SHORT = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => loc().monthName(i, SHORT));
 // The first day of the week (0 Sunday ... 6 Saturday), from the locale.
 const FIRST_DAY = loc().firstDayOfWeek % 7;
 const RSVP_LABEL = {
-    "accepted": "Yes",
-    "tentative": "Maybe",
-    "declined": "No",
-    "needsAction": "No response"
+    accepted: "Yes",
+    tentative: "Maybe",
+    declined: "No",
+    needsAction: "No response",
 };
 
 // Locale weekday names, index 0 = Sunday (for parsers).
@@ -58,8 +58,7 @@ function hmShort(date) {
 // A duration in minutes: "45 min", "1h", "1h 30m".
 function dur(minutes) {
     const m = Math.round(minutes);
-    if (m < 60)
-        return m + " min";
+    if (m < 60) return m + " min";
     const h = Math.floor(m / 60);
     return m % 60 ? h + "h " + (m % 60) + "m" : h + "h";
 }
@@ -72,8 +71,7 @@ function span(e) {
 // A lead in ms as words: "in 8 min", "in 1h 30m", "now", "3 min ago".
 function rel(ms) {
     const min = Math.round(ms / MIN);
-    if (Math.abs(min) < 1)
-        return "now";
+    if (Math.abs(min) < 1) return "now";
     const a = Math.abs(min);
     const t = a < 60 ? a + " min" : dur(a);
     return min > 0 ? "in " + t : t + " ago";
@@ -105,25 +103,27 @@ function monthTitle(date) {
 // "Today", "Tomorrow", "Yesterday", or "Thursday, October 8".
 function dayLabel(date, today) {
     const diff = Math.round((dayStart(date) - dayStart(today)) / DAY);
-    if (diff === 0)
-        return "Today";
-    if (diff === 1)
-        return "Tomorrow";
-    if (diff === -1)
-        return "Yesterday";
+    if (diff === 0) return "Today";
+    if (diff === 1) return "Tomorrow";
+    if (diff === -1) return "Yesterday";
     return dateLong(date);
 }
 
 // "CD" from "Camila Duarte".
 function initials(name) {
-    return String(name || "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+    return String(name || "")
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0])
+        .join("")
+        .toUpperCase();
 }
 
 // A stable hue (0 to 359) for a name: avatar tints.
 function hueOf(name) {
     let x = 0;
-    for (const ch of String(name || ""))
-        x = (x * 31 + ch.charCodeAt(0)) % 360;
+    for (const ch of String(name || "")) x = (x * 31 + ch.charCodeAt(0)) % 360;
     return x;
 }
 
@@ -162,5 +162,8 @@ function sameDay(a, b) {
 
 // Lowercase without accents, for search.
 function fold(text) {
-    return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    return String(text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
 }

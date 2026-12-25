@@ -24,7 +24,12 @@ function navAct(st, send) {
     cpage: (cpage) => send({ cpage, menu: null, sound: { ...st.sound, pick: null } }),
     retry: (page) => send({ load: { ...st.load, [page]: undefined } }),
     toast: (text, glyph, tone) => send({ toast: toastOf(text, glyph, tone) }),
-    reset: (keys, text) => send({ prefs: { ...st.prefs, ...Object.fromEntries(keys.map((k) => [k, settingsBase.prefs[k]])) }, menu: null, toast: toastOf(text, g.undo) }),
+    reset: (keys, text) =>
+      send({
+        prefs: { ...st.prefs, ...Object.fromEntries(keys.map((k) => [k, settingsBase.prefs[k]])) },
+        menu: null,
+        toast: toastOf(text, g.undo),
+      }),
   };
 }
 
@@ -41,7 +46,8 @@ function tileAct(st, send) {
     },
     volume: (volume) => send({ volume, muted: false }),
     mute: () => send({ muted: !st.muted }),
-    brightness: (brightness) => send({ brightness, display: { ...st.display, levels: st.display.levels.map(() => brightness) } }),
+    brightness: (brightness) =>
+      send({ brightness, display: { ...st.display, levels: st.display.levels.map(() => brightness) } }),
     level: (i, v) => send({ display: { ...st.display, levels: st.display.levels.map((x, j) => (i === j ? v : x)) } }),
     display: (patch) => send({ display: { ...st.display, ...patch } }),
     micMute: () => send({ micMuted: !st.micMuted }),
@@ -49,8 +55,10 @@ function tileAct(st, send) {
     awake: (on) => send({ tiles: { ...st.tiles, awake: on } }),
     awakeFor: (awakeFor) => send({ power: { ...st.power, awakeFor }, tiles: { ...st.tiles, awake: true } }),
     pick: (pick) => send({ sound: { ...st.sound, pick: st.sound.pick === pick ? null : pick } }),
-    output: (id, name) => send({ sound: { ...st.sound, output: id, pick: null }, toast: toastOf(`Sound plays on ${name}`, g.speaker) }),
-    appVolume: (id, volume) => send({ sound: { ...st.sound, apps: st.sound.apps.map((a) => (a.id === id ? { ...a, volume } : a)) } }),
+    output: (id, name) =>
+      send({ sound: { ...st.sound, output: id, pick: null }, toast: toastOf(`Sound plays on ${name}`, g.speaker) }),
+    appVolume: (id, volume) =>
+      send({ sound: { ...st.sound, apps: st.sound.apps.map((a) => (a.id === id ? { ...a, volume } : a)) } }),
     pref: (key, value) => send({ prefs: { ...st.prefs, [key]: value } }),
   };
 }
@@ -62,16 +70,31 @@ function netAct(st, send) {
     wifi: (on) => send({ net: { ...net(), wifi: on }, tiles: { ...st.tiles, wifi: on } }),
     row: (id) => {
       const n = net();
-      send({ net: { ...n, open: n.open === id ? null : id, pass: '', reveal: false, error: undefined, details: false } });
+      send({
+        net: { ...n, open: n.open === id ? null : id, pass: '', reveal: false, error: undefined, details: false },
+      });
     },
     pass: (pass) => send({ net: { ...net(), pass, error: undefined } }),
     reveal: () => send({ net: { ...net(), reveal: !st.net.reveal } }),
     join: (id) => send({ net: { ...net(), attempt: { id, at: now(), key: st.net.pass }, error: undefined } }),
     details: (on) => send({ net: { ...net(), details: on } }),
-    disconnect: () => send({ net: { ...net(), connected: null, open: null }, toast: toastOf(`Disconnected from ${name(st.net.connected)}`, g.wifiOff) }),
+    disconnect: () =>
+      send({
+        net: { ...net(), connected: null, open: null },
+        toast: toastOf(`Disconnected from ${name(st.net.connected)}`, g.wifiOff),
+      }),
     forget: (id) => {
       const n = net();
-      send({ net: { ...n, saved: n.saved.filter((x) => x !== id), connected: n.connected === id ? null : n.connected, open: null, details: false }, toast: toastOf(`Forgot ${name(id)}`, g.deleteOutline) });
+      send({
+        net: {
+          ...n,
+          saved: n.saved.filter((x) => x !== id),
+          connected: n.connected === id ? null : n.connected,
+          open: null,
+          details: false,
+        },
+        toast: toastOf(`Forgot ${name(id)}`, g.deleteOutline),
+      });
     },
   };
 }
@@ -87,12 +110,20 @@ function btAct(st, send) {
     scan: () => send({ bt: { ...bt, scan: now() } }),
     pair: (id) => {
       const device = found.find((d) => d.id === id);
-      send({ view: 'pairing', pairing: { device, kind: 'confirm', code: '482913', at: now(), from: st.view, cpage: st.cpage } });
+      send({
+        view: 'pairing',
+        pairing: { device, kind: 'confirm', code: '482913', at: now(), from: st.view, cpage: st.cpage },
+      });
     },
     accept: () => {
       const p = st.pairing;
       const paired = [...bt.paired, { ...p.device, connected: true }];
-      send({ view: p.from, bt: { ...bt, paired }, pairing: null, toast: toastOf(`Paired with ${p.device.name}`, g.bluetoothConnected) });
+      send({
+        view: p.from,
+        bt: { ...bt, paired },
+        pairing: null,
+        toast: toastOf(`Paired with ${p.device.name}`, g.bluetoothConnected),
+      });
     },
     pairEntry: (entry) => send({ pairing: { ...st.pairing, entry } }),
     decline: () => send({ view: st.pairing?.from ?? 'control', pairing: null }),
@@ -117,8 +148,17 @@ function menuAct(send, stage) {
 
 // `state` and `send` from useHistory; `stage` the desk's ref.
 export function settingsAct(state, send, stage) {
-  return { ...navAct(state, send), ...tileAct(state, send), ...netAct(state, send), ...btAct(state, send), ...menuAct(send, stage) };
+  return {
+    ...navAct(state, send),
+    ...tileAct(state, send),
+    ...netAct(state, send),
+    ...btAct(state, send),
+    ...menuAct(send, stage),
+  };
 }
 
 // The still stories' act: every handler exists and does nothing.
-export const inert = new Proxy({}, { get: (_, key) => (key === 'live' ? false : key === 'menu' ? () => undefined : () => {}) });
+export const inert = new Proxy(
+  {},
+  { get: (_, key) => (key === 'live' ? false : key === 'menu' ? () => undefined : () => {}) },
+);

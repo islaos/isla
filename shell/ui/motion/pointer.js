@@ -9,12 +9,11 @@ let last = null;
 // moving under a still pointer maps it back with float noise, so a move is
 // half a pixel or more; smaller steps add up against the kept sighting.
 function moved(x, y) {
-    if (last !== null && Math.abs(last.x - x) < 0.5 && Math.abs(last.y - y) < 0.5)
-        return false;
+    if (last !== null && Math.abs(last.x - x) < 0.5 && Math.abs(last.y - y) < 0.5) return false;
     const was = last;
     last = {
         x: x,
-        y: y
+        y: y,
     };
     return was !== null;
 }

@@ -9,15 +9,14 @@ function range(f) {
     if (f.allDay)
         return {
             start: Dates.dayStart(f.day),
-            end: Dates.addDays(Dates.dayStart(f.day), 1)
+            end: Dates.addDays(Dates.dayStart(f.day), 1),
         };
     const s = Draft.at(f.day, f.start);
     let e = Draft.at(f.day, f.end);
-    if (e <= s)
-        e = new Date(s.getTime() + 30 * 60000);
+    if (e <= s) e = new Date(s.getTime() + 30 * 60000);
     return {
         start: s,
-        end: e
+        end: e,
     };
 }
 
@@ -33,10 +32,10 @@ function toCreate(f) {
         location: f.location,
         description: f.description,
         meet: f.meet,
-        guests: f.guests.map(g => g.email),
+        guests: f.guests.map((g) => g.email),
         reminder: f.reminder,
         recurrence: Repeat.recurRules(f),
-        notify: true
+        notify: true,
     };
 }
 
@@ -46,8 +45,7 @@ function toUpdate(f, orig) {
     const was = toCreate(orig);
     const out = {};
     for (const k of Object.keys(now)) {
-        if (k !== "notify" && JSON.stringify(now[k]) !== JSON.stringify(was[k]))
-            out[k] = now[k];
+        if (k !== "notify" && JSON.stringify(now[k]) !== JSON.stringify(was[k])) out[k] = now[k];
     }
     return out;
 }
@@ -67,6 +65,6 @@ function duplicate(ev) {
         location: f.location,
         description: f.description,
         reminder: f.reminder,
-        recurrence: f.recurRules
+        recurrence: f.recurRules,
     };
 }

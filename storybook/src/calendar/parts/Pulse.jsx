@@ -11,10 +11,26 @@ export function Pulse({ time, size, radius = size / 2, color = 'var(--isla-succe
   const e = 1 - (1 - k) ** 3;
   const ring = reduced
     ? { boxShadow: `0 0 0 2px ${color}` }
-    : { border: `2px solid ${color}`, opacity: pulseSpec.from * (1 - e), transform: `scale(${1 + pulseSpec.grow * e})` };
+    : {
+        border: `2px solid ${color}`,
+        opacity: pulseSpec.from * (1 - e),
+        transform: `scale(${1 + pulseSpec.grow * e})`,
+      };
   return (
-    <span style={{ position: 'relative', display: 'inline-grid', placeItems: 'center', width: size, height: size, flex: 'none' }}>
-      <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: radius, boxSizing: 'border-box', ...ring }} />
+    <span
+      style={{
+        position: 'relative',
+        display: 'inline-grid',
+        placeItems: 'center',
+        width: size,
+        height: size,
+        flex: 'none',
+      }}
+    >
+      <span
+        aria-hidden="true"
+        style={{ position: 'absolute', inset: 0, borderRadius: radius, boxSizing: 'border-box', ...ring }}
+      />
       {children}
     </span>
   );

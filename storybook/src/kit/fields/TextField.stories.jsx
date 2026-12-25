@@ -44,10 +44,26 @@ function Live() {
   return (
     <Stage width={560}>
       <OnSheet width={460} style={{ display: 'grid', gap: 12 }}>
-        <SearchField size="lg" value={query} onChange={setQuery} placeholder="Search apps and settings" label="Search" />
-        <TextField value={name} onChange={setName} placeholder="Device name" label="Device name" glyph={glyphs.monitor} clearable error={error} />
+        <SearchField
+          size="lg"
+          value={query}
+          onChange={setQuery}
+          placeholder="Search apps and settings"
+          label="Search"
+        />
+        <TextField
+          value={name}
+          onChange={setName}
+          placeholder="Device name"
+          label="Device name"
+          glyph={glyphs.monitor}
+          clearable
+          error={error}
+        />
       </OnSheet>
-      <Hint>Type to see the clear button; Escape clears the search first. The device name shows an error under 3 characters.</Hint>
+      <Hint>
+        Type to see the clear button; Escape clears the search first. The device name shows an error under 3 characters.
+      </Hint>
     </Stage>
   );
 }

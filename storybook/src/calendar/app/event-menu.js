@@ -29,7 +29,13 @@ export function eventMenu(event) {
     { separator: true },
     { text: 'Edit', glyph: glyphs.pencil, shortcut: 'E', action: 'edit' },
     { text: 'Duplicate', glyph: glyphs.copy, shortcut: 'Ctrl D', action: 'duplicate' },
-    { text: 'Move to calendar', glyph: glyphs.calendarToday, sub: calendars.filter((c) => c.id !== 'holidays').map((c) => ({ text: c.name, checked: c.id === event.cal, action: `move-${c.id}` })) },
+    {
+      text: 'Move to calendar',
+      glyph: glyphs.calendarToday,
+      sub: calendars
+        .filter((c) => c.id !== 'holidays')
+        .map((c) => ({ text: c.name, checked: c.id === event.cal, action: `move-${c.id}` })),
+    },
     { separator: true },
     { text: 'Delete', glyph: glyphs.trash, shortcut: 'Del', danger: true, action: 'delete' },
   ];

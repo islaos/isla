@@ -8,33 +8,99 @@ html.isla-demo :is(.p-view_header__channel_title, .p-view_header__member_name, [
   filter: var(--isla-demo-title) !important;
 }
 
-html.isla-demo :is(.p-view_header__topic, .p-view_header__channel_topic, .p-view_header__truncated_text, .p-view_header__text, .p-flexpane__subtitle, .p-bookmarks_bar__bookmark, [data-qa="bookmark"]),
+html.isla-demo
+  :is(
+    .p-view_header__topic,
+    .p-view_header__channel_topic,
+    .p-view_header__truncated_text,
+    .p-view_header__text,
+    .p-flexpane__subtitle,
+    .p-bookmarks_bar__bookmark,
+    [data-qa="bookmark"]
+  ),
 html.isla-demo .p-view_contents--primary .c-tabs__tab:not(#channel, #files) [class*="channel_tab_label_text__"] {
   filter: var(--isla-demo-text) !important;
 }
 
 /* Who wrote, and what: message text, block kit, unfurl text, the reply
  * bar's names, typing indicators. */
-html.isla-demo :is(.c-message__sender, .c-message_kit__sender, [data-qa="message_sender_name"], [data-qa="message_sender"], .c-message_kit__blocks, .c-message__message_blocks, .c-message__body, .c-message_kit__text, .c-message__broadcast_preamble, .c-message_attachment__text, .c-message_attachment__title, .c-message_attachment__author_name, .c-message_attachment__service_name, .c-message_attachment__footer, .c-message__reply_bar_description, .p-thread_footer_typing_indicator, .p-notification_bar__typing, .p-message_pane_input__disabled_text) {
+html.isla-demo
+  :is(
+    .c-message__sender,
+    .c-message_kit__sender,
+    [data-qa="message_sender_name"],
+    [data-qa="message_sender"],
+    .c-message_kit__blocks,
+    .c-message__message_blocks,
+    .c-message__body,
+    .c-message_kit__text,
+    .c-message__broadcast_preamble,
+    .c-message_attachment__text,
+    .c-message_attachment__title,
+    .c-message_attachment__author_name,
+    .c-message_attachment__service_name,
+    .c-message_attachment__footer,
+    .c-message__reply_bar_description,
+    .p-thread_footer_typing_indicator,
+    .p-notification_bar__typing,
+    .p-message_pane_input__disabled_text
+  ) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }
 
 /* Files and previews: titles and meta blurred like text, images and
  * thumbnails heavily, each clipped to its own box. */
-html.isla-demo :is(.c-file__title, .c-file__meta, .c-file_container .c-file_entity__text--first-line, .c-file_entity-user-timestamp, .c-message_kit__file__meta, .c-pillow_file__title, .c-pillow_file__description, .c-pillow_file__meta) {
+html.isla-demo
+  :is(
+    .c-file__title,
+    .c-file__meta,
+    .c-file_container .c-file_entity__text--first-line,
+    .c-file_entity-user-timestamp,
+    .c-message_kit__file__meta,
+    .c-pillow_file__title,
+    .c-pillow_file__description,
+    .c-pillow_file__meta
+  ) {
   filter: var(--isla-demo-text) !important;
 }
 
-html.isla-demo :is(.c-message_kit__gutter__right, .c-message_kit__file, .c-message_kit__attachments, .c-message_attachment, .c-file_container, .c-files_container, .c-pillow_file, .p-pending_image_file__thumbnail_container, .p-file_thumbnail__container) :is(img, video, canvas):not(.c-emoji, .c-emoji *, [data-stringify-type="emoji"], .c-avatar *, .c-base_icon__width_only_container *),
-html.isla-demo :is(.c-message_attachment__image, .c-message_attachment__thumb, .p-file_image_thumbnail__wrapper, .c-file_gallery_image_file, .p-pending_image_file__thumbnail) {
+html.isla-demo
+  :is(
+    .c-message_kit__gutter__right,
+    .c-message_kit__file,
+    .c-message_kit__attachments,
+    .c-message_attachment,
+    .c-file_container,
+    .c-files_container,
+    .c-pillow_file,
+    .p-pending_image_file__thumbnail_container,
+    .p-file_thumbnail__container
+  )
+  :is(img, video, canvas):not(
+    .c-emoji,
+    .c-emoji *,
+    [data-stringify-type="emoji"],
+    .c-avatar *,
+    .c-base_icon__width_only_container *
+  ),
+html.isla-demo
+  :is(
+    .c-message_attachment__image,
+    .c-message_attachment__thumb,
+    .p-file_image_thumbnail__wrapper,
+    .c-file_gallery_image_file,
+    .p-pending_image_file__thumbnail
+  ) {
   filter: var(--isla-demo-media) !important;
   clip-path: inset(0 round 8px);
 }
 
 /* The composer: drafts and its placeholder ("Message #name") stay blurred
  * even while focused, since Slack focuses it on every switch. */
-html.isla-demo :is(.c-wysiwyg_container, .p-message_pane_input, .p-threads_footer__input) :is(.ql-editor, .c-texty_input_unstyled, .c-texty_input__placeholder, .ql-placeholder),
+html.isla-demo
+  :is(.c-wysiwyg_container, .p-message_pane_input, .p-threads_footer__input)
+  :is(.ql-editor, .c-texty_input_unstyled, .c-texty_input__placeholder, .ql-placeholder),
 html.isla-demo .c-wysiwyg_container__attachments :is(.c-pillow_file__title, .c-pillow_file__description) {
   filter: var(--isla-demo-text) !important;
 }

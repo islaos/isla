@@ -12,7 +12,12 @@ export const avatarTones = [
   { bg: 'var(--isla-dangerTint)', ink: 'var(--isla-danger)' },
 ];
 
-export const presenceColors = { online: 'var(--isla-success)', away: 'var(--isla-warning)', busy: 'var(--isla-danger)', offline: 'var(--isla-inkFaint)' };
+export const presenceColors = {
+  online: 'var(--isla-success)',
+  away: 'var(--isla-warning)',
+  busy: 'var(--isla-danger)',
+  offline: 'var(--isla-inkFaint)',
+};
 
 function hash(text) {
   let h = 0;
@@ -36,15 +41,43 @@ export function Avatar({ name, size = 36, shape = 'circle', glyph, presence, rin
   const radius = shape === 'circle' ? '50%' : Math.round(size * 0.28);
   const dot = Math.max(8, Math.round(size * 0.28));
   return (
-    <span role="img" aria-label={presence ? `${name}, ${presence}` : name} style={{ position: 'relative', display: 'inline-flex', width: size, height: size, flex: 'none', ...style }}>
+    <span
+      role="img"
+      aria-label={presence ? `${name}, ${presence}` : name}
+      style={{ position: 'relative', display: 'inline-flex', width: size, height: size, flex: 'none', ...style }}
+    >
       <span
         aria-hidden="true"
-        style={{ width: '100%', height: '100%', borderRadius: radius, background: tone.bg, color: tone.ink, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: Math.round(size * 0.38), fontWeight: 700, letterSpacing: 0.2 }}
+        style={{
+          width: '100%',
+          height: '100%',
+          borderRadius: radius,
+          background: tone.bg,
+          color: tone.ink,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: Math.round(size * 0.38),
+          fontWeight: 700,
+          letterSpacing: 0.2,
+        }}
       >
         {glyph ? <Glyph code={glyph} size={Math.round(size * 0.5)} color={tone.ink} /> : initialsOf(name)}
       </span>
       {presence ? (
-        <span aria-hidden="true" style={{ position: 'absolute', right: -1, bottom: -1, width: dot, height: dot, borderRadius: '50%', background: presenceColors[presence], boxShadow: `0 0 0 2px ${ring}` }} />
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            right: -1,
+            bottom: -1,
+            width: dot,
+            height: dot,
+            borderRadius: '50%',
+            background: presenceColors[presence],
+            boxShadow: `0 0 0 2px ${ring}`,
+          }}
+        />
       ) : null}
     </span>
   );

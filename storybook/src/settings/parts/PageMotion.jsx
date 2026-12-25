@@ -5,7 +5,16 @@ import { revealAt, revealStyle } from '../../pill/motion/tween.js';
 
 // ControlPage.qml: groups revealed 40 ms apart from 0.96, after the
 // head's 80 ms; Reveal.qml's 300 ms OutCubic in, 130 ms InQuad out.
-export const pageMotion = { headDelay: 80, groupDelay: 120, stagger: 40, fromScale: 0.96, slide: 24, inMs: 260, outMs: 120, linger: 300 };
+export const pageMotion = {
+  headDelay: 80,
+  groupDelay: 120,
+  stagger: 40,
+  fromScale: 0.96,
+  slide: 24,
+  inMs: 260,
+  outMs: 120,
+  linger: 300,
+};
 
 // Whether `select(state)` holds at `time`, or did within `linger` ms, so
 // a leaving layer can play its own exit.
@@ -39,7 +48,9 @@ export function staggerOf(history, time, select) {
   const reduced = prefersReducedMotion();
   return (i) => {
     const delay = pageMotion.groupDelay + pageMotion.stagger * i;
-    const p = reduced ? revealAt(changes, time, { inDuration: 120, outDuration: 120 }) : revealAt(changes, time, { delay, outDuration: 1 });
+    const p = reduced
+      ? revealAt(changes, time, { inDuration: 120, outDuration: 120 })
+      : revealAt(changes, time, { delay, outDuration: 1 });
     return revealStyle(p, reduced ? 1 : pageMotion.fromScale, 12);
   };
 }

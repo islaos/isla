@@ -20,11 +20,18 @@ export const restSpec = {
 };
 
 // In-use tints (InUseDots.qml:69-84).
-export const inUseTints = { recording: 'var(--isla-danger)', mic: 'var(--isla-attention)', camera: 'var(--isla-success)', screen: 'var(--isla-accent)' };
+export const inUseTints = {
+  recording: 'var(--isla-danger)',
+  mic: 'var(--isla-attention)',
+  camera: 'var(--isla-success)',
+  screen: 'var(--isla-accent)',
+};
 
 // The status glyphs a state shows, in StatusGlyphs' order.
 export function statusOf(state) {
-  return [state.micMuted && 'micMuted', state.awake && 'awake', state.dnd && 'dnd', state.game && 'game'].filter(Boolean);
+  return [state.micMuted && 'micMuted', state.awake && 'awake', state.dnd && 'dnd', state.game && 'game'].filter(
+    Boolean,
+  );
 }
 
 export function stripWidth(count) {
@@ -41,7 +48,9 @@ export function restWidth(state, family, clock) {
   const media = state.media ? 2 * s.slot : 0;
   const glyphs = statusOf(state).length;
   const status = glyphs ? s.gap + glyphs * s.status.glyph + (glyphs - 1) * s.status.spacing : 0;
-  const dots = state.inUse?.length ? s.dots.lead + state.inUse.length * s.dots.dot + (state.inUse.length - 1) * s.dots.gap : 0;
+  const dots = state.inUse?.length
+    ? s.dots.lead + state.inUse.length * s.dots.dot + (state.inUse.length - 1) * s.dots.gap
+    : 0;
   const clockW = textWidth(clock, { size: 14, weight: 700, family });
   return Math.ceil(s.padLeftChip + lead + media + clockW + status + dots + s.padRight);
 }

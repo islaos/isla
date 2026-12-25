@@ -26,7 +26,18 @@ function faceOf(v, hover) {
 
 // `variant`, `size`, a leading `glyph` and a `trailing` one (a pick list's
 // chevron), `disabled` (0.34, no pointer), `forced` states for galleries.
-export function Button({ variant = 'secondary', size = 'md', glyph, trailing, disabled = false, forced, onPress, children, style, ...rest }) {
+export function Button({
+  variant = 'secondary',
+  size = 'md',
+  glyph,
+  trailing,
+  disabled = false,
+  forced,
+  onPress,
+  children,
+  style,
+  ...rest
+}) {
   const s = buttonSizes[size];
   const v = buttonVariants[variant];
   const { handlers, look } = usePressable({ disabled, forced }, 'capsule');

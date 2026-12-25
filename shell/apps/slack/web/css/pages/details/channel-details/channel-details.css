@@ -113,7 +113,8 @@ html.isla-client [data-qa="about__leave_channel_btn"] > .full_width::before {
   top: calc(50% - 16px);
   left: 12px;
   background: var(--isla-danger);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 21q-.8 0-1.4-.6T3 19V5q0-.8.6-1.4T5 3h7v2H5v14h7v2zm11-4-1.4-1.4 2.6-2.6H9v-2h8.2l-2.6-2.6L16 7l5 5z'/%3E%3C/svg%3E") center / 17px no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 21q-.8 0-1.4-.6T3 19V5q0-.8.6-1.4T5 3h7v2H5v14h7v2zm11-4-1.4-1.4 2.6-2.6H9v-2h8.2l-2.6-2.6L16 7l5 5z'/%3E%3C/svg%3E")
+    center / 17px no-repeat;
 }
 
 /* The channel id line under the groups: 12px faint. */

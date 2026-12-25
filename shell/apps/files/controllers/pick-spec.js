@@ -27,48 +27,41 @@ function globRegex(glob) {
 // they match the chosen filter's globs or MIME types (type/* too).
 // Null shows everything.
 function filterFor(spec, index, foldersOnly) {
-    if (foldersOnly)
-        return e => e.dir;
+    if (foldersOnly) return (e) => e.dir;
     const filter = index >= 0 && spec ? spec.filters[index] : null;
-    if (!filter)
-        return null;
+    if (!filter) return null;
     const globs = (filter.globs || []).map(globRegex);
-    const mimes = (filter.mimes || []).map(m => String(m).toLowerCase());
-    if (globs.length === 0 && mimes.length === 0)
-        return null;
-    const mimeMatches = mime => mimes.some(m => m === "*/*" || m === mime || (m.endsWith("/*") && mime.startsWith(m.slice(0, -1))));
-    return e => e.dir || globs.some(r => r.test(e.name)) || mimeMatches((e.mime || "").toLowerCase());
+    const mimes = (filter.mimes || []).map((m) => String(m).toLowerCase());
+    if (globs.length === 0 && mimes.length === 0) return null;
+    const mimeMatches = (mime) =>
+        mimes.some((m) => m === "*/*" || m === mime || (m.endsWith("/*") && mime.startsWith(m.slice(0, -1))));
+    return (e) => e.dir || globs.some((r) => r.test(e.name)) || mimeMatches((e.mime || "").toLowerCase());
 }
 
 // The pick bar's title: the app's, else the mode's.
 function title(spec) {
-    if (spec.title)
-        return spec.title;
+    if (spec.title) return spec.title;
     const many = spec.multiple;
-    if (spec.mode === "save")
-        return "Save File";
-    if (spec.mode === "saveFiles")
-        return "Save Files";
-    if (spec.directory)
-        return many ? "Choose Folders" : "Choose Folder";
+    if (spec.mode === "save") return "Save File";
+    if (spec.mode === "saveFiles") return "Save Files";
+    if (spec.directory) return many ? "Choose Folders" : "Choose Folder";
     return many ? "Open Files" : "Open File";
 }
 
 // The app's label without GTK mnemonics ("_Open"), else the mode's.
 function acceptLabel(spec) {
-    const label = spec.acceptLabel.replace(/__/g, "\u0001").replace(/_/g, "").replace(/\u0001/g, "_");
-    if (label !== "")
-        return label;
-    if (spec.mode === "save")
-        return "Save";
-    if (spec.mode === "saveFiles")
-        return "Save Here";
+    const label = spec.acceptLabel
+        .replace(/__/g, "\u0001")
+        .replace(/_/g, "")
+        .replace(/\u0001/g, "_");
+    if (label !== "") return label;
+    if (spec.mode === "save") return "Save";
+    if (spec.mode === "saveFiles") return "Save Here";
     return spec.directory ? "Select" : "Open";
 }
 
 // The chosen filter's name, "All files" for none.
 function filterName(spec, index) {
-    if (!spec || index < 0)
-        return "All files";
+    if (!spec || index < 0) return "All files";
     return spec.filters[index].name || "Filter " + (index + 1);
 }

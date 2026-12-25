@@ -7,25 +7,37 @@
 
 const TYPES = ["track", "artist", "album", "playlist", "show"];
 // The "all" sections: [answer key, header, most rows].
-const SECTIONS = [["tracks", "Songs", 4], ["artists", "Artists", 3], ["albums", "Albums", 3], ["playlists", "Playlists", 3], ["shows", "Podcasts", 3]];
+const SECTIONS = [
+    ["tracks", "Songs", 4],
+    ["artists", "Artists", 3],
+    ["albums", "Albums", 3],
+    ["playlists", "Playlists", 3],
+    ["shows", "Podcasts", 3],
+];
 
 // The rows of one answer key, at most `n`; songs play on as a list.
 function rowsOf(key, body, n, me) {
-    const items = Base.itemsOf(body[key]).filter(x => x.uri).slice(0, n);
+    const items = Base.itemsOf(body[key])
+        .filter((x) => x.uri)
+        .slice(0, n);
     if (key === "tracks") {
-        const uris = items.map(t => t.uri);
+        const uris = items.map((t) => t.uri);
         return items.map((t, i) => Items.trackRow(t, Base.listPlay(uris, i)));
     }
-    const build = { artists: Items.artistRow, albums: Items.albumRow, playlists: p => Items.playlistRow(p, me), shows: Items.showRow }[key];
-    return items.map(x => build(x));
+    const build = {
+        artists: Items.artistRow,
+        albums: Items.albumRow,
+        playlists: (p) => Items.playlistRow(p, me),
+        shows: Items.showRow,
+    }[key];
+    return items.map((x) => build(x));
 }
 
 function allRows(body, me) {
     const rows = [];
     for (const [key, title, n] of SECTIONS) {
         const list = rowsOf(key, body, n, me);
-        if (list.length > 0)
-            rows.push(Layout.header(title), ...list);
+        if (list.length > 0) rows.push(Layout.header(title), ...list);
     }
     return rows;
 }
@@ -35,12 +47,10 @@ function allRows(body, me) {
 function loadSearch(env, arg, cb) {
     const q = arg && arg.query ? String(arg.query).trim() : "";
     const type = arg && TYPES.indexOf(arg.type) >= 0 ? arg.type : "";
-    if (!q)
-        return cb(Join.page([], ""));
+    if (!q) return cb(Join.page([], ""));
     const query = { q: q, type: type || TYPES.join(","), limit: type ? 10 : 5 };
-    Join.get(env.api, { path: "/search", query: query }, answer => {
-        if (!answer.ok)
-            return Join.fail(cb, answer.error);
+    Join.get(env.api, { path: "/search", query: query }, (answer) => {
+        if (!answer.ok) return Join.fail(cb, answer.error);
         cb(Join.page(type ? rowsOf(type + "s", answer.body, 10, env.me) : allRows(answer.body, env.me), ""));
     });
 }

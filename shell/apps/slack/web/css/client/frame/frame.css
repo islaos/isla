@@ -91,12 +91,14 @@ html.isla-client .p-ia4_history_menu_button__button {
   color: var(--isla-ink-dim) !important;
 }
 
-html.isla-client :is(.p-ia4_history_buttons__button, .p-ia4_history_menu_button__button):not([aria-disabled="true"]):hover {
+html.isla-client
+  :is(.p-ia4_history_buttons__button, .p-ia4_history_menu_button__button):not([aria-disabled="true"]):hover {
   background: var(--isla-fill) !important;
   color: var(--isla-ink) !important;
 }
 
-html.isla-client :is(.p-ia4_history_buttons__button, .p-ia4_history_menu_button__button):not([aria-disabled="true"]):active {
+html.isla-client
+  :is(.p-ia4_history_buttons__button, .p-ia4_history_menu_button__button):not([aria-disabled="true"]):active {
   background: var(--isla-fill-press) !important;
   color: var(--isla-ink) !important;
 }

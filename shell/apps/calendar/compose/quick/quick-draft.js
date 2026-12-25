@@ -14,7 +14,7 @@ function build(parsed, range, calendar, meet) {
         guests: [],
         reminder: range.allDay ? -1 : null,
         recurrence: [],
-        notify: false
+        notify: false,
     };
 }
 
@@ -23,10 +23,9 @@ function more(parsed, range, calendar, meet) {
         title: parsed.title,
         allDay: parsed.allDay,
         calendarId: calendar ? calendar.id : "",
-        meet: meet
+        meet: meet,
     };
-    if (parsed.day)
-        d.day = parsed.day;
+    if (parsed.day) d.day = parsed.day;
     if (range && !range.allDay) {
         d.start = range.start;
         d.end = range.end;

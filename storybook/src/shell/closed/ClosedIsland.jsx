@@ -9,7 +9,12 @@ import { RestRow } from './RestRow.jsx';
 // The rest size at `t`: the width tween of every target the history set.
 export function restSizeAt(history, family, clock) {
   const widths = changesOf(history, (st) => restWidth(st, family, clock));
-  return (t) => ({ activity: 'pager', w: fixedTweenAt(widths, t, restSpec.widthMs), h: restSpec.height, r: restSpec.radius });
+  return (t) => ({
+    activity: 'pager',
+    w: fixedTweenAt(widths, t, restSpec.widthMs),
+    h: restSpec.height,
+    r: restSpec.radius,
+  });
 }
 
 // `history`, `time`, `state` from useHistory; `clock` the time shown;

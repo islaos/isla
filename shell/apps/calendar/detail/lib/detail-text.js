@@ -27,7 +27,7 @@ const EMPTY = {
     organizer: {
         name: "",
         email: "",
-        self: false
+        self: false,
     },
     attendees: [],
     response: "accepted",
@@ -39,7 +39,7 @@ const EMPTY = {
     recurrence: [],
     recurrenceText: "",
     reminders: [],
-    overlaps: []
+    overlaps: [],
 };
 
 const HOUR = 3600000;
@@ -65,76 +65,75 @@ function status(ev, nowMs) {
     if (!ev || ev.allDay || ev.start.getTime() - nowMs > 6 * HOUR)
         return {
             text: "",
-            kind: ""
+            kind: "",
         };
     if (nowMs < ev.start.getTime())
         return {
             text: Dates.rel(ev.start.getTime() - nowMs),
-            kind: "soon"
+            kind: "soon",
         };
     if (nowMs < ev.end.getTime())
         return {
             text: "now · ends " + Dates.rel(ev.end.getTime() - nowMs),
-            kind: "now"
+            kind: "now",
         };
     return {
         text: "ended",
-        kind: "off"
+        kind: "off",
     };
 }
 
 // "Reminder 10 min before", "Reminders 10 min and 1h before", "No reminder".
 function reminders(ev) {
     const list = ev.reminders || [];
-    if (!list.length)
-        return "No reminder";
-    if (list.length === 1)
-        return "Reminder " + Dates.dur(list[0]) + " before";
+    if (!list.length) return "No reminder";
+    if (list.length === 1) return "Reminder " + Dates.dur(list[0]) + " before";
     return "Reminders " + list.map(Dates.dur).join(" and ") + " before";
 }
 
 // "5 yes, 1 maybe, 1 no reply".
 function counts(people) {
     const c = {
-        "accepted": 0,
-        "tentative": 0,
-        "declined": 0,
-        "needsAction": 0
+        accepted: 0,
+        tentative: 0,
+        declined: 0,
+        needsAction: 0,
     };
-    for (const p of people)
-        c[p.response] = (c[p.response] || 0) + 1;
+    for (const p of people) c[p.response] = (c[p.response] || 0) + 1;
     const bits = [c.accepted + " yes"];
-    if (c.tentative)
-        bits.push(c.tentative + " maybe");
-    if (c.declined)
-        bits.push(c.declined + " no");
-    if (c.needsAction)
-        bits.push(c.needsAction + " no reply");
+    if (c.tentative) bits.push(c.tentative + " maybe");
+    if (c.declined) bits.push(c.declined + " no");
+    if (c.needsAction) bits.push(c.needsAction + " no reply");
     return bits.join(", ");
 }
 
 // Organizer first, then me, then the rest in the event's order.
 function people(ev) {
-    const rank = p => p.organizer ? 0 : p.self ? 1 : 2;
-    return (ev.attendees || []).map((p, i) => ({
-                p: p,
-                i: i
-            })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i).map(x => x.p);
+    const rank = (p) => (p.organizer ? 0 : p.self ? 1 : 2);
+    return (ev.attendees || [])
+        .map((p, i) => ({
+            p: p,
+            i: i,
+        }))
+        .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+        .map((x) => x.p);
 }
 
 // The organizer's name for "Invite from X".
 function host(ev) {
-    const o = (ev.attendees || []).find(p => p.organizer);
+    const o = (ev.attendees || []).find((p) => p.organizer);
     return o ? o.name : (ev.organizer && ev.organizer.name) || "someone";
 }
 
 // The RSVP footer shows when I am a guest, not the organizer.
 function answerable(ev) {
     const list = ev.attendees || [];
-    return list.some(p => p.self) && !list.some(p => p.self && p.organizer);
+    return list.some((p) => p.self) && !list.some((p) => p.self && p.organizer);
 }
 
 // "meet.google.com/rfn-hqxa-bne".
 function meetLabel(url) {
-    return String(url || "").replace(/^https?:\/\//, "").replace(/\?.*$/, "");
+    return String(url || "")
+        .replace(/^https?:\/\//, "")
+        .replace(/\?.*$/, "");
 }

@@ -49,7 +49,8 @@
   function apply() {
     const theme = resolve();
     const fx = root.dataset.framebudgetEffects;
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (fx !== undefined && !fx.includes('entrances'));
+    const calm =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches || (fx !== undefined && !fx.includes('entrances'));
     if (theme === root.dataset.theme || calm || !document.startViewTransition || document.hidden) {
       paint(theme);
       return;

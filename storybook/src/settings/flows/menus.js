@@ -8,7 +8,24 @@ const line = { separator: true };
 
 // The prefs a page's Reset puts back, for the pages that own a set.
 const resets = {
-  island: ['hover', 'pin', 'workspaces', 'numberOnly', 'rest', 'glanceSync', 'peek', 'spotify', 'slack', 'reduced', 'demo', 'demoMusic', 'ui', 'text', 'notes', 'chips'],
+  island: [
+    'hover',
+    'pin',
+    'workspaces',
+    'numberOnly',
+    'rest',
+    'glanceSync',
+    'peek',
+    'spotify',
+    'slack',
+    'reduced',
+    'demo',
+    'demoMusic',
+    'ui',
+    'text',
+    'notes',
+    'chips',
+  ],
   games: ['fps', 'pacing', 'overlay', 'overlayMode', 'corner'],
   lockidle: ['lockAfter', 'offAfter', 'lockSleep', 'inhibit'],
 };
@@ -22,8 +39,27 @@ function sideItems(id, act) {
   return [
     header(p.title),
     { text: 'Open', glyph: g.openInNew, shortcut: 'Enter', action: () => act.page(id) },
-    ...(p.control ? [{ text: 'Open in Control center', glyph: g.tune, shortcut: 'Super+C', action: () => act.openControl(p.control) }] : []),
-    ...(keys ? [line, { text: `Reset ${p.title} settings`, glyph: g.undo, danger: true, action: () => act.reset(keys, `${p.title} settings reset`) }] : []),
+    ...(p.control
+      ? [
+          {
+            text: 'Open in Control center',
+            glyph: g.tune,
+            shortcut: 'Super+C',
+            action: () => act.openControl(p.control),
+          },
+        ]
+      : []),
+    ...(keys
+      ? [
+          line,
+          {
+            text: `Reset ${p.title} settings`,
+            glyph: g.undo,
+            danger: true,
+            action: () => act.reset(keys, `${p.title} settings reset`),
+          },
+        ]
+      : []),
   ];
 }
 
@@ -34,7 +70,12 @@ function tileItems(key, st, act) {
   const home = t.page && settingsPageOf(t.page);
   return [
     header(t.title),
-    { text: toggle, glyph: key === 'power' ? g.swapHorizontal : g.check, shortcut: 'Space', action: () => act.tile(key) },
+    {
+      text: toggle,
+      glyph: key === 'power' ? g.swapHorizontal : g.check,
+      shortcut: 'Space',
+      action: () => act.tile(key),
+    },
     ...(t.page ? [{ text: `Open ${t.detailLabel}`, glyph: g.chevronRight, action: () => act.cpage(t.page) }] : []),
     ...(home ? [{ text: 'Open in Settings', glyph: g.appCog, action: () => act.openSettings(home) }] : []),
   ];

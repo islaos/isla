@@ -24,7 +24,7 @@ function switchable(t) {
 // The Tab order from windows sorted most recent first: the minimized
 // ones go last, keeping their own recency order.
 function tabOrder(sorted) {
-    return sorted.filter(t => !isMinimized(t)).concat(sorted.filter(isMinimized));
+    return sorted.filter((t) => !isMinimized(t)).concat(sorted.filter(isMinimized));
 }
 
 // A group's label: "Workspace 3", or "Minimized".
@@ -39,17 +39,18 @@ function label(ws) {
 function firstPick(list, focused, delta) {
     var n = list.length;
     var at = list.indexOf(focused);
-    if (at < 0)
-        return delta > 0 ? 0 : n - 1;
+    if (at < 0) return delta > 0 ? 0 : n - 1;
     return (at + delta + n) % n;
 }
 
 // The workspace of the group holding window `index`, or null.
 function workspaceOf(groups, index) {
     for (var i = 0; i < groups.length; i++) {
-        if (groups[i].items.some(function (item) {
-            return item.index === index;
-        }))
+        if (
+            groups[i].items.some(function (item) {
+                return item.index === index;
+            })
+        )
             return groups[i].workspace;
     }
     return null;
@@ -63,21 +64,20 @@ function groups(windows) {
     var out = [];
     for (var i = 0; i < windows.length; i++) {
         var t = windows[i];
-        if (!t || !t.workspace)
-            continue;
+        if (!t || !t.workspace) continue;
         var ws = t.workspace;
         var g = byId[ws.id];
         if (!g) {
             g = {
                 workspace: ws,
-                items: []
+                items: [],
             };
             byId[ws.id] = g;
             out.push(g);
         }
         g.items.push({
             window: t,
-            index: i
+            index: i,
         });
     }
     return out;
@@ -90,8 +90,7 @@ function groupWidth(g) {
 // The strip's full width.
 function stripWidth(groups) {
     var w = 0;
-    for (var i = 0; i < groups.length; i++)
-        w += groupWidth(groups[i]) + (i > 0 ? groupGap : 0);
+    for (var i = 0; i < groups.length; i++) w += groupWidth(groups[i]) + (i > 0 ? groupGap : 0);
     return w;
 }
 
@@ -101,8 +100,7 @@ function offsetOf(groups, index) {
     for (var i = 0; i < groups.length; i++) {
         var items = groups[i].items;
         for (var k = 0; k < items.length; k++) {
-            if (items[k].index === index)
-                return x + k * (thumbWidth + thumbGap);
+            if (items[k].index === index) return x + k * (thumbWidth + thumbGap);
         }
         x += groupWidth(groups[i]) + groupGap;
     }
@@ -113,9 +111,7 @@ function offsetOf(groups, index) {
 // little as possible from `scroll`, within the strip's ends.
 function follow(scroll, left, view, full) {
     var s = scroll;
-    if (left < s)
-        s = left;
-    else if (left + thumbWidth > s + view)
-        s = left + thumbWidth - view;
+    if (left < s) s = left;
+    else if (left + thumbWidth > s + view) s = left + thumbWidth - view;
     return Math.max(0, Math.min(s, Math.max(0, full - view)));
 }

@@ -30,13 +30,19 @@ html.isla-client .p-view_contents--primary:has([data-qa="threads_view"]) > .p-ac
   pointer-events: none !important;
 }
 
-html.isla-client .p-view_contents--primary:has([data-qa="threads_view"]) > .p-activity_ia4_page__tab_container .p-activity_ia4_page__tab_menu {
+html.isla-client
+  .p-view_contents--primary:has([data-qa="threads_view"])
+  > .p-activity_ia4_page__tab_container
+  .p-activity_ia4_page__tab_menu {
   flex: 1 !important;
   justify-content: flex-end !important;
   padding: 0 !important;
 }
 
-html.isla-client .p-view_contents--primary:has([data-qa="threads_view"]) > .p-activity_ia4_page__tab_container .c-tabs__tab {
+html.isla-client
+  .p-view_contents--primary:has([data-qa="threads_view"])
+  > .p-activity_ia4_page__tab_container
+  .c-tabs__tab {
   pointer-events: auto !important;
 }
 
@@ -82,16 +88,35 @@ html.isla-client [data-qa="threads_view_header"] .p-threads_view_header__partici
 }
 
 /* The root right under the head (Slack pads the first message 20). */
-html.isla-client .p-threads_view .p-multi_thread_background--first .c-message_kit__thread_message :is(.c-message_kit__gutter, .c-message_kit__gutter__right) {
+html.isla-client
+  .p-threads_view
+  .p-multi_thread_background--first
+  .c-message_kit__thread_message
+  :is(.c-message_kit__gutter, .c-message_kit__gutter__right) {
   padding-top: 5px !important;
 }
 
 /* The thread in focus is one card radius 22 over its list items: the item
  * holding focus, the items before it back to its head and the ones after
  * it up to the next head. The others stay on the sheet. */
-html.isla-client .p-threads_view .c-virtual_list__item:focus-within > :is([data-qa="threads_view_header"], [data-qa="multi_thread_background"]),
-html.isla-client .p-threads_view .c-virtual_list__item:has(~ .c-virtual_list__item:focus-within):not(:has(~ [data-item-key^="heading-"] ~ .c-virtual_list__item:focus-within)) > :is([data-qa="threads_view_header"], [data-qa="multi_thread_background"]),
-html.isla-client .p-threads_view .c-virtual_list__item:focus-within ~ .c-virtual_list__item:not([data-item-key^="heading-"], .c-virtual_list__item:focus-within ~ [data-item-key^="heading-"] ~ .c-virtual_list__item) > [data-qa="multi_thread_background"] {
+html.isla-client
+  .p-threads_view
+  .c-virtual_list__item:focus-within
+  > :is([data-qa="threads_view_header"], [data-qa="multi_thread_background"]),
+html.isla-client
+  .p-threads_view
+  .c-virtual_list__item:has(~ .c-virtual_list__item:focus-within):not(
+    :has(~ [data-item-key^="heading-"] ~ .c-virtual_list__item:focus-within)
+  )
+  > :is([data-qa="threads_view_header"], [data-qa="multi_thread_background"]),
+html.isla-client
+  .p-threads_view
+  .c-virtual_list__item:focus-within
+  ~ .c-virtual_list__item:not(
+    [data-item-key^="heading-"],
+    .c-virtual_list__item:focus-within ~ [data-item-key^="heading-"] ~ .c-virtual_list__item
+  )
+  > [data-qa="multi_thread_background"] {
   background: var(--isla-raised) !important;
 }
 

@@ -10,17 +10,45 @@ html.isla-demo {
   --isla-demo-text: blur(6px);
   --isla-demo-text-opacity: 0.85;
   --isla-demo-media: blur(18px) saturate(0.7);
-  --isla-demo-disc: linear-gradient(var(--isla-fill-hover, rgba(128, 128, 128, 0.35)), var(--isla-fill-hover, rgba(128, 128, 128, 0.35)));
+  --isla-demo-disc: linear-gradient(
+    var(--isla-fill-hover, rgba(128, 128, 128, 0.35)),
+    var(--isla-fill-hover, rgba(128, 128, 128, 0.35))
+  );
 }
 
 /* Avatars and server icons anywhere: flat discs. */
-html.isla-demo :is(img[class*="avatar"], img[class*="icon_"], [class*="avatar_"] img, [class*="blobContainer_"] img, foreignObject img) {
+html.isla-demo
+  :is(
+    img[class*="avatar"],
+    img[class*="icon_"],
+    [class*="avatar_"] img,
+    [class*="blobContainer_"] img,
+    foreignObject img
+  ) {
   content: var(--isla-demo-disc) !important;
 }
 
 /* Names: servers, channels, people, the user panel, headers, the member
  * list, direct messages. */
-html.isla-demo :is([class^="sidebar_"], [class*=" sidebar_"], [class^="membersWrap_"], [class*=" membersWrap_"], [class^="privateChannels_"], [class*=" privateChannels_"], [class^="panels_"], [class*=" panels_"]) :is([class*="name_"], [class*="title_"], [class*="subtext_"], [class*="subtitle_"], [class*="activity_"], [class*="overflow_"]),
+html.isla-demo
+  :is(
+    [class^="sidebar_"],
+    [class*=" sidebar_"],
+    [class^="membersWrap_"],
+    [class*=" membersWrap_"],
+    [class^="privateChannels_"],
+    [class*=" privateChannels_"],
+    [class^="panels_"],
+    [class*=" panels_"]
+  )
+  :is(
+    [class*="name_"],
+    [class*="title_"],
+    [class*="subtext_"],
+    [class*="subtitle_"],
+    [class*="activity_"],
+    [class*="overflow_"]
+  ),
 html.isla-demo section[aria-label] :is(h1, h2, h3, [class*="title_"], [class*="topic_"]),
 html.isla-demo [data-list-item-id^="guildsnav"] [class*="text_"] {
   filter: var(--isla-demo-text) !important;
@@ -28,7 +56,16 @@ html.isla-demo [data-list-item-id^="guildsnav"] [class*="text_"] {
 }
 
 /* Messages: who wrote, what, replies, embeds and the composer. */
-html.isla-demo :is([class*="username_"], [class*="messageContent_"], [class*="repliedTextContent_"], [class*="embed"], [class^="markup_"], [class*=" markup_"], [role="textbox"]) {
+html.isla-demo
+  :is(
+    [class*="username_"],
+    [class*="messageContent_"],
+    [class*="repliedTextContent_"],
+    [class*="embed"],
+    [class^="markup_"],
+    [class*=" markup_"],
+    [role="textbox"]
+  ) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }

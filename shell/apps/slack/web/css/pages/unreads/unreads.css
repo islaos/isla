@@ -49,10 +49,13 @@ html.isla-client [data-qa="unreads_view_header"] [data-qa="all_unreads_header_to
   width: 16px;
   height: 16px;
   background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }
 
-html.isla-client [data-qa="unreads_view_header"]:not(.p-unreads_view__header--collapsed) [data-qa="all_unreads_header_toggle"] {
+html.isla-client
+  [data-qa="unreads_view_header"]:not(.p-unreads_view__header--collapsed)
+  [data-qa="all_unreads_header_toggle"] {
   transform: rotate(90deg);
 }
 
@@ -132,11 +135,15 @@ html.isla-client .p-unreads_view .c-message_kit__background {
 }
 
 /* While open, the row shows its actions instead of the count. */
-html.isla-client [data-qa="unreads_view_header"]:not(.p-unreads_view__header--collapsed) [data-qa="unreads_view__header__message_count"] {
+html.isla-client
+  [data-qa="unreads_view_header"]:not(.p-unreads_view__header--collapsed)
+  [data-qa="unreads_view__header__message_count"] {
   display: none !important;
 }
 
-html.isla-client [data-qa="unreads_view_header"]:not(.p-unreads_view__header--collapsed) .p-unreads_view__header__kb_instructions_container {
+html.isla-client
+  [data-qa="unreads_view_header"]:not(.p-unreads_view__header--collapsed)
+  .p-unreads_view__header__kb_instructions_container {
   margin-left: auto !important;
 }
 

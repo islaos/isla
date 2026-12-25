@@ -11,11 +11,13 @@ var minCell = 120;
 
 // A monitor's regular workspaces, by number.
 function workspacesOf(all, monitor) {
-    return all.filter(function (w) {
-        return w.id > 0 && w.monitor === monitor;
-    }).sort(function (a, b) {
-        return a.id - b.id;
-    });
+    return all
+        .filter(function (w) {
+            return w.id > 0 && w.monitor === monitor;
+        })
+        .sort(function (a, b) {
+            return a.id - b.id;
+        });
 }
 
 function rowsOf(count) {
@@ -29,8 +31,7 @@ function colsOf(count) {
 // The ShellScreen named `name` among `screens`, or null.
 function screenOf(screens, name) {
     for (var i = 0; i < screens.length; i++) {
-        if (screens[i].name === name)
-            return screens[i];
+        if (screens[i].name === name) return screens[i];
     }
     return null;
 }
@@ -52,8 +53,7 @@ function cellWidth(sections, room, fixed) {
         perWidth += rows * sections[i].aspect;
         rest += rows * labelHeight + (rows - 1) * gap + (i > 0 ? sectionGap : 0);
     }
-    if (perWidth <= 0)
-        return maxCell;
+    if (perWidth <= 0) return maxCell;
     return Math.max(minCell, Math.min(maxCell, Math.floor((room - rest) / perWidth)));
 }
 
@@ -66,7 +66,11 @@ function cardHeight(sections, cell, labelled) {
     var height = 40 + 40 + 16;
     for (var i = 0; i < sections.length; i++) {
         var rows = sections[i].count > 0 ? rowsOf(sections[i].count) : 0;
-        height += (labelled ? labelHeight : 0) + rows * (Math.round(cell * sections[i].aspect) + labelHeight) + Math.max(0, rows - 1) * gap + (i > 0 ? sectionGap : 0);
+        height +=
+            (labelled ? labelHeight : 0) +
+            rows * (Math.round(cell * sections[i].aspect) + labelHeight) +
+            Math.max(0, rows - 1) * gap +
+            (i > 0 ? sectionGap : 0);
     }
     return height;
 }
@@ -82,7 +86,7 @@ function places(sections) {
             out.push({
                 workspace: list[k],
                 row: row + Math.floor(k / columns),
-                col: k % columns
+                col: k % columns,
             });
         row += rowsOf(list.length);
     }
@@ -94,18 +98,14 @@ function places(sections) {
 // of the row above or below, staying put at the edges.
 function walk(list, at, dx, dy) {
     var n = list.length;
-    if (n === 0)
-        return -1;
-    if (at < 0)
-        return 0;
-    if (dx !== 0)
-        return (at + dx + n) % n;
+    if (n === 0) return -1;
+    if (at < 0) return 0;
+    if (dx !== 0) return (at + dx + n) % n;
     var row = list[at].row + dy;
     var best = at;
     var dist = Infinity;
     for (var i = 0; i < n; i++) {
-        if (list[i].row !== row)
-            continue;
+        if (list[i].row !== row) continue;
         var d = Math.abs(list[i].col - list[at].col);
         if (d < dist) {
             dist = d;
@@ -120,8 +120,7 @@ function walk(list, at, dx, dy) {
 function holder(screens, own, x, y) {
     for (var i = 0; i < screens.length; i++) {
         var s = screens[i];
-        if (x >= s.x && x < s.x + s.width && y >= s.y && y < s.y + s.height)
-            return s;
+        if (x >= s.x && x < s.x + s.width && y >= s.y && y < s.y + s.height) return s;
     }
     return own;
 }
@@ -132,8 +131,7 @@ function holder(screens, own, x, y) {
 // keeps the old monitor's places until it is shown, so a window is
 // placed by its share of whichever screen holds it.
 function rectOf(ipc, own, screens, boxW, boxH) {
-    if (!ipc || !ipc.at || !ipc.size || !own || own.width <= 0 || own.height <= 0)
-        return null;
+    if (!ipc || !ipc.at || !ipc.size || !own || own.width <= 0 || own.height <= 0) return null;
     var s = holder(screens, own, ipc.at[0], ipc.at[1]);
     var kx = boxW / s.width;
     var ky = boxH / s.height;
@@ -141,7 +139,7 @@ function rectOf(ipc, own, screens, boxW, boxH) {
         x: Math.round((ipc.at[0] - s.x) * kx),
         y: Math.round((ipc.at[1] - s.y) * ky),
         width: Math.max(8, Math.round(ipc.size[0] * kx)),
-        height: Math.max(8, Math.round(ipc.size[1] * ky))
+        height: Math.max(8, Math.round(ipc.size[1] * ky)),
     };
 }
 

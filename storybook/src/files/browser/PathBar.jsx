@@ -24,8 +24,31 @@ function Crumb({ crumb, last, drop, onPress }) {
   const s = pathSpec;
   const face = drop ? 'var(--isla-accent)' : last ? 'var(--isla-fillHover)' : 'transparent';
   return (
-    <Press kind="capsule" radius={s.radius} face={face} onPress={onPress} data-drop={crumb.path} aria-current={last ? 'location' : undefined} aria-label={crumb.folded ? 'Up to the folders before' : crumb.label} style={{ width: 'auto', flex: 'none', height: s.height, minWidth: 0, maxWidth: 220 }}>
-      <span style={{ display: 'block', padding: `0 ${s.padX}px`, lineHeight: `${s.height}px`, fontSize: s.text, fontWeight: last ? 700 : 400, color: drop ? 'var(--isla-inkOnAccent)' : last ? 'var(--isla-ink)' : 'var(--isla-inkDim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{crumb.label}</span>
+    <Press
+      kind="capsule"
+      radius={s.radius}
+      face={face}
+      onPress={onPress}
+      data-drop={crumb.path}
+      aria-current={last ? 'location' : undefined}
+      aria-label={crumb.folded ? 'Up to the folders before' : crumb.label}
+      style={{ width: 'auto', flex: 'none', height: s.height, minWidth: 0, maxWidth: 220 }}
+    >
+      <span
+        style={{
+          display: 'block',
+          padding: `0 ${s.padX}px`,
+          lineHeight: `${s.height}px`,
+          fontSize: s.text,
+          fontWeight: last ? 700 : 400,
+          color: drop ? 'var(--isla-inkOnAccent)' : last ? 'var(--isla-ink)' : 'var(--isla-inkDim)',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        }}
+      >
+        {crumb.label}
+      </span>
     </Press>
   );
 }
@@ -36,7 +59,18 @@ export function PathBar({ path, width, search, drop, onGo }) {
   const { fonts } = useIslaTheme();
   const crumbs = fit(crumbsOf(path), width, fonts.font);
   return (
-    <nav aria-label="Path" style={{ display: 'flex', alignItems: 'center', gap: pathSpec.gap, width, minWidth: 0, height: 34, overflow: 'hidden' }}>
+    <nav
+      aria-label="Path"
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: pathSpec.gap,
+        width,
+        minWidth: 0,
+        height: 34,
+        overflow: 'hidden',
+      }}
+    >
       {crumbs.map((c, i) => {
         const last = i === crumbs.length - 1 && !search;
         return (
@@ -49,7 +83,19 @@ export function PathBar({ path, width, search, drop, onGo }) {
       {search ? (
         <>
           <Glyph code={glyphs.chevronRight} size={pathSpec.chevron} color="var(--isla-inkFaint)" />
-          <span style={{ padding: `0 ${pathSpec.padX}px`, lineHeight: '30px', borderRadius: 15, background: 'var(--isla-fillHover)', fontSize: pathSpec.text, fontWeight: 700, whiteSpace: 'nowrap' }}>Results</span>
+          <span
+            style={{
+              padding: `0 ${pathSpec.padX}px`,
+              lineHeight: '30px',
+              borderRadius: 15,
+              background: 'var(--isla-fillHover)',
+              fontSize: pathSpec.text,
+              fontWeight: 700,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Results
+          </span>
         </>
       ) : null}
     </nav>

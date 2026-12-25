@@ -9,11 +9,10 @@ function same(a, b) {
 function without(list, emails) {
     const out = [];
     for (const p of list || []) {
-        if (!p || !p.email || emails.some(e => same(e, p.email)) || out.some(o => same(o.email, p.email)))
-            continue;
+        if (!p || !p.email || emails.some((e) => same(e, p.email)) || out.some((o) => same(o.email, p.email))) continue;
         out.push({
             name: p.name || "",
-            email: p.email
+            email: p.email,
         });
     }
     return out;
@@ -22,8 +21,7 @@ function without(list, emails) {
 // Who a reply goes to: Reply-To, else the sender; a message the account
 // sent itself is answered to its own recipients.
 function replyTo(msg, me) {
-    if (msg.from && same(msg.from.email, me))
-        return without(msg.to, [me]);
+    if (msg.from && same(msg.from.email, me)) return without(msg.to, [me]);
     const to = msg.replyTo && msg.replyTo.length ? msg.replyTo : [msg.from];
     return without(to, [me]);
 }
@@ -31,7 +29,8 @@ function replyTo(msg, me) {
 // mode "reply" | "replyAll" | "forward"; msg the Message answered; me the account's address.
 function make(mode, msg, me) {
     const to = mode === "forward" ? [] : replyTo(msg, me);
-    const cc = mode === "replyAll" ? without((msg.to || []).concat(msg.cc || []), [me].concat(to.map(p => p.email))) : [];
+    const cc =
+        mode === "replyAll" ? without((msg.to || []).concat(msg.cc || []), [me].concat(to.map((p) => p.email))) : [];
     return {
         mode: mode,
         source: msg.id,
@@ -39,7 +38,7 @@ function make(mode, msg, me) {
         cc: cc,
         bcc: [],
         subject: F.subjectFor(mode, msg.subject),
-        text: ""
+        text: "",
     };
 }
 

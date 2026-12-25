@@ -55,7 +55,10 @@ export function usePressLook(state, kind = 'circle') {
   const target = state.pressed && !reduced ? pressScale[kind] : 1;
   const scale = useSpring(target, motion.press);
   const hover = useTween(state.hovered && !state.pressed);
-  const press = useTweenWith(state.pressed, (_from, to) => ({ duration: to ? 0 : motion.hoverMs / 1000, ease: (k) => 1 - (1 - k) ** 3 }));
+  const press = useTweenWith(state.pressed, (_from, to) => ({
+    duration: to ? 0 : motion.hoverMs / 1000,
+    ease: (k) => 1 - (1 - k) ** 3,
+  }));
   const focus = useTween(state.focused, motion.focusMs);
   return { scale, hover, press, focus };
 }

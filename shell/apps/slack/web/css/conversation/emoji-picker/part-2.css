@@ -65,7 +65,9 @@ html.isla-client [data-qa="productivity_emoji_footer"] .p-emoji_picker__producti
   background: transparent !important;
 }
 
-html.isla-client [data-qa="productivity_emoji_footer"] :is([data-qa="productivity_emoji_title"], [data-qa="productivity_emoji_description"]) {
+html.isla-client
+  [data-qa="productivity_emoji_footer"]
+  :is([data-qa="productivity_emoji_title"], [data-qa="productivity_emoji_description"]) {
   display: block !important;
   overflow: hidden !important;
   line-height: 1.35 !important;

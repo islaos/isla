@@ -11,7 +11,13 @@ const fill = (color, level, radius) => ({
 // HoverFill.qml: `fillHover` faded in by opacity over the face (never a
 // colour animation between a translucent fill and an opaque face), and
 // `fillPress` on top while pressed.
-export function StateFills({ hover = 0, press = 0, radius, hoverColor = 'var(--isla-fillHover)', pressColor = 'var(--isla-fillPress)' }) {
+export function StateFills({
+  hover = 0,
+  press = 0,
+  radius,
+  hoverColor = 'var(--isla-fillHover)',
+  pressColor = 'var(--isla-fillPress)',
+}) {
   return (
     <>
       {hover > 0.001 ? <span aria-hidden="true" style={fill(hoverColor, hover, radius)} /> : null}

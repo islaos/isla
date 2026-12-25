@@ -23,28 +23,31 @@ function artistCard(a) {
         glyph: "artist",
         uri: a.uri,
         play: { context_uri: a.uri },
-        open: Base.openOf("artist", a, image)
+        open: Base.openOf("artist", a, image),
     };
 }
 
 // A drill page's head: play (spec or null), shuffle (bool), save (null or { uri, saved }).
 function hero(fields) {
-    return Object.assign({
-        kind: "hero",
-        key: "hero",
-        kindLabel: "",
-        title: "",
-        facts: "",
-        image: "",
-        mosaic: [],
-        round: false,
-        glyph: "",
-        uri: "",
-        play: null,
-        shuffle: false,
-        save: null,
-        open: null
-    }, fields);
+    return Object.assign(
+        {
+            kind: "hero",
+            key: "hero",
+            kindLabel: "",
+            title: "",
+            facts: "",
+            image: "",
+            mosaic: [],
+            round: false,
+            glyph: "",
+            uri: "",
+            play: null,
+            shuffle: false,
+            save: null,
+            open: null,
+        },
+        fields
+    );
 }
 
 function lockedNote() {
@@ -53,6 +56,6 @@ function lockedNote() {
         key: "note",
         glyph: "lock",
         title: "Spotify doesn\u2019t list this playlist\u2019s songs",
-        text: "It only lists songs of playlists you own. Playing it works as usual."
+        text: "It only lists songs of playlists you own. Playing it works as usual.",
     };
 }

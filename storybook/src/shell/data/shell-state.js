@@ -34,15 +34,66 @@ export const shellBase = {
   clips: clipboard,
 };
 
-const page = (detail, items, glyph) => ({ detail, items: items.map(([title, sub], i) => ({ id: `${i}`, title, detail: sub, glyph })) });
+const page = (detail, items, glyph) => ({
+  detail,
+  items: items.map(([title, sub], i) => ({ id: `${i}`, title, detail: sub, glyph })),
+});
 
 // What each app opens to: a line under its name and a list.
 export const appPages = {
   notes: { detail: '4 notes, synced', items: notes.map((n) => ({ ...n, glyph: glyphs.noteText })) },
-  mail: page('12 unread', [['Spring newsletter draft', 'Tomas Vale, 1 h'], ['Room booking confirmed', 'Front desk, 3 h'], ['Weekly summary', 'Team, yesterday']], glyphs.mail),
-  chat: page('3 unread in 2 chats', [['Ana Ribeiro', 'Can you send the deck before four?'], ['Design team', 'Iris: new sketches are up'], ['Kenji Ota', 'Thanks, see you there']], glyphs.send),
-  files: page('Recent', [['harbour-sketch.png', 'Pictures, 9 min ago'], ['newsletter.md', 'Documents, 1 h ago'], ['budget-2027.ods', 'Documents, yesterday']], glyphs.folder),
-  calendar: page('Today', [['Design review', '15:00, Room 2'], ['Tea with Lena', '17:30'], ['Yoga', '19:00']], glyphs.calendarToday),
-  browser: page('Open tabs', [['Weather, coast', 'forecast'], ['Tide tables', 'harbour guide'], ['Train times', 'timetable']], glyphs.web),
-  music: page('Slow Harbour, The Quiet Fields', [['Slow Harbour', '3:58'], ['Low Tide', '4:12'], ['Paper Boats', '3:21']], glyphs.music),
+  mail: page(
+    '12 unread',
+    [
+      ['Spring newsletter draft', 'Tomas Vale, 1 h'],
+      ['Room booking confirmed', 'Front desk, 3 h'],
+      ['Weekly summary', 'Team, yesterday'],
+    ],
+    glyphs.mail,
+  ),
+  chat: page(
+    '3 unread in 2 chats',
+    [
+      ['Ana Ribeiro', 'Can you send the deck before four?'],
+      ['Design team', 'Iris: new sketches are up'],
+      ['Kenji Ota', 'Thanks, see you there'],
+    ],
+    glyphs.send,
+  ),
+  files: page(
+    'Recent',
+    [
+      ['harbour-sketch.png', 'Pictures, 9 min ago'],
+      ['newsletter.md', 'Documents, 1 h ago'],
+      ['budget-2027.ods', 'Documents, yesterday'],
+    ],
+    glyphs.folder,
+  ),
+  calendar: page(
+    'Today',
+    [
+      ['Design review', '15:00, Room 2'],
+      ['Tea with Lena', '17:30'],
+      ['Yoga', '19:00'],
+    ],
+    glyphs.calendarToday,
+  ),
+  browser: page(
+    'Open tabs',
+    [
+      ['Weather, coast', 'forecast'],
+      ['Tide tables', 'harbour guide'],
+      ['Train times', 'timetable'],
+    ],
+    glyphs.web,
+  ),
+  music: page(
+    'Slow Harbour, The Quiet Fields',
+    [
+      ['Slow Harbour', '3:58'],
+      ['Low Tide', '4:12'],
+      ['Paper Boats', '3:21'],
+    ],
+    glyphs.music,
+  ),
 };

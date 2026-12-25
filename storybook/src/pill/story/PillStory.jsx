@@ -44,13 +44,26 @@ function contentOf(a) {
 }
 
 function Controls({ state, send }) {
-  const button = { font: 'inherit', fontSize: 13, padding: '6px 12px', borderRadius: 14, border: 0, background: 'var(--isla-fill)', color: 'var(--isla-ink)', cursor: 'pointer' };
+  const button = {
+    font: 'inherit',
+    fontSize: 13,
+    padding: '6px 12px',
+    borderRadius: 14,
+    border: 0,
+    background: 'var(--isla-fill)',
+    color: 'var(--isla-ink)',
+    cursor: 'pointer',
+  };
   return (
     <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
       <button type="button" style={button} onClick={() => send({ media: !state.media })}>
         {state.media ? 'Pause music' : 'Play music'}
       </button>
-      <button type="button" style={button} onClick={() => send({ glance: state.glance === 'notification' ? 'home' : 'notification' })}>
+      <button
+        type="button"
+        style={button}
+        onClick={() => send({ glance: state.glance === 'notification' ? 'home' : 'notification' })}
+      >
         {state.glance === 'notification' ? 'Dismiss notification' : 'Send notification'}
       </button>
     </div>

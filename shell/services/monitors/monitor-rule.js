@@ -14,8 +14,7 @@ function scaleText(s) {
 // brightness and saturation an HDR preset takes.
 function colorFields(m) {
     const preset = m.colorManagementPreset;
-    if (!preset || preset === "srgb")
-        return [];
+    if (!preset || preset === "srgb") return [];
     const out = ["cm = " + JSON.stringify(preset)];
     if (/hdr/.test(preset) && typeof m.sdrBrightness === "number")
         out.push("sdrbrightness = " + String(m.sdrBrightness));
@@ -33,26 +32,21 @@ function line(m, all) {
         "output = " + JSON.stringify(m.name),
         "mode = " + JSON.stringify(m.width + "x" + m.height + "@" + rate(m.refreshRate)),
         "position = " + JSON.stringify(m.x + "x" + m.y),
-        "scale = " + scaleText(m.scale)
+        "scale = " + scaleText(m.scale),
     ];
-    if (m.transform)
-        fields.push("transform = " + String(m.transform));
+    if (m.transform) fields.push("transform = " + String(m.transform));
     const mirrored = mirrorName(m, all);
-    if (mirrored !== "")
-        fields.push("mirror = " + JSON.stringify(mirrored));
-    if (/2101010/.test(m.currentFormat ?? ""))
-        fields.push("bitdepth = 10");
-    if (m.vrr)
-        fields.push("vrr = 1");
+    if (mirrored !== "") fields.push("mirror = " + JSON.stringify(mirrored));
+    if (/2101010/.test(m.currentFormat ?? "")) fields.push("bitdepth = 10");
+    if (m.vrr) fields.push("vrr = 1");
     fields.push(...colorFields(m));
     return "hl.monitor({ " + fields.join(", ") + " })";
 }
 
 function mirrorName(m, all) {
     const id = m.mirrorOf;
-    if (id === undefined || id === null || id === "none" || id === "")
-        return "";
-    const target = (all ?? []).find(o => String(o.id) === String(id));
+    if (id === undefined || id === null || id === "none" || id === "") return "";
+    const target = (all ?? []).find((o) => String(o.id) === String(id));
     return target ? target.name : "";
 }
 
@@ -64,19 +58,20 @@ function mirrorName(m, all) {
 // grows it, so then its neighbours step back out first.
 function plan(all, old, asked) {
     const ahead = Layout.neighbours(all, old, asked);
-    const before = ahead.map(m => all.find(a => a.name === m.name));
+    const before = ahead.map((m) => all.find((a) => a.name === m.name));
     const grows = ahead.some((m, i) => m.x > before[i].x || m.y > before[i].y);
-    const mine = [line(asked, all)], theirs = ahead.map(m => line(m, all));
+    const mine = [line(asked, all)],
+        theirs = ahead.map((m) => line(m, all));
     return {
         restore: grows ? [old].concat(before) : before.concat([old]),
-        lines: grows ? theirs.concat(mine) : mine.concat(theirs)
+        lines: grows ? theirs.concat(mine) : mine.concat(theirs),
     };
 }
 
 // The saved rules `kept` plus those of the monitors in `before` not yet in them.
 function remembered(kept, before, all) {
-    const fresh = before.filter(m => !kept.some(l => l.includes("output = " + JSON.stringify(m.name))));
-    return kept.concat(fresh.map(m => line(m, all)));
+    const fresh = before.filter((m) => !kept.some((l) => l.includes("output = " + JSON.stringify(m.name))));
+    return kept.concat(fresh.map((m) => line(m, all)));
 }
 
 // hyprctl --batch exits 0 whatever happened, its replies run together
@@ -87,12 +82,15 @@ function allOk(out) {
 
 // What the monitor reported differs from what was asked: its words, or "".
 function mismatch(asked, got) {
-    if (!got)
-        return qsTr("Hyprland lost the monitor %1.").arg(asked.name);
+    if (!got) return qsTr("Hyprland lost the monitor %1.").arg(asked.name);
     if (got.width !== asked.width || got.height !== asked.height)
-        return qsTr("Hyprland kept %1 on %2.").arg(got.width + "x" + got.height).arg(asked.name);
+        return qsTr("Hyprland kept %1 on %2.")
+            .arg(got.width + "x" + got.height)
+            .arg(asked.name);
     if (Math.abs(got.scale - asked.scale) > 1e-3)
-        return qsTr("Hyprland used %1% on %2 instead.").arg(Math.round(got.scale * 100)).arg(asked.name);
+        return qsTr("Hyprland used %1% on %2 instead.")
+            .arg(Math.round(got.scale * 100))
+            .arg(asked.name);
     if (Math.round(got.refreshRate) !== Math.round(asked.refreshRate))
         return qsTr("Hyprland kept %1 Hz on %2.").arg(Math.round(got.refreshRate)).arg(asked.name);
     return "";

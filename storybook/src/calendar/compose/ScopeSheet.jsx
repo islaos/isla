@@ -16,7 +16,19 @@ const scopes = [
 function Dot({ on }) {
   const s = scopeSpec.dot;
   return (
-    <span aria-hidden="true" style={{ width: s, height: s, borderRadius: s / 2, boxSizing: 'border-box', border: `2px solid ${on ? 'var(--isla-accent)' : 'var(--isla-border)'}`, display: 'grid', placeItems: 'center', flex: 'none' }}>
+    <span
+      aria-hidden="true"
+      style={{
+        width: s,
+        height: s,
+        borderRadius: s / 2,
+        boxSizing: 'border-box',
+        border: `2px solid ${on ? 'var(--isla-accent)' : 'var(--isla-border)'}`,
+        display: 'grid',
+        placeItems: 'center',
+        flex: 'none',
+      }}
+    >
       {on ? <span style={{ width: 8, height: 8, borderRadius: 4, background: 'var(--isla-accent)' }} /> : null}
     </span>
   );
@@ -27,15 +39,41 @@ function Dot({ on }) {
 export function ScopeSheet({ event: e, pick, act = {} }) {
   const s = scopeSpec;
   return (
-    <div role="dialog" aria-label="Delete a repeating event" style={{ width: s.width, boxSizing: 'border-box', padding: s.pad, borderRadius: s.radius, background: 'var(--isla-overlay)', border: '1px solid var(--isla-line)', boxShadow: '0 12px 32px var(--isla-shadow)', display: 'grid', gap: 12 }}>
+    <div
+      role="dialog"
+      aria-label="Delete a repeating event"
+      style={{
+        width: s.width,
+        boxSizing: 'border-box',
+        padding: s.pad,
+        borderRadius: s.radius,
+        background: 'var(--isla-overlay)',
+        border: '1px solid var(--isla-line)',
+        boxShadow: '0 12px 32px var(--isla-shadow)',
+        display: 'grid',
+        gap: 12,
+      }}
+    >
       <div style={{ display: 'grid', gap: 4, padding: '0 4px' }}>
         <h2 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>Delete {e.title}?</h2>
-        <span style={{ fontSize: 13, color: 'var(--isla-inkDim)' }}>It repeats {e.repeat?.toLowerCase() ?? 'often'}.</span>
+        <span style={{ fontSize: 13, color: 'var(--isla-inkDim)' }}>
+          It repeats {e.repeat?.toLowerCase() ?? 'often'}.
+        </span>
       </div>
       <div role="radiogroup" aria-label="Which events" style={{ display: 'grid', gap: 2 }}>
         {scopes.map((o) => (
-          <Press key={o.value} role="radio" aria-checked={pick === o.value} radius={s.rowRadius} selected={pick === o.value} onPress={() => act.scopePick?.(o.value)} style={{ height: s.row }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 12, height: s.row, padding: '0 12px', fontSize: 13 }}>
+          <Press
+            key={o.value}
+            role="radio"
+            aria-checked={pick === o.value}
+            radius={s.rowRadius}
+            selected={pick === o.value}
+            onPress={() => act.scopePick?.(o.value)}
+            style={{ height: s.row }}
+          >
+            <span
+              style={{ display: 'flex', alignItems: 'center', gap: 12, height: s.row, padding: '0 12px', fontSize: 13 }}
+            >
               <Dot on={pick === o.value} />
               {o.label}
             </span>
@@ -43,8 +81,12 @@ export function ScopeSheet({ event: e, pick, act = {} }) {
         ))}
       </div>
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-        <Button size="sm" variant="quiet" onPress={act.cancel}>Cancel</Button>
-        <Button size="sm" variant="destructive" onPress={() => act.removeScoped?.(e, pick)}>Delete</Button>
+        <Button size="sm" variant="quiet" onPress={act.cancel}>
+          Cancel
+        </Button>
+        <Button size="sm" variant="destructive" onPress={() => act.removeScoped?.(e, pick)}>
+          Delete
+        </Button>
       </div>
     </div>
   );

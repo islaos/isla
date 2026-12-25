@@ -63,13 +63,9 @@
   z-index: 0;
   width: 116vw;
   margin: -21vw 0 0 calc(50% - 58vw);
-  -webkit-mask-image:
-    linear-gradient(#0000 18%, #000 44%),
-    linear-gradient(90deg, #0000, #000 8%, #000 92%, #0000);
+  -webkit-mask-image: linear-gradient(#0000 18%, #000 44%), linear-gradient(90deg, #0000, #000 8%, #000 92%, #0000);
   -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(#0000 18%, #000 44%),
-    linear-gradient(90deg, #0000, #000 8%, #000 92%, #0000);
+  mask-image: linear-gradient(#0000 18%, #000 44%), linear-gradient(90deg, #0000, #000 8%, #000 92%, #0000);
   mask-composite: intersect;
 }
 @media (max-width: 719px) {

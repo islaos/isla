@@ -19,7 +19,10 @@ plainObserver.observe(document, {
     subtree: true,
     characterData: true,
     attributes: true,
-    attributeFilter: ["class", "data-team-active", "src", "aria-label"]
+    attributeFilter: ["class", "data-team-active", "src", "aria-label"],
 });
-cleanups.push(() => plainObserver.disconnect(), () => clearTimeout(plainScheduled));
+cleanups.push(
+    () => plainObserver.disconnect(),
+    () => clearTimeout(plainScheduled)
+);
 listen(window, "keydown", teamKey, true);

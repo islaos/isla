@@ -9,8 +9,26 @@ export function Photo({ photo, width, height, t = 0, radius = 0, style }) {
   const [a, b, c] = photo?.ink ?? ['#d0d0d0', '#909090', '#404040'];
   const draw = scenes[photo?.scene] ?? scenes.coast;
   return (
-    <span aria-hidden="true" style={{ position: 'relative', display: 'block', flex: 'none', width, height, borderRadius: radius, overflow: 'hidden', ...style }}>
-      <svg viewBox="0 0 160 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: 'block' }}>
+    <span
+      aria-hidden="true"
+      style={{
+        position: 'relative',
+        display: 'block',
+        flex: 'none',
+        width,
+        height,
+        borderRadius: radius,
+        overflow: 'hidden',
+        ...style,
+      }}
+    >
+      <svg
+        viewBox="0 0 160 120"
+        width="100%"
+        height="100%"
+        preserveAspectRatio="xMidYMid slice"
+        style={{ display: 'block' }}
+      >
         {draw(a, b, c, id, t)}
       </svg>
     </span>

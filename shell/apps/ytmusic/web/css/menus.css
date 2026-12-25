@@ -27,22 +27,48 @@ ytmusic-multi-page-menu-renderer {
   box-sizing: border-box;
 }
 
-:is(ytmusic-menu-navigation-item-renderer, ytmusic-menu-service-item-renderer, ytmusic-toggle-menu-service-item-renderer, ytmusic-menu-service-item-download-renderer, ytd-compact-link-renderer, ytmusic-compact-link-renderer) :is(tp-yt-paper-item, a, #endpoint) {
+:is(
+    ytmusic-menu-navigation-item-renderer,
+    ytmusic-menu-service-item-renderer,
+    ytmusic-toggle-menu-service-item-renderer,
+    ytmusic-menu-service-item-download-renderer,
+    ytd-compact-link-renderer,
+    ytmusic-compact-link-renderer
+  )
+  :is(tp-yt-paper-item, a, #endpoint) {
   border-radius: 10px !important;
   min-height: 36px !important;
   color: var(--isla-ink) !important;
 }
 
-:is(ytmusic-menu-navigation-item-renderer, ytmusic-menu-service-item-renderer, ytmusic-toggle-menu-service-item-renderer, ytmusic-menu-service-item-download-renderer, ytd-compact-link-renderer, ytmusic-compact-link-renderer):hover :is(tp-yt-paper-item, a, #endpoint) {
+:is(
+    ytmusic-menu-navigation-item-renderer,
+    ytmusic-menu-service-item-renderer,
+    ytmusic-toggle-menu-service-item-renderer,
+    ytmusic-menu-service-item-download-renderer,
+    ytd-compact-link-renderer,
+    ytmusic-compact-link-renderer
+  ):hover
+  :is(tp-yt-paper-item, a, #endpoint) {
   background: var(--isla-fill) !important;
 }
 
-:is(ytmusic-menu-navigation-item-renderer, ytmusic-menu-service-item-renderer, ytmusic-toggle-menu-service-item-renderer) :is(.text, yt-formatted-string) {
+:is(
+    ytmusic-menu-navigation-item-renderer,
+    ytmusic-menu-service-item-renderer,
+    ytmusic-toggle-menu-service-item-renderer
+  )
+  :is(.text, yt-formatted-string) {
   font-size: 14px !important;
   color: var(--isla-ink) !important;
 }
 
-:is(ytmusic-menu-navigation-item-renderer, ytmusic-menu-service-item-renderer, ytmusic-toggle-menu-service-item-renderer) yt-icon {
+:is(
+    ytmusic-menu-navigation-item-renderer,
+    ytmusic-menu-service-item-renderer,
+    ytmusic-toggle-menu-service-item-renderer
+  )
+  yt-icon {
   color: var(--isla-ink-dim) !important;
 }
 

@@ -14,7 +14,10 @@ html.isla-client .p-ia_details_popover__members_list_item_member .c-avatar {
 }
 
 /* Slack sizes the picture 36 inside the 32px box: fit it. */
-html.isla-client .p-ia_details_popover__members_list_item_member .c-base_entity__avatar :is(.c-base_icon__width_only_container, .c-base_icon) {
+html.isla-client
+  .p-ia_details_popover__members_list_item_member
+  .c-base_entity__avatar
+  :is(.c-base_icon__width_only_container, .c-base_icon) {
   width: 32px !important;
   height: 32px !important;
   border-radius: 9px !important;

@@ -71,8 +71,12 @@ html.isla-client .c-message_actions__group button.c-button--focus-visible:is(.ac
 
 /* Hairlines after the quick reactions and before the kebab, splitting the
  * bar into reactions, actions and "more"; the same 1x18 with 3px aside. */
-html.isla-client .c-message_actions__group > .c-message_actions__overflow_item:has(> .c-message_actions__emoji_button)::after,
-html.isla-client .c-message_actions__group > .c-message_actions__overflow_item:last-child:has([data-qa="more_message_actions"])::before {
+html.isla-client
+  .c-message_actions__group
+  > .c-message_actions__overflow_item:has(> .c-message_actions__emoji_button)::after,
+html.isla-client
+  .c-message_actions__group
+  > .c-message_actions__overflow_item:last-child:has([data-qa="more_message_actions"])::before {
   content: "";
   flex: none;
   width: 1px;

@@ -14,7 +14,13 @@ function escape(st, act) {
 
 // The app's letter keys; the event keys need a selected event.
 function appKeys(st, act) {
-  const keys = { n: act.compose, t: act.today, 1: () => act.mode('agenda'), 2: () => act.mode('week'), 3: () => act.mode('month') };
+  const keys = {
+    n: act.compose,
+    t: act.today,
+    1: () => act.mode('agenda'),
+    2: () => act.mode('week'),
+    3: () => act.mode('month'),
+  };
   if (!st.selected) return keys;
   return { ...keys, e: act.edit, Delete: act.remove, Backspace: act.remove, j: act.join };
 }

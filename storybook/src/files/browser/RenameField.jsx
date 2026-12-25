@@ -18,7 +18,25 @@ export function renameProblem(text, siblings, self) {
 
 function Problem({ text, center }) {
   return (
-    <span role="alert" style={{ position: 'absolute', top: '100%', marginTop: 4, ...(center ? { left: '50%', transform: 'translateX(-50%)' } : { left: 0 }), padding: '3px 8px', borderRadius: 8, background: 'var(--isla-overlay)', border: '1px solid var(--isla-line)', color: 'var(--isla-danger)', fontSize: 12, whiteSpace: 'nowrap', zIndex: 3 }}>{text}</span>
+    <span
+      role="alert"
+      style={{
+        position: 'absolute',
+        top: '100%',
+        marginTop: 4,
+        ...(center ? { left: '50%', transform: 'translateX(-50%)' } : { left: 0 }),
+        padding: '3px 8px',
+        borderRadius: 8,
+        background: 'var(--isla-overlay)',
+        border: '1px solid var(--isla-line)',
+        color: 'var(--isla-danger)',
+        fontSize: 12,
+        whiteSpace: 'nowrap',
+        zIndex: 3,
+      }}
+    >
+      {text}
+    </span>
   );
 }
 
@@ -29,7 +47,18 @@ function Shown({ text, selected }) {
     <span style={{ whiteSpace: 'pre' }}>
       {selected ? <span style={{ background: 'var(--isla-accentTint)', borderRadius: 2 }}>{stem}</span> : stem}
       {text.slice(stem.length)}
-      {selected ? null : <span style={{ display: 'inline-block', width: 1.5, height: 16, marginLeft: 1, verticalAlign: -3, background: 'var(--isla-accent)' }} />}
+      {selected ? null : (
+        <span
+          style={{
+            display: 'inline-block',
+            width: 1.5,
+            height: 16,
+            marginLeft: 1,
+            verticalAlign: -3,
+            background: 'var(--isla-accent)',
+          }}
+        />
+      )}
     </span>
   );
 }
@@ -47,7 +76,21 @@ export function RenameField({ text, siblings, self, center = false, selected = f
     input.current.setSelectionRange(0, stemOf(input.current.value).length);
   }, [live]);
   const problem = renameProblem(text, siblings, self);
-  const box = { boxSizing: 'border-box', height: s.height, width: '100%', padding: `0 ${s.padX}px`, borderRadius: s.radius, border: `${s.border}px solid var(--isla-${problem ? 'danger' : 'accent'})`, background: 'var(--isla-fill)', color: 'var(--isla-ink)', font: 'inherit', fontSize: s.text, textAlign: center ? 'center' : 'left', outline: 'none', lineHeight: `${s.height - 2}px` };
+  const box = {
+    boxSizing: 'border-box',
+    height: s.height,
+    width: '100%',
+    padding: `0 ${s.padX}px`,
+    borderRadius: s.radius,
+    border: `${s.border}px solid var(--isla-${problem ? 'danger' : 'accent'})`,
+    background: 'var(--isla-fill)',
+    color: 'var(--isla-ink)',
+    font: 'inherit',
+    fontSize: s.text,
+    textAlign: center ? 'center' : 'left',
+    outline: 'none',
+    lineHeight: `${s.height - 2}px`,
+  };
   const keys = (e) => {
     e.stopPropagation();
     if (e.key === 'Enter') (e.preventDefault(), !problem && act.commit?.());
@@ -56,7 +99,19 @@ export function RenameField({ text, siblings, self, center = false, selected = f
   return (
     <span style={{ position: 'relative', display: 'block', width: '100%' }}>
       {live ? (
-        <input ref={input} aria-label="New name" aria-invalid={problem ? true : undefined} value={text} spellCheck={false} onChange={(e) => act.renameText(e.target.value)} onKeyDown={keys} onBlur={() => (problem ? act.cancel?.() : act.commit?.())} onClick={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} style={box} />
+        <input
+          ref={input}
+          aria-label="New name"
+          aria-invalid={problem ? true : undefined}
+          value={text}
+          spellCheck={false}
+          onChange={(e) => act.renameText(e.target.value)}
+          onKeyDown={keys}
+          onBlur={() => (problem ? act.cancel?.() : act.commit?.())}
+          onClick={(e) => e.stopPropagation()}
+          onDoubleClick={(e) => e.stopPropagation()}
+          style={box}
+        />
       ) : (
         <span role="textbox" aria-label="New name" style={{ ...box, display: 'block', overflow: 'hidden' }}>
           <Shown text={text} selected={selected} />

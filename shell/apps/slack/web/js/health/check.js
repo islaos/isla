@@ -23,7 +23,7 @@ const healthRun = {
     seen: new Map(),
     // Boot selector -> "ok", "suspect" (one miss) or "missing".
     boot: new Map(),
-    reported: new Set()
+    reported: new Set(),
 };
 
 const healthApplies = (entry, conversation) => !entry.conversation || conversation;
@@ -32,17 +32,15 @@ const healthApplies = (entry, conversation) => !entry.conversation || conversati
 // what was seen stays seen.
 function healthRefreshHooks() {
     const text = document.getElementById("isla-css")?.textContent || "";
-    if (text === healthRun.css)
-        return;
+    if (text === healthRun.css) return;
     healthRun.css = text;
     const before = healthRun.seen;
-    healthRun.seen = new Map(healthStyleHooks(text).map(hook => [hook, before.get(hook) === true]));
+    healthRun.seen = new Map(healthStyleHooks(text).map((hook) => [hook, before.get(hook) === true]));
 }
 
 function healthRecordSeen() {
     for (const [hook, seen] of healthRun.seen)
-        if (!seen && document.querySelector(hook))
-            healthRun.seen.set(hook, true);
+        if (!seen && document.querySelector(hook)) healthRun.seen.set(hook, true);
 }
 
 // The boot hooks that apply now: found once is ok; a miss makes a
@@ -51,25 +49,24 @@ function healthCheckBoot() {
     const conversation = healthInConversation();
     for (const entry of HEALTH_BOOT) {
         const status = healthRun.boot.get(entry.selector);
-        if (status === "ok" || !healthApplies(entry, conversation))
-            continue;
-        if (document.querySelector(entry.selector))
-            healthRun.boot.set(entry.selector, "ok");
-        else
-            healthRun.boot.set(entry.selector, status === undefined ? "suspect" : "missing");
+        if (status === "ok" || !healthApplies(entry, conversation)) continue;
+        if (document.querySelector(entry.selector)) healthRun.boot.set(entry.selector, "ok");
+        else healthRun.boot.set(entry.selector, status === undefined ? "suspect" : "missing");
     }
 }
 
 // Once per missing hook: the whole list, when it has a new one.
 function healthReport() {
-    const missing = HEALTH_BOOT.map(entry => entry.selector).filter(selector => healthRun.boot.get(selector) === "missing");
-    if (missing.every(selector => healthRun.reported.has(selector)))
-        return;
-    for (const selector of missing)
-        healthRun.reported.add(selector);
-    console.log(`isla:health:${JSON.stringify({
-        missing
-    })}`);
+    const missing = HEALTH_BOOT.map((entry) => entry.selector).filter(
+        (selector) => healthRun.boot.get(selector) === "missing"
+    );
+    if (missing.every((selector) => healthRun.reported.has(selector))) return;
+    for (const selector of missing) healthRun.reported.add(selector);
+    console.log(
+        `isla:health:${JSON.stringify({
+            missing,
+        })}`
+    );
 }
 
 function healthTick() {
@@ -93,14 +90,18 @@ function healthSnapshot() {
     healthRefreshHooks();
     healthRecordSeen();
     const conversation = healthInConversation();
-    const missing = HEALTH_BOOT.filter(entry => healthApplies(entry, conversation) && !document.querySelector(entry.selector)).map(entry => entry.selector);
-    const unseen = Array.from(healthRun.seen).filter(([, seen]) => !seen).map(([hook]) => hook);
+    const missing = HEALTH_BOOT.filter(
+        (entry) => healthApplies(entry, conversation) && !document.querySelector(entry.selector)
+    ).map((entry) => entry.selector);
+    const unseen = Array.from(healthRun.seen)
+        .filter(([, seen]) => !seen)
+        .map(([hook]) => hook);
     return {
         boot: {
-            missing
+            missing,
         },
         seen: healthRun.seen.size - unseen.length,
-        unseen
+        unseen,
     };
 }
 

@@ -38,8 +38,14 @@ html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container .c-basic_contai
   padding: 0 5px !important;
 }
 
-html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container :is(.c-wysiwyg_container__formatting, [data-qa="texty_composer_button"], [data-qa="slash_commands_overflow_button"]),
-html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container:not(:has(.ql-editor:not(.ql-blank))) .p-threads_footer__input_container__broadcast_controls {
+html.isla-client
+  [data-qa="threads_footer"]
+  .c-wysiwyg_container
+  :is(.c-wysiwyg_container__formatting, [data-qa="texty_composer_button"], [data-qa="slash_commands_overflow_button"]),
+html.isla-client
+  [data-qa="threads_footer"]
+  .c-wysiwyg_container:not(:has(.ql-editor:not(.ql-blank)))
+  .p-threads_footer__input_container__broadcast_controls {
   display: none !important;
 }
 

@@ -3,22 +3,23 @@
 
 function local(path, home) {
     const underHome = path === home || path.startsWith(home + "/");
-    const base = underHome ? {
-        "name": "Home",
-        "path": home
-    } : {
-        "name": "/",
-        "path": "/"
-    };
+    const base = underHome
+        ? {
+              name: "Home",
+              path: home,
+          }
+        : {
+              name: "/",
+              path: "/",
+          };
     const list = [base];
     let at = base.path === "/" ? "" : base.path;
     for (const part of (underHome ? path.slice(home.length) : path).split("/")) {
-        if (part === "")
-            continue;
+        if (part === "") continue;
         at += "/" + part;
         list.push({
-            "name": part,
-            "path": at
+            name: part,
+            path: at,
         });
     }
     return list;

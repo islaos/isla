@@ -21,7 +21,10 @@
     const W = MAXW + 2 * SH;
     const views = Object.entries(states)
       .filter(([, s]) => s.html)
-      .map(([id, s]) => `<div class="isl-c" data-s="${id}" style="left:${SH + (MAXW - s.w) / 2}px;width:${s.w}px;height:${s.h}px">${s.html}</div>`)
+      .map(
+        ([id, s]) =>
+          `<div class="isl-c" data-s="${id}" style="left:${SH + (MAXW - s.w) / 2}px;width:${s.w}px;height:${s.h}px">${s.html}</div>`,
+      )
       .join('');
     return `<div class="isl-in" style="width:${W}px;height:${MAXH}px"><div class="isl-shape"><i class="isl-sh l"></i><i class="isl-sh r"></i><div class="isl-body" style="left:${SH}px;width:${MAXW}px;height:${MAXH}px"></div></div>${views}</div>`;
   }

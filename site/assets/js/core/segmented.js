@@ -13,14 +13,21 @@
     const over = document.createElement('span');
     over.className = 'seg-over';
     over.setAttribute('aria-hidden', 'true');
-    const copies = items.map((item) => over.appendChild(Object.assign(document.createElement('span'), { textContent: item.textContent.trim() })));
+    const copies = items.map((item) =>
+      over.appendChild(Object.assign(document.createElement('span'), { textContent: item.textContent.trim() })),
+    );
     seg.append(over);
 
     function place(jump) {
       const on = items.find((item) => item.matches(SELECTED));
       if (!on || !seg.offsetWidth) return;
       items.forEach((item, i) => {
-        Object.assign(copies[i].style, { left: `${item.offsetLeft}px`, top: `${item.offsetTop}px`, width: `${item.offsetWidth}px`, height: `${item.offsetHeight}px` });
+        Object.assign(copies[i].style, {
+          left: `${item.offsetLeft}px`,
+          top: `${item.offsetTop}px`,
+          width: `${item.offsetWidth}px`,
+          height: `${item.offsetHeight}px`,
+        });
       });
       const right = over.offsetWidth - on.offsetLeft - on.offsetWidth;
       const bottom = over.offsetHeight - on.offsetTop - on.offsetHeight;
@@ -33,7 +40,11 @@
     seg.addEventListener('keydown', () => (byKey = true));
     seg.addEventListener('pointerdown', () => (byKey = false));
     const move = () => place(byKey);
-    new MutationObserver(move).observe(seg, { subtree: true, attributes: true, attributeFilter: ['aria-selected', 'aria-pressed'] });
+    new MutationObserver(move).observe(seg, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['aria-selected', 'aria-pressed'],
+    });
     seg.addEventListener('change', move);
     seg.addEventListener('seg:sync', () => place(true));
     new ResizeObserver(() => place(true)).observe(seg);

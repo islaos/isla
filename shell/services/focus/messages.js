@@ -13,7 +13,7 @@ const LINES = [
     QT_TR_NOOP("One application today beats ten someday."),
     QT_TR_NOOP("The next call goes better with a clear head."),
     QT_TR_NOOP("You set this block on a good day. Trust that day."),
-    QT_TR_NOOP("Still want it in a minute? Then it is yours.")
+    QT_TR_NOOP("Still want it in a minute? Then it is yours."),
 ];
 
 function count() {

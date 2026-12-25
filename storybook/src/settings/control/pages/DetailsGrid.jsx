@@ -14,13 +14,27 @@ export function DetailsGrid({ id, act }) {
         {rows.map(([label, value]) => (
           <div key={label} style={{ display: 'grid', gap: 2 }}>
             <dt style={{ fontSize: 11, color: 'var(--isla-inkFaint)' }}>{label}</dt>
-            <dd style={{ margin: 0, fontSize: 13, color: 'var(--isla-ink)', userSelect: 'text', fontVariantNumeric: 'tabular-nums' }}>{value}</dd>
+            <dd
+              style={{
+                margin: 0,
+                fontSize: 13,
+                color: 'var(--isla-ink)',
+                userSelect: 'text',
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              {value}
+            </dd>
           </div>
         ))}
       </dl>
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-        <Button variant="quiet" size="sm" glyph={g.deleteOutline} onPress={() => act.forget(id)}>Forget network</Button>
-        <Button variant="secondary" size="sm" onPress={act.disconnect}>Disconnect</Button>
+        <Button variant="quiet" size="sm" glyph={g.deleteOutline} onPress={() => act.forget(id)}>
+          Forget network
+        </Button>
+        <Button variant="secondary" size="sm" onPress={act.disconnect}>
+          Disconnect
+        </Button>
       </div>
     </div>
   );

@@ -68,7 +68,8 @@ html.isla-client .c-tabs__tab_count {
 
 /* --- Filter chips ----------------------------------------------------- */
 
-html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]) {
+html.isla-client
+  :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]) {
   display: inline-flex !important;
   align-items: center !important;
   height: 30px !important;
@@ -81,12 +82,22 @@ html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="
   font-weight: 400 !important;
 }
 
-html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):hover {
+html.isla-client
+  :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):hover {
   background-color: var(--isla-fill-hover) !important;
 }
 
-html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):is(.p-refine_button--open, .p-activity_ia4_page__filter_button--selected, .p-refine_button--unsaved),
-html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):is([aria-expanded="true"], [aria-pressed="true"]) {
+html.isla-client
+  :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):is(
+    .p-refine_button--open,
+    .p-activity_ia4_page__filter_button--selected,
+    .p-refine_button--unsaved
+  ),
+html.isla-client
+  :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):is(
+    [aria-expanded="true"],
+    [aria-pressed="true"]
+  ) {
   background-color: var(--isla-accent-tint-2) !important;
   color: var(--isla-ink) !important;
 }
@@ -95,7 +106,12 @@ html.isla-client :is(.p-refine_button, .p-explorer_controls__button) :is(.p-refi
   color: var(--isla-ink-dim) !important;
 }
 
-html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):focus-visible {
+html.isla-client
+  :is(
+    .p-refine_button,
+    .p-explorer_controls__button,
+    [data-qa^="search-filters-"][data-qa$="_filter_trigger"]
+  ):focus-visible {
   outline: none !important;
   box-shadow: var(--isla-focus-ring) !important;
 }

@@ -25,8 +25,16 @@ export function positionAt(history, time) {
 // opacity 240 ms, both OutCubic.
 export function mediaSlotAt(history, time) {
   return {
-    width: fixedTweenAt(changesOf(history, (s) => (s.media ? slot.width : 0)), time, slot.widthMs),
-    opacity: fixedTweenAt(changesOf(history, (s) => (s.media ? 1 : 0)), time, slot.opacityMs),
+    width: fixedTweenAt(
+      changesOf(history, (s) => (s.media ? slot.width : 0)),
+      time,
+      slot.widthMs,
+    ),
+    opacity: fixedTweenAt(
+      changesOf(history, (s) => (s.media ? 1 : 0)),
+      time,
+      slot.opacityMs,
+    ),
   };
 }
 

@@ -29,17 +29,19 @@ function infoOf(s, audios) {
         region: s.region,
         target: s.target ?? "",
         audio: audios.includes(s.audio) ? s.audio : s.mic ? "mic" : "none",
-        started: s.started
+        started: s.started,
     };
 }
 
 // "DP-2, with system audio", "Region on DP-2, with mic".
 function line(info) {
-    const where = info.region ? qsTr("Region on %1").replace("%1", () => Names.isolate(info.monitor, qsTr("a monitor"))) : Names.safe(info.monitor, qsTr("Monitor"));
+    const where = info.region
+        ? qsTr("Region on %1").replace("%1", () => Names.isolate(info.monitor, qsTr("a monitor")))
+        : Names.safe(info.monitor, qsTr("Monitor"));
     const sentences = {
         mic: qsTr("%1, with mic"),
         system: qsTr("%1, with system audio"),
-        both: qsTr("%1, with system audio and mic")
+        both: qsTr("%1, with system audio and mic"),
     };
     return (sentences[info.audio] ?? "%1").replace("%1", () => where);
 }
@@ -50,10 +52,10 @@ function note(s) {
         return {
             saved: true,
             early: s.state === "ended",
-            file: s.file
+            file: s.file,
         };
     return {
         saved: false,
-        error: s && s.error ? Names.safe(s.error, ENDED) : ENDED
+        error: s && s.error ? Names.safe(s.error, ENDED) : ENDED,
     };
 }

@@ -15,7 +15,7 @@ const fakeHuddle = {
     speaking: false,
     muted: false,
     sharing: false,
-    popup: null
+    popup: null,
 };
 
 const fakePeople = () => {
@@ -23,7 +23,7 @@ const fakePeople = () => {
     return [
         { id: self, name: "You", hue: 210, muted: fakeHuddle.muted, speaking: false },
         { id: "U0FAKEA", name: "Teammate A", hue: 150, muted: false, speaking: fakeHuddle.speaking },
-        { id: "U0FAKEB", name: "Teammate B", hue: 20, muted: true, speaking: false }
+        { id: "U0FAKEB", name: "Teammate B", hue: 20, muted: true, speaking: false },
     ];
 };
 
@@ -35,24 +35,28 @@ const fakeNode = (doc, html) => {
 
 // The header's in-huddle state: Slack swaps its start button for a leave
 // button with the headphones and marks the container.
-const fakeHeader = on => {
+const fakeHeader = (on) => {
     const header = document.querySelector(HUDDLE.header);
-    if (!header)
-        return;
+    if (!header) return;
     header.classList.toggle("p-huddle_channel_header_button--in_huddle", on);
     const start = header.querySelector("[data-qa='huddle_channel_header_button__start_button']");
-    if (start)
-        start.style.display = on ? "none" : "";
+    if (start) start.style.display = on ? "none" : "";
     header.querySelector(".isla-fake-huddle")?.remove();
     if (on)
-        header.querySelector("svg")?.after(fakeNode(document, `<button class="c-button-unstyled c-icon_button c-icon_button--size_medium p-huddle_channel_header_button__leave_button p-huddle_channel_header_button__leave_button--polish isla-fake-huddle" data-qa="huddle_channel_header_button__leave_button" aria-label="Leave huddle" type="button">${FAKE_ICONS.headphones}</button>`));
+        header
+            .querySelector("svg")
+            ?.after(
+                fakeNode(
+                    document,
+                    `<button class="c-button-unstyled c-icon_button c-icon_button--size_medium p-huddle_channel_header_button__leave_button p-huddle_channel_header_button__leave_button--polish isla-fake-huddle" data-qa="huddle_channel_header_button__leave_button" aria-label="Leave huddle" type="button">${FAKE_ICONS.headphones}</button>`
+                )
+            );
 };
 
 const fakeRender = () => {
     document.querySelector("[data-qa='huddle_sidebar_footer_container'].isla-fake-huddle")?.remove();
     fakeHeader(fakeHuddle.on);
-    if (!fakeHuddle.on)
-        return;
+    if (!fakeHuddle.on) return;
     const list = document.querySelector(".p-view_contents--sidebar .p-ia4_channel_list") || sidebar();
     list?.append(fakeNode(document, fakeFooter(fakeHuddle, fakePeople())));
     const doc = fakeHuddle.popup && !fakeHuddle.popup.closed ? fakeHuddle.popup.document : null;
@@ -91,7 +95,9 @@ const FAKE_KINDS = {
     },
     invite() {
         if (!fakeInviteNode())
-            document.body.append(fakeNode(document, fakeInvite({ from: "Teammate A", channel: fakeHuddle.channel, hue: 150 })));
+            document.body.append(
+                fakeNode(document, fakeInvite({ from: "Teammate A", channel: fakeHuddle.channel, hue: 150 }))
+            );
     },
     "invite-missed"() {
         fakeInviteNode()?.remove();
@@ -99,24 +105,21 @@ const FAKE_KINDS = {
     end() {
         Object.assign(fakeHuddle, { on: false, speaking: false, muted: false, sharing: false });
         fakeInviteNode()?.remove();
-        if (fakeHuddle.popup && !fakeHuddle.popup.closed)
-            fakeHuddle.popup.close();
+        if (fakeHuddle.popup && !fakeHuddle.popup.closed) fakeHuddle.popup.close();
         fakeHuddle.popup = null;
     },
     window: fakeOpenWindow,
     "close-window"() {
         fakeHuddle.popup?.close();
         fakeHuddle.popup = null;
-    }
+    },
 };
 
-const huddleTest = kind => {
+const huddleTest = (kind) => {
     const run = FAKE_KINDS[kind];
-    if (!run)
-        return `kinds: ${Object.keys(FAKE_KINDS).join(", ")}`;
+    if (!run) return `kinds: ${Object.keys(FAKE_KINDS).join(", ")}`;
     run();
-    if (kind !== "window")
-        fakeRender();
+    if (kind !== "window") fakeRender();
     return kind;
 };
 
@@ -124,7 +127,6 @@ if (state.dev) {
     cleanups.push(() => {
         FAKE_KINDS.end();
         fakeRender();
-        for (const el of document.querySelectorAll(".isla-fake-huddle"))
-            el.remove();
+        for (const el of document.querySelectorAll(".isla-fake-huddle")) el.remove();
     });
 }

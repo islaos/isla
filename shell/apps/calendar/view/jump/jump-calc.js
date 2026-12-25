@@ -18,12 +18,9 @@ function valid(y, m, d) {
 // "today", "tomorrow", "in 3 days", "2 days ago".
 function rel(date, today) {
     const n = Math.round((date - today) / 86400000);
-    if (n === 0)
-        return "today";
-    if (n === 1)
-        return "tomorrow";
-    if (n === -1)
-        return "yesterday";
+    if (n === 0) return "today";
+    if (n === 1) return "tomorrow";
+    if (n === -1) return "yesterday";
     return n > 0 ? "in " + n + " days" : -n + " days ago";
 }
 

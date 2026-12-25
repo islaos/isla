@@ -38,15 +38,17 @@
  *            switchTeam. Ctrl+1..9 opens a workspace, Ctrl+Shift+[ and ]
  *            the one before or after.
  */
-if (window.__isla)
-    window.__isla.dispose();
+if (window.__isla) window.__isla.dispose();
 
 const root = document.documentElement;
-const state = Object.assign({
-    folded: false,
-    pillCount: true,
-    channelBanners: true
-}, window.__islaState || {});
+const state = Object.assign(
+    {
+        folded: false,
+        pillCount: true,
+        channelBanners: true,
+    },
+    window.__islaState || {}
+);
 const RECENT_COUNT = 4;
 const cleanups = [];
 
@@ -55,18 +57,27 @@ const listen = (target, type, handler, options) => {
     cleanups.push(() => target.removeEventListener(type, handler, options));
 };
 
-const svg = (paths, size = 18) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const svg = (paths, size = 18) =>
+    `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const ICON_SIDEBAR = svg('<rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M9.5 5v14"/>', 20);
 const ICON_QUIT = svg('<path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>');
 const ICON_MEETING = svg('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>');
-const ICON_FOCUS = svg('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>');
+const ICON_FOCUS = svg(
+    '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'
+);
 const ICON_PILL = svg('<rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="16" cy="12" r="1.5"/>');
 const ICON_BELL = svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>');
 const ICON_MOON = svg('<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>');
-const ICON_SNOOZE = svg('<path d="M6 16V11a6 6 0 0 1 9-5.2"/><path d="M18 11v5l1.5 2h-15"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M16 3h4l-4 5h4"/>');
+const ICON_SNOOZE = svg(
+    '<path d="M6 16V11a6 6 0 0 1 9-5.2"/><path d="M18 11v5l1.5 2h-15"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M16 3h4l-4 5h4"/>'
+);
 const ICON_PERSON = svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>');
-const ICON_GEAR = svg('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>');
-const ICON_LOGOUT = svg('<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4"/><path d="M19 12H9"/>');
+const ICON_GEAR = svg(
+    '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'
+);
+const ICON_LOGOUT = svg(
+    '<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4"/><path d="M19 12H9"/>'
+);
 
 // Presets: Slack's own entry of the same name in its status dialog
 // when there is one (it brings the emoji and duration), else the text.
@@ -74,13 +85,13 @@ const PRESETS = [
     {
         id: "isla-preset-meeting",
         label: "In a meeting",
-        icon: ICON_MEETING
+        icon: ICON_MEETING,
     },
     {
         id: "isla-preset-focus",
         label: "Focusing",
-        icon: ICON_FOCUS
-    }
+        icon: ICON_FOCUS,
+    },
 ];
 
 // --- Slack's parts ---------------------------------------------------
@@ -99,8 +110,7 @@ const teamItems = () => Array.from(document.querySelectorAll("[data-qa='team_sid
 // attribute even when nothing changes, which the observer in sync.js
 // would take as a render and run the sync again, forever.
 const setRootClass = (name, on) => {
-    if (root.classList.contains(name) !== on)
-        root.classList.toggle(name, on);
+    if (root.classList.contains(name) !== on) root.classList.toggle(name, on);
 };
 
 // Inline styles that must win over Slack's own (popover positions it
@@ -114,7 +124,7 @@ const pinStyles = (el, wanted) => {
 
 const focusComposer = () => document.querySelector(".p-view_contents--primary .ql-editor")?.focus();
 
-const digits = el => {
+const digits = (el) => {
     const m = /\d+/.exec(el?.textContent || "");
     return m ? Number(m[0]) : 0;
 };

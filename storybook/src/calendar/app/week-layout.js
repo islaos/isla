@@ -2,7 +2,17 @@
 // calendar-final SPEC (week): 40 px an hour, a 44 px gutter, a 38 px day
 // header. Proposed: 08:00 to 21:00 on screen (it was 07:00 to 23:00 with
 // a scroll), the all day row 28 only when the week has one.
-export const weekSpec = { from: 8, to: 21, hour: 40, gutter: 44, header: 38, allDay: 28, blockGap: 2, minBlock: 18, lanePad: 2 };
+export const weekSpec = {
+  from: 8,
+  to: 21,
+  hour: 40,
+  gutter: 44,
+  header: 38,
+  allDay: 28,
+  blockGap: 2,
+  minBlock: 18,
+  lanePad: 2,
+};
 
 export const yOf = (minutes) => ((minutes - weekSpec.from * 60) / 60) * weekSpec.hour;
 

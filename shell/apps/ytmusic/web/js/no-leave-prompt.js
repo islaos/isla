@@ -17,8 +17,6 @@ Object.defineProperty(unloadProto, "returnValue", { configurable: true, get: () 
 
 cleanups.push(() => {
     delete unloadProto.preventDefault;
-    if (unloadReturnValue)
-        Object.defineProperty(unloadProto, "returnValue", unloadReturnValue);
-    else
-        delete unloadProto.returnValue;
+    if (unloadReturnValue) Object.defineProperty(unloadProto, "returnValue", unloadReturnValue);
+    else delete unloadProto.returnValue;
 });

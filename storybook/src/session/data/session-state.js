@@ -13,9 +13,24 @@ export const { timing } = spec;
 // {action, at} the countdown, `media`, `weather` and `hidden` the lock's
 // extras, `toast` {text, at}, `layout` the keyboard layout code.
 export const sessionBase = {
-  mode: 'greeter', users: 1, user: people[0].id, picker: false, text: '', caps: false, focused: true,
-  attempt: null, menu: false, power: null, media: false, weather: false, hidden: 0, toast: null, layout: 'US',
-  focusUser: null, focusWho: false, focusFooter: null,
+  mode: 'greeter',
+  users: 1,
+  user: people[0].id,
+  picker: false,
+  text: '',
+  caps: false,
+  focused: true,
+  attempt: null,
+  menu: false,
+  power: null,
+  media: false,
+  weather: false,
+  hidden: 0,
+  toast: null,
+  layout: 'US',
+  focusUser: null,
+  focusWho: false,
+  focusFooter: null,
 };
 
 // One state at time 0.
@@ -66,7 +81,8 @@ export const personOf = (id) => people.find((p) => p.id === id) ?? people[0];
 
 // Which pane the card's slot holds, and how tall it is.
 export const slotOf = (s) => (s.power ? 'power' : s.picker ? 'picker' : 'form');
-export const slotHeight = (s) => ({ form: 76, picker: s.users * spec.picker.row + (s.users - 1) * spec.picker.gap, power: 116 })[slotOf(s)];
+export const slotHeight = (s) =>
+  ({ form: 76, picker: s.users * spec.picker.row + (s.users - 1) * spec.picker.gap, power: 116 })[slotOf(s)];
 
 // Seconds since the slot last changed pane, for the crossfade.
 export function sinceSlot(history, time) {

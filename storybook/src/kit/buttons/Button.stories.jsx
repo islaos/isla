@@ -82,7 +82,9 @@ function Live() {
     <Stage width={520}>
       <OnSheet>
         <div style={{ fontSize: 15, fontWeight: 700 }}>Restart to finish the update?</div>
-        <div style={{ fontSize: 13, color: 'var(--isla-inkDim)', marginTop: 4 }}>Open windows come back where they were.</div>
+        <div style={{ fontSize: 13, color: 'var(--isla-inkDim)', marginTop: 4 }}>
+          Open windows come back where they were.
+        </div>
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 20 }}>
           <Button variant="quiet" onPress={() => setCount((n) => n + 1)}>
             Later
@@ -92,7 +94,10 @@ function Live() {
           </Button>
         </div>
       </OnSheet>
-      <Hint>Pressed {count} times. Press and hold to feel the spring, release to see it settle; Tab shows the accent ring, Enter and Space press.</Hint>
+      <Hint>
+        Pressed {count} times. Press and hold to feel the spring, release to see it settle; Tab shows the accent ring,
+        Enter and Space press.
+      </Hint>
     </Stage>
   );
 }

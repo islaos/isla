@@ -3,21 +3,43 @@
 /* The status menu: your name, presence line and status text, and Sign
  * out, which names the workspace (the item before the island's Quit and
  * its separator, status-menu.js). */
-html.isla-demo :is(.p-ia__main_menu__user__name, .p-ia__main_menu__user__name_container, .p-ia__main_menu__custom_status_button, .p-ia__main_menu__custom_status_item .c-truncate),
+html.isla-demo
+  :is(
+    .p-ia__main_menu__user__name,
+    .p-ia__main_menu__user__name_container,
+    .p-ia__main_menu__custom_status_button,
+    .p-ia__main_menu__custom_status_item .c-truncate
+  ),
 html.isla-demo .c-menu_item__li:has(+ .isla-menu-row + #isla-quit-item) .c-menu_item__label,
-html.isla-demo .c-menu:has(.p-ia__main_menu__user__name) .c-menu_item__li:last-child:not(#isla-quit-item) .c-menu_item__label {
+html.isla-demo
+  .c-menu:has(.p-ia__main_menu__user__name)
+  .c-menu_item__li:last-child:not(#isla-quit-item)
+  .c-menu_item__label {
   filter: var(--isla-demo-text) !important;
 }
 
 /* The switcher and search: each result's name and message. The field's
  * hint (the workspace's name, or the rest of a channel's name past what
  * was typed) is blurred; the typed text stays. */
-html.isla-demo :is(.c-search_autocomplete__suggestion_item_left, .c-search_autocomplete__suggestion_item_message_container, .c-search_autocomplete__quick_message_display_name-card, .c-search_autocomplete__quick_message_thread_container, .c-search__input_box .ql-placeholder, .c-search__input_box .c-texty_input__placeholder) {
+html.isla-demo
+  :is(
+    .c-search_autocomplete__suggestion_item_left,
+    .c-search_autocomplete__suggestion_item_message_container,
+    .c-search_autocomplete__quick_message_display_name-card,
+    .c-search_autocomplete__quick_message_thread_container,
+    .c-search__input_box .ql-placeholder,
+    .c-search__input_box .c-texty_input__placeholder
+  ) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }
 
 /* Huddles: the bar's channel and the tiles' names. */
-html.isla-demo :is(.p-huddle_details__channel_name, .p-huddle_peer_tile__name_overlay, .p-huddle_miniplayer_header__left .c-truncate) {
+html.isla-demo
+  :is(
+    .p-huddle_details__channel_name,
+    .p-huddle_peer_tile__name_overlay,
+    .p-huddle_miniplayer_header__left .c-truncate
+  ) {
   filter: var(--isla-demo-text) !important;
 }

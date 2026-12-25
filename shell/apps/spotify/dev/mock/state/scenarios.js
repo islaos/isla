@@ -14,5 +14,5 @@ var scenarios = {
     offline: { online: false },
     rateLimited: { rateLimited: true },
     expired: { authReason: "expired", auth: "signedOut" },
-    remote: { active: "phone" }
+    remote: { active: "phone" },
 };

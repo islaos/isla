@@ -45,12 +45,23 @@ function Live() {
       <OnSheet width={420} style={{ paddingTop: 56 }}>
         <div ref={tip.group} style={{ position: 'relative', display: 'flex', gap: 4, justifyContent: 'flex-end' }}>
           {tools.map((t) => (
-            <CircleButton key={t.id} glyph={t.glyph} label={t.title} variant="quiet" size={32} {...tip.bind(t.id, { title: t.title, hint: t.hint })} onPress={tip.hide} />
+            <CircleButton
+              key={t.id}
+              glyph={t.glyph}
+              label={t.title}
+              variant="quiet"
+              size={32}
+              {...tip.bind(t.id, { title: t.title, hint: t.hint })}
+              onPress={tip.hide}
+            />
           ))}
           <HoverTip tip={tip.tip} shown={tip.shown} />
         </div>
       </OnSheet>
-      <Hint>Hover a tool: the first tip waits 300 ms, then moving to a neighbour slides it over at once (160 ms). Tab to a tool to show it from the keyboard.</Hint>
+      <Hint>
+        Hover a tool: the first tip waits 300 ms, then moving to a neighbour slides it over at once (160 ms). Tab to a
+        tool to show it from the keyboard.
+      </Hint>
     </Stage>
   );
 }

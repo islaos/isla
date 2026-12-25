@@ -15,7 +15,7 @@ const INVERSE = {
     important: "notImportant",
     notImportant: "important",
     label: "unlabel",
-    unlabel: "label"
+    unlabel: "label",
 };
 
 // What each op sets on a thread and its messages.
@@ -25,7 +25,7 @@ const FLAGS = {
     star: { starred: true },
     unstar: { starred: false },
     important: { important: true },
-    notImportant: { important: false }
+    notImportant: { important: false },
 };
 
 // The toast: one conversation, then several ("Archived", "3 archived").
@@ -43,7 +43,7 @@ const DONE = {
     important: "Marked as important",
     notImportant: "Marked as not important",
     label: "Label added",
-    unlabel: "Label removed"
+    unlabel: "Label removed",
 };
 
 // The verb of a failure ("Couldn't archive").
@@ -61,7 +61,7 @@ const VERB = {
     important: "mark as important",
     notImportant: "mark as not important",
     label: "add the label",
-    unlabel: "remove the label"
+    unlabel: "remove the label",
 };
 
 function known(op) {
@@ -76,34 +76,32 @@ function inverse(op) {
 // "label:<name>"), as Gmail's own views would.
 function removes(op, box, label) {
     switch (op) {
-    case "archive":
-        return box === "inbox";
-    case "trash":
-        return box !== "trash";
-    case "spam":
-        return box !== "spam";
-    case "untrash":
-        return box === "trash";
-    case "notSpam":
-        return box === "spam";
-    case "unstar":
-        return box === "starred";
-    case "notImportant":
-        return box === "important";
-    case "unlabel":
-        return box === "label:" + label;
-    default:
-        return false;
+        case "archive":
+            return box === "inbox";
+        case "trash":
+            return box !== "trash";
+        case "spam":
+            return box !== "spam";
+        case "untrash":
+            return box === "trash";
+        case "notSpam":
+            return box === "spam";
+        case "unstar":
+            return box === "starred";
+        case "notImportant":
+            return box === "important";
+        case "unlabel":
+            return box === "label:" + label;
+        default:
+            return false;
     }
 }
 
 // A copy of thread row `t` with `op` applied to its flags and labels.
 function applyRow(t, op, label) {
     const next = Object.assign({}, t, FLAGS[op] || {});
-    if (op === "label" && !t.labels.includes(label))
-        next.labels = t.labels.concat([label]);
-    else if (op === "unlabel")
-        next.labels = t.labels.filter(l => l !== label);
+    if (op === "label" && !t.labels.includes(label)) next.labels = t.labels.concat([label]);
+    else if (op === "unlabel") next.labels = t.labels.filter((l) => l !== label);
     return next;
 }
 
@@ -115,7 +113,7 @@ function applyOpen(open, op, label) {
     const touches = flags && op !== "important" && op !== "notImportant";
     return {
         thread: applyRow(open.thread, op, label),
-        messages: touches ? open.messages.map(m => Object.assign({}, m, flags)) : open.messages
+        messages: touches ? open.messages.map((m) => Object.assign({}, m, flags)) : open.messages,
     };
 }
 

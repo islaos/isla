@@ -8,7 +8,11 @@ export default {
 };
 
 export const Welcome = {
-  args: { phase: 'welcome', caption: 'Try islaOS runs the live desktop and writes nothing. Install islaOS starts the installer. Left and Right choose, Enter goes.' },
+  args: {
+    phase: 'welcome',
+    caption:
+      'Try islaOS runs the live desktop and writes nothing. Install islaOS starts the installer. Left and Right choose, Enter goes.',
+  },
 };
 
 export const LiveDesktop = {
@@ -18,5 +22,9 @@ export const LiveDesktop = {
 
 export const LiveLauncher = {
   name: 'Live desktop, launcher',
-  args: { phase: 'live', openLauncher: true, caption: 'Install islaOS is the first launcher result, so it is one key away from the live desktop.' },
+  args: {
+    phase: 'live',
+    openLauncher: true,
+    caption: 'Install islaOS is the first launcher result, so it is one key away from the live desktop.',
+  },
 };

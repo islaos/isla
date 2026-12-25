@@ -12,7 +12,13 @@ import { Tools } from './parts/Tools.jsx';
 import { useRoving } from './parts/use-roving.js';
 
 // What the sheet holds, for hubLayout.
-export const hubContent = (st) => ({ media: Boolean(st.media), glances: st.glances.length, apps: st.apps.length, notifications: st.notes.length, expanded: Boolean(st.expanded) });
+export const hubContent = (st) => ({
+  media: Boolean(st.media),
+  glances: st.glances.length,
+  apps: st.apps.length,
+  notifications: st.notes.length,
+  expanded: Boolean(st.expanded),
+});
 
 // The island's target while the hub is open.
 export function hubSize(st) {
@@ -60,29 +66,96 @@ export function HubSheet({ history, time, state: st, width, act = {} }) {
   const sec = layout.sections;
   const keys = useSections(st);
   const open = (select) => changesOf(history, (s) => s.view === 'hub' && select(s));
-  const place = (key, delay, label, extra = {}) => ({ changes: open(() => true), time, delay, x: hubSpec.inset, y: sec[key].y, width: sectionWidth, height: sec[key].h, fromScale: hubSpec.sectionFromScale, label, ...extra });
+  const place = (key, delay, label, extra = {}) => ({
+    changes: open(() => true),
+    time,
+    delay,
+    x: hubSpec.inset,
+    y: sec[key].y,
+    width: sectionWidth,
+    height: sec[key].h,
+    fromScale: hubSpec.sectionFromScale,
+    label,
+    ...extra,
+  });
   const caption = st.hoverStatus >= 0 ? statusCaptions(st.status)[st.hoverStatus] : undefined;
   const menuOpen = Boolean(st.menu);
   const media = { ...mediaFixture, playing: st.playing, ...seekTo(st.fraction) };
   return (
-    <div style={{ position: 'absolute', top: 0, left: (width - hubSpec.width) / 2, width: hubSpec.width, height: layout.height }}>
-      <Section changes={open(() => true)} time={time} delay={hubSpec.delays.header} x={24} y={hubSpec.pad} width={230} height={hubSpec.header} origin="left">
+    <div
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: (width - hubSpec.width) / 2,
+        width: hubSpec.width,
+        height: layout.height,
+      }}
+    >
+      <Section
+        changes={open(() => true)}
+        time={time}
+        delay={hubSpec.delays.header}
+        x={24}
+        y={hubSpec.pad}
+        width={230}
+        height={hubSpec.header}
+        origin="left"
+      >
         <Header now={st.now} caption={caption} />
       </Section>
-      <Section changes={open(() => true)} time={time} delay={hubSpec.delays.status} right={20} y={hubSpec.pad + 5} width={136} height={40} origin="right">
-        <StatusButtons status={st.status} onHover={act.hoverStatus} onToggle={act.toggleStatus} onVolume={act.volume} bind={keys.status.item} />
+      <Section
+        changes={open(() => true)}
+        time={time}
+        delay={hubSpec.delays.status}
+        right={20}
+        y={hubSpec.pad + 5}
+        width={136}
+        height={40}
+        origin="right"
+      >
+        <StatusButtons
+          status={st.status}
+          onHover={act.hoverStatus}
+          onToggle={act.toggleStatus}
+          onVolume={act.volume}
+          bind={keys.status.item}
+        />
       </Section>
       <Section {...place('media', hubSpec.delays.media, 'Now playing')} changes={open((s) => Boolean(s.media))}>
         <MediaCard media={media} onToggle={act.togglePlay} onSkip={act.skip} onSeek={act.seek} bind={keys.media.item} />
       </Section>
       <Section {...place('glances', hubSpec.delays.glances)} changes={open((s) => s.glances.length > 0)}>
-        <GlanceTiles glances={st.glances} width={sectionWidth} onOpen={act.openGlance} onMenu={(e, g) => act.menu?.(e, 'glance', g)} item={keys.glances.item} />
+        <GlanceTiles
+          glances={st.glances}
+          width={sectionWidth}
+          onOpen={act.openGlance}
+          onMenu={(e, g) => act.menu?.(e, 'glance', g)}
+          item={keys.glances.item}
+        />
       </Section>
       <Section {...place('apps', hubSpec.delays.apps)}>
-        <AppGrid apps={st.apps} width={sectionWidth} launching={st.view === 'app' || st.flying ? st.app : null} onOpen={act.openApp} onMenu={(e, app) => act.menu?.(e, 'app', app)} item={keys.apps.item} menuOpen={menuOpen} />
+        <AppGrid
+          apps={st.apps}
+          width={sectionWidth}
+          launching={st.view === 'app' || st.flying ? st.app : null}
+          onOpen={act.openApp}
+          onMenu={(e, app) => act.menu?.(e, 'app', app)}
+          item={keys.apps.item}
+          menuOpen={menuOpen}
+        />
       </Section>
       <Section {...place('tools', hubSpec.delays.tools)}>
-        <Tools tray={st.tray} width={sectionWidth} fresh={st.fresh} onTray={act.openTray} onTrayMenu={(e, app) => act.menu?.(e, 'tray', app)} onTool={act.tool} trayItem={keys.tray.item} toolItem={keys.tools.item} menuOpen={menuOpen} />
+        <Tools
+          tray={st.tray}
+          width={sectionWidth}
+          fresh={st.fresh}
+          onTray={act.openTray}
+          onTrayMenu={(e, app) => act.menu?.(e, 'tray', app)}
+          onTool={act.tool}
+          trayItem={keys.tray.item}
+          toolItem={keys.tools.item}
+          menuOpen={menuOpen}
+        />
       </Section>
       <Section {...place('notifications', hubSpec.delays.notifications, 'Notification history')}>
         <Notifications

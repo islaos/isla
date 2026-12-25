@@ -19,15 +19,55 @@ export function Card({ card, size = ytSpec.shelf.card, on = {} }) {
   const rise = inside || look.focus > 0 ? 1 : 0;
   const menu = on.menu ? { onContextMenu: (e) => on.menu(e, { open: card.open, title: card.title }) } : {};
   return (
-    <div style={{ position: 'relative', width: size, flex: 'none' }} onPointerEnter={() => setInside(true)} onPointerLeave={() => setInside(false)} {...menu}>
-      <button type="button" aria-label={`${card.title}, ${card.sub}`} onClick={() => on.open?.(card.open)} {...handlers} style={{ ...bare, position: 'relative', display: 'grid', gap: 8, width: size, textAlign: card.round ? 'center' : 'left', transform: `scale(${look.scale})` }}>
+    <div
+      style={{ position: 'relative', width: size, flex: 'none' }}
+      onPointerEnter={() => setInside(true)}
+      onPointerLeave={() => setInside(false)}
+      {...menu}
+    >
+      <button
+        type="button"
+        aria-label={`${card.title}, ${card.sub}`}
+        onClick={() => on.open?.(card.open)}
+        {...handlers}
+        style={{
+          ...bare,
+          position: 'relative',
+          display: 'grid',
+          gap: 8,
+          width: size,
+          textAlign: card.round ? 'center' : 'left',
+          transform: `scale(${look.scale})`,
+        }}
+      >
         <span style={{ position: 'relative', display: 'block' }}>
           <Cover cover={card.cover} size={size} radius={radius} shade={look.hover * 0.5} />
           <FocusRing level={look.focus} radius={radius} offset={2} />
         </span>
         <span style={{ display: 'grid', gap: 2, minWidth: 0 }}>
-          <span style={{ fontSize: s.title, fontWeight: 600, color: 'var(--isla-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{card.title}</span>
-          <span style={{ fontSize: s.sub, color: 'var(--isla-inkDim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{card.sub}</span>
+          <span
+            style={{
+              fontSize: s.title,
+              fontWeight: 600,
+              color: 'var(--isla-ink)',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {card.title}
+          </span>
+          <span
+            style={{
+              fontSize: s.sub,
+              color: 'var(--isla-inkDim)',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {card.sub}
+          </span>
         </span>
       </button>
       {on.play && !card.round ? (
@@ -36,7 +76,24 @@ export function Card({ card, size = ytSpec.shelf.card, on = {} }) {
           aria-label={`Play ${card.title}`}
           tabIndex={-1}
           onClick={() => on.play(card.open)}
-          style={{ ...bare, position: 'absolute', right: 10, top: size - playDisc - 10, width: playDisc, height: playDisc, borderRadius: '50%', background: 'var(--isla-ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px var(--isla-shadow)', opacity: rise, transform: `translateY(${(1 - rise) * 8}px)`, transition: 'opacity 160ms ease-out, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)', pointerEvents: rise ? 'auto' : 'none' }}
+          style={{
+            ...bare,
+            position: 'absolute',
+            right: 10,
+            top: size - playDisc - 10,
+            width: playDisc,
+            height: playDisc,
+            borderRadius: '50%',
+            background: 'var(--isla-ink)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 4px 12px var(--isla-shadow)',
+            opacity: rise,
+            transform: `translateY(${(1 - rise) * 8}px)`,
+            transition: 'opacity 160ms ease-out, transform 200ms cubic-bezier(0.23, 1, 0.32, 1)',
+            pointerEvents: rise ? 'auto' : 'none',
+          }}
         >
           <Glyph code={glyphs.play} size={20} color="var(--isla-sheet)" />
         </button>
@@ -49,10 +106,22 @@ export function Card({ card, size = ytSpec.shelf.card, on = {} }) {
 export function ShelfHead({ title, strap, more }) {
   const s = ytSpec.shelf;
   return (
-    <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12, marginBottom: 12 }}>
+    <div
+      style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12, marginBottom: 12 }}
+    >
       <div style={{ display: 'grid' }}>
         {strap ? <span style={{ fontSize: 12, color: 'var(--isla-inkFaint)' }}>{strap}</span> : null}
-        <h2 style={{ margin: 0, fontSize: s.head, lineHeight: `${s.headLine}px`, fontWeight: 700, color: 'var(--isla-ink)' }}>{title}</h2>
+        <h2
+          style={{
+            margin: 0,
+            fontSize: s.head,
+            lineHeight: `${s.headLine}px`,
+            fontWeight: 700,
+            color: 'var(--isla-ink)',
+          }}
+        >
+          {title}
+        </h2>
       </div>
       {more ? (
         <Button size="sm" variant="quiet" trailing={glyphs.chevronRight} onPress={more.onPress}>

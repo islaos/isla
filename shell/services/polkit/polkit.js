@@ -8,13 +8,11 @@
 // objects): {pid, name, exe, klass}, or null when none does. Never a
 // guess: no window, or a program that could not be read, no origin.
 function origin(ancestry, windows) {
-    if (!ancestry || ancestry.length === 0)
-        return null;
+    if (!ancestry || ancestry.length === 0) return null;
     const classes = {};
     for (const w of windows) {
         const ipc = w.lastIpcObject;
-        if (ipc && typeof ipc.pid === "number" && ipc.pid > 1)
-            classes[ipc.pid] = String(ipc.class ?? "");
+        if (ipc && typeof ipc.pid === "number" && ipc.pid > 1) classes[ipc.pid] = String(ipc.class ?? "");
     }
     for (const a of ancestry) {
         if (a.name && classes[a.pid] !== undefined)
@@ -22,7 +20,7 @@ function origin(ancestry, windows) {
                 pid: a.pid,
                 name: a.name,
                 exe: a.exe ?? "",
-                klass: classes[a.pid]
+                klass: classes[a.pid],
             };
     }
     return null;
@@ -32,8 +30,7 @@ function origin(ancestry, windows) {
 // reorder the words around it; polkit's own message when it has another
 // shape or no program is known.
 function title(request) {
-    if (request.name && request.wants)
-        return Clean.isolate(request.name, "") + " wants to " + request.wants;
+    if (request.name && request.wants) return Clean.isolate(request.name, "") + " wants to " + request.wants;
     const message = String(request.message ?? "").trim();
     return message !== "" ? message : "Authentication is required";
 }
@@ -45,7 +42,10 @@ function text(app) {
 // PAM's prompt as the field's placeholder: "Password" for a password
 // prompt, else PAM's own words without the trailing colon.
 function placeholder(prompt) {
-    const p = String(prompt ?? "").trim().replace(/:$/, "").trim();
+    const p = String(prompt ?? "")
+        .trim()
+        .replace(/:$/, "")
+        .trim();
     return p === "" || /^password$/i.test(p) ? "Password" : p;
 }
 
@@ -57,16 +57,14 @@ function failed(pam) {
 
 // A request that ended before any password, by isla-system's reason.
 function failure(reason) {
-    if (reason === "timeout")
-        return "The password check stopped answering.";
+    if (reason === "timeout") return "The password check stopped answering.";
     return "The password check could not start.";
 }
 
 // A user's names come from the password database, which a user may edit
 // (chfn): made safe like any other name.
 function identity(user) {
-    if (!user)
-        return "";
+    if (!user) return "";
     const login = Clean.safe(user.name, String(user.uid));
     const full = user.fullName ? Clean.safe(user.fullName, "") : "";
     const name = full !== "" && full !== login ? Clean.isolate(full, "") + " (" + login + ")" : login;
@@ -74,8 +72,7 @@ function identity(user) {
 }
 
 function process(pid, from) {
-    if (pid === null || pid === undefined)
-        return "Unknown";
+    if (pid === null || pid === undefined) return "Unknown";
     return "pid " + pid + (from ? ", from " + Clean.isolate(from.name, "") : "");
 }
 

@@ -21,7 +21,8 @@ export const OpenAndNavigate = {
       { at: 4.1, state: { page: 'about' } },
       { at: 5.3, state: { view: 'rest' } },
     ]),
-    caption: 'Open Settings, Island first; the selection slides to Network, Bluetooth and About, each page crossfading in; Esc closes.',
+    caption:
+      'Open Settings, Island first; the selection slides to Network, Bluetooth and About, each page crossfading in; Esc closes.',
   },
   parameters: { isla: { end: 6.4 } },
 };
@@ -53,11 +54,18 @@ export const WifiWithPassword = {
       { at: 1.4, state: netOf({ open: 'lantern' }) },
       { at: 1.9, state: netOf({ open: 'lantern', pass: 'lantern' }) },
       { at: 2.3, state: netOf({ open: 'lantern', pass: 'lantern-24' }) },
-      { at: 2.8, state: netOf({ open: 'lantern', pass: 'lantern-24', attempt: { id: 'lantern', at: 2.8, key: 'lantern-24' } }) },
+      {
+        at: 2.8,
+        state: netOf({ open: 'lantern', pass: 'lantern-24', attempt: { id: 'lantern', at: 2.8, key: 'lantern-24' } }),
+      },
       { at: 5.4, state: netOf({ open: 'lantern', pass: 'lantern-42' }) },
-      { at: 6.0, state: netOf({ open: 'lantern', pass: 'lantern-42', attempt: { id: 'lantern', at: 6.0, key: 'lantern-42' } }) },
+      {
+        at: 6.0,
+        state: netOf({ open: 'lantern', pass: 'lantern-42', attempt: { id: 'lantern', at: 6.0, key: 'lantern-42' } }),
+      },
     ]),
-    caption: 'A wrong password reads "Connecting", then the field clears and says so on the row; the right one joins and the toast confirms.',
+    caption:
+      'A wrong password reads "Connecting", then the field clears and says so on the row; the right one joins and the toast confirms.',
   },
   parameters: { isla: { end: 9.4 } },
 };
@@ -71,9 +79,18 @@ export const PairBluetooth = {
       { at: 0.5, state: { cpage: 'bluetooth' } },
       { at: 1.2, state: btOf({ scan: 1.2 }) },
       { at: 2.9, state: { view: 'pairing', pairing } },
-      { at: 4.6, state: { view: 'control', pairing: null, ...btOf({ scan: 1.2, paired: [...devices, { ...found[0], connected: true }] }), toast: { text: `Paired with ${found[0].name}`, glyph: g.bluetoothConnected, at: 4.6 } } },
+      {
+        at: 4.6,
+        state: {
+          view: 'control',
+          pairing: null,
+          ...btOf({ scan: 1.2, paired: [...devices, { ...found[0], connected: true }] }),
+          toast: { text: `Paired with ${found[0].name}`, glyph: g.bluetoothConnected, at: 4.6 },
+        },
+      },
     ]),
-    caption: 'Scan finds Cube Speaker; Pair asks to compare 482 913 (the buttons wake after 600 ms); Pair, and it joins the paired list.',
+    caption:
+      'Scan finds Cube Speaker; Pair asks to compare 482 913 (the buttons wake after 600 ms); Pair, and it joins the paired list.',
   },
   parameters: { isla: { end: 7.4 } },
 };

@@ -79,7 +79,9 @@ html.isla-client .p-view_contents--secondary .c-message_kit__gutter {
   padding: 6px 16px 6px 14px !important;
 }
 
-html.isla-client .p-view_contents--secondary :is(.c-message_kit__background--hovered, .c-message_kit__background:hover) {
+html.isla-client
+  .p-view_contents--secondary
+  :is(.c-message_kit__background--hovered, .c-message_kit__background:hover) {
   background: rgba(var(--isla-ink-rgb), 0.04) !important;
 }
 

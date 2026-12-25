@@ -1,6 +1,17 @@
 // The right click menus every chat app shares (a chat in the list, a message in the thread) and the patch each item sends.
 import { chatGlyphs as g } from './glyphs.js';
-import { chatOf, deleteMessage, markChat, messageOf, muteChat, openChat, pinChat, pinMessage, toast, toggleReaction } from './chat-model.js';
+import {
+  chatOf,
+  deleteMessage,
+  markChat,
+  messageOf,
+  muteChat,
+  openChat,
+  pinChat,
+  pinMessage,
+  toast,
+  toggleReaction,
+} from './chat-model.js';
 
 export const quickReactions = ['👍', '❤️', '😂', '🎉', '👀'];
 const reactionNames = { '👍': 'Like', '❤️': 'Love', '😂': 'Funny', '🎉': 'Celebrate', '👀': 'Looking' };
@@ -26,7 +37,11 @@ export function messageMenu(message, { thread = false } = {}) {
   const own = message.from === 'me';
   return [
     { header: 'React' },
-    ...quickReactions.slice(0, 4).map((e) => ({ text: `${e}  ${reactionNames[e]}`, action: `react:${e}`, checked: (message.reactions ?? []).some((r) => r.e === e && r.mine) })),
+    ...quickReactions.slice(0, 4).map((e) => ({
+      text: `${e}  ${reactionNames[e]}`,
+      action: `react:${e}`,
+      checked: (message.reactions ?? []).some((r) => r.e === e && r.mine),
+    })),
     { separator: true },
     { text: 'Reply', glyph: g.reply, shortcut: 'R', action: 'reply' },
     ...(thread ? [{ text: 'Reply in thread', glyph: g.thread, shortcut: 'T', action: 'thread' }] : []),
@@ -55,8 +70,20 @@ function chatAction(st, action, id, at) {
     unread: () => markChat(st, id, true),
     pinChat: () => pinChat(st, id),
     mute: () => muteChat(st, id, at),
-    archive: () => ({ chats: st.chats.map((c) => (c.id === id ? { ...c, archived: true } : c)), chat: st.chat === id ? null : st.chat, menu: null, ...toast(`${name} archived`, g.archive, at), undo: { chats: st.chats, chat: st.chat } }),
-    deleteChat: () => ({ chats: st.chats.filter((c) => c.id !== id), chat: st.chat === id ? null : st.chat, menu: null, ...toast(`${name} deleted`, g.trash, at), undo: { chats: st.chats, chat: st.chat } }),
+    archive: () => ({
+      chats: st.chats.map((c) => (c.id === id ? { ...c, archived: true } : c)),
+      chat: st.chat === id ? null : st.chat,
+      menu: null,
+      ...toast(`${name} archived`, g.archive, at),
+      undo: { chats: st.chats, chat: st.chat },
+    }),
+    deleteChat: () => ({
+      chats: st.chats.filter((c) => c.id !== id),
+      chat: st.chat === id ? null : st.chat,
+      menu: null,
+      ...toast(`${name} deleted`, g.trash, at),
+      undo: { chats: st.chats, chat: st.chat },
+    }),
   };
   return (table[action] ?? (() => ({ menu: null })))();
 }
@@ -78,5 +105,7 @@ function messageAction(st, action, id, at) {
 // The patch the menu's `item` sends at story time `at`.
 export function menuPatch(st, item, at) {
   if (!st.menu || !item?.action) return { menu: null };
-  return st.menu.kind === 'chat' ? chatAction(st, item.action, st.menu.id, at) : messageAction(st, item.action, st.menu.id, at);
+  return st.menu.kind === 'chat'
+    ? chatAction(st, item.action, st.menu.id, at)
+    : messageAction(st, item.action, st.menu.id, at);
 }

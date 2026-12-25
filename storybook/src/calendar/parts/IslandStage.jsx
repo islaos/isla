@@ -7,7 +7,19 @@ import { Desk, Island, islandAt } from '../../shell/launch/Island.jsx';
 // `children(body)` lays out the body; `overlay` floats on the desk (a
 // positioned layer, the context menu's stage, or a function of the body
 // for what sits under the island); `stage` its ref.
-export function IslandStage({ history, time, sizeOf, label, height = 720, minWidth = 1100, stage, bodyProps, overlay, children, caption }) {
+export function IslandStage({
+  history,
+  time,
+  sizeOf,
+  label,
+  height = 720,
+  minWidth = 1100,
+  stage,
+  bodyProps,
+  overlay,
+  children,
+  caption,
+}) {
   const body = islandAt(history, time, sizeOf);
   return (
     <div style={{ display: 'grid', gap: 14, justifyItems: 'center', paddingBottom: 16 }}>

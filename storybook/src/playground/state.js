@@ -20,9 +20,33 @@ export const kinds = [
 ];
 
 const hubNotes = [
-  { id: 'h1', app: 'WhatsApp', who: 'Ana Ribeiro', body: 'Can you send the deck before four?', when: '2 min', glyph: noteApps.whatsapp.glyph, target: 'whatsapp' },
-  { id: 'h2', app: 'Slack', who: '#platform', body: 'Build is green on main.', when: '8 min', glyph: noteApps.slack.glyph, target: 'slack' },
-  { id: 'h3', app: 'Calendar', who: 'Design review', body: 'Starts at 15:00 in Room 2', when: '12 min', glyph: noteApps.calendar.glyph, target: 'calendar' },
+  {
+    id: 'h1',
+    app: 'WhatsApp',
+    who: 'Ana Ribeiro',
+    body: 'Can you send the deck before four?',
+    when: '2 min',
+    glyph: noteApps.whatsapp.glyph,
+    target: 'whatsapp',
+  },
+  {
+    id: 'h2',
+    app: 'Slack',
+    who: '#platform',
+    body: 'Build is green on main.',
+    when: '8 min',
+    glyph: noteApps.slack.glyph,
+    target: 'slack',
+  },
+  {
+    id: 'h3',
+    app: 'Calendar',
+    who: 'Design review',
+    body: 'Starts at 15:00 in Room 2',
+    when: '12 min',
+    glyph: noteApps.calendar.glyph,
+    target: 'calendar',
+  },
 ];
 
 // The light or dark the island wears, from Settings' own two switches.
@@ -34,7 +58,11 @@ export function themeOf(m) {
 }
 
 // Both of Settings' switches say the same thing: 'light' or 'dark'.
-export const schemePatch = (cur, variant) => ({ ...cur.sub.settings, prefs: { ...cur.sub.settings.prefs, scheme: variant }, tiles: { ...cur.sub.settings.tiles, dark: variant === 'dark' } });
+export const schemePatch = (cur, variant) => ({
+  ...cur.sub.settings,
+  prefs: { ...cur.sub.settings.prefs, scheme: variant },
+  tiles: { ...cur.sub.settings.tiles, dark: variant === 'dark' },
+});
 
 export function initialState(variant = 'dark') {
   const sub = {};
@@ -81,7 +109,15 @@ export function timelineOf(raw) {
     const showing = m.view === 'rest' && (n.view === 'glance' || n.view === 'banner');
     // A pinned pill keeps the expanded form, whatever the pointer does.
     const form = m.sub.settings.prefs.pin ? 'full' : m.form;
-    return { at, state: { ...m, form, view: showing ? 'notif' : m.view, sub: { ...m.sub, notif: { ...n, view: showing ? n.view : 'rest' } } } };
+    return {
+      at,
+      state: {
+        ...m,
+        form,
+        view: showing ? 'notif' : m.view,
+        sub: { ...m.sub, notif: { ...n, view: showing ? n.view : 'rest' } },
+      },
+    };
   });
 }
 
@@ -117,7 +153,18 @@ export function openPatch(cur, id, from = 'hub', sel = 0, page) {
   const owner = ownerOf(id);
   const def = registry[owner];
   const sub = { ...cur.sub, [owner]: def.opened?.(cur.sub[owner], id, page) ?? cur.sub[owner] };
-  return { view: 'app', app: id, launchFrom: from, launchSel: sel, menu: null, query: '', sel: 0, hoverStatus: -1, form: 'minimal', sub };
+  return {
+    view: 'app',
+    app: id,
+    launchFrom: from,
+    launchSel: sel,
+    menu: null,
+    query: '',
+    sel: 0,
+    hoverStatus: -1,
+    form: 'minimal',
+    sub,
+  };
 }
 
 // A note arriving from the dev panel: always on the hub's list, and over the
@@ -128,7 +175,15 @@ export function arrivalPatch(cur, kindId) {
   const id = kind.notes[n % kind.notes.length];
   const note = noteData[id];
   const at = clock.get().time;
-  const hub = { id: `${id}-${n}-${Math.round(at * 10)}`, app: noteApps[note.app].name, who: note.from, body: note.body, when: 'now', glyph: noteApps[note.app].glyph, target: kind.app };
+  const hub = {
+    id: `${id}-${n}-${Math.round(at * 10)}`,
+    app: noteApps[note.app].name,
+    who: note.from,
+    body: note.body,
+    when: 'now',
+    glyph: noteApps[note.app].glyph,
+    target: kind.app,
+  };
   const notif = cur.sub.notif;
   const stack = notif.view === 'glance' ? [notif.note, ...notif.stack].filter((x) => x !== id) : [];
   const arrived = arrive({ ...notif, stack }, id, at);
@@ -136,6 +191,9 @@ export function arrivalPatch(cur, kindId) {
   return {
     arrivals: { ...cur.arrivals, [kindId]: n + 1 },
     notes: [hub, ...cur.notes].slice(0, 8),
-    sub: { ...cur.sub, notif: showing ? { ...notif, ...arrived, dnd: cur.dnd, menu: null } : { ...notif, items: arrived.items } },
+    sub: {
+      ...cur.sub,
+      notif: showing ? { ...notif, ...arrived, dnd: cur.dnd, menu: null } : { ...notif, items: arrived.items },
+    },
   };
 }

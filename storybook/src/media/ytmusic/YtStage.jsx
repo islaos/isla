@@ -21,8 +21,27 @@ function ToastLayer({ state: st, time, top, act }) {
   const dwell = st.undo ? toastSpec.actionDwell : toastSpec.dwell;
   const shown = time >= t.at && time - t.at < dwell;
   return (
-    <div style={{ position: 'absolute', top, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 4, pointerEvents: shown ? 'auto' : 'none' }}>
-      <Toast key={t.at} shown={shown} appear text={t.text} glyph={t.glyph} tone={t.tone} action={st.undo && act.undo ? { label: 'Undo', onPress: act.undo } : undefined} />
+    <div
+      style={{
+        position: 'absolute',
+        top,
+        left: 0,
+        right: 0,
+        display: 'flex',
+        justifyContent: 'center',
+        zIndex: 4,
+        pointerEvents: shown ? 'auto' : 'none',
+      }}
+    >
+      <Toast
+        key={t.at}
+        shown={shown}
+        appear
+        text={t.text}
+        glyph={t.glyph}
+        tone={t.tone}
+        action={st.undo && act.undo ? { label: 'Undo', onPress: act.undo } : undefined}
+      />
     </div>
   );
 }
@@ -31,8 +50,18 @@ function ToastLayer({ state: st, time, top, act }) {
 // the glance (unless `glance` is false) and the app window. `body` is the
 // island's current size from islandAt.
 export function YtSurface({ history, time, state: st, act = {}, body, glance: withGlance = true }) {
-  const glance = withGlance ? revealAt(changesOf(history, (s) => s.view === 'glance'), time, { delay: 120, inDuration: 220, outDuration: 120 }) : 0;
-  const app = revealAt(changesOf(history, (s) => s.view === 'app'), time, { delay: 140, inDuration: 240, outDuration: 120 });
+  const glance = withGlance
+    ? revealAt(
+        changesOf(history, (s) => s.view === 'glance'),
+        time,
+        { delay: 120, inDuration: 220, outDuration: 120 },
+      )
+    : 0;
+  const app = revealAt(
+    changesOf(history, (s) => s.view === 'app'),
+    time,
+    { delay: 140, inDuration: 240, outDuration: 120 },
+  );
   return (
     <>
       {glance > 0 ? (
@@ -41,7 +70,17 @@ export function YtSurface({ history, time, state: st, act = {}, body, glance: wi
         </div>
       ) : null}
       {app > 0 ? (
-        <div inert={st.view !== 'app' ? true : undefined} style={{ position: 'absolute', top: 0, left: (body.w - ytSpec.width) / 2, width: ytSpec.width, height: ytSpec.height, opacity: app }}>
+        <div
+          inert={st.view !== 'app' ? true : undefined}
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: (body.w - ytSpec.width) / 2,
+            width: ytSpec.width,
+            height: ytSpec.height,
+            opacity: app,
+          }}
+        >
           <Window history={history} time={time} state={st} act={act} />
         </div>
       ) : null}
@@ -63,7 +102,16 @@ export function YtStage({ history, time, state: st, act = {}, stage, height = 68
           <YtSurface history={history} time={time} state={st} act={act} body={body} />
         </Island>
         <ToastLayer state={st} time={time} top={body.h + 14} act={act} />
-        <ContextMenu open={Boolean(st.menu)} x={st.menu?.x} y={st.menu?.y} bounds={st.menu?.bounds} items={menuItems(st)} label="Song actions" onTrigger={act.trigger} onClose={act.closeMenu} />
+        <ContextMenu
+          open={Boolean(st.menu)}
+          x={st.menu?.x}
+          y={st.menu?.y}
+          bounds={st.menu?.bounds}
+          items={menuItems(st)}
+          label="Song actions"
+          onTrigger={act.trigger}
+          onClose={act.closeMenu}
+        />
       </div>
     </Desk>
   );
@@ -75,7 +123,11 @@ export function YtStory({ script, interactive = false, forced, height = 680, cap
   const { history, time, state, send } = useHistory(script);
   const stage = useRef(null);
   const live = interactive ? ytAct(state, send, stage) : {};
-  const act = { ...live, forced, glance: interactive ? { open: () => send({ view: 'app' }), toggle: live.toggle, next: live.next } : undefined };
+  const act = {
+    ...live,
+    forced,
+    glance: interactive ? { open: () => send({ view: 'app' }), toggle: live.toggle, next: live.next } : undefined,
+  };
   return (
     <div style={{ display: 'grid', gap: 14, justifyItems: 'center', paddingBottom: 16 }}>
       <YtStage history={history} time={time} state={state} act={act} stage={stage} height={height} />

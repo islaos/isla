@@ -21,11 +21,9 @@ let anchorAt = 0;
 // aria-haspopup; it counts as a trigger, anchored to the whole toolbar.
 const ANCHOR_TRIGGERS = '[aria-haspopup], .c-message_actions__group [data-qa="add_reaction"]';
 
-const anchorNote = event => {
-    if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ")
-        return;
-    if (event.type === "pointerdown" && event.button !== 0)
-        return;
+const anchorNote = (event) => {
+    if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") return;
+    if (event.type === "pointerdown" && event.button !== 0) return;
     const trigger = event.target instanceof Element && event.target.closest(ANCHOR_TRIGGERS);
     if (trigger) {
         anchorPressed = trigger;
@@ -35,7 +33,7 @@ const anchorNote = event => {
 listen(document, "pointerdown", anchorNote, true);
 listen(document, "keydown", anchorNote, true);
 
-const anchorTrigger = overlay => {
+const anchorTrigger = (overlay) => {
     if (overlay.querySelector(".c-select_options_list"))
         return document.querySelector('[aria-haspopup="listbox"][aria-expanded="true"]');
     const fresh = anchorPressed && anchorPressed.isConnected && performance.now() - anchorAt < ANCHOR_FRESH;
@@ -46,17 +44,19 @@ const anchorTrigger = overlay => {
 
 // The box a menu is placed against: the trigger, or for the reaction
 // button the toolbar it sits in.
-const anchorRect = trigger => (trigger.matches('[data-qa="add_reaction"]') && trigger.closest(".c-message_actions__group") || trigger).getBoundingClientRect();
+const anchorRect = (trigger) =>
+    (
+        (trigger.matches('[data-qa="add_reaction"]') && trigger.closest(".c-message_actions__group")) ||
+        trigger
+    ).getBoundingClientRect();
 
 // The shift that puts `box` ANCHOR_GAP off `t` on the side Slack chose
 // (the other side when it would not fit there), flush with the nearer
 // edge, kept inside the page.
 const anchorShift = (t, box) => {
     let below = box.top + box.height / 2 > t.top + t.height / 2;
-    if (below && t.bottom + ANCHOR_GAP + box.height > innerHeight - 8)
-        below = false;
-    else if (!below && t.top - ANCHOR_GAP - box.height < 8)
-        below = true;
+    if (below && t.bottom + ANCHOR_GAP + box.height > innerHeight - 8) below = false;
+    else if (!below && t.top - ANCHOR_GAP - box.height < 8) below = true;
     let dy = below ? t.bottom + ANCHOR_GAP - box.top : t.top - ANCHOR_GAP - box.bottom;
     const right = Math.abs(box.right - t.right) < Math.abs(box.left - t.left);
     let dx = right ? t.right - box.right : t.left - box.left;
@@ -67,15 +67,13 @@ const anchorShift = (t, box) => {
 
 // Places a menu overlay off its trigger and marks the trigger open until
 // the overlay leaves. Returns the trigger, or null.
-const anchorPlace = overlay => {
+const anchorPlace = (overlay) => {
     const content = overlay.querySelector(".c-popover__content");
     const trigger = content && anchorTrigger(overlay);
-    if (!trigger)
-        return null;
+    if (!trigger) return null;
     const t = anchorRect(trigger);
     // A select list is at least as wide as its pill (SPEC: max(236, trigger)).
-    if (overlay.querySelector(".c-select_options_list"))
-        content.style.minWidth = `${Math.round(t.width)}px`;
+    if (overlay.querySelector(".c-select_options_list")) content.style.minWidth = `${Math.round(t.width)}px`;
     const box = content.getBoundingClientRect();
     const near = box.left < t.right + 40 && box.right > t.left - 40;
     // Margins, not translate: a transformed popover would become the
@@ -94,24 +92,24 @@ const anchorPlace = overlay => {
 // tree changes (a submenu mounts, or another one replaces it).
 const SUBMENU_OVERLAP = 2;
 
-const anchorSubmenu = container => {
+const anchorSubmenu = (container) => {
     const menu = container.parentElement && container.parentElement.closest(".c-menu");
-    if (!menu)
-        return;
+    if (!menu) return;
     container.style.marginLeft = "";
     const m = menu.getBoundingClientRect();
     const s = container.getBoundingClientRect();
-    if (!s.width)
-        return;
+    if (!s.width) return;
     const dx = s.left < m.left ? m.left + SUBMENU_OVERLAP - s.right : m.right - SUBMENU_OVERLAP - s.left;
     container.style.marginLeft = `${Math.round(dx)}px`;
 };
 
-const anchorSubmenus = overlay => {
-    const watcher = new MutationObserver(() => overlay.querySelectorAll(".c-submenu__container").forEach(anchorSubmenu));
+const anchorSubmenus = (overlay) => {
+    const watcher = new MutationObserver(() =>
+        overlay.querySelectorAll(".c-submenu__container").forEach(anchorSubmenu)
+    );
     watcher.observe(overlay, {
         childList: true,
-        subtree: true
+        subtree: true,
     });
     return watcher;
 };
@@ -119,6 +117,5 @@ const anchorSubmenus = overlay => {
 // Undoes anchorPlace and anchorSubmenus for an overlay that left.
 const anchorRelease = ([trigger, watcher]) => {
     watcher.disconnect();
-    if (trigger)
-        delete trigger.dataset.islaOpen;
+    if (trigger) delete trigger.dataset.islaOpen;
 };

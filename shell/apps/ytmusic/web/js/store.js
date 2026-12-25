@@ -8,21 +8,20 @@
 
 const islaStore = () => document.querySelector("ytmusic-app")?.inst?.store ?? null;
 
-const whenStore = fn => {
+const whenStore = (fn) => {
     const found = () => {
         const store = islaStore();
-        if (store)
-            fn(store);
+        if (store) fn(store);
         return store !== null;
     };
-    if (found())
-        return;
+    if (found()) return;
     const wait = setInterval(() => found() && clearInterval(wait), 100);
     cleanups.push(() => clearInterval(wait));
 };
 
 // Calls fn(state) now and on every change of the store, until disposed.
-const watchStore = fn => whenStore(store => {
-    fn(store.getState());
-    cleanups.push(store.subscribe(() => fn(store.getState())));
-});
+const watchStore = (fn) =>
+    whenStore((store) => {
+        fn(store.getState());
+        cleanups.push(store.subscribe(() => fn(store.getState())));
+    });

@@ -40,8 +40,10 @@ ytmusic-two-row-item-renderer img {
   overflow: hidden;
 }
 
-ytmusic-two-row-item-renderer[aspect-ratio="MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE"][item-is-artist] :is(.image-wrapper, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img),
-ytmusic-two-row-item-renderer:has(ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"]) :is(.image-wrapper, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
+ytmusic-two-row-item-renderer[aspect-ratio="MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE"][item-is-artist]
+  :is(.image-wrapper, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img),
+ytmusic-two-row-item-renderer:has(ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"])
+  :is(.image-wrapper, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
   border-radius: 50% !important;
 }
 

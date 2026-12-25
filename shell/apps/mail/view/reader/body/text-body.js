@@ -22,7 +22,11 @@ function linkify(line, accent) {
 
 // `faint` is the quoted lines' colour, `accent` the links'.
 function html(text, faint, accent) {
-    const lines = String(text || "").replace(/\r\n?/g, "\n").split("\n");
-    const out = lines.map(l => /^\s*>/.test(l) ? '<span style="color:' + faint + '">' + linkify(l, accent) + "</span>" : linkify(l, accent));
+    const lines = String(text || "")
+        .replace(/\r\n?/g, "\n")
+        .split("\n");
+    const out = lines.map((l) =>
+        /^\s*>/.test(l) ? '<span style="color:' + faint + '">' + linkify(l, accent) + "</span>" : linkify(l, accent)
+    );
     return '<div style="white-space:pre-wrap">' + out.join("<br>") + "</div>";
 }

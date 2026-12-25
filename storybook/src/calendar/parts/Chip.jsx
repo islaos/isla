@@ -10,7 +10,18 @@ export const chipSpec = { height: 26, radius: 13, padX: 10, text: 12, glyph: 14,
 function Face({ glyph, lead, label, on, tone }) {
   const ink = tone ? `var(--isla-${tone})` : on ? 'var(--isla-accent)' : 'var(--isla-ink)';
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: chipSpec.gap, height: chipSpec.height, padding: `0 ${chipSpec.padX}px`, fontSize: chipSpec.text, fontWeight: 600, whiteSpace: 'nowrap' }}>
+    <span
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: chipSpec.gap,
+        height: chipSpec.height,
+        padding: `0 ${chipSpec.padX}px`,
+        fontSize: chipSpec.text,
+        fontWeight: 600,
+        whiteSpace: 'nowrap',
+      }}
+    >
       {lead}
       {glyph ? <Glyph code={glyph} size={chipSpec.glyph} color={ink} /> : null}
       <span style={{ color: on || tone ? ink : 'var(--isla-ink)' }}>{label}</span>
@@ -24,11 +35,33 @@ export function Chip({ label, glyph, lead, on = false, tone, onPress, onRemove, 
   const face = tone ? `var(--isla-${tone}Tint)` : on ? 'var(--isla-accentTint)' : 'var(--isla-fill)';
   const body = <Face glyph={glyph} lead={lead} label={label} on={on} tone={tone} />;
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', borderRadius: chipSpec.radius, background: face, ...style }}>
-      {onPress ? <Press kind="capsule" radius={chipSpec.radius} onPress={onPress} aria-pressed={on} style={{ width: 'auto' }}>{body}</Press> : body}
+    <span
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        borderRadius: chipSpec.radius,
+        background: face,
+        ...style,
+      }}
+    >
+      {onPress ? (
+        <Press kind="capsule" radius={chipSpec.radius} onPress={onPress} aria-pressed={on} style={{ width: 'auto' }}>
+          {body}
+        </Press>
+      ) : (
+        body
+      )}
       {onRemove ? (
-        <Press kind="circle" radius={10} onPress={onRemove} aria-label={`Remove ${label}`} style={{ width: 20, height: 20, marginLeft: -6, marginRight: 3 }}>
-          <span style={{ display: 'grid', placeItems: 'center', height: 20 }}><Glyph code={glyphs.close} size={12} color="var(--isla-inkDim)" /></span>
+        <Press
+          kind="circle"
+          radius={10}
+          onPress={onRemove}
+          aria-label={`Remove ${label}`}
+          style={{ width: 20, height: 20, marginLeft: -6, marginRight: 3 }}
+        >
+          <span style={{ display: 'grid', placeItems: 'center', height: 20 }}>
+            <Glyph code={glyphs.close} size={12} color="var(--isla-inkDim)" />
+          </span>
         </Press>
       ) : null}
     </span>

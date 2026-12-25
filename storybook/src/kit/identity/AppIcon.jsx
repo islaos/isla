@@ -34,9 +34,26 @@ export function AppIcon({ app, size = 32, variant = 'tile', running = false, bad
           background: tile ? tone.bg : 'transparent',
         }}
       >
-        <Glyph code={app.glyph} size={Math.round(size * (tile ? appIconSpec.tileGlyph : appIconSpec.monoGlyph))} color={tile ? tone.ink : 'var(--isla-ink)'} />
+        <Glyph
+          code={app.glyph}
+          size={Math.round(size * (tile ? appIconSpec.tileGlyph : appIconSpec.monoGlyph))}
+          color={tile ? tone.ink : 'var(--isla-ink)'}
+        />
       </span>
-      {running ? <span style={{ position: 'absolute', left: '50%', bottom: -7, width: 4, height: 4, marginLeft: -2, borderRadius: 2, background: 'var(--isla-inkDim)' }} /> : null}
+      {running ? (
+        <span
+          style={{
+            position: 'absolute',
+            left: '50%',
+            bottom: -7,
+            width: 4,
+            height: 4,
+            marginLeft: -2,
+            borderRadius: 2,
+            background: 'var(--isla-inkDim)',
+          }}
+        />
+      ) : null}
       {badge ? <span style={{ position: 'absolute', top: -6, right: -8 }}>{badge}</span> : null}
     </span>
   );

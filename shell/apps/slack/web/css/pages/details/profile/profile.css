@@ -47,7 +47,9 @@ html.isla-client .p-r_member_profile_section_header {
   font-weight: 700 !important;
 }
 
-html.isla-client .p-r_member_profile_section:has(.p-r_member_profile_section_header) > .p-r_member_profile_section_content {
+html.isla-client
+  .p-r_member_profile_section:has(.p-r_member_profile_section_header)
+  > .p-r_member_profile_section_content {
   padding: 4px !important;
   border-radius: var(--isla-r-group) !important;
   background: var(--isla-raised) !important;
@@ -87,7 +89,10 @@ html.isla-client .p-r_member_profile__name ~ .margin_top_75 > .margin_bottom_50 
   line-height: 1.4 !important;
 }
 
-html.isla-client .p-r_member_profile__name ~ .margin_top_75 > .margin_bottom_50:has([data-qa="member_profile_field__local_time"]) {
+html.isla-client
+  .p-r_member_profile__name
+  ~ .margin_top_75
+  > .margin_bottom_50:has([data-qa="member_profile_field__local_time"]) {
   margin-top: 6px !important;
 }
 

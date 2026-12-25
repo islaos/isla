@@ -5,9 +5,9 @@
 
 const MIN = 60000;
 const GLYPHS = {
-    "map_marker_outline": 0xF07D9,
-    "alarm": 0xF0020,
-    "email_outline": 0xF01F0
+    map_marker_outline: 0xf07d9,
+    alarm: 0xf0020,
+    email_outline: 0xf01f0,
 };
 
 // A location's first two comma parts: the street and number, not the room.
@@ -23,30 +23,64 @@ function reminderBody(e, now) {
 // Invite body: "Thu, Oct 8 · 12:00 to 13:30 · Renata Ayres invited voce@trabalho.example".
 function inviteBody(e) {
     const org = e.organizer && e.organizer.name ? e.organizer.name : "Someone";
-    return Dates.dateShort(e.start) + " · " + Dates.hm(e.start) + " to " + Dates.hm(e.end) + " · " + org + " invited " + e.invitedAs;
+    return (
+        Dates.dateShort(e.start) +
+        " · " +
+        Dates.hm(e.start) +
+        " to " +
+        Dates.hm(e.end) +
+        " · " +
+        org +
+        " invited " +
+        e.invitedAs
+    );
 }
 
 // The banner's 40 px picture: the glyph in the calendar colour on the
 // island's quiet fill, as Artwork draws its own tiles.
 function iconSvg(glyphName, color, fill, font) {
     const cp = (GLYPHS[glyphName] || GLYPHS.alarm).toString(16).toUpperCase();
-    return "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'>" + "<rect width='40' height='40' rx='10' fill='" + fill + "'/>" + "<text x='20' y='27' text-anchor='middle' font-family='" + font + "' font-size='19' fill='" + color + "'>&#x" + cp + ";</text></svg>";
+    return (
+        "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'>" +
+        "<rect width='40' height='40' rx='10' fill='" +
+        fill +
+        "'/>" +
+        "<text x='20' y='27' text-anchor='middle' font-family='" +
+        font +
+        "' font-size='19' fill='" +
+        color +
+        "'>&#x" +
+        cp +
+        ";</text></svg>"
+    );
 }
 
 // When each popup reminder of `e` fires: [{ key, at }].
 function fireTimes(e) {
-    return e.reminders.map(m => ({
-                key: e.id + ":" + m + ":" + (+e.start),
-                at: e.start - m * MIN
-            }));
+    return e.reminders.map((m) => ({
+        key: e.id + ":" + m + ":" + +e.start,
+        at: e.start - m * MIN,
+    }));
 }
 
 // The notify-send line for one banner: writes the icon svg once, then runs `notify-send` with the actions.
 function command(ic, actions, summary, body) {
-    const args = ["notify-send", "--app-name=Calendar", "--hint=string:desktop-entry:isla-calendar", "--icon=" + ic.path, "--action=default=Open"];
-    for (const [key, label] of actions)
-        args.push("--action=" + key + "=" + label);
-    return ["sh", "-c", "mkdir -p \"$(dirname \"$1\")\" && [ -s \"$1\" ] || printf '%s' \"$2\" > \"$1\"; shift 2; exec \"$@\"", "sh", ic.path, ic.svg].concat(args, ["--", summary, body]);
+    const args = [
+        "notify-send",
+        "--app-name=Calendar",
+        "--hint=string:desktop-entry:isla-calendar",
+        "--icon=" + ic.path,
+        "--action=default=Open",
+    ];
+    for (const [key, label] of actions) args.push("--action=" + key + "=" + label);
+    return [
+        "sh",
+        "-c",
+        'mkdir -p "$(dirname "$1")" && [ -s "$1" ] || printf \'%s\' "$2" > "$1"; shift 2; exec "$@"',
+        "sh",
+        ic.path,
+        ic.svg,
+    ].concat(args, ["--", summary, body]);
 }
 
 // The reminder banner's two buttons: Maps (or Open) and Snooze.
@@ -69,7 +103,7 @@ function scan(soon, covered, now, fired) {
         }
     return {
         due: due,
-        next: next
+        next: next,
     };
 }
 

@@ -37,7 +37,9 @@
     svg.innerHTML =
       `<line class="ax" x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}"/><line class="tg" x1="${L}" y1="${sy(1)}" x2="${W - R}" y2="${sy(1)}"/>` +
       `<text x="${L - 6}" y="${sy(1) + 4}" text-anchor="end">1</text><text x="${L - 6}" y="${H - B + 4}" text-anchor="end">0</text>` +
-      [0, 0.25, 0.5, 0.75, 1].map((t) => `<text x="${sx(t)}" y="${H - 6}" text-anchor="middle">${t === 0 ? '0' : t + ' s'}</text>`).join('') +
+      [0, 0.25, 0.5, 0.75, 1]
+        .map((t) => `<text x="${sx(t)}" y="${H - 6}" text-anchor="middle">${t === 0 ? '0' : t + ' s'}</text>`)
+        .join('') +
       `<path class="o" d="${path(springCurve(0.5, 0.72))}"/><path class="c" d="${path(springCurve(0.4, 0.88))}"/>`;
   }
 

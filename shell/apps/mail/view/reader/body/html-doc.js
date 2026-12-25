@@ -11,12 +11,15 @@ function policy(images) {
 // head whatever the message's own markup is (a second <html> or <head>
 // only merges into these).
 function wrap(html, images) {
-    const head = '<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="' + policy(images) + '">'
-        + '<meta charset="utf-8"><meta name="color-scheme" content="light">'
-        + '<style>html{background:#fff}body{margin:0;padding:10px 14px;color:#1f1f1f;background:#fff;'
-        + 'font:14px/1.5 "TeX Gyre Heros",Helvetica,Arial,sans-serif;overflow-wrap:break-word}'
-        + 'img{max-width:100%;height:auto}a{color:#1a5fb4}pre{white-space:pre-wrap}'
-        + 'blockquote{margin:0 0 0 8px;padding-left:10px;border-left:2px solid #ccc;color:#555}</style>';
+    const head =
+        '<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="' +
+        policy(images) +
+        '">' +
+        '<meta charset="utf-8"><meta name="color-scheme" content="light">' +
+        "<style>html{background:#fff}body{margin:0;padding:10px 14px;color:#1f1f1f;background:#fff;" +
+        'font:14px/1.5 "TeX Gyre Heros",Helvetica,Arial,sans-serif;overflow-wrap:break-word}' +
+        "img{max-width:100%;height:auto}a{color:#1a5fb4}pre{white-space:pre-wrap}" +
+        "blockquote{margin:0 0 0 8px;padding-left:10px;border-left:2px solid #ccc;color:#555}</style>";
     return head + String(html || "");
 }
 

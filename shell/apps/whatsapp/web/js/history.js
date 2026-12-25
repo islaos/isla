@@ -10,43 +10,41 @@ let currentChat = "";
 // Back or Forward is opening a chat: that is no new step.
 let walking = false;
 
-const openChatName = () => chatHeader()?.querySelector("[data-testid=conversation-info-header-chat-title]")?.textContent.trim() || "";
+const openChatName = () =>
+    chatHeader()?.querySelector("[data-testid=conversation-info-header-chat-title]")?.textContent.trim() || "";
 
 // Every chat opened, however (a click, the switcher, the recents, a
 // notification), is a step.
 const trackChat = () => {
     const name = openChatName();
-    if (walking || !name || name === currentChat)
-        return;
+    if (walking || !name || name === currentChat) return;
     if (currentChat) {
         backStack.push(currentChat);
-        if (backStack.length > HISTORY_LIMIT)
-            backStack.shift();
+        if (backStack.length > HISTORY_LIMIT) backStack.shift();
     }
     forwardStack.length = 0;
     currentChat = name;
 };
 
 // Resolves with test()'s first truthy value, or a falsy one after ms.
-const waitFor = (test, ms) => new Promise(resolve => {
-    const end = Date.now() + ms;
-    const tick = () => {
-        const value = test();
-        if (value || Date.now() > end)
-            resolve(value);
-        else
-            setTimeout(tick, 50);
-    };
-    tick();
-});
+const waitFor = (test, ms) =>
+    new Promise((resolve) => {
+        const end = Date.now() + ms;
+        const tick = () => {
+            const value = test();
+            if (value || Date.now() > end) resolve(value);
+            else setTimeout(tick, 50);
+        };
+        tick();
+    });
 
-const rowNamed = name => chatRows().find(row => rowName(row) === name);
+const rowNamed = (name) => chatRows().find((row) => rowName(row) === name);
 
 // Opens the chat by its row, the way a click does. The list is
 // virtual (only the rows around the scroll position exist) and may be
 // filtered, so a chat without a row is found through WhatsApp's
 // search, as the switcher does, out of sight.
-const openChat = async name => {
+const openChat = async (name) => {
     const opened = () => openChatName() === name;
     const listed = !searchInput()?.value && rowNamed(name);
     if (listed) {
@@ -55,18 +53,16 @@ const openChat = async name => {
     }
     setSearch(name);
     const found = await waitFor(() => rowNamed(name), 3000);
-    if (found)
-        openRow(found);
-    const ok = !!found && await waitFor(opened, 1500);
+    if (found) openRow(found);
+    const ok = !!found && (await waitFor(opened, 1500));
     clearSearch();
     return ok;
 };
 
 // direction -1 is Back, 1 is Forward. A chat that no longer opens
 // (left, deleted, renamed) drops out and the next one is tried.
-const walk = async direction => {
-    if (walking)
-        return;
+const walk = async (direction) => {
+    if (walking) return;
     walking = true;
     try {
         closePalette(false);
@@ -80,8 +76,7 @@ const walk = async direction => {
         while (from.length > 0) {
             const name = from.pop();
             if (await openChat(name)) {
-                if (currentChat)
-                    to.push(currentChat);
+                if (currentChat) to.push(currentChat);
                 currentChat = name;
                 return;
             }

@@ -55,14 +55,11 @@ const splitTop = (text, seps, keep) => {
     let depth = 0;
     let part = "";
     for (const ch of text) {
-        if (ch === "(" || ch === "[")
-            depth++;
-        else if (ch === ")" || ch === "]")
-            depth--;
+        if (ch === "(" || ch === "[") depth++;
+        else if (ch === ")" || ch === "]") depth--;
         if (depth === 0 && seps.includes(ch)) {
             parts.push(part);
-            if (keep)
-                parts.push(ch);
+            if (keep) parts.push(ch);
             part = "";
         } else {
             part += ch;
@@ -73,12 +70,11 @@ const splitTop = (text, seps, keep) => {
 };
 
 // The compounds of a complex selector, each with the combinator before it.
-const compoundsOf = complex => {
+const compoundsOf = (complex) => {
     const compounds = [];
     let comb = null;
     for (const token of splitTop(complex.trim(), " >+~", true)) {
-        if (token.length === 1 && " >+~".includes(token))
-            comb = comb && token === " " ? comb : token;
+        if (token.length === 1 && " >+~".includes(token)) comb = comb && token === " " ? comb : token;
         else if (token.trim()) {
             compounds.push({ text: token.trim(), comb });
             comb = null;
@@ -91,7 +87,7 @@ const compoundsOf = complex => {
 // attribute or rare tag), "common" (a common tag only) or "none". Pseudo
 // arguments other than :is() and :where(), and class substrings, add
 // nothing.
-const compoundKey = compound => {
+const compoundKey = (compound) => {
     let keys = "";
     for (let i = 0; i < compound.length; i++) {
         if (compound[i] !== ":") {
@@ -99,29 +95,26 @@ const compoundKey = compound => {
             continue;
         }
         let j = compound[i + 1] === ":" ? i + 2 : i + 1;
-        while (j < compound.length && /[\w-]/.test(compound[j]))
-            j++;
+        while (j < compound.length && /[\w-]/.test(compound[j])) j++;
         const name = compound.slice(i, j);
         if (compound[j] === "(") {
             let depth = 0;
             let k = j;
             for (; k < compound.length; k++) {
-                if (compound[k] === "(")
-                    depth++;
-                else if (compound[k] === ")" && --depth === 0)
-                    break;
+                if (compound[k] === "(") depth++;
+                else if (compound[k] === ")" && --depth === 0) break;
             }
-            if (name === ":is" || name === ":where")
-                keys += ` ${compound.slice(j + 1, k)} `;
+            if (name === ":is" || name === ":where") keys += ` ${compound.slice(j + 1, k)} `;
             j = k + 1;
         }
         i = j - 1;
     }
-    keys = keys.replace(/\[class\s*[*^$|~]?=[^\]]*\]/g, "").replace(/\*/g, "").trim();
-    if (/[.#[]/.test(keys))
-        return "narrow";
+    keys = keys
+        .replace(/\[class\s*[*^$|~]?=[^\]]*\]/g, "")
+        .replace(/\*/g, "")
+        .trim();
+    if (/[.#[]/.test(keys)) return "narrow";
     const tag = keys.match(/^[a-z][\w-]*/i);
-    if (!tag)
-        return "none";
+    if (!tag) return "none";
     return COMMON_TAGS.test(tag[0].toLowerCase()) ? "common" : "narrow";
 };

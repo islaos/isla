@@ -6,15 +6,12 @@
 
 function done(form, store, ok, result) {
     form.busy = false;
-    if (ok)
-        Targets.selectWhenReady(store, form.view, result.id);
-    else
-        form.error = result && result.message ? result.message : "Could not save right now.";
+    if (ok) Targets.selectWhenReady(store, form.view, result.id);
+    else form.error = result && result.message ? result.message : "Could not save right now.";
 }
 
 function run(form, store) {
-    if (form.busy)
-        return;
+    if (form.busy) return;
     const f = form.f;
     form.error = "";
     if (f.title.trim() === "") {
@@ -28,22 +25,26 @@ function run(form, store) {
         return;
     }
     const changes = DraftOut.toUpdate(f, form.orig);
-    if (Object.keys(changes).length === 0)
-        return form.cancel();
+    if (Object.keys(changes).length === 0) return form.cancel();
     const source = form.source;
-    const guests = (source ? source.attendees || [] : []).filter(p => !p.self).length;
+    const guests = (source ? source.attendees || [] : []).filter((p) => !p.self).length;
     if (source && source.recurring)
         return form.view.openSheet("scope", {
             event: source,
-            changes: changes
+            changes: changes,
         });
     if (guests > 0)
         return form.view.openSheet("notify", {
             event: source,
-            changes: changes
+            changes: changes,
         });
     form.busy = true;
-    store.update(f.id, Object.assign(changes, {
-        notify: false
-    }), "instance", (ok, result) => done(form, store, ok, result));
+    store.update(
+        f.id,
+        Object.assign(changes, {
+            notify: false,
+        }),
+        "instance",
+        (ok, result) => done(form, store, ok, result)
+    );
 }

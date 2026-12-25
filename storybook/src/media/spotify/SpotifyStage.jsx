@@ -22,7 +22,11 @@ export const stageWidth = 760;
 // A view stays mounted while it shows and 300 ms after it leaves; the
 // player and glance fade in after 120 ms so the island leads.
 function fadeOf(history, time, view) {
-  return revealAt(changesOf(history, (s) => s.view === view), time, { delay: 120, inDuration: 220, outDuration: 120 });
+  return revealAt(
+    changesOf(history, (s) => s.view === view),
+    time,
+    { delay: 120, inDuration: 220, outDuration: 120 },
+  );
 }
 
 function PlayerLayer({ history, time, state, width, act, forced }) {
@@ -30,8 +34,23 @@ function PlayerLayer({ history, time, state, width, act, forced }) {
   if (k <= 0) return null;
   const on = act.player ?? {};
   return (
-    <div aria-hidden={state.view !== 'player' ? true : undefined} inert={state.view !== 'player' ? true : undefined} style={{ position: 'absolute', top: 0, left: (width - spotifySpec.width) / 2, width: spotifySpec.width, height: sizeOf(state).h, opacity: k }}>
-      {state.nothing ? <Idle on={{ search: on.search, playLiked: act.playLiked }} /> : <Player state={state} time={time} on={on} forced={forced} />}
+    <div
+      aria-hidden={state.view !== 'player' ? true : undefined}
+      inert={state.view !== 'player' ? true : undefined}
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: (width - spotifySpec.width) / 2,
+        width: spotifySpec.width,
+        height: sizeOf(state).h,
+        opacity: k,
+      }}
+    >
+      {state.nothing ? (
+        <Idle on={{ search: on.search, playLiked: act.playLiked }} />
+      ) : (
+        <Player state={state} time={time} on={on} forced={forced} />
+      )}
     </div>
   );
 }
@@ -42,8 +61,27 @@ function ToastLayer({ state: st, time, top, act }) {
   const dwell = st.undo ? toastSpec.actionDwell : toastSpec.dwell;
   const shown = time >= t.at && time - t.at < dwell;
   return (
-    <div style={{ position: 'absolute', top, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 4, pointerEvents: shown ? 'auto' : 'none' }}>
-      <Toast key={t.at} shown={shown} appear text={t.text} glyph={t.glyph} tone={t.tone} action={st.undo && act.undo ? { label: 'Undo', onPress: act.undo } : undefined} />
+    <div
+      style={{
+        position: 'absolute',
+        top,
+        left: 0,
+        right: 0,
+        display: 'flex',
+        justifyContent: 'center',
+        zIndex: 4,
+        pointerEvents: shown ? 'auto' : 'none',
+      }}
+    >
+      <Toast
+        key={t.at}
+        shown={shown}
+        appear
+        text={t.text}
+        glyph={t.glyph}
+        tone={t.tone}
+        action={st.undo && act.undo ? { label: 'Undo', onPress: act.undo } : undefined}
+      />
     </div>
   );
 }
@@ -54,7 +92,12 @@ function ToastLayer({ state: st, time, top, act }) {
 // island's current size from islandAt.
 export function SpotifySurface({ history, time, state: st, act = {}, forced, body, glance = true }) {
   const w = body.w;
-  const alive = (view) => revealAt(changesOf(history, (s) => s.view === view), time, { inDuration: 1, outDuration: 300 }) > 0;
+  const alive = (view) =>
+    revealAt(
+      changesOf(history, (s) => s.view === view),
+      time,
+      { inDuration: 1, outDuration: 300 },
+    ) > 0;
   const glanceK = glance ? fadeOf(history, time, 'glance') : 0;
   return (
     <>
@@ -64,7 +107,16 @@ export function SpotifySurface({ history, time, state: st, act = {}, forced, bod
         </div>
       ) : null}
       <PlayerLayer history={history} time={time} state={st} width={w} act={act} forced={forced} />
-      {alive('browse') ? <Browse history={history} time={time} state={st} width={w} on={act.browse} autoFocus={Boolean(act.browse) && st.view === 'browse'} /> : null}
+      {alive('browse') ? (
+        <Browse
+          history={history}
+          time={time}
+          state={st}
+          width={w}
+          on={act.browse}
+          autoFocus={Boolean(act.browse) && st.view === 'browse'}
+        />
+      ) : null}
       {alive('lyrics') ? <Lyrics history={history} time={time} state={st} width={w} on={act.lyrics} /> : null}
       <FlyingCover history={history} time={time} state={st} bodyWidth={w} />
     </>
@@ -88,7 +140,16 @@ export function SpotifyStage({ history, time, state: st, act = {}, stage, forced
           <SpotifySurface history={history} time={time} state={st} act={act} forced={forced} body={body} />
         </Island>
         <ToastLayer state={st} time={time} top={body.h + 14} act={act} />
-        <ContextMenu open={Boolean(st.menu)} x={st.menu?.x} y={st.menu?.y} bounds={st.menu?.bounds} items={menuItems(st)} label="Song actions" onTrigger={act.trigger} onClose={act.closeMenu} />
+        <ContextMenu
+          open={Boolean(st.menu)}
+          x={st.menu?.x}
+          y={st.menu?.y}
+          bounds={st.menu?.bounds}
+          items={menuItems(st)}
+          label="Song actions"
+          onTrigger={act.trigger}
+          onClose={act.closeMenu}
+        />
       </div>
     </Desk>
   );
@@ -102,7 +163,15 @@ export function SpotifyStory({ script, interactive = false, forced, height = 560
   const act = interactive ? spotifyAct(state, send, stage) : {};
   return (
     <div style={{ display: 'grid', gap: 14, justifyItems: 'center', paddingBottom: 16 }}>
-      <SpotifyStage history={history} time={time} state={state} act={act} stage={stage} forced={forced} height={height} />
+      <SpotifyStage
+        history={history}
+        time={time}
+        state={state}
+        act={act}
+        stage={stage}
+        forced={forced}
+        height={height}
+      />
       {caption ? <Hint>{caption}</Hint> : null}
     </div>
   );
@@ -112,7 +181,9 @@ export function SpotifyStory({ script, interactive = false, forced, height = 560
 export const spotifyScript = (patch = {}, steps = []) => [{ at: 0, state: { ...spotifyBase, ...patch } }, ...steps];
 
 // A still story of `patch`.
-export const spotifyStill = (patch, caption, extra = {}) => ({ args: { script: spotifyScript(patch), caption, ...extra } });
+export const spotifyStill = (patch, caption, extra = {}) => ({
+  args: { script: spotifyScript(patch), caption, ...extra },
+});
 
 // A scripted menu on `item` opened at (`x`, `y`) on the desk.
 export const menuAt = (item, x, y, height = 560) => ({ item, x, y, bounds: { width: stageWidth, height } });

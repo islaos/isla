@@ -9,7 +9,11 @@ export default {
   argTypes: { script: { table: { disable: true } }, interactive: { table: { disable: true } } },
 };
 
-export const Notes = still(launch('notes'), 'Notes open in the island: its icon settled in the header, the list under it.', 480);
+export const Notes = still(
+  launch('notes'),
+  'Notes open in the island: its icon settled in the header, the list under it.',
+  480,
+);
 export const Mail = still(launch('mail'), 'Mail: the same frame, its own page.', 480);
 export const Chat = still(launch('chat'), 'Chat: unread conversations first.', 480);
 export const Calendar = still(launch('calendar'), 'Calendar: today at a glance.', 480);
@@ -40,6 +44,10 @@ export const Scrub = {
 };
 
 export const Interactive = {
-  args: { script: scriptOf({ view: 'hub' }), interactive: true, caption: 'Click any app to launch it; the close button or Esc brings it home.' },
+  args: {
+    script: scriptOf({ view: 'hub' }),
+    interactive: true,
+    caption: 'Click any app to launch it; the close button or Esc brings it home.',
+  },
   parameters: { isla: { end: 1 } },
 };

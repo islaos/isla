@@ -14,11 +14,24 @@ function Tool({ label, glyph, emoji, onPress }) {
       title={label}
       onClick={onPress}
       {...handlers}
-      style={{ ...bare, width: s.button, height: s.button, borderRadius: s.buttonRadius, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${look.scale})` }}
+      style={{
+        ...bare,
+        width: s.button,
+        height: s.button,
+        borderRadius: s.buttonRadius,
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        transform: `scale(${look.scale})`,
+      }}
     >
       <StateFills hover={look.hover} press={look.press} radius={s.buttonRadius} />
       <FocusRing level={look.focus} radius={s.buttonRadius} offset={1} />
-      {emoji ? <span style={{ position: 'relative', fontSize: 16, lineHeight: 1 }}>{emoji}</span> : <Glyph code={glyph} size={18} color="var(--isla-inkDim)" />}
+      {emoji ? (
+        <span style={{ position: 'relative', fontSize: 16, lineHeight: 1 }}>{emoji}</span>
+      ) : (
+        <Glyph code={glyph} size={18} color="var(--isla-inkDim)" />
+      )}
     </button>
   );
 }
@@ -30,7 +43,15 @@ export function HoverBar({ onReact, onReply, onThread, onMore, quick = ['👍', 
     <div
       role="toolbar"
       aria-label="Message actions"
-      style={{ display: 'flex', gap: 1, padding: s.pad, borderRadius: s.radius, background: 'var(--isla-overlay)', boxShadow: '0 4px 14px var(--isla-shadow), 0 0 0 1px var(--isla-line)', ...style }}
+      style={{
+        display: 'flex',
+        gap: 1,
+        padding: s.pad,
+        borderRadius: s.radius,
+        background: 'var(--isla-overlay)',
+        boxShadow: '0 4px 14px var(--isla-shadow), 0 0 0 1px var(--isla-line)',
+        ...style,
+      }}
     >
       {quick.map((e) => (
         <Tool key={e} label={`React ${e}`} emoji={e} onPress={onReact ? () => onReact(e) : undefined} />

@@ -7,8 +7,16 @@
 
   // Glyph codepoints from the shell's Nerd Font subset (island/glyphs.js).
   const G = {
-    magnify: '\u{F0349}', music: '\u{F0387}', pause: '\u{F03E4}', next: '\u{F04AD}', prev: '\u{F04AE}',
-    spotify: '\u{F04C7}', shuffle: '\u{F049D}', repeat: '\u{F0456}', heart: '\u{F02D5}', enter: '\u{F0311}',
+    magnify: '\u{F0349}',
+    music: '\u{F0387}',
+    pause: '\u{F03E4}',
+    next: '\u{F04AD}',
+    prev: '\u{F04AE}',
+    spotify: '\u{F04C7}',
+    shuffle: '\u{F049D}',
+    repeat: '\u{F0456}',
+    heart: '\u{F02D5}',
+    enter: '\u{F0311}',
   };
   const g = (name, cls = '') => `<i class="ig ${cls}" aria-hidden="true">${G[name]}</i>`;
   // Where the app tiles live, relative to the artwork page.

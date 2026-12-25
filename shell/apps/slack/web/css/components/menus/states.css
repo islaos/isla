@@ -18,23 +18,40 @@ html.isla-client .c-menu .c-menu_item__button--danger:is(.c-menu_item__button--h
   color: var(--isla-danger) !important;
 }
 
-html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) :is(.c-menu_item__shortcut, .c-menu_item__submenu-indicator, .c-menu_item__description, .p-ia4_create_menu__item__label__subtitle) {
+html.isla-client
+  .c-menu
+  .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active)
+  :is(
+    .c-menu_item__shortcut,
+    .c-menu_item__submenu-indicator,
+    .c-menu_item__description,
+    .p-ia4_create_menu__item__label__subtitle
+  ) {
   color: var(--isla-ink-dim) !important;
 }
 
-html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) .p-ia4_create_menu__item__label__title {
+html.isla-client
+  .c-menu
+  .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active)
+  .p-ia4_create_menu__item__label__title {
   color: var(--isla-ink) !important;
 }
 
 /* Icon tiles (the switcher's Add a workspace, the More menu's rows) melt
  * into the lit row: no fill of their own, the glyph in ink, and no ring
  * Slack draws around the lit row's tile. */
-html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) :is(.p-add_team_label__icon, .p-more_menu_icon) {
+html.isla-client
+  .c-menu
+  .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active)
+  :is(.p-add_team_label__icon, .p-more_menu_icon) {
   background: transparent !important;
   color: var(--isla-ink) !important;
 }
 
-html.isla-client .p-team_switcher_menu .c-menu_item__li--highlighted :is(.p-add_team_label, .p-account_switcher__row_tile_and_unreads)::before {
+html.isla-client
+  .p-team_switcher_menu
+  .c-menu_item__li--highlighted
+  :is(.p-add_team_label, .p-account_switcher__row_tile_and_unreads)::before {
   display: none !important;
 }
 

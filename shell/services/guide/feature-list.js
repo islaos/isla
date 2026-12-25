@@ -6,6 +6,8 @@ function f(...args) {
     return args;
 }
 
+// A table, one feature per row.
+// prettier-ignore
 const ENTRIES = [
     f("files", "apps", QT_TR_NOOP("Isla Files"), QT_TR_NOOP("Folders, the shelf, Quick Look and printing"), "folder", ["SUPER, E"], ["isla toggleFiles", "isla openFiles", "isla openFilesAt", "isla closeFiles"], QT_TR_NOOP("file manager folders browse documents"), "2026-10-05", { launcher: false }),
     f("spotify", "apps", QT_TR_NOOP("Spotify"), QT_TR_NOOP("Your library, lyrics and Spotify Connect"), "spotify", ["SUPER, S"], ["isla toggleSpotify", "isla openSpotify", "isla closeSpotify", "isla openSpotifyUri"], QT_TR_NOOP("music player songs playlists"), "2026-10-05", { launcher: false }),
@@ -95,5 +97,5 @@ const ENTRIES = [
 ];
 
 function build(make) {
-    return ENTRIES.map(args => make(...args));
+    return ENTRIES.map((args) => make(...args));
 }

@@ -5,19 +5,17 @@
 // pixels; it tries n/120 steps (up first, then down) and uses the first
 // that does (Monitor.cpp, "Invalid scale passed to monitor").
 function fits(w, h, s) {
-    const lw = w / s, lh = h / s;
+    const lw = w / s,
+        lh = h / s;
     return Math.abs(lw - Math.round(lw)) < 1e-4 && Math.abs(lh - Math.round(lh)) < 1e-4;
 }
 
 function cleanScale(w, h, wanted) {
-    if (fits(w, h, wanted))
-        return wanted;
+    if (fits(w, h, wanted)) return wanted;
     const base = Math.round(wanted * 120);
     for (let i = 1; i < 90; i++) {
-        if (fits(w, h, (base + i) / 120))
-            return (base + i) / 120;
-        if (base - i > 0 && fits(w, h, (base - i) / 120))
-            return (base - i) / 120;
+        if (fits(w, h, (base + i) / 120)) return (base + i) / 120;
+        if (base - i > 0 && fits(w, h, (base - i) / 120)) return (base - i) / 120;
     }
     return 1;
 }
@@ -28,10 +26,8 @@ function scales(m) {
     const out = [];
     for (const want of [1, 1.25, 1.5]) {
         const s = cleanScale(m.width, m.height, want);
-        if (!out.some(o => Math.abs(o[0] - s) < 1e-4))
-            out.push([s, Math.round(s * 100) + "%"]);
+        if (!out.some((o) => Math.abs(o[0] - s) < 1e-4)) out.push([s, Math.round(s * 100) + "%"]);
     }
-    if (!out.some(o => Math.abs(o[0] - m.scale) < 1e-3))
-        out.push([m.scale, Math.round(m.scale * 100) + "%"]);
+    if (!out.some((o) => Math.abs(o[0] - m.scale) < 1e-3)) out.push([m.scale, Math.round(m.scale * 100) + "%"]);
     return out.sort((a, b) => a[0] - b[0]);
 }

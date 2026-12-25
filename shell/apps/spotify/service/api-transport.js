@@ -7,10 +7,11 @@ function splitUrl(base, url) {
     const at = rest.indexOf("?");
     if (at >= 0) {
         for (const pair of rest.substring(at + 1).split("&")) {
-            if (pair === "")
-                continue;
+            if (pair === "") continue;
             const eq = pair.indexOf("=");
-            query[decodeURIComponent(pair.substring(0, eq))] = decodeURIComponent(pair.substring(eq + 1).replace(/\+/g, " "));
+            query[decodeURIComponent(pair.substring(0, eq))] = decodeURIComponent(
+                pair.substring(eq + 1).replace(/\+/g, " ")
+            );
         }
         rest = rest.substring(0, at);
     }
@@ -20,33 +21,37 @@ function splitUrl(base, url) {
 // `secondsLeft` is what remains of a 429 backoff.
 function errorText(status, body, secondsLeft) {
     const e = body && body.error;
-    if (status === 0)
-        return "Can’t reach Spotify";
-    if (e && e.reason === "PREMIUM_REQUIRED")
-        return "Playing from Isla needs Spotify Premium";
-    if (e && e.reason === "NO_ACTIVE_DEVICE")
-        return "No device online to play on";
-    if (status === 429)
-        return "Spotify asked to slow down. Back in " + Math.max(1, Math.ceil(secondsLeft)) + " s.";
-    if (e && e.message)
-        return "Spotify: " + e.message;
+    if (status === 0) return "Can’t reach Spotify";
+    if (e && e.reason === "PREMIUM_REQUIRED") return "Playing from Isla needs Spotify Premium";
+    if (e && e.reason === "NO_ACTIVE_DEVICE") return "No device online to play on";
+    if (status === 429) return "Spotify asked to slow down. Back in " + Math.max(1, Math.ceil(secondsLeft)) + " s.";
+    if (e && e.message) return "Spotify: " + e.message;
     return "Spotify answered " + status + ".";
 }
 
 // The Icons name that goes with errorText() in a notice.
 function errorGlyph(status, body) {
     const reason = body && body.error ? body.error.reason : "";
-    return status === 0 ? "wifiOff" : reason === "PREMIUM_REQUIRED" ? "crown" : reason === "NO_ACTIVE_DEVICE" ? "speakerOff" : status === 429 ? "timerSand" : "alert";
+    return status === 0
+        ? "wifiOff"
+        : reason === "PREMIUM_REQUIRED"
+          ? "crown"
+          : reason === "NO_ACTIVE_DEVICE"
+            ? "speakerOff"
+            : status === 429
+              ? "timerSand"
+              : "alert";
 }
 
 // One authorized call; done(status, body, retryAfter) with retryAfter set on a 429.
 function xhrSend(base, request, token, done) {
     const { method, path, query, body } = request;
-    const params = Object.keys(query).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(query[k])).join("&");
+    const params = Object.keys(query)
+        .map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(query[k]))
+        .join("&");
     const xhr = new XMLHttpRequest();
     xhr.onreadystatechange = function () {
-        if (xhr.readyState !== XMLHttpRequest.DONE)
-            return;
+        if (xhr.readyState !== XMLHttpRequest.DONE) return;
         let parsed = null;
         if (xhr.responseText) {
             try {

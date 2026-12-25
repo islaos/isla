@@ -13,17 +13,31 @@ const hasFooter = (id) => id !== 'installing' && id !== 'done';
 export function InstallWindow({ m, onExit, onRestart }) {
   const { st, go, next, back } = m;
   const key = (e) => {
-    if (e.defaultPrevented || e.target.tagName === 'BUTTON' || (e.target.tagName === 'INPUT' && st.step === 'keyboard')) return;
-    if (e.key === 'Enter' && hasFooter(st.step)) { e.preventDefault(); next(); }
-    if (e.key === 'Escape' && hasFooter(st.step)) { e.preventDefault(); back(); }
+    if (e.defaultPrevented || e.target.tagName === 'BUTTON' || (e.target.tagName === 'INPUT' && st.step === 'keyboard'))
+      return;
+    if (e.key === 'Enter' && hasFooter(st.step)) {
+      e.preventDefault();
+      next();
+    }
+    if (e.key === 'Escape' && hasFooter(st.step)) {
+      e.preventDefault();
+      back();
+    }
   };
   const dest = st.step === 'summary' && plan(st).destructive;
-  const footer = hasFooter(st.step) ? <Footer canBack onBack={back} blocked={blocker(st)} label={nextLabel(st)} onNext={next} destructive={dest} /> : null;
+  const footer = hasFooter(st.step) ? (
+    <Footer canBack onBack={back} blocked={blocker(st)} label={nextLabel(st)} onNext={next} destructive={dest} />
+  ) : null;
   const [title, subtitle] = copy[st.step];
   return (
     <Window label="Install islaOS">
       <div onKeyDown={key} style={{ position: 'absolute', inset: 0 }}>
-        <Rail step={st.step} locked={st.step === 'installing' || st.step === 'done'} onPick={(id) => go(id, -1)} onExit={onExit} />
+        <Rail
+          step={st.step}
+          locked={st.step === 'installing' || st.step === 'done'}
+          onPick={(id) => go(id, -1)}
+          onExit={onExit}
+        />
         <Page id={st.step} dir={st.dir} title={title} subtitle={subtitle} footer={footer}>
           <Content m={m} onExit={onExit} onRestart={onRestart} />
         </Page>
@@ -38,7 +52,15 @@ function Content({ m, onExit, onRestart }) {
   if (st.step === 'done') return <Done st={st} onRestart={onRestart} onTry={onExit} />;
   if (st.step === 'installing') {
     const retry = () => set({ failAt: null, startedAt: time, attempt: st.attempt + 1 });
-    return <Installing st={st} set={set} elapsed={elapsed} onRetry={retry} onBack={() => set({ step: 'summary', dir: -1, failAt: null })} />;
+    return (
+      <Installing
+        st={st}
+        set={set}
+        elapsed={elapsed}
+        onRetry={retry}
+        onBack={() => set({ step: 'summary', dir: -1, failAt: null })}
+      />
+    );
   }
   return Body ? <Body st={st} set={set} /> : null;
 }

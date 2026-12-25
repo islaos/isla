@@ -15,7 +15,10 @@ const here = (st) => ({ page: st.page, open: st.open, query: st.query, back: st.
 const toggleIn = (list, x) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
 
 // A search that led somewhere joins the recent ones, newest first.
-const remember = (st) => (st.page === 'search' && st.query.trim() ? { recent: [st.query.trim(), ...st.recent.filter((q) => q !== st.query.trim())].slice(0, 5) } : {});
+const remember = (st) =>
+  st.page === 'search' && st.query.trim()
+    ? { recent: [st.query.trim(), ...st.recent.filter((q) => q !== st.query.trim())].slice(0, 5) }
+    : {};
 
 function navAct(st, send) {
   const open = (target) => send({ page: 'open', open: target, back: here(st), menu: null, ...remember(st) });
@@ -23,10 +26,22 @@ function navAct(st, send) {
     page: (id) => send({ page: id, open: null, back: null, menu: null }),
     open,
     back: () => st.back && send({ ...st.back, menu: null }),
-    query: (q) => send({ query: q, page: 'search', open: null, filter: q ? st.filter : 'all', ...(st.page === 'search' ? {} : { back: here(st) }) }),
+    query: (q) =>
+      send({
+        query: q,
+        page: 'search',
+        open: null,
+        filter: q ? st.filter : 'all',
+        ...(st.page === 'search' ? {} : { back: here(st) }),
+      }),
     filter: (id) => send({ filter: id }),
     mood: (id) => send({ mood: id }),
-    clearRecent: () => send({ recent: [], undo: { recent: st.recent }, ...toast('Cleared recent searches', mediaGlyphs.history, 'neutral') }),
+    clearRecent: () =>
+      send({
+        recent: [],
+        undo: { recent: st.recent },
+        ...toast('Cleared recent searches', mediaGlyphs.history, 'neutral'),
+      }),
     forget: (q) => send({ recent: st.recent.filter((x) => x !== q) }),
     retry: () => send({ load: null }),
   };
@@ -35,13 +50,23 @@ function navAct(st, send) {
 // The hero of an album, playlist or artist page: Play (or pause the one
 // playing), Shuffle, and Save or Follow.
 function heroAct(st, send, at) {
-  const saveText = (saved, title, kind) => (saved ? `Removed ${title}` : kind === 'Artist' ? `Following ${title}` : `Saved ${title} to your library`);
+  const saveText = (saved, title, kind) =>
+    saved ? `Removed ${title}` : kind === 'Artist' ? `Following ${title}` : `Saved ${title} to your library`;
   return {
-    play: ({ context, first }) => send(st.context === context && !st.nothing ? togglePatch(st, at) : playPatch(first, at, context)),
-    shuffle: ({ context, first }) => send({ ...playPatch(first, at, context), shuffle: true, ...toast('Shuffle is on', mediaGlyphs.shuffle, 'neutral') }),
+    play: ({ context, first }) =>
+      send(st.context === context && !st.nothing ? togglePatch(st, at) : playPatch(first, at, context)),
+    shuffle: ({ context, first }) =>
+      send({
+        ...playPatch(first, at, context),
+        shuffle: true,
+        ...toast('Shuffle is on', mediaGlyphs.shuffle, 'neutral'),
+      }),
     save: ({ title, kind }) => {
       const saved = (st.saved ?? []).includes(title);
-      send({ saved: toggleIn(st.saved ?? [], title), ...toast(saveText(saved, title, kind), mediaGlyphs.heart, 'neutral') });
+      send({
+        saved: toggleIn(st.saved ?? [], title),
+        ...toast(saveText(saved, title, kind), mediaGlyphs.heart, 'neutral'),
+      });
     },
   };
 }
@@ -51,14 +76,32 @@ function playAct(st, send) {
   const at = now();
   const start = (ids, context, extra = {}) => ids.length && send({ ...playPatch(ids[0], at, context), ...extra });
   return {
-    play: (item) => send({ ...playPatch(item.trackId, at, item.context ?? tracks[item.trackId].album), ...remember(st) }),
-    playAll: (ids) => start(ids, tracks[ids[0]].album, { queue: ids.slice(1), ...toast(`Playing ${ids.length} quick picks`, mediaGlyphs.queue, 'neutral') }),
-    playOpen: (target) => start(songsOf(target, st.liked), target.kind === 'artist' ? tracks[songsOf(target)[0]].album : target.id, remember(st)),
+    play: (item) =>
+      send({ ...playPatch(item.trackId, at, item.context ?? tracks[item.trackId].album), ...remember(st) }),
+    playAll: (ids) =>
+      start(ids, tracks[ids[0]].album, {
+        queue: ids.slice(1),
+        ...toast(`Playing ${ids.length} quick picks`, mediaGlyphs.queue, 'neutral'),
+      }),
+    playOpen: (target) =>
+      start(
+        songsOf(target, st.liked),
+        target.kind === 'artist' ? tracks[songsOf(target)[0]].album : target.id,
+        remember(st),
+      ),
     toggle: () => send(togglePatch(st, at)),
     next: () => send(nextPatch(st)),
     previous: () => send(previousPatch(st)),
     seek: (pos) => send(seekPatch(pos, at)),
-    like: () => send({ liked: toggleIn(st.liked, st.track), ...toast(st.liked.includes(st.track) ? 'Removed from Liked Songs' : 'Saved to Liked Songs', mediaGlyphs.heart, 'neutral') }),
+    like: () =>
+      send({
+        liked: toggleIn(st.liked, st.track),
+        ...toast(
+          st.liked.includes(st.track) ? 'Removed from Liked Songs' : 'Saved to Liked Songs',
+          mediaGlyphs.heart,
+          'neutral',
+        ),
+      }),
     autoplay: () => send({ autoplay: !st.autoplay }),
     hero: heroAct(st, send, at),
   };
@@ -68,7 +111,8 @@ function playAct(st, send) {
 export function ytAct(st, send, stage) {
   const nav = navAct(st, send);
   const play = playAct(st, send);
-  const toPlayer = (panel) => send({ page: 'player', panel, back: st.page === 'player' ? st.back : here(st), menu: null });
+  const toPlayer = (panel) =>
+    send({ page: 'player', panel, back: st.page === 'player' ? st.back : here(st), menu: null });
   const leavePlayer = () => send(st.back ? { ...st.back, menu: null } : { page: 'home', open: null, back: null });
   return {
     ...nav,

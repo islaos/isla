@@ -5,15 +5,19 @@
 // ready from isla-system (`search`), the folder's from its lister; a
 // shader's (four of them) are made here.
 function words(entry) {
-    if (typeof entry.search === "string")
-        return entry.search;
-    return [entry.name, entry.title].filter(p => typeof p === "string").join(" ").toLowerCase();
+    if (typeof entry.search === "string") return entry.search;
+    return [entry.name, entry.title]
+        .filter((p) => typeof p === "string")
+        .join(" ")
+        .toLowerCase();
 }
 
 // An entry's tile identity: a Workshop item by id, library and video (a
 // new path is another tile), anything else by its path or shader name.
 function key(entry) {
-    return entry.id !== undefined ? entry.id + "|" + (entry.library ?? "") + "|" + (entry.path ?? "") : String(entry.path ?? entry.name);
+    return entry.id !== undefined
+        ? entry.id + "|" + (entry.library ?? "") + "|" + (entry.path ?? "")
+        : String(entry.path ?? entry.name);
 }
 
 // `list` read once, as plain JS ({key, words, entry} each): a QML list
@@ -26,7 +30,7 @@ function prepare(list) {
         out.push({
             key: key(entry),
             words: words(entry),
-            entry: entry
+            entry: entry,
         });
     }
     return out;
@@ -35,26 +39,27 @@ function prepare(list) {
 // The entries of `prepared` that hold every word of `query` (all of them
 // with none): `rows`, their [{key}] in order, and `byKey`, key -> entry.
 function wanted(prepared, query) {
-    const terms = String(query ?? "").toLowerCase().split(/\s+/).filter(t => t !== "");
+    const terms = String(query ?? "")
+        .toLowerCase()
+        .split(/\s+/)
+        .filter((t) => t !== "");
     const rows = [];
     const byKey = Object.create(null);
     for (let i = 0; i < prepared.length; i++) {
         const p = prepared[i];
         let match = true;
-        for (let t = 0; t < terms.length && match; t++)
-            match = p.words.includes(terms[t]);
+        for (let t = 0; t < terms.length && match; t++) match = p.words.includes(terms[t]);
         // A key twice (never from isla-system, which lists an id once)
         // shows once: rows are keyed.
-        if (!match || byKey[p.key] !== undefined)
-            continue;
+        if (!match || byKey[p.key] !== undefined) continue;
         byKey[p.key] = p.entry;
         rows.push({
-            key: p.key
+            key: p.key,
         });
     }
     return {
         rows: rows,
-        byKey: byKey
+        byKey: byKey,
     };
 }
 
@@ -62,8 +67,7 @@ function wanted(prepared, query) {
 // thousand strings about ten times slower than this).
 function index(rows) {
     const out = Object.create(null);
-    for (let i = 0; i < rows.length; i++)
-        out[rows[i].key] = true;
+    for (let i = 0; i < rows.length; i++) out[rows[i].key] = true;
     return out;
 }
 
@@ -76,8 +80,7 @@ function prune(model, rows, keep) {
             continue;
         }
         let from = i;
-        while (from > 0 && !keep[rows[from - 1].key])
-            from--;
+        while (from > 0 && !keep[rows[from - 1].key]) from--;
         model.remove(from, i - from + 1);
         rows.splice(from, i - from + 1);
         i = from - 1;
@@ -93,8 +96,7 @@ function sync(model, state, want) {
     prune(model, rows, index(want));
     // Nothing kept (another source, the first listing): one append.
     if (rows.length === 0) {
-        if (want.length > 0)
-            model.append(want);
+        if (want.length > 0) model.append(want);
         state.rows = want;
         return;
     }
@@ -104,16 +106,14 @@ function sync(model, state, want) {
         if (!kept[k]) {
             // A run of new rows goes in as one insert (one model signal).
             let end = i + 1;
-            while (end < want.length && !kept[want[end].key])
-                end++;
+            while (end < want.length && !kept[want[end].key]) end++;
             const run = want.slice(i, end);
             model.insert(i, run);
             rows.splice(i, 0, ...run);
             i = end - 1;
         } else if (rows[i].key !== k) {
             let j = i + 1;
-            while (rows[j].key !== k)
-                j++;
+            while (rows[j].key !== k) j++;
             model.move(j, i, 1);
             rows.splice(i, 0, rows.splice(j, 1)[0]);
         }

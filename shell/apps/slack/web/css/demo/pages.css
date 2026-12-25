@@ -2,19 +2,40 @@
 
 /* Search results: channel names, senders and text; the query field stays
  * readable, it is what was typed. */
-html.isla-demo :is([data-qa="search_result_channel_name"], [data-qa="search_result"] [data-qa="message-text"], [data-qa="search_result_file"] :is(.c-pillow_file__title, .c-pillow_file__description, .c-truncate), .c-search_message__body, .c-search_message__content) {
+html.isla-demo
+  :is(
+    [data-qa="search_result_channel_name"],
+    [data-qa="search_result"] [data-qa="message-text"],
+    [data-qa="search_result_file"] :is(.c-pillow_file__title, .c-pillow_file__description, .c-truncate),
+    .c-search_message__body,
+    .c-search_message__content
+  ) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }
 
 /* Unreads and threads: the channel heading each group. */
-html.isla-demo :is([data-qa="all_unreads_header_channel_name"], .p-threads_view__header, .p-threads_view .c-message_kit__thread_message [class*="channel_name"]) {
+html.isla-demo
+  :is(
+    [data-qa="all_unreads_header_channel_name"],
+    .p-threads_view__header,
+    .p-threads_view .c-message_kit__thread_message [class*="channel_name"]
+  ) {
   filter: var(--isla-demo-text) !important;
 }
 
 /* The explorer (people, channels, files, drafts, huddles, recaps): cards,
  * rows and grid cells. */
-html.isla-demo :is(.p-browse_page_member_card_entity__info, .p-explorer_grid__cell, .p-channel_recap__header, .p-daily_digest__list, .p-drafts_page .c-truncate, [class*="channelBrowserRow"], [class*="browse_page_entity"]) {
+html.isla-demo
+  :is(
+    .p-browse_page_member_card_entity__info,
+    .p-explorer_grid__cell,
+    .p-channel_recap__header,
+    .p-daily_digest__list,
+    .p-drafts_page .c-truncate,
+    [class*="channelBrowserRow"],
+    [class*="browse_page_entity"]
+  ) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }
@@ -22,7 +43,16 @@ html.isla-demo :is(.p-browse_page_member_card_entity__info, .p-explorer_grid__ce
 /* A person: the hover card's banner and local time (its name and title
  * are entities), the profile pane's name, title and fields. Buttons stay
  * readable. */
-html.isla-demo :is(.p-member_profile_hover_card__banner_text, .p-local_time__text, .p-r_member_profile__name, .p-r_member_profile__subtitle, .p-rimeto_member_profile_field__value, .p-rimeto_member_profile_field__contact_info, .p-r_member_profile_section_content) {
+html.isla-demo
+  :is(
+    .p-member_profile_hover_card__banner_text,
+    .p-local_time__text,
+    .p-r_member_profile__name,
+    .p-r_member_profile__subtitle,
+    .p-rimeto_member_profile_field__value,
+    .p-rimeto_member_profile_field__contact_info,
+    .p-r_member_profile_section_content
+  ) {
   filter: var(--isla-demo-text) !important;
 }
 

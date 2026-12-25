@@ -26,15 +26,30 @@ const backName = { home: 'Home', playlists: 'Playlists', liked: 'Liked', recent:
 // Under the field: the drill's back row, the search filters, or the tabs.
 function Lead({ state, on }) {
   if (state.drill) {
-    const to = state.drill.back ? state.drill.back.title : state.query ? `results for “${state.query}”` : backName[state.tab];
+    const to = state.drill.back
+      ? state.drill.back.title
+      : state.query
+        ? `results for “${state.query}”`
+        : backName[state.tab];
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, height: 30 }}>
         <CircleButton glyph={glyphs.back} label={`Back to ${to}`} size={30} variant="quiet" onPress={on.back} />
-        <span style={{ fontSize: 13, color: 'var(--isla-inkDim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Back to {to}</span>
+        <span
+          style={{
+            fontSize: 13,
+            color: 'var(--isla-inkDim)',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          }}
+        >
+          Back to {to}
+        </span>
       </div>
     );
   }
-  if (state.query) return <ChipTabs tabs={searchFilters} value={state.filter ?? 'all'} onChange={on.filter} label="Show" />;
+  if (state.query)
+    return <ChipTabs tabs={searchFilters} value={state.filter ?? 'all'} onChange={on.filter} label="Show" />;
   return <ChipTabs tabs={tabsOf(state)} value={state.tab} onChange={on.tab} label="Library" />;
 }
 
@@ -46,26 +61,82 @@ export function Browse({ history, time, state, width, on = {}, autoFocus }) {
   const left = (width - s.width) / 2;
   const pane = s.browse.pane;
   const fieldKeys = (e) => {
-    if (e.key === 'ArrowDown') (e.preventDefault(), on.select?.(0), e.currentTarget.closest('[data-browse]')?.querySelector('[role=listbox]')?.focus());
+    if (e.key === 'ArrowDown')
+      (e.preventDefault(),
+        on.select?.(0),
+        e.currentTarget.closest('[data-browse]')?.querySelector('[role=listbox]')?.focus());
     if (e.key === 'Escape' && !state.query) (e.preventDefault(), on.close?.());
   };
   return (
     <div data-browse style={{ position: 'absolute', top: 0, left, width: s.width, height: s.browse.height }}>
-      <Section changes={open} time={time} delay={delays.field} x={10} y={10} width={s.width - 20} height={36} origin="top" fromScale={0.97}>
+      <Section
+        changes={open}
+        time={time}
+        delay={delays.field}
+        x={10}
+        y={10}
+        width={s.width - 20}
+        height={36}
+        origin="top"
+        fromScale={0.97}
+      >
         <div style={{ display: 'flex', gap: 8 }}>
           <div style={{ flex: 1 }}>
-            <SearchField value={state.query} onChange={on.query} placeholder="Songs, artists or albums" label="Search Spotify" autoFocus={autoFocus} onKeyDown={fieldKeys} />
+            <SearchField
+              value={state.query}
+              onChange={on.query}
+              placeholder="Songs, artists or albums"
+              label="Search Spotify"
+              autoFocus={autoFocus}
+              onKeyDown={fieldKeys}
+            />
           </div>
-          <CircleButton glyph={glyphs.chevronDown} label="Back to the player" size={36} variant="quiet" onPress={on.close} />
+          <CircleButton
+            glyph={glyphs.chevronDown}
+            label="Back to the player"
+            size={36}
+            variant="quiet"
+            onPress={on.close}
+          />
         </div>
       </Section>
-      <Section changes={open} time={time} delay={delays.tabs} x={10} y={54} width={s.width - 20} height={30} origin="left" fromScale={0.97}>
+      <Section
+        changes={open}
+        time={time}
+        delay={delays.tabs}
+        x={10}
+        y={54}
+        width={s.width - 20}
+        height={30}
+        origin="left"
+        fromScale={0.97}
+      >
         <Lead state={state} on={on} />
       </Section>
-      <Section changes={open} time={time} delay={delays.pane} x={pane.x} y={pane.y} width={pane.w} height={pane.h} origin="top" fromScale={0.98}>
+      <Section
+        changes={open}
+        time={time}
+        delay={delays.pane}
+        x={pane.x}
+        y={pane.y}
+        width={pane.w}
+        height={pane.h}
+        origin="top"
+        fromScale={0.98}
+      >
         <Pane state={state} time={time} height={pane.h} on={on} />
       </Section>
-      <Section changes={open} time={time} delay={delays.mini} x={s.browse.mini.x} y={s.browse.mini.y} width={s.browse.mini.w} height={s.browse.mini.h} origin="bottom" fromScale={0.97}>
+      <Section
+        changes={open}
+        time={time}
+        delay={delays.mini}
+        x={s.browse.mini.x}
+        y={s.browse.mini.y}
+        width={s.browse.mini.w}
+        height={s.browse.mini.h}
+        origin="bottom"
+        fromScale={0.97}
+      >
         <MiniPlayer state={state} time={time} on={on.mini} />
       </Section>
     </div>

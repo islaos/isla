@@ -6,21 +6,48 @@ import { toastOf } from './toast.js';
 export function placeAct(st, send) {
   const leave = { selected: [], anchor: null, menu: null, renaming: null, load: 'ready' };
   return {
-    go: (path, search = '') => (path === st.path ? send({ search, ...leave }) : send({ path, search, back: [...st.back, st.path], forward: [], ...leave })),
-    back: () => st.back.length && send({ path: st.back.at(-1), back: st.back.slice(0, -1), forward: [st.path, ...st.forward], search: '', ...leave }),
-    forward: () => st.forward.length && send({ path: st.forward[0], forward: st.forward.slice(1), back: [...st.back, st.path], search: '', ...leave }),
-    up: () => st.path.includes('/') && send({ path: st.path.slice(0, st.path.lastIndexOf('/')), back: [...st.back, st.path], forward: [], search: '', ...leave }),
+    go: (path, search = '') =>
+      path === st.path
+        ? send({ search, ...leave })
+        : send({ path, search, back: [...st.back, st.path], forward: [], ...leave }),
+    back: () =>
+      st.back.length &&
+      send({
+        path: st.back.at(-1),
+        back: st.back.slice(0, -1),
+        forward: [st.path, ...st.forward],
+        search: '',
+        ...leave,
+      }),
+    forward: () =>
+      st.forward.length &&
+      send({ path: st.forward[0], forward: st.forward.slice(1), back: [...st.back, st.path], search: '', ...leave }),
+    up: () =>
+      st.path.includes('/') &&
+      send({
+        path: st.path.slice(0, st.path.lastIndexOf('/')),
+        back: [...st.back, st.path],
+        forward: [],
+        search: '',
+        ...leave,
+      }),
     search: (search) => send({ search, selected: [], anchor: null }),
     mode: (mode) => send({ mode }),
     retry: () => send({ load: 'ready' }),
-    reconnect: () => send({ drive: 'ready', backup: 'running', ...toastOf(`${nameOfPath('drive')} is connected`, 0xf0160) }),
+    reconnect: () =>
+      send({ drive: 'ready', backup: 'running', ...toastOf(`${nameOfPath('drive')} is connected`, 0xf0160) }),
   };
 }
 
 export function pickAct(st, send) {
   const ids = () => shownOf(st).map((i) => i.id);
   const pick = (id, { ctrl = false, shift = false } = {}) => {
-    if (ctrl) return send({ selected: st.selected.includes(id) ? st.selected.filter((x) => x !== id) : [...st.selected, id], anchor: id, menu: null });
+    if (ctrl)
+      return send({
+        selected: st.selected.includes(id) ? st.selected.filter((x) => x !== id) : [...st.selected, id],
+        anchor: id,
+        menu: null,
+      });
     if (shift && st.anchor) {
       const list = ids();
       const [a, b] = [list.indexOf(st.anchor), list.indexOf(id)].sort((x, y) => x - y);

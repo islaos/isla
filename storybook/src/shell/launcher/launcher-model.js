@@ -8,7 +8,18 @@ export const launcherSpec = {
   radius: 28,
   top: 64,
   bottom: 8,
-  field: { x: 8, y: 8, height: 48, radius: 20, glyph: 18, text: 15, placeholder: 13, chip: 32, chipGap: 4, chipMargin: 8 },
+  field: {
+    x: 8,
+    y: 8,
+    height: 48,
+    radius: 20,
+    glyph: 18,
+    text: 15,
+    placeholder: 13,
+    chip: 32,
+    chipGap: 4,
+    chipMargin: 8,
+  },
   rows: { height: 52, pitch: 56, max: 7, x: 8 },
   calc: { height: 60 },
   emoji: { cols: 8, pitch: 68, cell: 60, rows: 4, footer: 24 },
@@ -27,14 +38,36 @@ export const modes = [
 
 export const placeholder = 'Search apps and settings, = to calculate, : emoji, > clipboard';
 
-const emojiNames = ['grinning', 'laughing', 'smiling tear', 'heart eyes', 'thinking', 'sleeping', 'thumbs up', 'clapping', 'thank you', 'fire', 'sparkles', 'party', 'coffee', 'rain cloud', 'wave', 'paperclip'];
+const emojiNames = [
+  'grinning',
+  'laughing',
+  'smiling tear',
+  'heart eyes',
+  'thinking',
+  'sleeping',
+  'thumbs up',
+  'clapping',
+  'thank you',
+  'fire',
+  'sparkles',
+  'party',
+  'coffee',
+  'rain cloud',
+  'wave',
+  'paperclip',
+];
 export const emojiList = emoji.map((char, i) => ({ char, name: emojiNames[i] }));
 
 // What the launcher searches: the pinned apps and a few settings pages.
 // `island` apps open inside the island; running ones switch to a window.
 const islandApps = new Set(['notes', 'mail', 'chat', 'calendar', 'music']);
 export const catalog = [
-  ...hubApps.map((a) => ({ ...a, kind: 'app', detail: islandApps.has(a.id) ? 'App, opens in the island' : 'App', island: islandApps.has(a.id) })),
+  ...hubApps.map((a) => ({
+    ...a,
+    kind: 'app',
+    detail: islandApps.has(a.id) ? 'App, opens in the island' : 'App',
+    island: islandApps.has(a.id),
+  })),
   { id: 'sound', name: 'Sound', detail: 'Settings', glyph: glyphs.volumeHigh, tone: 0, kind: 'setting' },
   { id: 'display', name: 'Display', detail: 'Settings', glyph: glyphs.monitor, tone: 0, kind: 'setting' },
   { id: 'notifications', name: 'Notifications', detail: 'Settings', glyph: glyphs.bell, tone: 0, kind: 'setting' },
@@ -83,7 +116,10 @@ function parse(tokens) {
 }
 
 export function calculate(text) {
-  const tokens = text.replace(/×/g, '*').replace(/÷/g, '/').match(/\d*\.?\d+|[-+*/%()]|\S/g);
+  const tokens = text
+    .replace(/×/g, '*')
+    .replace(/÷/g, '/')
+    .match(/\d*\.?\d+|[-+*/%()]|\S/g);
   if (!tokens || tokens.some((t) => !/^(\d*\.?\d+|[-+*/%()])$/.test(t))) return null;
   const value = parse(tokens);
   return Number.isFinite(value) ? value.toLocaleString('en-US', { maximumFractionDigits: 6 }) : null;
@@ -107,8 +143,12 @@ export function resultsOf(query, clips = clipboard, list = catalog) {
 export function bodyHeight({ mode, items, value }) {
   const s = launcherSpec;
   if (mode.id === 'calc') return value == null ? s.note : s.calc.height + s.note;
-  if (mode.id === 'emoji') return items.length ? Math.min(s.emoji.rows, Math.ceil(items.length / s.emoji.cols)) * s.emoji.pitch + s.emoji.footer : s.note;
-  if (mode.id === 'clip') return items.length ? Math.min(s.clip.max, items.length) * s.clip.pitch + s.clip.footer : s.note * 2;
+  if (mode.id === 'emoji')
+    return items.length
+      ? Math.min(s.emoji.rows, Math.ceil(items.length / s.emoji.cols)) * s.emoji.pitch + s.emoji.footer
+      : s.note;
+  if (mode.id === 'clip')
+    return items.length ? Math.min(s.clip.max, items.length) * s.clip.pitch + s.clip.footer : s.note * 2;
   return items.length ? items.length * s.rows.pitch - 4 : s.note;
 }
 
@@ -119,7 +159,11 @@ export function launcherSize(st) {
 
 // Where a result row's icon sits from the body's top centre, for a
 // launch that starts in the launcher (AppRow: icon 28 at x 10).
-export const rowIconSpot = (sel) => ({ x: launcherSpec.rows.x + 10 - launcherSpec.width / 2, y: launcherSpec.top + sel * launcherSpec.rows.pitch + 12, size: 28 });
+export const rowIconSpot = (sel) => ({
+  x: launcherSpec.rows.x + 10 - launcherSpec.width / 2,
+  y: launcherSpec.top + sel * launcherSpec.rows.pitch + 12,
+  size: 28,
+});
 
 // Keys: Up, Down, Tab and Ctrl+N/J/P/K move, the arrows also sideways in
 // the emoji grid; Enter runs the selection, Esc closes (LauncherKeys).

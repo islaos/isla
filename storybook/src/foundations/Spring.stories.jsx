@@ -7,9 +7,7 @@ const H = 160;
 
 function Plot({ params }) {
   const points = springCurve(0, 1, params);
-  const path = points
-    .map((p, i) => `${i ? 'L' : 'M'}${(p.t / 1.2) * W},${H - 20 - p.value * (H - 50)}`)
-    .join(' ');
+  const path = points.map((p, i) => `${i ? 'L' : 'M'}${(p.t / 1.2) * W},${H - 20 - p.value * (H - 50)}`).join(' ');
   return (
     <svg width={W} height={H} role="img" aria-label="Spring curve from 0 to 1">
       <line x1={0} x2={W} y1={30} y2={30} stroke="var(--isla-line)" strokeDasharray="4 4" />
@@ -31,7 +29,14 @@ function SpringDemo(params) {
       <div style={{ position: 'relative', width: W, height: 24, background: 'var(--isla-sheet)', borderRadius: 12 }}>
         <div
           data-probe="dot"
-          style={{ position: 'absolute', left: x, width: 24, height: 24, borderRadius: 12, background: 'var(--isla-accent)' }}
+          style={{
+            position: 'absolute',
+            left: x,
+            width: 24,
+            height: 24,
+            borderRadius: 12,
+            background: 'var(--isla-accent)',
+          }}
         />
       </div>
       <button type="button" onClick={() => send({ side: state.side ? 0 : 1 })} style={{ width: 'fit-content' }}>

@@ -34,7 +34,16 @@ function shoulderPath(size, overlap) {
   return `M0,0 H${size + overlap} V${size} H${size} A${size},${size} 0 0 0 0,0 Z`;
 }
 
-export function IslaShape({ bodyWidth = 200, bodyHeight = 32, radius = 16, shoulder = 9, leftShoulder, rightShoulder, openness = 0, overlap = 1 }) {
+export function IslaShape({
+  bodyWidth = 200,
+  bodyHeight = 32,
+  radius = 16,
+  shoulder = 9,
+  leftShoulder,
+  rightShoulder,
+  openness = 0,
+  overlap = 1,
+}) {
   const left = leftShoulder ?? shoulder;
   const right = rightShoulder ?? shoulder;
   const width = bodyWidth + 2 * shoulder;
@@ -52,7 +61,11 @@ export function IslaShape({ bodyWidth = 200, bodyHeight = 32, radius = 16, shoul
       <path d={bodyPath(shoulder, bodyWidth, bodyHeight, r)} style={{ fill }} />
       <path transform={`translate(${shoulder - left} 0)`} d={shoulderPath(left, overlap)} style={{ fill }} />
       {/* The right one is the left one mirrored: x = width - shoulder + size, xScale -1. */}
-      <path transform={`translate(${width - shoulder + right} 0) scale(-1 1)`} d={shoulderPath(right, overlap)} style={{ fill }} />
+      <path
+        transform={`translate(${width - shoulder + right} 0) scale(-1 1)`}
+        d={shoulderPath(right, overlap)}
+        style={{ fill }}
+      />
     </svg>
   );
 }

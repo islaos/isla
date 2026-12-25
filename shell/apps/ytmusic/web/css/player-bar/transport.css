@@ -38,7 +38,9 @@
 }
 
 /* Shuffle and repeat on: the accent, like Spotify's. */
-.ytMusicMiniPlayerHost :is(.ytmusicPlayerControlsShuffleButton, .ytmusicPlayerControlsRepeatButton) button[aria-pressed="true"] {
+.ytMusicMiniPlayerHost
+  :is(.ytmusicPlayerControlsShuffleButton, .ytmusicPlayerControlsRepeatButton)
+  button[aria-pressed="true"] {
   color: var(--isla-accent) !important;
 }
 

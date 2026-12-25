@@ -4,11 +4,14 @@ import { menuSpot } from '../../shell/flows/shell-act.js';
 import { nameList, toastOf } from './toast.js';
 
 export function menuAct(st, send, stage, all) {
-  const at = (e) => (e?.clientX != null ? menuSpot(e, stage.current) : (() => {
-    const box = stage.current.getBoundingClientRect();
-    const r = (document.activeElement ?? stage.current).getBoundingClientRect();
-    return { x: r.left - box.left, y: r.bottom - box.top + 4, bounds: { width: box.width, height: box.height } };
-  })());
+  const at = (e) =>
+    e?.clientX != null
+      ? menuSpot(e, stage.current)
+      : (() => {
+          const box = stage.current.getBoundingClientRect();
+          const r = (document.activeElement ?? stage.current).getBoundingClientRect();
+          return { x: r.left - box.left, y: r.bottom - box.top + 4, bounds: { width: box.width, height: box.height } };
+        })();
   const run = {
     open: (ids) => all.openItem(ids[0]),
     look: (ids) => all.openItem(ids[0]),

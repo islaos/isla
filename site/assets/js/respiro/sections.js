@@ -14,7 +14,7 @@
             io.disconnect();
           }
         }),
-      { threshold: 0.4 }
+      { threshold: 0.4 },
     );
     io.observe($('#mem'));
   }

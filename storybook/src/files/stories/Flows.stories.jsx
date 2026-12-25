@@ -11,7 +11,10 @@ export default {
 
 const name = 'lighthouse-at-dusk';
 const typed = (from, step = 0.07) =>
-  Array.from({ length: Math.ceil(name.length / 3) }, (_, i) => ({ at: +(from + i * step).toFixed(2), state: { renameText: `${name.slice(0, (i + 1) * 3)}.jpg`, renameSelect: false } }));
+  Array.from({ length: Math.ceil(name.length / 3) }, (_, i) => ({
+    at: +(from + i * step).toFixed(2),
+    state: { renameText: `${name.slice(0, (i + 1) * 3)}.jpg`, renameSelect: false },
+  }));
 const renamed = { renamed: { lighthouse: `${name}.jpg` } };
 const at = indexIn(renamed, 'lighthouse');
 
@@ -29,7 +32,8 @@ export const BrowseRenameOpen = {
       { at: 4.9, state: { renaming: null, ...renamed } },
       { at: 5.8, state: { view: 'viewer', open: 'lighthouse', from: thumbFromCentre(at) } },
     ]),
-    caption: 'Home, Pictures, Trip to the coast; select lighthouse.jpg, F2, type "lighthouse-at-dusk", Enter; double click and the picture grows into the Viewer.',
+    caption:
+      'Home, Pictures, Trip to the coast; select lighthouse.jpg, F2, type "lighthouse-at-dusk", Enter; double click and the picture grows into the Viewer.',
   },
   parameters: { isla: { end: 7.6 } },
 };
@@ -38,7 +42,8 @@ export const Interactive = {
   args: {
     script: scriptOf({ path: '~', back: [] }),
     interactive: true,
-    caption: 'Click a place or a crumb, double click folders and pictures, Ctrl and Shift click, drag onto a place or folder, right click anything. F2 rename, Del trash, Ctrl Shift N new folder, type to search, Alt Left back.',
+    caption:
+      'Click a place or a crumb, double click folders and pictures, Ctrl and Shift click, drag onto a place or folder, right click anything. F2 rename, Del trash, Ctrl Shift N new folder, type to search, Alt Left back.',
   },
   parameters: { isla: { end: 1 } },
 };

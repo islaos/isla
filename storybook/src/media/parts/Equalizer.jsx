@@ -9,7 +9,11 @@ export function Equalizer({ time, playing = true, size = 16, color = 'var(--isla
     return size * (0.22 + 0.78 * Math.abs(wave));
   };
   return (
-    <span aria-hidden="true" data-probe="equalizer" style={{ display: 'inline-flex', alignItems: 'flex-end', gap: bar * 0.7, height: size, flex: 'none' }}>
+    <span
+      aria-hidden="true"
+      data-probe="equalizer"
+      style={{ display: 'inline-flex', alignItems: 'flex-end', gap: bar * 0.7, height: size, flex: 'none' }}
+    >
       {[0, 1, 2].map((i) => (
         <span key={i} style={{ width: bar, height: heightAt(i), borderRadius: bar / 2, background: color }} />
       ))}

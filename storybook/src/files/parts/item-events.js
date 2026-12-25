@@ -12,7 +12,7 @@ export function itemProps(item, index, st, act = {}) {
     'aria-label': item.name,
     tabIndex: stop ? 0 : -1,
     'data-item': item.id,
-    'data-drop': item.kind === 'folder' ? pathOfFolder[item.id] ?? item.id : undefined,
+    'data-drop': item.kind === 'folder' ? (pathOfFolder[item.id] ?? item.id) : undefined,
     onPress: (e) => act.pick?.(item.id, { ctrl: e.ctrlKey || e.metaKey, shift: e.shiftKey }),
     onDoubleClick: () => act.openItem?.(item.id, index),
     onContextMenu: (e) => act.itemMenu?.(e, item.id),

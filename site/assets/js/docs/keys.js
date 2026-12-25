@@ -7,7 +7,11 @@
   const input = box.querySelector('input');
   const none = box.querySelector('.kb-none');
   // Case, accents and the direction marks of right-to-left pages do not count.
-  const fold = (s) => s.normalize('NFD').replace(/[\p{M}⁦-⁩]/gu, '').toLowerCase();
+  const fold = (s) =>
+    s
+      .normalize('NFD')
+      .replace(/[\p{M}⁦-⁩]/gu, '')
+      .toLowerCase();
   const groups = [...box.querySelectorAll('[role="tabpanel"]')].map((panel) => ({
     panel,
     rows: [...panel.querySelectorAll('tbody tr')].map((tr) => {
@@ -20,7 +24,9 @@
   const has = (row, term) => (term.length === 1 ? row.words.includes(term) : row.text.includes(term));
 
   function apply() {
-    const terms = fold(input.value).split(/[\s+]+/).filter(Boolean);
+    const terms = fold(input.value)
+      .split(/[\s+]+/)
+      .filter(Boolean);
     let found = 0;
     for (const { panel, rows } of groups) {
       let here = 0;

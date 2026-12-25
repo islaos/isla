@@ -19,39 +19,33 @@ const SINGLE_CLASS = /^\.[\w-]+$/;
 
 // One complex selector, split when its last compound opens with a list
 // of single classes: [selector] otherwise.
-const splitIs = complex => {
+const splitIs = (complex) => {
     const tokens = splitTop(complex.trim(), " >+~", true);
     const last = tokens[tokens.length - 1];
-    if (!last.startsWith(":is("))
-        return [complex];
+    if (!last.startsWith(":is(")) return [complex];
     let depth = 0;
     let end = 3;
     for (; end < last.length; end++) {
-        if (last[end] === "(")
-            depth++;
-        else if (last[end] === ")" && --depth === 0)
-            break;
+        if (last[end] === "(") depth++;
+        else if (last[end] === ")" && --depth === 0) break;
     }
-    const items = splitTop(last.slice(4, end), ",", false).map(item => item.trim());
-    if (!items.every(item => SINGLE_CLASS.test(item)))
-        return [complex];
+    const items = splitTop(last.slice(4, end), ",", false).map((item) => item.trim());
+    if (!items.every((item) => SINGLE_CLASS.test(item))) return [complex];
     const before = tokens.slice(0, -1).join("");
     const after = last.slice(end + 1);
-    return items.map(item => before + item + after);
+    return items.map((item) => before + item + after);
 };
 
-const splitRules = rules => {
+const splitRules = (rules) => {
     for (const rule of rules) {
         if (rule.cssRules && !rule.selectorText) {
             splitRules(rule.cssRules);
             continue;
         }
-        if (!rule.selectorText?.includes(":is("))
-            continue;
+        if (!rule.selectorText?.includes(":is(")) continue;
         const complexes = splitTop(rule.selectorText, ",", false);
         const split = complexes.flatMap(splitIs);
-        if (split.length !== complexes.length)
-            rule.selectorText = split.join(", ");
+        if (split.length !== complexes.length) rule.selectorText = split.join(", ");
     }
 };
 
@@ -60,15 +54,14 @@ let splitNode = null;
 
 const splitIslaSheet = () => {
     const node = islaSheet();
-    if (node?.sheet)
-        splitRules(node.sheet.cssRules);
+    if (node?.sheet) splitRules(node.sheet.cssRules);
     if (node !== splitNode) {
         splitObserver.disconnect();
         if (node)
             splitObserver.observe(node, {
                 childList: true,
                 characterData: true,
-                subtree: true
+                subtree: true,
             });
         splitNode = node;
     }

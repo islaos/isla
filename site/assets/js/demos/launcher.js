@@ -49,11 +49,15 @@
 
   function filter() {
     const kind = KINDS[input.value[0]] || 'app';
-    const query = input.value.slice(kind === 'app' ? 0 : 1).trim().toLowerCase();
+    const query = input.value
+      .slice(kind === 'app' ? 0 : 1)
+      .trim()
+      .toLowerCase();
     const result = kind === 'calc' ? sum(query) : NaN;
     calc.querySelector('b').textContent = Number.isNaN(result) ? '' : String(result);
     rows.forEach((r) => {
-      const hit = kind === 'calc' ? !Number.isNaN(result) : `${r.dataset.q || ''} ${r.textContent}`.toLowerCase().includes(query);
+      const hit =
+        kind === 'calc' ? !Number.isNaN(result) : `${r.dataset.q || ''} ${r.textContent}`.toLowerCase().includes(query);
       r.hidden = r.dataset.kind !== kind || !hit;
     });
     none.hidden = shown().length > 0;

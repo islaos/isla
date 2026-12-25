@@ -18,7 +18,12 @@ import { ViewerApp } from './viewer/ViewerApp.jsx';
 import { viewerSpec } from './viewer/viewer-geometry.js';
 
 // The shell keeps a view mounted until its 300 ms fade out ends.
-const alive = (history, time, view) => revealAt(changesOf(history, (s) => s.view === view), time, { inDuration: 1, outDuration: 300 }) > 0;
+const alive = (history, time, view) =>
+  revealAt(
+    changesOf(history, (s) => s.view === view),
+    time,
+    { inDuration: 1, outDuration: 300 },
+  ) > 0;
 
 function Views({ history, time, state: st, body, act }) {
   const on = (v) => alive(history, time, v);
@@ -26,7 +31,17 @@ function Views({ history, time, state: st, body, act }) {
   return (
     <>
       {on('rest') ? (
-        <Section changes={changesOf(history, (s) => s.view === 'rest')} time={time} delay={60} x={0} y={0} width={body.w} height={glanceSpec.height} origin="top" fromScale={0.97}>
+        <Section
+          changes={changesOf(history, (s) => s.view === 'rest')}
+          time={time}
+          delay={60}
+          x={0}
+          y={0}
+          width={body.w}
+          height={glanceSpec.height}
+          origin="top"
+          fromScale={0.97}
+        >
           <GlancePill item={pill} width={body.w} />
         </Section>
       ) : null}
@@ -41,7 +56,10 @@ export function menuItems(st) {
   if (!m) return [];
   if (m.kind === 'view') return viewMenu(st);
   if (m.kind === 'background') return backgroundMenu(st, shownOf(st).length);
-  return itemMenu(m.ids.map((id) => itemOf(st, id)), st.path === 'trash');
+  return itemMenu(
+    m.ids.map((id) => itemOf(st, id)),
+    st.path === 'trash',
+  );
 }
 
 function Floating({ time, state: st, body, act }) {
@@ -51,7 +69,16 @@ function Floating({ time, state: st, body, act }) {
     <>
       {st.view === 'viewer' ? clockedToast(time, st, act, viewerToast) : null}
       {st.view === 'rest' ? clockedToast(time, st, act, { top: body.h + 14 }) : null}
-      <ContextMenu open={items.length > 0} x={st.menu?.x} y={st.menu?.y} bounds={st.menu?.bounds} items={items} label={items[0]?.header ?? 'Actions'} onTrigger={act.trigger} onClose={act.closeMenu} />
+      <ContextMenu
+        open={items.length > 0}
+        x={st.menu?.x}
+        y={st.menu?.y}
+        bounds={st.menu?.bounds}
+        items={items}
+        label={items[0]?.header ?? 'Actions'}
+        onTrigger={act.trigger}
+        onClose={act.closeMenu}
+      />
     </>
   );
 }
@@ -65,12 +92,42 @@ export function FilesStory({ script, interactive = false, height = 720, caption 
   const act = interactive ? filesAct(st, send, stage) : {};
   if (interactive) {
     const w = glanceWidth(itemOf(st, st.open ?? 'lighthouse').name, fonts.font);
-    act.rest = () => send({ view: 'viewer', open: st.open ?? 'lighthouse', from: { dx: -w / 2 + glanceSpec.padX, y: (glanceSpec.height - glanceSpec.thumb) / 2, w: glanceSpec.thumb, h: glanceSpec.thumb } });
+    act.rest = () =>
+      send({
+        view: 'viewer',
+        open: st.open ?? 'lighthouse',
+        from: {
+          dx: -w / 2 + glanceSpec.padX,
+          y: (glanceSpec.height - glanceSpec.thumb) / 2,
+          w: glanceSpec.thumb,
+          h: glanceSpec.thumb,
+        },
+      });
   }
-  const rest = st.view === 'rest' && act.rest ? { role: 'button', tabIndex: 0, 'aria-label': `${itemOf(st, st.open ?? 'lighthouse').name}, open`, onClick: act.rest, onKeyDown: (e) => e.key === 'Enter' && act.rest(), style: { cursor: 'pointer' } } : undefined;
+  const rest =
+    st.view === 'rest' && act.rest
+      ? {
+          role: 'button',
+          tabIndex: 0,
+          'aria-label': `${itemOf(st, st.open ?? 'lighthouse').name}, open`,
+          onClick: act.rest,
+          onKeyDown: (e) => e.key === 'Enter' && act.rest(),
+          style: { cursor: 'pointer' },
+        }
+      : undefined;
   return (
     <div onKeyDown={interactive ? filesKeys(st, act) : undefined}>
-      <IslandStage history={history} time={time} sizeOf={filesSizer(fonts.font)} label={st.view === 'viewer' ? 'Viewer' : 'Files'} height={height} stage={stage} bodyProps={rest} overlay={(body) => <Floating time={time} state={st} body={body} act={act} />} caption={caption}>
+      <IslandStage
+        history={history}
+        time={time}
+        sizeOf={filesSizer(fonts.font)}
+        label={st.view === 'viewer' ? 'Viewer' : 'Files'}
+        height={height}
+        stage={stage}
+        bodyProps={rest}
+        overlay={(body) => <Floating time={time} state={st} body={body} act={act} />}
+        caption={caption}
+      >
         {(body) => <Views history={history} time={time} state={st} body={body} act={act} />}
       </IslandStage>
     </div>

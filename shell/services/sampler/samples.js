@@ -5,25 +5,25 @@
 // after a quiet spell.
 function forget(root, kind) {
     switch (kind) {
-    case "cpu":
-        root.cpu = null;
-        root.cpuHistory = History.empty();
-        break;
-    case "memory":
-        root.memory = null;
-        root.memoryHistory = History.empty();
-        break;
-    case "gpu":
-        root.gpuNow = null;
-        root.gpuHistory = History.empty();
-        break;
-    case "network":
-        root.network = null;
-        root.rxHistory = History.empty();
-        root.txHistory = History.empty();
-        break;
-    default:
-        root[kind] = null;
+        case "cpu":
+            root.cpu = null;
+            root.cpuHistory = History.empty();
+            break;
+        case "memory":
+            root.memory = null;
+            root.memoryHistory = History.empty();
+            break;
+        case "gpu":
+            root.gpuNow = null;
+            root.gpuHistory = History.empty();
+            break;
+        case "network":
+            root.network = null;
+            root.rxHistory = History.empty();
+            root.txHistory = History.empty();
+            break;
+        default:
+            root[kind] = null;
     }
 }
 
@@ -35,21 +35,21 @@ function apply(root, m) {
     }
     if (m.memory) {
         root.memory = m.memory;
-        root.memoryHistory = History.push(root.memoryHistory, m.memory.total > 0 ? 100 * m.memory.used / m.memory.total : 0);
+        root.memoryHistory = History.push(
+            root.memoryHistory,
+            m.memory.total > 0 ? (100 * m.memory.used) / m.memory.total : 0
+        );
     }
     if (m.gpu !== undefined) {
         root.gpuNow = m.gpu;
-        if (m.gpu)
-            root.gpuHistory = History.push(root.gpuHistory, m.gpu.usage ?? 0);
+        if (m.gpu) root.gpuHistory = History.push(root.gpuHistory, m.gpu.usage ?? 0);
     }
     if (m.network) {
         root.network = m.network;
         root.rxHistory = History.push(root.rxHistory, m.network.rx);
         root.txHistory = History.push(root.txHistory, m.network.tx);
     }
-    for (const kind of ["disks", "sensors", "load", "processes"])
-        if (m[kind] !== undefined)
-            root[kind] = m[kind];
+    for (const kind of ["disks", "sensors", "load", "processes"]) if (m[kind] !== undefined) root[kind] = m[kind];
 }
 
 // The union of every hold's kinds at the shortest interval. Plain loops:
@@ -58,12 +58,11 @@ function union(list) {
     const kinds = {};
     let interval = 10000;
     for (const h of list) {
-        for (const kind of h.kinds)
-            kinds[kind] = true;
+        for (const kind of h.kinds) kinds[kind] = true;
         interval = Math.min(interval, h.interval);
     }
     return {
         kinds: Object.keys(kinds).sort(),
-        interval: interval
+        interval: interval,
     };
 }

@@ -7,7 +7,7 @@
 // (WAWebBaseNotificationBanner.quickReply): sendTextMsgToChat on the chat,
 // through WhatsApp's module registry, without opening the chat or touching
 // what is on screen. Status and channel updates cannot be answered.
-const replyModule = name => {
+const replyModule = (name) => {
     try {
         return window.require(name);
     } catch (e) {
@@ -15,9 +15,8 @@ const replyModule = name => {
     }
 };
 
-const replyChat = jid => {
-    if (typeof jid !== "string" || !/^[^_\s]+@(c\.us|g\.us|lid|s\.whatsapp\.net)$/.test(jid))
-        return null;
+const replyChat = (jid) => {
+    if (typeof jid !== "string" || !/^[^_\s]+@(c\.us|g\.us|lid|s\.whatsapp\.net)$/.test(jid)) return null;
     const chat = replyModule("WAWebChatCollection")?.ChatCollection.get(jid);
     return chat && chat.isReadOnly !== true ? chat : null;
 };
@@ -30,13 +29,16 @@ window.__islaReply = {
         return replyChat(jid) ? jid : "";
     },
     send(target, text, id) {
-        const done = ok => console.log(`isla:reply:${id}:${ok ? "ok" : "fail"}`);
+        const done = (ok) => console.log(`isla:reply:${id}:${ok ? "ok" : "fail"}`);
         const chat = replyChat(target);
         const send = replyModule("WAWebSendTextMsgChatAction")?.sendTextMsgToChat;
         if (!chat || !send || typeof text !== "string" || text.trim() === "") {
             done(false);
             return;
         }
-        send(chat, text).then(result => done(result != null && (result.messageSendResult ?? "OK") === "OK"), () => done(false));
-    }
+        send(chat, text).then(
+            (result) => done(result != null && (result.messageSendResult ?? "OK") === "OK"),
+            () => done(false)
+        );
+    },
 };

@@ -1,39 +1,40 @@
 /* motion: part 2. */
 
 @media (prefers-reduced-motion: no-preference) {
-  html.isla-client :is(
-    .p-ia4_history_buttons__button,
-    .p-ia4_history_menu_button__button,
-    .p-top_nav__search,
-    .p-ia4_top_nav__right_container button,
-    .p-tab_rail__button,
-    .p-control_strip__circle_button,
-    .p-ia4_sidebar_header button,
-    .p-dms_page_header__button,
-    .p-channel_sidebar__channel,
-    .p-channel_sidebar__link,
-    .p-channel_sidebar__section_heading,
-    .p-channel_sidebar__section_heading button,
-    .p-dms_channel,
-    .p-view_header__actions button,
-    .p-view_header__big_button,
-    .c-tabs__tab,
-    .c-icon_button,
-    .c-wysiwyg_container,
-    .c-wysiwyg_container__button,
-    .c-reaction,
-    .c-reaction_add,
-    .c-message__reply_bar,
-    .c-search_autocomplete__suggestion_item,
-    .p-refine_button,
-    .p-explorer_controls__button,
-    .c-input_text,
-    .c-filter_input,
-    .c-select_input,
-    .c-search__input_box,
-    .c-input_textarea,
-    .c-select_button
-  ),
+  html.isla-client
+    :is(
+      .p-ia4_history_buttons__button,
+      .p-ia4_history_menu_button__button,
+      .p-top_nav__search,
+      .p-ia4_top_nav__right_container button,
+      .p-tab_rail__button,
+      .p-control_strip__circle_button,
+      .p-ia4_sidebar_header button,
+      .p-dms_page_header__button,
+      .p-channel_sidebar__channel,
+      .p-channel_sidebar__link,
+      .p-channel_sidebar__section_heading,
+      .p-channel_sidebar__section_heading button,
+      .p-dms_channel,
+      .p-view_header__actions button,
+      .p-view_header__big_button,
+      .c-tabs__tab,
+      .c-icon_button,
+      .c-wysiwyg_container,
+      .c-wysiwyg_container__button,
+      .c-reaction,
+      .c-reaction_add,
+      .c-message__reply_bar,
+      .c-search_autocomplete__suggestion_item,
+      .p-refine_button,
+      .p-explorer_controls__button,
+      .c-input_text,
+      .c-filter_input,
+      .c-select_input,
+      .c-search__input_box,
+      .c-input_textarea,
+      .c-select_button
+    ),
   html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] > div,
   .isla-button,
   .isla-recent {
@@ -101,7 +102,9 @@
     animation: isla-modal-in var(--isla-t-modal) var(--isla-ease) both !important;
   }
 
-  html.isla-client [data-isla-motion="modal"].isla-enter .ReactModal__Content:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) {
+  html.isla-client
+    [data-isla-motion="modal"].isla-enter
+    .ReactModal__Content:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) {
     animation-name: isla-dialog-in !important;
   }
 
@@ -116,11 +119,19 @@
 
   /* --- Overlays leaving (ghosts, or Slack's own before-close) --------- */
 
-  html.isla-client :is([data-isla-motion="menu"], [data-isla-motion="tip"], [data-isla-motion="pop"]):is(.isla-exit, .ReactModal__Overlay--before-close) {
+  html.isla-client
+    :is([data-isla-motion="menu"], [data-isla-motion="tip"], [data-isla-motion="pop"]):is(
+      .isla-exit,
+      .ReactModal__Overlay--before-close
+    ) {
     animation: isla-fade-out var(--isla-t-menu-out) var(--isla-in-quad) both !important;
   }
 
-  html.isla-client :is([data-isla-motion="modal"], [data-isla-motion="toast"], [data-isla-motion="sheet"]):is(.isla-exit, .ReactModal__Overlay--before-close) {
+  html.isla-client
+    :is([data-isla-motion="modal"], [data-isla-motion="toast"], [data-isla-motion="sheet"]):is(
+      .isla-exit,
+      .ReactModal__Overlay--before-close
+    ) {
     animation: isla-fade-out var(--isla-t-reveal-out) var(--isla-in-quad) both !important;
   }
 

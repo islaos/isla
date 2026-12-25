@@ -15,16 +15,33 @@ const kinds = {
 function UseRow({ use, muted, onMute }) {
   const k = kinds[use.kind];
   return (
-    <div style={{ minHeight: 52, display: 'flex', alignItems: 'center', gap: 12, padding: '6px 8px 6px 12px', boxSizing: 'border-box' }}>
+    <div
+      style={{
+        minHeight: 52,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
+        padding: '6px 8px 6px 12px',
+        boxSizing: 'border-box',
+      }}
+    >
       <span aria-hidden="true" style={{ width: 24, display: 'flex', justifyContent: 'center' }}>
         <Glyph code={muted ? g.microphoneOff : k.glyph} size={20} color={`var(--isla-${muted ? 'inkDim' : k.tint})`} />
       </span>
       <span style={{ flex: 1, minWidth: 0, display: 'grid', gap: 2 }}>
         <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--isla-ink)' }}>{k.line(use.app)}</span>
-        <span style={{ fontSize: 12, color: 'var(--isla-inkDim)' }}>{muted ? 'Muted, it hears nothing' : `Since ${use.since}`}</span>
+        <span style={{ fontSize: 12, color: 'var(--isla-inkDim)' }}>
+          {muted ? 'Muted, it hears nothing' : `Since ${use.since}`}
+        </span>
       </span>
       {use.kind === 'mic' ? (
-        <Button variant={muted ? 'primary' : 'secondary'} size="sm" glyph={muted ? g.microphone : g.microphoneOff} aria-pressed={muted} onPress={onMute}>
+        <Button
+          variant={muted ? 'primary' : 'secondary'}
+          size="sm"
+          glyph={muted ? g.microphone : g.microphoneOff}
+          aria-pressed={muted}
+          onPress={onMute}
+        >
           {muted ? 'Unmute' : 'Mute'}
         </Button>
       ) : null}

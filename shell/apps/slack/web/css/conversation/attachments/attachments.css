@@ -43,7 +43,9 @@ html.isla-client .c-message_kit__file__meta__collapse {
 /* File cards: 64 tall on the card color, no border, the colored type
  * tile 40 radius 10; hover lifts it a step. Live, the card is
  * .c-pillow_file inside .c-pillow_file_container (no kit file wrapper). */
-html.isla-client :is(.c-pillow_file_container, .c-message_kit__file, .c-message_kit__blocks) :is(.c-pillow_file, .c-file_container) {
+html.isla-client
+  :is(.c-pillow_file_container, .c-message_kit__file, .c-message_kit__blocks)
+  :is(.c-pillow_file, .c-file_container) {
   min-height: 64px !important;
   padding: 12px !important;
   border: 0 !important;
@@ -52,7 +54,9 @@ html.isla-client :is(.c-pillow_file_container, .c-message_kit__file, .c-message_
   box-shadow: none !important;
 }
 
-html.isla-client :is(.c-pillow_file_container, .c-message_kit__file, .c-message_kit__blocks) :is(.c-pillow_file, .c-file_container):hover {
+html.isla-client
+  :is(.c-pillow_file_container, .c-message_kit__file, .c-message_kit__blocks)
+  :is(.c-pillow_file, .c-file_container):hover {
   background: var(--isla-raised-high) !important;
 }
 
@@ -78,13 +82,17 @@ html.isla-client :is(.c-pillow_file, .c-file_container) :is(.c-pillow_file__icon
   border-radius: var(--isla-r-avatar) !important;
 }
 
-html.isla-client :is(.c-pillow_file, .c-file_container) :is(.c-pillow_file__title, .c-file__title, .c-file_entity__text--first-line) {
+html.isla-client
+  :is(.c-pillow_file, .c-file_container)
+  :is(.c-pillow_file__title, .c-file__title, .c-file_entity__text--first-line) {
   color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
 }
 
-html.isla-client :is(.c-pillow_file, .c-file_container) :is(.c-pillow_file__description, .c-file__meta, .c-file_entity-user-timestamp) {
+html.isla-client
+  :is(.c-pillow_file, .c-file_container)
+  :is(.c-pillow_file__description, .c-file__meta, .c-file_entity-user-timestamp) {
   color: var(--isla-ink-dim) !important;
   font-size: 12.5px !important;
   font-weight: 400 !important;

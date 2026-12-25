@@ -3,6 +3,6 @@
 .import "fill.js" as Fill
 
 function split(sentence, values) {
-    const [text, bold = "", tail = ""] = sentence.split("*").map(part => Fill.fill(part, values || []));
+    const [text, bold = "", tail = ""] = sentence.split("*").map((part) => Fill.fill(part, values || []));
     return { text: text, bold: bold, tail: tail };
 }

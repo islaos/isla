@@ -23,8 +23,18 @@ export function homeItems(m) {
 export function homeTrigger(m, { msend, openApp }) {
   const run = {
     edit: () => msend(toast('Hold the pill to edit glances', glyphs.pencil, 'neutral')),
-    dnd: () => msend({ dnd: !m.dnd, ...toast(m.dnd ? 'Do not disturb is off' : 'Do not disturb is on', glyphs.bellOff, 'neutral') }),
-    pin: () => msend((cur) => ({ sub: { ...cur.sub, settings: { ...cur.sub.settings, prefs: { ...cur.sub.settings.prefs, pin: !cur.sub.settings.prefs.pin } } } })),
+    dnd: () =>
+      msend({
+        dnd: !m.dnd,
+        ...toast(m.dnd ? 'Do not disturb is off' : 'Do not disturb is on', glyphs.bellOff, 'neutral'),
+      }),
+    pin: () =>
+      msend((cur) => ({
+        sub: {
+          ...cur.sub,
+          settings: { ...cur.sub.settings, prefs: { ...cur.sub.settings.prefs, pin: !cur.sub.settings.prefs.pin } },
+        },
+      })),
     notifications: () => msend({ view: 'hub', expanded: true, menu: null, hoverStatus: -1, form: 'minimal' }),
     settings: () => openApp('settings', 'direct', 0, 'island'),
   };

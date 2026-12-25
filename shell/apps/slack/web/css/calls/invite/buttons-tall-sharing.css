@@ -28,11 +28,15 @@ html.isla-client :is(.p-huddle_invite__button, .p-huddle_invite_window_content__
   color: var(--isla-ink) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
-  transition: background var(--isla-t-hover) var(--isla-out-cubic), filter var(--isla-t-hover) !important;
+  transition:
+    background var(--isla-t-hover) var(--isla-out-cubic),
+    filter var(--isla-t-hover) !important;
 }
 
 html.isla-client [data-qa="huddle_invite_declined"],
-html.isla-client .p-huddle_invite_window_content__button_with_label_container:first-child > .p-huddle_invite_window_content__button {
+html.isla-client
+  .p-huddle_invite_window_content__button_with_label_container:first-child
+  > .p-huddle_invite_window_content__button {
   background: var(--isla-danger-tint) !important;
   /* Danger as text on its tint moves toward ink to keep AA. */
   color: color-mix(in srgb, var(--isla-danger) 65%, var(--isla-ink)) !important;

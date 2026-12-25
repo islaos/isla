@@ -22,7 +22,18 @@ export function ReplyField({ value = '', status = 'editing', to, onChange, onSen
   const glyph = { sent: glyphs.check, failed: glyphs.reload }[status] ?? glyphs.send;
   return (
     <div
-      style={{ position: 'relative', height: 36, borderRadius: 18, background: focus && !busy ? 'var(--isla-fillHover)' : 'var(--isla-fill)', boxShadow: failed ? 'inset 0 0 0 1px var(--isla-danger)' : undefined, display: 'flex', alignItems: 'center', gap: 8, padding: '0 4px 0 14px', boxSizing: 'border-box' }}
+      style={{
+        position: 'relative',
+        height: 36,
+        borderRadius: 18,
+        background: focus && !busy ? 'var(--isla-fillHover)' : 'var(--isla-fill)',
+        boxShadow: failed ? 'inset 0 0 0 1px var(--isla-danger)' : undefined,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8,
+        padding: '0 4px 0 14px',
+        boxSizing: 'border-box',
+      }}
     >
       <input
         aria-label={`Reply to ${to}`}
@@ -32,10 +43,32 @@ export function ReplyField({ value = '', status = 'editing', to, onChange, onSen
         autoFocus={focus}
         onChange={(e) => onChange?.(e.target.value)}
         onKeyDown={keys}
-        style={{ flex: 1, minWidth: 0, height: '100%', border: 0, outline: 'none', background: 'transparent', color: busy ? 'var(--isla-inkDim)' : 'var(--isla-ink)', caretColor: 'var(--isla-accent)', font: 'inherit', fontSize: 13 }}
+        style={{
+          flex: 1,
+          minWidth: 0,
+          height: '100%',
+          border: 0,
+          outline: 'none',
+          background: 'transparent',
+          color: busy ? 'var(--isla-inkDim)' : 'var(--isla-ink)',
+          caretColor: 'var(--isla-accent)',
+          font: 'inherit',
+          fontSize: 13,
+        }}
       />
       {words[status] ? (
-        <span role="status" style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: failed ? 'var(--isla-danger)' : 'var(--isla-inkDim)' }}>
+        <span
+          role="status"
+          style={{
+            flex: 'none',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 6,
+            fontSize: 12,
+            fontWeight: 700,
+            color: failed ? 'var(--isla-danger)' : 'var(--isla-inkDim)',
+          }}
+        >
           {status === 'sending' ? <Spinner size={12} /> : null}
           {words[status]}
         </span>

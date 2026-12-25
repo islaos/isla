@@ -17,19 +17,45 @@ function lerp(a, b, t) {
 // `dx`, `dy` offset every point (the goo layer's origin).
 function path(A, B, t, ox, oy) {
     const inset = 8;
-    const bcx = (B.l + B.r) / 2, bcy = (B.t + B.b) / 2;
-    const ax = clamp(bcx, A.l + inset, A.r - inset), ay = clamp(bcy, A.t + inset, A.b - inset);
-    const bx = clamp(ax, B.l + inset, B.r - inset), by = clamp(ay, B.t + inset, B.b - inset);
-    const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
-    if (len < 1 || t < 1)
-        return "";
-    const nx = -dy / len, ny = dx / len;
-    const E = t * 1.5, W = t * 0.62;
+    const bcx = (B.l + B.r) / 2,
+        bcy = (B.t + B.b) / 2;
+    const ax = clamp(bcx, A.l + inset, A.r - inset),
+        ay = clamp(bcy, A.t + inset, A.b - inset);
+    const bx = clamp(ax, B.l + inset, B.r - inset),
+        by = clamp(ay, B.t + inset, B.b - inset);
+    const dx = bx - ax,
+        dy = by - ay,
+        len = Math.hypot(dx, dy);
+    if (len < 1 || t < 1) return "";
+    const nx = -dy / len,
+        ny = dx / len;
+    const E = t * 1.5,
+        W = t * 0.62;
     const co = (4 * W - E) / 6;
     const p = (x, y, k) => (x + nx * k + ox).toFixed(2) + " " + (y + ny * k + oy).toFixed(2);
-    const m1x = lerp(ax, bx, 1 / 3), m1y = lerp(ay, by, 1 / 3);
-    const m2x = lerp(ax, bx, 2 / 3), m2y = lerp(ay, by, 2 / 3);
-    return "M" + p(ax, ay, E / 2) + " C" + p(m1x, m1y, co) + " " + p(m2x, m2y, co) + " " + p(bx, by, E / 2) + " L" + p(bx, by, -E / 2) + " C" + p(m2x, m2y, -co) + " " + p(m1x, m1y, -co) + " " + p(ax, ay, -E / 2) + " Z";
+    const m1x = lerp(ax, bx, 1 / 3),
+        m1y = lerp(ay, by, 1 / 3);
+    const m2x = lerp(ax, bx, 2 / 3),
+        m2y = lerp(ay, by, 2 / 3);
+    return (
+        "M" +
+        p(ax, ay, E / 2) +
+        " C" +
+        p(m1x, m1y, co) +
+        " " +
+        p(m2x, m2y, co) +
+        " " +
+        p(bx, by, E / 2) +
+        " L" +
+        p(bx, by, -E / 2) +
+        " C" +
+        p(m2x, m2y, -co) +
+        " " +
+        p(m1x, m1y, -co) +
+        " " +
+        p(ax, ay, -E / 2) +
+        " Z"
+    );
 }
 
 // Gap between two rects (0 when they touch or overlap).
@@ -50,7 +76,7 @@ function bud(dx, dy, cx, bottom, w, pinAt) {
         y: bottom + g,
         s: 0.7 + 0.3 * k,
         ink: clamp((g + 14) / 20, 0, 1),
-        tether: clamp(1 - Math.max(0, g) / 32, 0, 1)
+        tether: clamp(1 - Math.max(0, g) / 32, 0, 1),
     };
 }
 
@@ -65,35 +91,35 @@ function round2(v) {
 // Frame trace rows (tools/gestures) for Bubble and Ear items, `ox` added
 // to every x (window to monitor coordinates).
 function trace(bubbles, ears, ox) {
-    const bs = bubbles.map(b => ({
-                kind: "bubble",
-                key: b.key,
-                side: b.side,
-                mode: b.mode,
-                x: round1(b.rect.x + ox),
-                y: round1(b.rect.y),
-                w: round1(b.rect.w),
-                h: round1(b.rect.h),
-                r: round1(b.br.value * b.sc),
-                s: round2(b.ss.value),
-                vis: round2(b.vis.value),
-                tether: round2(b.tether.value),
-                ink: round2(b.ink.value)
-            }));
-    const es = ears.map(e => ({
-                kind: "ear",
-                key: e.key,
-                side: e.side,
-                phase: e.phase,
-                x: round1(e.vl + ox),
-                y: 0,
-                w: round1(e.vw),
-                h: round1(e.bodyHeight * e.s.value),
-                r: round1(e.bodyRadius * e.s.value),
-                o: round1(e.o.value),
-                s: round2(e.s.value),
-                tether: round2(e.tether.value),
-                ink: round2(e.ink.value)
-            }));
+    const bs = bubbles.map((b) => ({
+        kind: "bubble",
+        key: b.key,
+        side: b.side,
+        mode: b.mode,
+        x: round1(b.rect.x + ox),
+        y: round1(b.rect.y),
+        w: round1(b.rect.w),
+        h: round1(b.rect.h),
+        r: round1(b.br.value * b.sc),
+        s: round2(b.ss.value),
+        vis: round2(b.vis.value),
+        tether: round2(b.tether.value),
+        ink: round2(b.ink.value),
+    }));
+    const es = ears.map((e) => ({
+        kind: "ear",
+        key: e.key,
+        side: e.side,
+        phase: e.phase,
+        x: round1(e.vl + ox),
+        y: 0,
+        w: round1(e.vw),
+        h: round1(e.bodyHeight * e.s.value),
+        r: round1(e.bodyRadius * e.s.value),
+        o: round1(e.o.value),
+        s: round2(e.s.value),
+        tether: round2(e.tether.value),
+        ink: round2(e.ink.value),
+    }));
     return bs.concat(es);
 }

@@ -11,25 +11,25 @@ function trackRow(t, play, fallbackImage) {
         uri: t.uri,
         title: t.name,
         subtitle: Format.artistsOf(t),
-        image: t.album ? Format.imageOf(t.album.images, ROW_ART) : (fallbackImage || ""),
+        image: t.album ? Format.imageOf(t.album.images, ROW_ART) : fallbackImage || "",
         meta: Format.formatTime(t.duration_ms || 0),
         play: play,
         queueable: true,
-        explicit: !!t.explicit
+        explicit: !!t.explicit,
     });
 }
 
 // `play` undefined plays the episode alone; null leaves Enter unbound.
 function episodeRow(e, play, fallbackImage) {
-    const art = e.images && e.images.length > 0 ? e.images : (e.show ? e.show.images : null);
+    const art = e.images && e.images.length > 0 ? e.images : e.show ? e.show.images : null;
     return Base.row("episode", "show", {
         uri: e.uri,
         title: e.name,
-        subtitle: [Base.shortDate(e.release_date), Base.mins(e.duration_ms || 0)].filter(x => x).join(" \u00b7 "),
+        subtitle: [Base.shortDate(e.release_date), Base.mins(e.duration_ms || 0)].filter((x) => x).join(" \u00b7 "),
         image: Format.imageOf(art, ROW_ART) || fallbackImage || "",
         play: play === undefined ? { uris: [e.uri] } : play,
         queueable: true,
-        explicit: !!e.explicit
+        explicit: !!e.explicit,
     });
 }
 
@@ -51,7 +51,7 @@ function albumRow(a) {
         image: image,
         meta: Base.yearOf(a.release_date),
         play: { context_uri: a.uri },
-        open: Base.openOf("album", a, image)
+        open: Base.openOf("album", a, image),
     });
 }
 
@@ -64,7 +64,7 @@ function artistRow(a) {
         image: image,
         round: true,
         play: { context_uri: a.uri },
-        open: Base.openOf("artist", a, image)
+        open: Base.openOf("artist", a, image),
     });
 }
 
@@ -75,14 +75,13 @@ function playlistTotal(p) {
 }
 
 function ownerName(p) {
-    return p.owner ? (p.owner.display_name || p.owner.id) : "";
+    return p.owner ? p.owner.display_name || p.owner.id : "";
 }
 
 // Spotify only lists the songs of playlists you own or collaborate on.
 // `me` is { id, name } of the signed-in account; null answers unknown.
 function playlistReadable(p, me) {
-    if (p.collaborative)
-        return true;
+    if (p.collaborative) return true;
     return me ? !!(p.owner && p.owner.id === me.id) : null;
 }
 
@@ -91,8 +90,7 @@ function playlistRow(p, me) {
     const image = Format.imageOf(p.images, ROW_ART);
     const open = Base.openOf("playlist", p, image);
     const readable = playlistReadable(p, me);
-    if (readable !== null)
-        open.readable = readable;
+    if (readable !== null) open.readable = readable;
     return Base.row("playlist", "playlist", {
         uri: p.uri,
         title: p.name,
@@ -100,7 +98,7 @@ function playlistRow(p, me) {
         image: image,
         meta: total === null ? "" : Base.count(total, "song"),
         play: total === 0 ? null : { context_uri: p.uri },
-        open: open
+        open: open,
     });
 }
 
@@ -112,6 +110,6 @@ function showRow(s) {
         title: s.name,
         subtitle: "Podcast \u00b7 " + (s.publisher || ""),
         image: image,
-        open: Base.openOf("show", s, image)
+        open: Base.openOf("show", s, image),
     });
 }

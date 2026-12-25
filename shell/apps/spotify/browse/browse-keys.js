@@ -32,8 +32,7 @@ function listKey(b, key) {
 // row (in the field only while it is empty). Null when neither.
 function sortOrJump(b, event, inField) {
     const key = event.key;
-    if (key === Qt.Key_O && (event.modifiers & Qt.ControlModifier) !== 0)
-        return b.cycleSort();
+    if (key === Qt.Key_O && (event.modifiers & Qt.ControlModifier) !== 0) return b.cycleSort();
     if ((key === Qt.Key_Home || key === Qt.Key_End) && (!inField || b.query === "")) {
         b.jump(key === Qt.Key_End);
         return true;
@@ -48,14 +47,10 @@ function sortOrJump(b, event, inField) {
 // its cursor.
 function handle(b, event, inField) {
     const key = event.key;
-    if (isAlt(event) && (key === Qt.Key_Up || key === Qt.Key_Down))
-        return b.moveQueued(key === Qt.Key_Down ? 1 : -1);
-    if ((key === Qt.Key_Tab || key === Qt.Key_Backtab) && b.query !== "" && b.depth === 1)
-        return cycleFilter(b, event);
+    if (isAlt(event) && (key === Qt.Key_Up || key === Qt.Key_Down)) return b.moveQueued(key === Qt.Key_Down ? 1 : -1);
+    if ((key === Qt.Key_Tab || key === Qt.Key_Backtab) && b.query !== "" && b.depth === 1) return cycleFilter(b, event);
     const taken = sortOrJump(b, event, inField);
-    if (taken !== null)
-        return taken;
-    if (inField)
-        return key === Qt.Key_Left && b.depth > 1 && b.back();
+    if (taken !== null) return taken;
+    if (inField) return key === Qt.Key_Left && b.depth > 1 && b.back();
     return listKey(b, key);
 }

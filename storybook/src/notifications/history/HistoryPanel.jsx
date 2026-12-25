@@ -22,14 +22,37 @@ function summaryOf(st) {
 function Head({ st, on }) {
   return (
     <div style={{ height: h.head, display: 'flex', alignItems: 'center', gap: 12, padding: '0 2px 0 4px' }}>
-      <span style={{ width: 40, height: 40, borderRadius: 20, background: st.dnd ? 'var(--isla-fill)' : 'var(--isla-accentTint)', display: 'grid', placeItems: 'center', flex: 'none' }}>
-        <Glyph code={st.dnd ? glyphs.bellOff : pillGlyphs.bell} size={20} color={st.dnd ? 'var(--isla-inkDim)' : 'var(--isla-accent)'} />
+      <span
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: 20,
+          background: st.dnd ? 'var(--isla-fill)' : 'var(--isla-accentTint)',
+          display: 'grid',
+          placeItems: 'center',
+          flex: 'none',
+        }}
+      >
+        <Glyph
+          code={st.dnd ? glyphs.bellOff : pillGlyphs.bell}
+          size={20}
+          color={st.dnd ? 'var(--isla-inkDim)' : 'var(--isla-accent)'}
+        />
       </span>
       <span style={{ flex: 1, minWidth: 0, display: 'grid', gap: 2 }}>
-        <span id="notif-title" style={{ fontSize: 16, fontWeight: 700, color: 'var(--isla-ink)' }}>Notifications</span>
+        <span id="notif-title" style={{ fontSize: 16, fontWeight: 700, color: 'var(--isla-ink)' }}>
+          Notifications
+        </span>
         <span style={{ fontSize: 12, color: 'var(--isla-inkDim)' }}>{summaryOf(st)}</span>
       </span>
-      <CircleButton glyph={glyphs.bellOff} label="Do not disturb" aria-pressed={st.dnd} size={36} variant={st.dnd ? 'on' : 'quiet'} onPress={on.dnd} />
+      <CircleButton
+        glyph={glyphs.bellOff}
+        label="Do not disturb"
+        aria-pressed={st.dnd}
+        size={36}
+        variant={st.dnd ? 'on' : 'quiet'}
+        onPress={on.dnd}
+      />
       <CircleButton glyph={glyphs.close} label="Close" size={36} variant="quiet" onPress={on.close} />
     </div>
   );
@@ -38,7 +61,18 @@ function Head({ st, on }) {
 // While Do not disturb is on, a raised note says where new ones go.
 function DndNote({ on }) {
   return (
-    <div style={{ height: h.dnd, marginBottom: 8, borderRadius: 18, background: 'var(--isla-raised)', display: 'flex', alignItems: 'center', gap: 10, padding: '0 6px 0 14px' }}>
+    <div
+      style={{
+        height: h.dnd,
+        marginBottom: 8,
+        borderRadius: 18,
+        background: 'var(--isla-raised)',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
+        padding: '0 6px 0 14px',
+      }}
+    >
       <span style={{ flex: 1, minWidth: 0, fontSize: 12.5, color: 'var(--isla-inkDim)' }}>
         <b style={{ color: 'var(--isla-ink)' }}>Do not disturb is on.</b> New ones wait here without a sound.
       </span>
@@ -54,7 +88,22 @@ function List({ st, on }) {
     <div style={{ display: 'grid', gap: h.rowGap }}>
       {sectionsOf(st).map((section) => (
         <section key={section.title} aria-label={section.title} style={{ display: 'grid', gap: h.rowGap }}>
-          <h3 style={{ margin: 0, height: h.label, display: 'flex', alignItems: 'flex-end', paddingBottom: 6, boxSizing: 'border-box', paddingLeft: 12, fontSize: 12.5, fontWeight: 700, color: 'var(--isla-inkDim)' }}>{section.title}</h3>
+          <h3
+            style={{
+              margin: 0,
+              height: h.label,
+              display: 'flex',
+              alignItems: 'flex-end',
+              paddingBottom: 6,
+              boxSizing: 'border-box',
+              paddingLeft: 12,
+              fontSize: 12.5,
+              fontWeight: 700,
+              color: 'var(--isla-inkDim)',
+            }}
+          >
+            {section.title}
+          </h3>
           <div role="list" style={{ display: 'grid', gap: h.rowGap }}>
             {section.groups.map((g) => (
               <NoteGroup key={g.key} group={g} open={st.open.includes(g.key)} on={on} />
@@ -69,7 +118,16 @@ function List({ st, on }) {
 function Foot({ st, on }) {
   const unread = st.items.some((i) => i.unread);
   return (
-    <div style={{ height: h.foot, marginTop: h.footGap, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+    <div
+      style={{
+        height: h.foot,
+        marginTop: h.footGap,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 8,
+      }}
+    >
       <Button variant="quiet" glyph={checkAll} disabled={!unread} onPress={on.readAll}>
         Mark all as read
       </Button>
@@ -85,21 +143,52 @@ function Foot({ st, on }) {
 export function HistoryPanel({ state: st, on = {} }) {
   const height = historyHeight(st);
   return (
-    <div role="dialog" aria-labelledby="notif-title" style={{ position: 'absolute', left: 0, top: 0, width: h.w, height, padding: `${h.padT}px ${h.padX}px ${h.padB}px`, boxSizing: 'border-box', display: 'flex', flexDirection: 'column' }}>
+    <div
+      role="dialog"
+      aria-labelledby="notif-title"
+      style={{
+        position: 'absolute',
+        left: 0,
+        top: 0,
+        width: h.w,
+        height,
+        padding: `${h.padT}px ${h.padX}px ${h.padB}px`,
+        boxSizing: 'border-box',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
       <div style={{ marginBottom: h.headGap }}>
         <Head st={st} on={on} />
       </div>
       {st.dnd ? <DndNote on={on} /> : null}
       {st.items.length ? (
         <>
-          <div style={{ flex: 1, minHeight: 0, overflow: 'auto', margin: '0 -4px', padding: '0 4px', maskImage: height >= h.max ? 'linear-gradient(#000 calc(100% - 24px), transparent)' : undefined }}>
+          <div
+            style={{
+              flex: 1,
+              minHeight: 0,
+              overflow: 'auto',
+              margin: '0 -4px',
+              padding: '0 4px',
+              maskImage: height >= h.max ? 'linear-gradient(#000 calc(100% - 24px), transparent)' : undefined,
+            }}
+          >
             <List st={st} on={on} />
           </div>
           <Foot st={st} on={on} />
         </>
       ) : (
         <div style={{ height: h.empty, display: 'grid', placeItems: 'center' }}>
-          <EmptyState glyph={checkAll} title="You are all caught up" body={st.dnd ? 'Do not disturb is on, so new ones land here quietly.' : 'New notifications land here once their banner goes by.'} />
+          <EmptyState
+            glyph={checkAll}
+            title="You are all caught up"
+            body={
+              st.dnd
+                ? 'Do not disturb is on, so new ones land here quietly.'
+                : 'New notifications land here once their banner goes by.'
+            }
+          />
         </div>
       )}
     </div>

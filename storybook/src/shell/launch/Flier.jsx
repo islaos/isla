@@ -12,7 +12,11 @@ export const flightSpring = { response: 0.52, dampingFraction: 0.82 };
 
 // 0 in its tile, 1 in the app header; past 1 while it overshoots.
 export function flightAt(history, time) {
-  return springAt(changesOf(history, (st) => (st.view === 'app' ? 1 : 0)), time, flightSpring).value;
+  return springAt(
+    changesOf(history, (st) => (st.view === 'app' ? 1 : 0)),
+    time,
+    flightSpring,
+  ).value;
 }
 
 const mix = (a, b, p) => a + (b - a) * p;
@@ -43,9 +47,26 @@ export function Flier({ state, p, width, settle = false, to = appIconSpot }) {
   const tile = Math.max(0, Math.min(1, p * 1.6 - 0.3));
   const box = { position: 'absolute', inset: 0, display: 'flex' };
   return (
-    <div aria-hidden="true" data-probe="flier" style={{ position: 'absolute', left: width / 2, top: 0, width: size, height: size, transform: `translate(${mix(from.x, to.x, p)}px, ${mix(from.y, to.y, p)}px)`, opacity: fade, zIndex: 5 }}>
-      <span style={{ ...box, opacity: 1 - tile }}><AppIcon app={app} size={size} variant="mono" /></span>
-      <span style={{ ...box, opacity: tile }}><AppIcon app={app} size={size} variant="tile" /></span>
+    <div
+      aria-hidden="true"
+      data-probe="flier"
+      style={{
+        position: 'absolute',
+        left: width / 2,
+        top: 0,
+        width: size,
+        height: size,
+        transform: `translate(${mix(from.x, to.x, p)}px, ${mix(from.y, to.y, p)}px)`,
+        opacity: fade,
+        zIndex: 5,
+      }}
+    >
+      <span style={{ ...box, opacity: 1 - tile }}>
+        <AppIcon app={app} size={size} variant="mono" />
+      </span>
+      <span style={{ ...box, opacity: tile }}>
+        <AppIcon app={app} size={size} variant="tile" />
+      </span>
     </div>
   );
 }

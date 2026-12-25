@@ -20,8 +20,7 @@ function apply(raw) {
         // Built-in ids are their names in lower case ("adw", "laguna");
         // builtin() falls back to the first for an unknown id.
         const name = String(next.paletteCommunity ?? "ADW").toLowerCase();
-        if (Palettes.builtin(name).id === name)
-            next.paletteBuiltin = name;
+        if (Palettes.builtin(name).id === name) next.paletteBuiltin = name;
         next.paletteSource = "builtin";
         changed = true;
     }
@@ -29,8 +28,7 @@ function apply(raw) {
         delete next.paletteCommunity;
         changed = true;
     }
-    if (moveFullRate(next))
-        changed = true;
+    if (moveFullRate(next)) changed = true;
     return changed ? next : null;
 }
 
@@ -38,8 +36,7 @@ function apply(raw) {
 // display) makes the one shader frame rate "display"; the key goes.
 function moveFullRate(next) {
     const motion = next.wallpaperMotion;
-    if (!motion || typeof motion !== "object")
-        return false;
+    if (!motion || typeof motion !== "object") return false;
     let found = false;
     let on = false;
     const rewritten = {};
@@ -54,10 +51,8 @@ function moveFullRate(next) {
             rewritten[output] = entry;
         }
     }
-    if (!found)
-        return false;
+    if (!found) return false;
     next.wallpaperMotion = rewritten;
-    if (on)
-        next.wallpaperShaderRate = "display";
+    if (on) next.wallpaperShaderRate = "display";
     return true;
 }

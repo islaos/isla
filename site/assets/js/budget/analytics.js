@@ -94,7 +94,8 @@ export function mountAnalytics() {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
     document.head.append(script);
   };
-  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 1500));
+  const idle = () =>
+    'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 1500);
   if (document.readyState === 'complete') idle();
   else addEventListener('load', idle, { once: true });
 }
@@ -124,9 +125,7 @@ export function wireAnalyticsToggle() {
     button.hidden = gpc;
     button.textContent = i18n(off ? 'priv.anOn' : 'priv.anOff');
     button.setAttribute('aria-pressed', off ? 'true' : 'false');
-    status.textContent = gpc
-      ? i18n('priv.gpc')
-      : i18n(off ? 'priv.anNo' : 'priv.anYes');
+    status.textContent = gpc ? i18n('priv.gpc') : i18n(off ? 'priv.anNo' : 'priv.anYes');
   };
   button.addEventListener('click', () => {
     setTracking(!tracking());

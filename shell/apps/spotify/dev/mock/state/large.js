@@ -15,8 +15,12 @@ var counts = { artists: 315, albums: 800, liked: 4988, saved: 236, playlists: 12
 
 var built = null;
 
-var albumCovers = Catalog.albumDefs.map(function (d) { return "album-" + d.id; });
-var artistCovers = Object.keys(Catalog.artists).map(function (k) { return "artist-" + k; });
+var albumCovers = Catalog.albumDefs.map(function (d) {
+    return "album-" + d.id;
+});
+var artistCovers = Object.keys(Catalog.artists).map(function (k) {
+    return "artist-" + k;
+});
 var playlistCovers = ["playlist-corrida", "playlist-descobertas", "playlist-estrada"].concat(albumCovers);
 
 function cover(list, id) {
@@ -30,7 +34,12 @@ function makeArtists(r) {
     for (var i = 0; i < counts.artists; i++) {
         var id = "ga-" + (i + 1);
         var special = i % 24 === 11 ? Names.specialArtists[(i - 11) / 24] : "";
-        map[id] = { id: id, name: special || Names.artistName(r), genres: [Names.pick(r, Names.genres)], cover: cover(artistCovers, id) };
+        map[id] = {
+            id: id,
+            name: special || Names.artistName(r),
+            genres: [Names.pick(r, Names.genres)],
+            cover: cover(artistCovers, id),
+        };
         order.push(id);
     }
     return { map: map, order: order };
@@ -44,8 +53,15 @@ function makeAlbums(r, artistIds) {
     for (var i = 0; i < counts.albums; i++) {
         var id = "gl-" + (i + 1);
         var single = r() < 0.15;
-        var def = { id: id, name: Names.title(r), artist: Names.pick(r, artistIds), year: Names.between(r, 1998, 2026),
-            type: single ? "single" : "album", cover: cover(albumCovers, id), tracks: [] };
+        var def = {
+            id: id,
+            name: Names.title(r),
+            artist: Names.pick(r, artistIds),
+            year: Names.between(r, 1998, 2026),
+            type: single ? "single" : "album",
+            cover: cover(albumCovers, id),
+            tracks: [],
+        };
         for (var n = single ? 1 : Names.between(r, 6, 13); n > 0; n--) {
             def.tracks.push([single ? def.name : Names.title(r), Names.between(r, 2, 6), Names.between(r, 0, 59)]);
             tracks.push(id + "-" + def.tracks.length);
@@ -93,11 +109,16 @@ function makePlaylists(r, pool) {
         var id = archive ? "arquivo" : "gp-" + (i + 1);
         var size = archive ? counts.archive : Names.between(r, 0, 60);
         var tracks = [];
-        for (var k = 0; k < size; k++)
-            tracks.push(pool[(at + k) % pool.length]);
+        for (var k = 0; k < size; k++) tracks.push(pool[(at + k) % pool.length]);
         at += size;
-        var p = { id: id, name: archive ? "Arquivo 2019" : Names.playlistName(r), owner: Catalog.me.id, collaborative: false,
-            tracks: tracks, cover: size > 0 ? cover(playlistCovers, id) : "" };
+        var p = {
+            id: id,
+            name: archive ? "Arquivo 2019" : Names.playlistName(r),
+            owner: Catalog.me.id,
+            collaborative: false,
+            tracks: tracks,
+            cover: size > 0 ? cover(playlistCovers, id) : "",
+        };
         list.push(p);
         map[id] = p;
     }
@@ -110,22 +131,31 @@ function makePlaylists(r, pool) {
 //   saved                        [album id, added_at];  byArtist   artist id -> [album defs]
 //   playlistList                 playlist defs in the account's order
 function data() {
-    if (built)
-        return built;
+    if (built) return built;
     var r = Names.prng(20191);
     var artists = makeArtists(r);
     var albums = makeAlbums(r, artists.order);
     var liked = shuffle(r, albums.tracks).slice(0, counts.liked);
     var likedDates = dates(r, liked.length, Date.UTC(2025, 4, 30, 21, 12, 7), 6, 22);
     var likedAt = {};
-    liked.forEach(function (id, i) { likedAt[id] = likedDates[i]; });
+    liked.forEach(function (id, i) {
+        likedAt[id] = likedDates[i];
+    });
     var savedIds = shuffle(r, Object.keys(albums.map)).slice(0, counts.saved);
     var savedDates = dates(r, savedIds.length, Date.UTC(2026, 0, 30, 19, 4, 11), 168, 408);
     var playlists = makePlaylists(r, shuffle(r, albums.tracks));
     built = {
-        artists: artists.map, followed: artists.order, albums: albums.map, byArtist: albums.byArtist,
-        liked: liked, likedAt: likedAt, saved: savedIds.map(function (id, i) { return [id, savedDates[i]]; }),
-        playlists: playlists.map, playlistList: playlists.list
+        artists: artists.map,
+        followed: artists.order,
+        albums: albums.map,
+        byArtist: albums.byArtist,
+        liked: liked,
+        likedAt: likedAt,
+        saved: savedIds.map(function (id, i) {
+            return [id, savedDates[i]];
+        }),
+        playlists: playlists.map,
+        playlistList: playlists.list,
     };
     return built;
 }

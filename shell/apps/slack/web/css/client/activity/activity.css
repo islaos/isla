@@ -7,7 +7,10 @@
 /* Their lists live in the same card, at Home's width on every tab; items
  * are rows on the card, not boxed cards of their own. */
 
-html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar :is(.c-select_input, .c-multi_select_input, [data-qa="multi_select_input"]) {
+html.isla-client
+  .p-view_contents--sidebar
+  .p-dms_page_header_search_bar
+  :is(.c-select_input, .c-multi_select_input, [data-qa="multi_select_input"]) {
   height: 32px !important;
   max-height: 32px !important;
   padding: 0 12px !important;
@@ -24,7 +27,11 @@ html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar {
   margin: 0 2px 3px !important;
 }
 
-html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar [data-qa="multi_select_input"] [class*="placeholder__"] {
+html.isla-client
+  .p-view_contents--sidebar
+  .p-dms_page_header_search_bar
+  [data-qa="multi_select_input"]
+  [class*="placeholder__"] {
   top: 6px !important;
 }
 
@@ -44,7 +51,11 @@ html.isla-client .p-view_contents--sidebar .p-dms_page_header__button {
   flex: none !important;
 }
 
-html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar [data-qa="multi_select_input"] > [class*="icon__"] {
+html.isla-client
+  .p-view_contents--sidebar
+  .p-dms_page_header_search_bar
+  [data-qa="multi_select_input"]
+  > [class*="icon__"] {
   left: 12px !important;
   height: 100% !important;
 }

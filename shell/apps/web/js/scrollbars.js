@@ -33,30 +33,25 @@ let edgeShown = null;
 // The nearest element under the point that scrolls vertically.
 const scrollerAt = (x, y) => {
     for (let el = document.elementFromPoint(x, y); el; el = el.parentElement) {
-        if (el.scrollHeight <= el.clientHeight + 1)
-            continue;
+        if (el.scrollHeight <= el.clientHeight + 1) continue;
         const overflow = getComputedStyle(el).overflowY;
-        if (overflow === "auto" || overflow === "scroll" || el === document.scrollingElement)
-            return el;
+        if (overflow === "auto" || overflow === "scroll" || el === document.scrollingElement) return el;
     }
     return null;
 };
 
 // Marks `el` (or nothing) as the shown scroller; marking again restores
 // the attribute if a render dropped it.
-const showEdge = el => {
-    if (edgeShown !== el)
-        edgeShown?.removeAttribute("data-isla-edge");
+const showEdge = (el) => {
+    if (edgeShown !== el) edgeShown?.removeAttribute("data-isla-edge");
     edgeShown = el;
-    if (el && !el.hasAttribute("data-isla-edge"))
-        el.setAttribute("data-isla-edge", "");
+    if (el && !el.hasAttribute("data-isla-edge")) el.setAttribute("data-isla-edge", "");
 };
 cleanups.push(() => showEdge(null));
 
-const edgeMove = event => {
+const edgeMove = (event) => {
     // A thumb being dragged stays shown until the button is let go.
-    if (event.buttons && edgeShown)
-        return;
+    if (event.buttons && edgeShown) return;
     const el = scrollerAt(event.clientX, event.clientY);
     const right = !el ? 0 : el === document.scrollingElement ? window.innerWidth : el.getBoundingClientRect().right;
     showEdge(el && right - event.clientX <= edgeStrip ? el : null);

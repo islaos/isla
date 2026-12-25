@@ -31,7 +31,7 @@
   "hl.cache": "A prebuilt cache, so nobody compiles Qt.",
   "lim.vm": "Used daily on the maintainer's computer and tested in virtual machines. Other hardware may behave differently.",
   "lim.secureboot": "No Secure Boot.",
-  "lim.nvidia": "NVIDIA cards use the open Mesa driver.",
+  "lim.nvidia": "NVIDIA's own driver is offered at install, for GTX 16, RTX 20 and newer cards. Older cards use the open Mesa driver.",
   "lim.english": "Some parts are still in English only.",
   "lim.i18n": "The interface is in English, with partial Brazilian Portuguese.",
   "step.get": "Download every ISO part and SHA256SUMS into one folder.",

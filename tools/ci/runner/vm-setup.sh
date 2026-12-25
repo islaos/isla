@@ -11,6 +11,8 @@ set -euo pipefail
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 # GitHub's kernels ship vkms; the generic Ubuntu one of VMX keeps it in an extra package.
 if ! modinfo vkms >/dev/null 2>&1; then
+  # A VMX boot sometimes leaves /boot unmounted, and depmod needs the System.map in it.
+  mountpoint -q /boot || sudo mount /boot
   sudo apt-get update -qq
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "linux-modules-extra-$(uname -r)"
 fi

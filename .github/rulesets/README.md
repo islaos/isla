@@ -44,8 +44,8 @@ required check whose workflow never starts would stay pending forever.
 - [ ] Actions settings: require approval before workflows run for outside
       contributors, and a read-only default token
 - [ ] No secret is exposed to workflows triggered by forks
-- [ ] Private vulnerability reporting on (SECURITY and the code of conduct
-      point to it), with secret scanning and push protection
+- [ ] Secret scanning and push protection on. Vulnerability and conduct
+      reports go to security@islaos.org (Cloudflare Email Routing)
 - [ ] Two-factor authentication required in the organization
 - [ ] History checked for secrets and personal data
 - [ ] Change the visibility, then run `apply.sh` and confirm both rulesets

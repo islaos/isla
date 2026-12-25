@@ -29,7 +29,7 @@
   "hl.nix": "Configure cada app e cada atalho pelo Nix.",
   "hl.original": "A opção de visual original: use qualquer app web com a cara do próprio site.",
   "hl.cache": "Um cache pronto, para ninguém ter que compilar o Qt.",
-  "lim.vm": "Testada só em máquinas virtuais.",
+  "lim.vm": "Usada todo dia no computador do mantenedor e testada em máquinas virtuais. Outros equipamentos podem se comportar diferente.",
   "lim.secureboot": "Sem Secure Boot.",
   "lim.nvidia": "Placas NVIDIA usam o driver aberto Mesa.",
   "lim.english": "Algumas partes ainda estão só em inglês.",

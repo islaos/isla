@@ -29,7 +29,7 @@
   "hl.nix": "Réglez chaque appli et chaque raccourci depuis Nix.",
   "hl.original": "L'option apparence d'origine : utilisez un service rhabillé tel que son éditeur le dessine.",
   "hl.cache": "Un cache précompilé, pour que personne n'ait à compiler Qt.",
-  "lim.vm": "Testée uniquement dans des machines virtuelles.",
+  "lim.vm": "Utilisée chaque jour sur l'ordinateur du mainteneur et testée dans des machines virtuelles. D'autres matériels peuvent se comporter différemment.",
   "lim.secureboot": "Pas de Secure Boot.",
   "lim.nvidia": "Les cartes NVIDIA utilisent le pilote libre Mesa.",
   "lim.english": "Certaines parties sont encore uniquement en anglais.",

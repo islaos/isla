@@ -29,7 +29,7 @@
   "hl.nix": "Set each app and each shortcut from Nix.",
   "hl.original": "The original look option: use a restyled service as its maker draws it.",
   "hl.cache": "A prebuilt cache, so nobody compiles Qt.",
-  "lim.vm": "Tested in virtual machines only.",
+  "lim.vm": "Used daily on the maintainer's computer and tested in virtual machines. Other hardware may behave differently.",
   "lim.secureboot": "No Secure Boot.",
   "lim.nvidia": "NVIDIA cards use the open Mesa driver.",
   "lim.english": "Some parts are still in English only.",

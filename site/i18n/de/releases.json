@@ -31,7 +31,7 @@
   "hl.cache": "Ein fertig gebauter Cache, damit niemand Qt kompilieren muss.",
   "lim.vm": "Täglich auf dem Rechner des Maintainers im Einsatz und in virtuellen Maschinen getestet. Andere Hardware kann sich anders verhalten.",
   "lim.secureboot": "Kein Secure Boot.",
-  "lim.nvidia": "NVIDIA-Karten nutzen den offenen Mesa-Treiber.",
+  "lim.nvidia": "Der eigene Treiber von NVIDIA wird bei der Installation angeboten, für GTX 16, RTX 20 und neuere Karten. Ältere Karten nutzen den offenen Mesa-Treiber.",
   "lim.english": "Einige Teile gibt es noch nur auf Englisch.",
   "lim.i18n": "Die Oberfläche ist auf Englisch, mit teilweisem brasilianischem Portugiesisch.",
   "step.get": "Lade alle ISO-Teile und SHA256SUMS in denselben Ordner.",

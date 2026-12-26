@@ -44,10 +44,10 @@ QtObject {
         deck.say(e.spoken || deck.labelOf(e));
     }
 
-    // The track changed: a 3 s peek (unless the setting is off). `data`
+    // The track changed: a 3 s peek (unless it or what plays is off). `data`
     // ({ title, artist, art }) stands in for Media (dev fakes).
     function peek(data) {
-        if (!IslaState.trackPeek || !temps.passive || (!data && !Media.active))
+        if (!IslaState.trackPeek || !IslaState.showPlaying || !temps.passive || (!data && !Media.active))
             return;
         arrive({
             key: "peek",
@@ -84,6 +84,16 @@ QtObject {
                     data: null
                 })
         });
+    }
+
+    // A peek on screen goes when what plays is hidden.
+    property Connections privacyHook: Connections {
+        target: IslaState
+
+        function onShowPlayingChanged() {
+            if (!IslaState.showPlaying)
+                arrivals.temps.dismiss("peek");
+        }
     }
 
     property Connections mediaHook: Connections {

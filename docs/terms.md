@@ -383,11 +383,12 @@ not "Pin Expanded Pill"), except the product names.
 |Open themes folder|Your own themes: JSON files, see docs/themes.md; its button is "Open"|
 |On hover|Nothing, Expand|
 |Pin expanded pill|Rest as the expanded pill, not the minimal one|
-|Expanded pill shows|Date, Clock, Media, Next event, Weather, Workspaces, Network and sound; Date is today, short, in Qt's locale format ("Tue, Oct 27")|
+|Expanded pill shows|Date, Clock, Media, Next event, Weather, Workspaces, Network and sound, then plugin glances by their label; Date is today, short, in Qt's locale format ("Tue, Oct 27")|
 |Show workspaces on the island|Off: they only show for 1.2 s when switching|
 |Only the number on the minimal pill|Instead of the full strip|
 |Return to rest after|With no input and the pointer off the island|
 |Glances on monitors|Each its own, Synced|
+|Show what is playing|Titles, artists, artwork and lyrics in the pill; off, only the equalizer. Also a Media quick action. The Media card and the hub show them either way|
 |Peek at the track on song change|The new song shows in the pill for 3 s|
 |Spotify|Isla's Spotify app: the dock, the launcher, Super+S and Spotify Connect; off, it is inert and hidden and the media keys go to the MPRIS player|
 |Reduced motion|No springs, slides or blur|

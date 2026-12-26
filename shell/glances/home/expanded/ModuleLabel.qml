@@ -1,13 +1,14 @@
-// The text of an expanded Home module: 14 px, elided at 150.
+// The text of an expanded Home module: 14 px, elided at `limit`.
 import QtQuick
 import qs.services.state
 import qs.ui
 
 Text {
     property bool bold: false
+    property real limit: 150
 
     anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-    width: Math.min(150, implicitWidth)
+    width: Math.min(limit, implicitWidth)
     elide: Text.ElideRight
     font.family: Theme.font
     font.pixelSize: Theme.fs(14)

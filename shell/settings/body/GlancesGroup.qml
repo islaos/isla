@@ -43,11 +43,24 @@ SettingsCard {
         }
     }
     SettingRow {
+        nixKey: "showPlaying" // i18n: not text
+        title: qsTr("Show what is playing")
+        sub: qsTr("Titles, artists and artwork in the pill")
+
+        Toggle {
+            label: qsTr("Show what is playing")
+            checked: IslaState.showPlaying
+            onToggled: value => group.set("showPlaying", value)
+        }
+    }
+    SettingRow {
+        off: !IslaState.showPlaying
         nixKey: "trackPeek" // i18n: not text
         title: qsTr("Peek at the track on song change")
 
         Toggle {
             label: qsTr("Peek at the track on song change")
+            available: IslaState.showPlaying
             checked: IslaState.trackPeek
             onToggled: value => group.set("trackPeek", value)
         }

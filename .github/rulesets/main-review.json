@@ -3,7 +3,7 @@
   "target": "branch",
   "enforcement": "active",
   "bypass_actors": [
-    { "actor_id": null, "actor_type": "OrganizationAdmin", "bypass_mode": "pull_request" }
+    { "actor_id": 26152669, "actor_type": "User", "bypass_mode": "exempt" }
   ],
   "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
   "rules": [

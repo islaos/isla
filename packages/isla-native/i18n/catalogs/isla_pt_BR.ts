@@ -168,6 +168,13 @@
     </message>
 </context>
 <context>
+    <name>AppMarks</name>
+    <message>
+        <source>Apps</source>
+        <translation>Apps</translation>
+    </message>
+</context>
+<context>
     <name>AppRow</name>
     <message>
         <source>Open in the island</source>
@@ -199,6 +206,13 @@
     <message>
         <source>Nothing matches “%1”. Start with = to calculate, : for emoji or &gt; for the clipboard.</source>
         <translation>Nada corresponde a “%1”. Comece com = para calcular, : para emoji ou &gt; para a área de transferência.</translation>
+    </message>
+</context>
+<context>
+    <name>AppsDef</name>
+    <message>
+        <source>Apps</source>
+        <translation>Apps</translation>
     </message>
 </context>
 <context>
@@ -270,6 +284,16 @@
     <message>
         <source>The site as its maker draws it</source>
         <translation>O site como o fabricante o desenha</translation>
+    </message>
+</context>
+<context>
+    <name>AppsWidget</name>
+    <message numerus="yes">
+        <source>%n more app(s)</source>
+        <translation>
+            <numerusform>Mais %n app</numerusform>
+            <numerusform>Mais %n apps</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -1945,6 +1969,13 @@
     </message>
 </context>
 <context>
+    <name>HomeCell</name>
+    <message>
+        <source>%1, %2, column %3, row %4</source>
+        <translation>%1, %2, coluna %3, linha %4</translation>
+    </message>
+</context>
+<context>
     <name>HomeGlance</name>
     <message>
         <source>Home</source>
@@ -1974,13 +2005,6 @@
     <message>
         <source>Island settings</source>
         <translation>Ajustes da ilha</translation>
-    </message>
-</context>
-<context>
-    <name>HubTile</name>
-    <message>
-        <source>%1, open</source>
-        <translation>%1, abrir</translation>
     </message>
 </context>
 <context>
@@ -2653,6 +2677,17 @@
     </message>
 </context>
 <context>
+    <name>MediaSmall</name>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+</context>
+<context>
     <name>MediaSource</name>
     <message>
         <source>Now playing</source>
@@ -2991,10 +3026,39 @@
     </message>
 </context>
 <context>
+    <name>NoteCount</name>
+    <message>
+        <source>New</source>
+        <comment>notifications</comment>
+        <translation>Novas</translation>
+    </message>
+</context>
+<context>
     <name>NoteEditor</name>
     <message>
         <source>Scratchpad</source>
         <translation>Bloco de rascunho</translation>
+    </message>
+</context>
+<context>
+    <name>NoteEmpty</name>
+    <message>
+        <source>New notifications wait here quietly.</source>
+        <translation>As novas notificações esperam aqui em silêncio.</translation>
+    </message>
+    <message>
+        <source>You are all caught up.</source>
+        <translation>Você está em dia.</translation>
+    </message>
+</context>
+<context>
+    <name>NoteLatest</name>
+    <message numerus="yes">
+        <source>Show %n more</source>
+        <translation>
+            <numerusform>Mostrar mais %n</numerusform>
+            <numerusform>Mostrar mais %n</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -3006,6 +3070,17 @@
     <message>
         <source>Nothing scheduled</source>
         <translation>Nada marcado</translation>
+    </message>
+</context>
+<context>
+    <name>NoteList</name>
+    <message>
+        <source>History cleared</source>
+        <translation>Histórico limpo</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
     </message>
 </context>
 <context>
@@ -3155,6 +3230,13 @@
     <message>
         <source>Earlier</source>
         <translation>Anteriores</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationsDef</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificações</translation>
     </message>
 </context>
 <context>

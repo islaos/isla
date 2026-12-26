@@ -2,6 +2,16 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="en">
 <context>
+    <name>AppsWidget</name>
+    <message numerus="yes">
+        <source>%n more app(s)</source>
+        <translation>
+            <numerusform>%n more app</numerusform>
+            <numerusform>%n more apps</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ArriveRow</name>
     <message numerus="yes">
         <source>%n people</source>
@@ -143,6 +153,16 @@
         <translation>
             <numerusform>+%n tomorrow</numerusform>
             <numerusform>+%n tomorrow</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>NoteLatest</name>
+    <message numerus="yes">
+        <source>Show %n more</source>
+        <translation>
+            <numerusform>Show %n more</numerusform>
+            <numerusform>Show %n more</numerusform>
         </translation>
     </message>
 </context>

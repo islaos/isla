@@ -20,6 +20,10 @@ Item {
     property bool live: false
     property real mprisPosition: 0
     readonly property real position: Media.fromSpotify ? Media.spotifyPosition : mprisPosition
+    // The home widget's Large form grows the art and rounds like a widget.
+    property int artSize: 56
+    property int cornerRadius: 22
+    readonly property real inset: Math.max(12, (height - artSize - 26) / 2)
     // While dragging, the bar shows where the release will seek to.
     readonly property real shownPosition: bar.pressed ? bar.preview : position
 
@@ -52,7 +56,7 @@ Item {
 
     ClippingRectangle {
         anchors.fill: parent
-        radius: 22
+        radius: card.cornerRadius
         color: Theme.raised
 
         CoverGlow {
@@ -67,8 +71,8 @@ Item {
         id: art
 
         x: 12
-        y: 12
-        size: 56
+        y: card.inset
+        size: card.artSize
         radius: 12
         source: Media.art
     }

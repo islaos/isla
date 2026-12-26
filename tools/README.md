@@ -23,6 +23,7 @@ Nothing here ships with Isla. A `fake-*` script replaces a real command or servi
 - `format/`: The Prettier plugin that reads the `.pragma` and `.import` lines of QML's JavaScript.
 - `greeter/`: Runs the login screen in the sandbox.
 - `guide/`: Fails when the Features guide drifts from the binds and IPC functions, and opens every Features row.
+- `home/`: Node tests of the Home grid's placement and saved layout.
 - `i18n/`: The translation checks and the catalog refresh.
 - `lock/`: Runs the lock screen in the sandbox and measures it.
 - `monitors/`: Node tests of the monitor layout rules.

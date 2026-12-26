@@ -16,9 +16,9 @@ QtObject {
             sections: p.keys.live.map(s => s.name + ":" + s.count),
             focus: p.keys.focused(),
             live: p.strip.entries.slice(0, p.strip.shown).map(e => e.key),
-            glances: p.grid.names,
-            apps: p.apps.cols,
-            notifications: p.history.rows
+            glances: p.grid.ordered.map(i => i.id),
+            apps: p.grid.apps?.cols ?? 0,
+            notifications: p.grid.history?.rows ?? 0
         };
     }
 

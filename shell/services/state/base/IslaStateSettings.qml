@@ -55,9 +55,11 @@ Singleton {
     // The static glances the user put in the pill; every other one is on
     // Home only. Home, live, temporary glances and Pending always show.
     readonly property var glancePill: saved.glancePill
-    // The hub's apps (right click: Pin to / Unpin from the hub), by name, and the glances hidden from it.
+    // The hub's apps (right click: Pin to / Unpin from the hub), by name, and the glances the old hub
+    // had hidden, which stay out of the first widget layout.
     readonly property var hubApps: saved.hubApps
     readonly property var hubGlancesHidden: saved.hubGlancesHidden
+    readonly property var hubLayout: saved.hubLayout
     readonly property bool reducedMotion: saved.reducedMotion
     readonly property bool demoHidesMusic: saved.demoHidesMusic
     // Appearance: "auto", "light" or "dark", and the theme of each mode
@@ -145,12 +147,6 @@ Singleton {
         setIslandPref("hubApps", Object.assign({}, hubApps, {
             [name]: on
         }));
-    }
-
-    // Shows a glance's tile in the hub again, or hides it.
-    function setHubGlance(name, shown) {
-        const rest = hubGlancesHidden.filter(n => n !== name);
-        setIslandPref("hubGlancesHidden", shown ? rest : rest.concat(name));
     }
 
     function setWhatsappFolded(folded) {

@@ -1,4 +1,4 @@
-// One round button of the hub's app row: the app's glyph, a count badge and a running dot.
+// One round app button of the apps widget: the app's glyph, a count badge and a running dot.
 import QtQuick
 import QtQuick.Effects
 import Quickshell
@@ -7,7 +7,7 @@ import qs.panel.hub
 import qs.services.state
 import qs.ui
 
-// Drawn in the Isla theme's white glyphs tinted ink; AppGrid lays them out
+// Drawn in the Isla theme's white glyphs tinted ink; the apps widget lays them out
 // and owns the tooltip and the menu.
 Item {
     id: button

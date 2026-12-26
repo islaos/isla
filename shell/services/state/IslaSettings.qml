@@ -36,6 +36,8 @@ JsonAdapter {
     // and false unpinned (the app's own `inHub` otherwise), and the glances hidden from its grid.
     property var hubApps: ({})
     property var hubGlancesHidden: []
+    // Home's widgets, {version, widgets: [{id, size, x, y}]}; null until the first edit.
+    property var hubLayout: null
     property bool reducedMotion: false
     // Demo mode (Demo, never saved itself) hides the playing song too.
     property bool demoHidesMusic: false

@@ -42,6 +42,7 @@
     "shell/guide",
     "shell/launcher",
     "shell/notifications",
+    "shell/panel/home",
     "shell/pill",
     "shell/plugin",
     "shell/services/attention",

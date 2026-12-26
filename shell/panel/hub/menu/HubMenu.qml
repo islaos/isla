@@ -8,7 +8,7 @@ import qs.ui
 // One ContextMenu for the panel's menus, drawn inside the island (a
 // native popup would be another surface under its focus grab). Opens
 // under the button that asked; `closed` lets the hub take the keys back.
-// The row lists live in AppRows, GlanceRows and TrayRows.
+// The row lists live in AppRows and TrayRows.
 ContextMenu {
     id: menu
 
@@ -22,11 +22,6 @@ ContextMenu {
     // A dock app's right-click menu: Open, New window, Reload, Unpin, Quit.
     function showApp(app, button) {
         at(button, appRows.list(app, menu));
-    }
-
-    // A glance tile's right-click menu. `canHide`: more than one tile.
-    function showGlance(def, button, open, canHide) {
-        at(button, glanceRows.list(def, open, canHide));
     }
 
     // A history row's right-click menu at the pointer (`x`, `y` in `row`):
@@ -70,6 +65,15 @@ ContextMenu {
                 })));
     }
 
+    // The apps behind the apps widget's "+N".
+    function showApps(apps, button, screen) {
+        at(button, apps.map(app => ({
+                    text: app.title,
+                    glyph: app.glyph,
+                    action: () => app.openRequested(screen)
+                })));
+    }
+
     // A tray icon's right-click menu (`tray` a TrayRow): Open, "App menu"
     // and Quit, which runs the Quit row of the app's own menu, else closes
     // its window, and is dimmed when it can do neither.
@@ -91,10 +95,6 @@ ContextMenu {
 
     AppRows {
         id: appRows
-    }
-
-    GlanceRows {
-        id: glanceRows
     }
 
     TrayRows {

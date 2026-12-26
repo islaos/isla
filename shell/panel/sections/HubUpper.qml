@@ -49,6 +49,8 @@ Item {
             deck: part.panel.deck
             screenName: part.panel.screenName
             menu: part.panel.appMenu
+            edit: part.panel.edit
+            foldY: part.panel.cap - part.panel.gridY - part.panel.gap - 40 - 14
             live: section.visible
             focused: at >= 0 && at < ordered.length ? ordered[at].id : ""
 

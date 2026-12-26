@@ -911,6 +911,13 @@
     </message>
 </context>
 <context>
+    <name>CellEdit</name>
+    <message>
+        <source>Remove %1</source>
+        <translation>Remover %1</translation>
+    </message>
+</context>
+<context>
     <name>ChoiceFoot</name>
     <message>
         <source>Both: switch at %1</source>
@@ -1395,6 +1402,36 @@
     </message>
 </context>
 <context>
+    <name>EditActions</name>
+    <message>
+        <source>Add widget</source>
+        <translation>Adicionar widget</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Restaurar</translation>
+    </message>
+    <message>
+        <source>Reset layout</source>
+        <translation>Restaurar o layout</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+</context>
+<context>
+    <name>EditBar</name>
+    <message>
+        <source>Drag to move. Select a widget to resize it.</source>
+        <translation>Arraste para mover. Selecione um widget para mudar o tamanho.</translation>
+    </message>
+    <message>
+        <source>Size %1</source>
+        <translation>Tamanho %1</translation>
+    </message>
+</context>
+<context>
     <name>EditChip</name>
     <message>
         <source>Show in pill</source>
@@ -1676,6 +1713,13 @@
     </message>
 </context>
 <context>
+    <name>FoldLine</name>
+    <message>
+        <source>Scrolls below here</source>
+        <translation>Rola a partir daqui</translation>
+    </message>
+</context>
+<context>
     <name>FrameGroup</name>
     <message>
         <source>Frame</source>
@@ -1763,6 +1807,40 @@
     <message>
         <source>All monitors</source>
         <translation>Todos os monitores</translation>
+    </message>
+</context>
+<context>
+    <name>Gallery</name>
+    <message>
+        <source>Back to Home</source>
+        <translation>Voltar ao Início</translation>
+    </message>
+    <message>
+        <source>Add widget</source>
+        <translation>Adicionar widget</translation>
+    </message>
+</context>
+<context>
+    <name>GalleryItem</name>
+    <message>
+        <source>Preview %1 %2</source>
+        <translation>Prévia de %1 %2</translation>
+    </message>
+    <message>
+        <source>On Home</source>
+        <translation>No Início</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Adicionar</translation>
+    </message>
+    <message>
+        <source>%1 is on Home</source>
+        <translation>%1 está no Início</translation>
+    </message>
+    <message>
+        <source>Add %1</source>
+        <translation>Adicionar %1</translation>
     </message>
 </context>
 <context>
@@ -1973,6 +2051,21 @@
     <message>
         <source>%1, %2, column %3, row %4</source>
         <translation>%1, %2, coluna %3, linha %4</translation>
+    </message>
+</context>
+<context>
+    <name>HomeEdit</name>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>%1 removed</source>
+        <translation>%1 removido</translation>
+    </message>
+    <message>
+        <source>Layout reset</source>
+        <translation>Layout restaurado</translation>
     </message>
 </context>
 <context>
@@ -3382,6 +3475,13 @@
         <source>dddd, MMMM d</source>
         <extracomment>A date format: weekday, month, day.</extracomment>
         <translation>dddd, d &apos;de&apos; MMMM</translation>
+    </message>
+</context>
+<context>
+    <name>PanelTools</name>
+    <message>
+        <source>Edit Home</source>
+        <translation>Editar o Início</translation>
     </message>
 </context>
 <context>
@@ -5140,6 +5240,17 @@
     <message>
         <source>rain at %1</source>
         <translation>chuva às %1</translation>
+    </message>
+</context>
+<context>
+    <name>WidgetRows</name>
+    <message>
+        <source>Edit Home</source>
+        <translation>Editar o Início</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
     </message>
 </context>
 <context>
@@ -7396,6 +7507,19 @@
     <message>
         <source>Versions of everything underneath</source>
         <translation>Versões de tudo que está por baixo</translation>
+    </message>
+</context>
+<context>
+    <name>sizes</name>
+    <message>
+        <source>Wide</source>
+        <comment>widget size</comment>
+        <translation>Largo</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <comment>widget size</comment>
+        <translation>Grande</translation>
     </message>
 </context>
 <context>

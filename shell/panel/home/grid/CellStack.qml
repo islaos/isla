@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // The cells, one per widget id and kept across layout changes so they glide instead of being made again.
 import QtQuick
+import qs.panel.home.cell
 
 Item {
     id: stack

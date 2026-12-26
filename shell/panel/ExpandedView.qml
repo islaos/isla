@@ -2,7 +2,6 @@
 import QtQuick
 import Quickshell
 import qs.panel.hub
-import qs.panel.hub.menu
 import qs.panel.sections
 import qs.pill
 import qs.services.state
@@ -30,6 +29,8 @@ Activity {
     property alias tray: lower.tray
     property alias tools: lower.tools
     property alias trayMenu: lower.trayMenu
+    property alias editBar: lower.editBar
+    readonly property alias edit: editing.edit
 
     readonly property int pad: 16
     readonly property int gap: 12
@@ -39,7 +40,7 @@ Activity {
 
     readonly property real liveY: pad + 50 + gap
     readonly property real gridY: liveY + (strip.count > 0 ? strip.implicitHeight + gap : 0)
-    readonly property real footHeight: 40 + (menuItem !== null ? gap + trayMenu.implicitHeight : 0)
+    readonly property real footHeight: edit.editing ? 76 : 40 + (menuItem !== null ? gap + trayMenu.implicitHeight : 0)
     readonly property real gridHeight: Math.min(grid.fullHeight, Math.max(136, cap - gridY - gap - footHeight - 14))
     readonly property real footY: gridY + (gridHeight > 0 ? gridHeight + gap : 0)
 
@@ -69,10 +70,13 @@ Activity {
     keyboard: wanted
     onDismissRequested: {
         menuItem = null;
+        edit.exit();
         deck.close("outside");
     }
-    onWantedChanged: if (!wanted)
-        appMenu.close()
+    onWantedChanged: if (!wanted) {
+        appMenu.close();
+        edit.exit();
+    }
     // The hub's keys start fresh whenever the island closes (closed()
     // fires only then, not for a view the panel opened and gets back
     // from), so back from a card the focus is where it was. Taken after
@@ -93,11 +97,11 @@ Activity {
 
     radius: 34
     implicitWidth: 420
-    implicitHeight: footY + footHeight + 14
+    implicitHeight: edit.gallery ? cap : footY + footHeight + 14
     Component.onCompleted: deck.panel = expanded
 
     property alias keys: keys
-    property alias appMenu: appMenu
+    readonly property alias appMenu: editing.menu
 
     HubLink {
         id: link
@@ -136,12 +140,10 @@ Activity {
         panel: expanded
     }
 
-    // The apps', the widgets' and the tray's menu, over the whole panel.
-    HubMenu {
-        id: appMenu
+    // The gallery and the pop-up menu lie over the whole panel.
+    HubEdit {
+        id: editing
 
-        screenName: expanded.screenName
-
-        onClosed: expanded.refocus()
+        panel: expanded
     }
 }

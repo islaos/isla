@@ -4,9 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.panel.home
 import qs.panel.home.layout
-import qs.services.state
 import "../layout/layout.js" as Layout
-import "../layout/ops.js" as Ops
 
 Item {
     id: home
@@ -14,6 +12,11 @@ Item {
     property var deck: null
     property string screenName
     property var menu: null
+    property var edit: null
+    // Where the panel would start scrolling outside edit mode.
+    property real foldY: 0
+    readonly property alias drags: drags
+    readonly property alias links: links
     // The panel is on screen: the widgets' content exists only then.
     property bool live: false
     // The id the hub's keyboard focus is on, "" for none.
@@ -22,7 +25,7 @@ Item {
     readonly property int pitchX: 99
     readonly property int pitchY: 72
     readonly property int gap: 8
-    readonly property var list: HomeLayout.shown
+    readonly property var list: edit.list
     readonly property var ordered: Layout.order(list)
     readonly property var byId: list.reduce((all, i) => {
         all[i.id] = i;
@@ -34,33 +37,23 @@ Item {
     property var apps: null
     property var history: null
 
+    function cell(id) {
+        return stack.cell(id);
+    }
+
+    function span(item) {
+        return Layout.dim(Widgets.specs, item);
+    }
+
+    GridLinks {
+        id: links
+
+        grid: home
+    }
+
     function refreshParts() {
         apps = stack.cell("apps")?.content?.item ?? null;
         history = stack.cell("notifications")?.content?.item ?? null;
-    }
-
-    function open(id) {
-        if (!deck || !byId[id])
-            return;
-        if (id === "notifications")
-            deck.hub.run(() => deck.openScreen("notifications"));
-        else if (id === "apps")
-            IslaState.openLauncher(screenName);
-        else
-            deck.hub.open({
-                key: id,
-                id: id,
-                kind: "glance",
-                data: null
-            });
-    }
-
-    // The keyboard's arrows: the index of the widget that way, -1 at the edge.
-    function neighbor(index, key) {
-        const dx = key === Qt.Key_Right ? 1 : key === Qt.Key_Left ? -1 : 0;
-        const dy = key === Qt.Key_Down ? 1 : key === Qt.Key_Up ? -1 : 0;
-        const id = Ops.neighbor(Widgets.specs, list, ordered[index].id, dx, dy);
-        return ordered.findIndex(i => i.id === id);
     }
 
     function reveal(id) {
@@ -86,7 +79,19 @@ Item {
         id: flick
 
         anchors.fill: parent
-        contentHeight: home.fullHeight + 16
+        contentHeight: home.fullHeight + 16 + (home.edit.drag.moving ? home.pitchY : 0)
+        interactive: !home.edit.drag.moving
+
+        DragLayer {
+            id: drags
+
+            x: 16
+            y: 8
+            width: parent.width - 32
+            height: home.fullHeight
+            grid: home
+            scroll: flick
+        }
 
         CellStack {
             id: stack

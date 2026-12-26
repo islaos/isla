@@ -1,6 +1,7 @@
 // The hub's footer: the tray with the tools, and the open tray menu under them.
 import QtQuick
 import qs.panel
+import qs.panel.home.edit
 import qs.panel.hub
 import qs.pill
 import qs.services.system
@@ -17,8 +18,26 @@ Item {
 
     anchors.fill: parent
 
+    property alias editBar: bar
+
     HubSection {
-        shown: part.panel.shown
+        shown: part.panel.shown && part.panel.edit.editing
+        delay: 40
+        x: 16
+        width: parent.width - 32
+        y: part.panel.footY
+        height: 76
+
+        EditBar {
+            id: bar
+
+            anchors.fill: parent
+            edit: part.panel.edit
+        }
+    }
+
+    HubSection {
+        shown: part.panel.shown && !part.panel.edit.editing
         delay: 170
         y: part.panel.footY
         height: 40
@@ -41,6 +60,7 @@ Item {
             anchors.rightMargin: 4
             anchors.verticalCenter: parent.verticalCenter
             screenName: part.panel.screenName
+            onEditRequested: part.panel.edit.enter("")
             tipSpan: parent.width - 8
             focusIndex: Math.max(-1, part.panel.keys.indexIn("tray") - tray.stops)
         }

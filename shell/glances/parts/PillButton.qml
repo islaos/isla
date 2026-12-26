@@ -18,6 +18,8 @@ Item {
     property bool round: false
     property bool bare: false
     property bool on: false
+    // A chosen option among chips: the accent's tint under accent ink.
+    property bool tinted: false
     property string label: text
 
     signal clicked
@@ -26,7 +28,7 @@ Item {
     readonly property real pad: size === "sm" ? 12 : size === "pill" ? 16 : size === "lg" ? 20 : 15
     readonly property real textSize: size === "sm" ? 12.5 : size === "lg" ? 14.5 : 13.5
     readonly property real glyphSize: size === "sm" ? 15 : 17
-    readonly property color ink: accent ? Theme.inkOnAccent : on ? Theme.accent : Theme.ink
+    readonly property color ink: accent ? Theme.inkOnAccent : on || tinted ? Theme.accent : Theme.ink
 
     implicitHeight: h
     implicitWidth: round ? h : bare ? 30 : content.implicitWidth + 2 * pad
@@ -42,6 +44,8 @@ Item {
         color: {
             if (button.bare)
                 return mouse.containsMouse ? Theme.fill : Qt.alpha(Theme.fill, 0);
+            if (button.tinted)
+                return Theme.accentTint;
             return mouse.containsMouse ? Theme.fillHover : Theme.fill;
         }
 

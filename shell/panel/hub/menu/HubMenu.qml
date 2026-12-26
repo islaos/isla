@@ -65,6 +65,13 @@ ContextMenu {
                 })));
     }
 
+    // A widget's right-click menu at the pointer (`x`, `y` in `cell`).
+    function showWidget(cell, x, y, list) {
+        const p = cell.mapToItem(menu, x, y);
+        trayFor = null;
+        popup(p.x, p.y, list);
+    }
+
     // The apps behind the apps widget's "+N".
     function showApps(apps, button, screen) {
         at(button, apps.map(app => ({

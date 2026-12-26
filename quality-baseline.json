@@ -619,7 +619,6 @@
     "shell/overview/grid/WorkspaceCell.qml": 112,
     "shell/overview/overview.js": 109,
     "shell/pairing/PairingView.qml": 119,
-    "shell/panel/hub/PanelTools.qml": 109,
     "shell/panel/hub/dock/AppButton.qml": 122,
     "shell/pill/IslaWindow.qml": 135,
     "shell/pill/KeepOpen.qml": 116,

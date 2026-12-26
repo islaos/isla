@@ -75,7 +75,7 @@ set after the object is created, so guard bindings with `plugin?.`.
 
 | type | root of | what to set |
 |---|---|---|
-| `PluginGlance` | a glance | `label`, `glyph`, `row`, `mini`, `card`, `actions(entry)`, and the other `GlanceDef` fields (`available`, `liveRank`, `attention`, `busyGuard`, `activate`, `hubText`) |
+| `PluginGlance` | a glance | `label`, `glyph`, `row`, `mini`, `card`, `expanded`, `actions(entry)`, and the other `GlanceDef` fields (`available`, `liveRank`, `attention`, `busyGuard`, `activate`, `hubText`) |
 | `PluginSource` | a launcher source | `search(query)` returns up to five `{title, sub, glyph, score}`; `activate(result)` |
 | `PluginCommand` | an IPC command | `run(argument)` returns a string |
 
@@ -83,6 +83,32 @@ UI parts: `PluginRow` (the pill, 32 tall, set `implicitWidth`), `PluginCard`
 (children stack as sections), `PluginHead` (`glyph`, `title`, `sub`, `onFold`),
 `PluginLabel` (`bold`, `size`, `color`). `PluginTheme` has `ink`, `inkDim`,
 `inkFaint`, `accent`, `danger`, `fill`, `raised`, `font` and `fontSize(px)`.
+
+### A module in the expanded pill
+
+`expanded` is optional: a `Component` whose root is an `Item` 32 tall. The
+pill takes its width from `implicitWidth` (set that, not `width`, and elide
+long text) and draws the dot separator itself. A glance with one is a chip in
+Settings, Island, "Expanded pill shows", under its `label` and `glyph`, saved
+as `<plugin>/<glance>`. The pill leaves it out while the plugin is off or
+missing or `available` is false, and the saved choice stays. It is built on
+every monitor whether or not the expanded pill is open, so keep it cheap.
+
+```qml
+expanded: Component {
+    Item {
+        implicitWidth: reading.implicitWidth
+        implicitHeight: 32
+
+        PluginLabel {
+            id: reading
+
+            anchors.verticalCenter: parent.verticalCenter
+            text: "21 °C"
+        }
+    }
+}
+```
 
 `plugin.helper.request(cmd, args, callback)` talks to the helper,
 `callback(ok, result or error code, message)`; its events arrive in the

@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The hello glance: the last greeting in the pill, and a card to greet again.
+// The hello glance: the last greeting in the pill and the expanded Home, and a card to greet again.
 import QtQuick
 import qs.plugin
 
@@ -29,6 +29,21 @@ PluginGlance {
                 id: line
 
                 anchors.centerIn: parent
+                text: glance.text
+            }
+        }
+    }
+    expanded: Component {
+        Item {
+            implicitWidth: module.width
+            implicitHeight: 32
+
+            PluginLabel {
+                id: module
+
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(implicitWidth, 150)
+                elide: Text.ElideRight
                 text: glance.text
             }
         }

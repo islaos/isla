@@ -68,6 +68,24 @@ PluginGlance {
         }
     }
 
+    // Home's widget: the greeting at S and Wide.
+    sizes: ["S", "Wide"]
+    widget: Component {
+        Item {
+            property string size
+
+            PluginLabel {
+                anchors.centerIn: parent
+                width: parent.width - 16
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
+                bold: true
+                size: parent.size === "S" ? 13 : 16
+                text: glance.text
+            }
+        }
+    }
+
     function actions(entry) {
         return [
             {

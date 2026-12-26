@@ -16,8 +16,8 @@ isla-plugin install ./my-plugin  # copied in, still off
 isla-plugin enable my-plugin     # now it runs
 ```
 
-The new glance is in the hub; to have it in the island's carousel too, add it to
-the pill in edit mode. Edit your source folder,
+The new glance is in the Home widget gallery; to have it in the island's carousel
+too, add it to the pill in edit mode. Edit your source folder,
 then `isla-plugin remove my-plugin`, install and enable again. The shell keeps
 compiled QML, so restart it after changing a file it has already loaded.
 
@@ -116,6 +116,40 @@ expanded: Component {
 
 `search` runs on every keystroke and must not block. Ask the helper, keep the
 answer in a property that `search` reads, and return it.
+
+## Home widgets
+
+Every glance can be a widget on Home (the pencil, then Add widget). With nothing
+declared it has an S (1x1) and a Wide (2x1) form made from `mini` and
+`hubText()`. To draw your own, set on the `PluginGlance`:
+
+| field | meaning |
+|---|---|
+| `sizes` | the sizes `widget` draws: any of `"S"`, `"Wide"`, `"Large"` (4x2); read only when `widget` is set |
+| `wideColumns` | columns Wide spans: `2` (default) or `4` |
+| `widget` | a `Component` filling the widget's card |
+
+```qml
+sizes: ["S", "Wide"]
+widget: Component {
+    Item {
+        property string size
+
+        PluginLabel {
+            anchors.centerIn: parent
+            text: parent.size === "S" ? "Hi" : "Hello"
+        }
+    }
+}
+```
+
+The card is 91x64 (S), 190x64 (Wide, 388x64 with `wideColumns: 4`) or 388x136
+(Large), and Isla draws its background. The root item gets whichever of these
+properties it declares: `size` (string), `live` (the panel is on screen: run
+timers only then), `screenName` and `entry`. A control with its own `MouseArea`
+takes its clicks; a click anywhere else opens the plugin's `card`. In edit mode
+the content takes no input. Home keeps the widget's place while the plugin is
+off.
 
 ## Settings
 

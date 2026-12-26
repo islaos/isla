@@ -1299,9 +1299,19 @@ $S qs ipc call isladevpanel tile DP-2 timer    # opens a glance from the hub, as
 $S qs ipc call isladevpanel chip DP-2 notif:1  # opens a live strip entry, as its chip does
 ```
 
-The panel must stay under 640 px tall at 100% in its busiest state (a
-call, notifications, the running timer, media, every tile): 1920x1080 at
-interface size 150% leaves 720 layout px (`hub-dp4-150`). Measure the
+Between the live strip and the footer is a widget grid
+(`shell/panel/home`): `hub`'s `glances` lists the widgets drawn, in
+reading order. `isladevstate setPref hubLayout null` goes back to the
+default layout; to seed one, stop the shell and edit `hubLayout` in the
+sandbox's `state.json`
+(`{"version":1,"widgets":[{"id","size","x","y"}]}`). E enters edit mode
+(Tab, arrows, S, Delete, A, Z); `ui-check --only flow-home-edit` drives
+it. `tools/tray/fake_tray.py`'s items export no menu, so they cannot open
+the panel's tray menu.
+
+The panel stays under 640 px tall at 100%, less on a shorter screen, and
+the grid scrolls inside it: 1920x1080 at interface size 150% leaves 720
+layout px (`hub-dp4-150`). Measure the
 open with `tools/perf/open-budget.sh 3 toggleHome:toggleHome` against the
 same run on `main`.
 

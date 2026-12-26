@@ -5,6 +5,7 @@ import { expandedFlow, hoverFlow } from "./flows/expanded.mjs";
 import { notificationFlow } from "./flows/notifications.mjs";
 import { pluginFlow } from "./flows/plugins.mjs";
 import { scrollbarFlow } from "./flows/scrollbar.mjs";
+import { FEATURE_FLOWS } from "./flows/features.mjs";
 
 export { installBinds } from "./flows/binds.mjs";
 
@@ -98,4 +99,46 @@ export const FLOWS = [
   expandedFlow,
   pluginFlow,
   scrollbarFlow,
+  {
+    name: "flow-hover-does-not-expand",
+    async run(sb) {
+      sb.sb("move", ...PILL);
+      await sleep(1800);
+      const rest = sb.deck(SCREEN);
+      expect(rest.h === 32 && rest.openView === "", `hover expanded the pill by default (${rest.w}x${rest.h})`);
+      sb.sb("move", 2400, 1350);
+      await sleep(1500);
+      sb.ipc("isladevstate", "setPref", "hover", "expand");
+      // The date is always there; the default event and weather may not be, and the clock alone is as wide as the resting pill.
+      sb.ipc("isladevstate", "setPref", "expandWith", "clock date");
+      sb.sb("move", ...PILL);
+      await deckIs(
+        sb,
+        (d) => d.openView === "panel" || d.h > 32 || d.w > rest.w + 20,
+        "with hover=expand the pill did not grow (the positive control)",
+      );
+    },
+  },
+  {
+    name: "flow-notification-clear-all",
+    async run(sb) {
+      for (const n of [1, 2, 3]) sb.ipc("isladevnotif", "notify", "Mail", `Mail ${n}`, "Body");
+      await sleep(1200);
+      const hub = () => sb.json("isladevpanel", "hub", SCREEN);
+      const count = () =>
+        Number((hub().sections.find((s) => s.startsWith("notifications")) || "notifications:0").split(":")[1]);
+      const before = count();
+      expect(before >= 1, `the notifications did not arrive in the history (${before})`);
+      sb.ipc("isladevpanel", "clearUndoable");
+      await sleep(600);
+      expect(count() <= 1, `Clear all left ${count()} notification rows`);
+      sb.ipc("isladevpanel", "undoClear");
+      await sleep(600);
+      expect(count() === before, `Undo brought back ${count()} of ${before} rows`);
+      sb.ipc("isladevpanel", "clearHistory");
+      await sleep(600);
+      expect(count() <= 1, `the final Clear all left ${count()} notification rows`);
+    },
+  },
+  ...FEATURE_FLOWS,
 ];

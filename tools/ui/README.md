@@ -19,6 +19,7 @@ Flows covered: Esc closes one layer at a time; Super tap opens the launcher;
 Super+I, Super+C and Super+V open the hub, control center and clipboard;
 Super+grave opens the overview; right click on the pill opens the glance menu;
 the floating camera opens in its corner, keeps it across shapes and comes back there;
+the Settings scroll bars show only on their own strip or during a drag;
 the language changes live on the open Control center and
 back (`i18n.mjs`, which also holds the pt-BR states; `i18n-settings.mjs` holds
 the pt-BR Settings pages);
@@ -50,7 +51,7 @@ than 2 points above the recorded value.
 
 ## Small folders
 
-- `flows/`: Flows with their own setup: the Super binds, the floating camera and plugins.
+- `flows/`: Flows with their own setup: the Super binds, the floating camera, notifications, plugins and scroll bars.
 - `goldens/`: The stored shots of the shell states and of the stories.
 - `lib/`: Shared helpers: the sandbox and browser sessions, the PNG diff, goldens and the invented HOME.
 - `tests/`: Unit tests of those helpers.

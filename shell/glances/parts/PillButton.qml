@@ -45,7 +45,7 @@ Item {
             if (button.bare)
                 return mouse.containsMouse ? Theme.fill : Qt.alpha(Theme.fill, 0);
             if (button.tinted)
-                return Theme.accentTint;
+                return Theme.accentTint2;
             return mouse.containsMouse ? Theme.fillHover : Theme.fill;
         }
 

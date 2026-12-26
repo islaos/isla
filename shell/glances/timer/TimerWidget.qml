@@ -46,12 +46,15 @@ SizedWidget {
         WideLine {
             title: widget.face
             sub: qsTr("Timer")
+            captioned: true
 
-            CircleButton {
-                diameter: 28
+            PillButton {
+                anchors.verticalCenter: parent.verticalCenter
+                size: "sm"
+                round: true
                 enabled: TimerService.state !== "idle"
                 opacity: enabled ? 1 : 0.4
-                glyph: String.fromCodePoint(0xF0415)
+                text: "+1"
                 label: qsTr("Add one minute")
                 onClicked: TimerService.addMinute()
             }

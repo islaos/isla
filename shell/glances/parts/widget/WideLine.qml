@@ -11,6 +11,8 @@ Item {
     property color glyphColor: Theme.ink
     property string title
     property string sub
+    // The sub as a caption over a large title (the timer's face).
+    property bool captioned: false
     default property alias controls: trailing.data
 
     Glyph {
@@ -32,8 +34,18 @@ Item {
 
         Label {
             width: parent.width
+            visible: line.captioned
             elide: Text.ElideRight
-            size: 13
+            size: 11
+            color: Theme.inkDim
+            text: line.sub
+            textFormat: Text.PlainText
+        }
+
+        Label {
+            width: parent.width
+            elide: Text.ElideRight
+            size: line.captioned ? 22 : 13
             bold: true
             text: line.title
             textFormat: Text.PlainText
@@ -41,6 +53,7 @@ Item {
 
         Label {
             width: parent.width
+            visible: !line.captioned
             elide: Text.ElideRight
             size: 11
             color: Theme.inkDim

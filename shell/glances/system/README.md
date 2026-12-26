@@ -14,6 +14,7 @@ The numbers come from the `Sampler` service, filled by `isla-system`. Its views 
 - `card/`: The tiles and groups of the System card.
 - `graph/`: The one file that imports `Isla.Graph`, loaded on first use so a missing module costs only the graphs.
 - `parts/`: The graph loader, its slot and the fixed width live number.
+- `widget/`: The System glance's Home widget: the number, three columns, or the meters.
 
 ## Files
 

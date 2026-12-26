@@ -1,6 +1,7 @@
 // The System glance: CPU load and temperature in the pill, a bubble and the hub tile, the card with every graph (Super+M), Open btop.
 import QtQuick
 import qs.glances.kit
+import qs.glances.system.widget
 import qs.services.sampler
 import qs.services.state
 import "format.js" as Format
@@ -24,6 +25,10 @@ GlanceDef {
     }
     card: Component {
         SystemCard {}
+    }
+    sizes: ["S", "Wide", "Large"] // i18n: not text
+    widget: Component {
+        SystemWidget {}
     }
 
     function menuHead(entry) {

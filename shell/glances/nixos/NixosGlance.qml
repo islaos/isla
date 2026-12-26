@@ -31,6 +31,10 @@ GlanceDef {
     card: Component {
         NixosCard {}
     }
+    sizes: ["S", "Wide"] // i18n: not text
+    widget: Component {
+        NixosWidget {}
+    }
 
     function menuHead(entry) {
         return {

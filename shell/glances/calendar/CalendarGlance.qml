@@ -2,6 +2,7 @@
 import QtQuick
 import qs.glances.calendar.widgets
 import qs.glances.kit
+import qs.glances.calendar.home
 import qs.services.calendar
 import "actions.js" as Actions
 import "glance.js" as Glance
@@ -24,6 +25,10 @@ GlanceDef {
     }
     card: Component {
         CalendarCard {}
+    }
+    sizes: ["S", "Wide", "Large"] // i18n: not text
+    widget: Component {
+        CalendarWidget {}
     }
 
     function menuHead(entry) {

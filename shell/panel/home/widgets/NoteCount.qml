@@ -1,6 +1,7 @@
 // The notifications widget's S form: the bell, how many wait, and "New".
 import QtQuick
 import qs.glances.parts
+import qs.glances.parts.widget
 import qs.services.state
 
 TileStat {

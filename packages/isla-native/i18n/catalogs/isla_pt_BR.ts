@@ -574,6 +574,13 @@
     </message>
 </context>
 <context>
+    <name>CalendarDay</name>
+    <message>
+        <source>Calendar</source>
+        <translation>Calendário</translation>
+    </message>
+</context>
+<context>
     <name>CalendarGlance</name>
     <message>
         <source>Calendar</source>
@@ -585,6 +592,13 @@
     <message>
         <source>invite</source>
         <translation>convite</translation>
+    </message>
+</context>
+<context>
+    <name>CalendarWidget</name>
+    <message>
+        <source>Calendar</source>
+        <translation>Calendário</translation>
     </message>
 </context>
 <context>
@@ -1700,6 +1714,13 @@
 </context>
 <context>
     <name>FocusLine</name>
+    <message>
+        <source>Focus</source>
+        <translation>Foco</translation>
+    </message>
+</context>
+<context>
+    <name>FocusWidget</name>
     <message>
         <source>Focus</source>
         <translation>Foco</translation>
@@ -3112,6 +3133,13 @@
     </message>
 </context>
 <context>
+    <name>NixosWidget</name>
+    <message>
+        <source>Cancel switch</source>
+        <translation>Cancelar a troca</translation>
+    </message>
+</context>
+<context>
     <name>NordVpn</name>
     <message>
         <source>Fastest server</source>
@@ -3227,6 +3255,28 @@
 </context>
 <context>
     <name>NotesRow</name>
+    <message>
+        <source>Scratchpad</source>
+        <translation>Bloco de rascunho</translation>
+    </message>
+</context>
+<context>
+    <name>NotesWidget</name>
+    <message numerus="yes">
+        <source>%n line(s)</source>
+        <translation>
+            <numerusform>%n linha</numerusform>
+            <numerusform>%n linhas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>Nota</translation>
+    </message>
+    <message>
+        <source>Nothing written yet</source>
+        <translation>Nada escrito ainda</translation>
+    </message>
     <message>
         <source>Scratchpad</source>
         <translation>Bloco de rascunho</translation>
@@ -4806,6 +4856,13 @@
     </message>
 </context>
 <context>
+    <name>SystemColumns</name>
+    <message>
+        <source>Temp</source>
+        <translation>Temp.</translation>
+    </message>
+</context>
+<context>
     <name>SystemGlance</name>
     <message>
         <source>System</source>
@@ -4814,6 +4871,13 @@
     <message>
         <source>Open btop</source>
         <translation>Abrir btop</translation>
+    </message>
+</context>
+<context>
+    <name>SystemMeters</name>
+    <message>
+        <source>%1. Network %2 down, %3 up.</source>
+        <translation>%1. Rede: %2 recebendo, %3 enviando.</translation>
     </message>
 </context>
 <context>
@@ -4952,6 +5016,20 @@
     </message>
 </context>
 <context>
+    <name>TimerDial</name>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message numerus="yes">
+        <source>Set %n minute(s)</source>
+        <translation>
+            <numerusform>Definir %n minuto</numerusform>
+            <numerusform>Definir %n minutos</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>TimerDoneGlance</name>
     <message>
         <source>Timer</source>
@@ -5058,6 +5136,25 @@
     </message>
 </context>
 <context>
+    <name>TimerWidget</name>
+    <message>
+        <source>Pause timer</source>
+        <translation>Pausar o timer</translation>
+    </message>
+    <message>
+        <source>Start timer</source>
+        <translation>Iniciar o timer</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>Timer</translation>
+    </message>
+    <message>
+        <source>Add one minute</source>
+        <translation>Adicionar um minuto</translation>
+    </message>
+</context>
+<context>
     <name>ToolGlance</name>
     <message>
         <source>Screen tool</source>
@@ -5121,6 +5218,13 @@
     <message>
         <source>Log in</source>
         <translation>Fazer login</translation>
+    </message>
+</context>
+<context>
+    <name>VpnPlaces</name>
+    <message>
+        <source>Connect to %1</source>
+        <translation>Conectar a %1</translation>
     </message>
 </context>
 <context>
@@ -5236,10 +5340,28 @@
     </message>
 </context>
 <context>
+    <name>WeatherHours</name>
+    <message>
+        <source>%1 in %2</source>
+        <translation>%1 em %2</translation>
+    </message>
+</context>
+<context>
     <name>WeatherState</name>
     <message>
         <source>rain at %1</source>
         <translation>chuva às %1</translation>
+    </message>
+</context>
+<context>
+    <name>WeatherWidget</name>
+    <message>
+        <source>H %1° L %2°</source>
+        <translation>Máx %1° Mín %2°</translation>
+    </message>
+    <message>
+        <source>Weather</source>
+        <translation>Clima</translation>
     </message>
 </context>
 <context>

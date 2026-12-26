@@ -167,6 +167,16 @@
     </message>
 </context>
 <context>
+    <name>NotesWidget</name>
+    <message numerus="yes">
+        <source>%n line(s)</source>
+        <translation>
+            <numerusform>%n line</numerusform>
+            <numerusform>%n lines</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>NotificationsView</name>
     <message numerus="yes">
         <source>%n pending</source>
@@ -268,6 +278,16 @@
         <translation>
             <numerusform>%n alarm on</numerusform>
             <numerusform>%n alarms on</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>TimerDial</name>
+    <message numerus="yes">
+        <source>Set %n minute(s)</source>
+        <translation>
+            <numerusform>Set %n minute</numerusform>
+            <numerusform>Set %n minutes</numerusform>
         </translation>
     </message>
 </context>

@@ -24,6 +24,10 @@ GlanceDef {
     card: Component {
         TimerCard {}
     }
+    sizes: ["S", "Wide", "Large"] // i18n: not text
+    widget: Component {
+        TimerWidget {}
+    }
 
     function menuHead(entry) {
         return Actions.head(TimerService);

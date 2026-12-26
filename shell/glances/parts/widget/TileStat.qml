@@ -1,5 +1,6 @@
 // A widget's S form: a glyph over its value over what it is.
 import QtQuick
+import qs.glances.parts
 import qs.services.state
 import qs.ui
 
@@ -7,6 +8,8 @@ Column {
     id: stat
 
     property string glyph
+    // A big number in the glyph's place (the calendar's day).
+    property string figure
     property color glyphColor: Theme.ink
     property string value
     property string title
@@ -17,9 +20,19 @@ Column {
 
     Glyph {
         anchors.horizontalCenter: parent.horizontalCenter
+        visible: stat.figure === ""
         size: 18
         text: stat.glyph
         color: stat.glyphColor
+    }
+
+    Label {
+        anchors.horizontalCenter: parent.horizontalCenter
+        visible: stat.figure !== ""
+        size: 22
+        bold: true
+        tnum: true
+        text: stat.figure
     }
 
     Label {
@@ -35,6 +48,7 @@ Column {
 
     Label {
         width: parent.width
+        visible: text !== ""
         horizontalAlignment: Text.AlignHCenter
         elide: Text.ElideRight
         size: 11

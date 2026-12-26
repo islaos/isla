@@ -20,6 +20,10 @@ GlanceDef {
     card: Component {
         VpnCard {}
     }
+    sizes: ["S", "Wide", "Large"] // i18n: not text
+    widget: Component {
+        VpnWidget {}
+    }
 
     function menuHead(entry) {
         return Actions.head(Vpn);

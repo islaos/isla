@@ -24,6 +24,10 @@ GlanceDef {
     card: Component {
         FocusCard {}
     }
+    sizes: ["S", "Wide"] // i18n: not text
+    widget: Component {
+        FocusWidget {}
+    }
 
     function menuHead(entry) {
         return Actions.head(Focus, FocusUnlock, Theme.glyph);

@@ -1,7 +1,7 @@
 # Rules for `main`
 
-GitHub refuses rulesets on a private repository of a free organization (403),
-so nothing here is applied yet. Apply them once the repository is public:
+Applied since the repository went public (2026-12-25). After changing a file
+here, apply it again:
 
 ```bash
 .github/rulesets/apply.sh --dry-run   # shows what would change
@@ -27,6 +27,11 @@ A check's name is its job id (the jobs set no `name:`):
 |`ci-ok`|`ci.yml`|succeeds only when `check` and `e2e` did|
 |`policy`|`policy.yml`|PR title, coverage floors and baseline not loosened|
 
+GitHub blocks `pull_request_target` on public repositories by default, and
+`policy.yml` needs it. The repository's Actions policy "policy.yml may use
+pull_request_target" (Settings, Actions, Policies) allows it for that file
+only. Without it, `policy` never starts and no pull request can merge.
+
 Neither workflow filters by path, so both report on every pull request: a
 required check whose workflow never starts would stay pending forever.
 
@@ -41,15 +46,12 @@ required check whose workflow never starts would stay pending forever.
       approving
 - [ ] Run `ci.yml` once on `ubuntu-latest`: forks land there, and it may lack
       the disk for `check` or vkms for `e2e`
-- [ ] Actions settings: require approval before workflows run for outside
+- [x] Actions settings: require approval before workflows run for outside
       contributors, and a read-only default token
-- [ ] No secret is exposed to workflows triggered by forks
-- [ ] Secret scanning and push protection on. Vulnerability and conduct
+- [x] No secret is exposed to workflows triggered by forks
+- [x] Secret scanning and push protection on. Vulnerability and conduct
       reports go to security@islaos.org (Cloudflare Email Routing)
-- [ ] Two-factor authentication required in the organization
-- [ ] History checked for secrets and personal data
-- [ ] Change the visibility, then run `apply.sh` and confirm both rulesets
-- [ ] After the repository is public: export the waitlist entries, then deploy
-      the site (`site/README.md`, Waitlist and Deploy). The live site still
-      has a waitlist and says the source is not public, so the new site must
-      not be deployed before that
+- [x] Two-factor authentication required in the organization
+- [x] History checked for secrets and personal data
+- [x] Change the visibility, then run `apply.sh` and confirm both rulesets
+- [x] The site deployed with its download open

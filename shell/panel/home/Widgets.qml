@@ -31,7 +31,7 @@ Singleton {
 
     // The sizes it can be drawn at. A plugin's list is its own code: unknown names are dropped, and none left means S and Wide.
     function sizesOf(d) {
-        const own = d.widget ? ["S", "Wide", "Large"].filter(s => Array.from(d.sizes ?? []).includes(s)) : [];
+        const own = d.widget ? ["S", "Wide", "Large"].filter(s => Array.from(d.sizes ?? []).includes(s)) : []; // i18n: not text
         return own.length > 0 ? own : ["S", "Wide"]; // i18n: not text
     }
 

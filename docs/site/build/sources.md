@@ -4,7 +4,7 @@ What each page and source file of islaos.org holds, with paths relative to `site
 
 The site at https://islaos.org for islaOS: NixOS, Hyprland and Isla, the
 Quickshell desktop, as one system. The project is below 1.0; its images
-are on GitHub Releases. The repo is MIT and will be public; the pages already link to
+are on `download.islaos.org`. The repo is MIT and public; the pages link to
 GitHub: the repo, the releases and the sponsor page. The site has five pages (the landing page,
 `/apps/`, `/releases/`, `/docs/` and `/privacy/`), each in 11 languages (see [Languages](../content/languages.md)). Static
 files: the repo keeps them split into small sources, and `build.sh`
@@ -25,10 +25,10 @@ All paths below are relative to `site/`.
   without one shows its English name).
 - `pages/releases.html` and `pages/releases.json`: the versions page. A release is one
   entry of `pages/releases.json` (`version`, `date` as `YYYY-MM`, `status`, `title`,
-  `arch`, `sizeGiB`, `parts`, `art` in `art/release/`, and `highlights` and
+  `arch`, `sizeGiB`, `art` in `art/release/`, and `highlights` and
   `limits` as string keys of `i18n/<lang>/releases.json`); `lib/releases.js`
-  renders it. `status` is `soon` (no download button) or `published` (links
-  `releases/tag/v<version>` on GitHub).
+  renders it. `status` is `soon` (no download button) or `published` (links the
+  ISO at `https://download.islaos.org/<version>/`).
 - `index.html`, `docs.html`, `privacy.html`: page templates. Text is
   `{{key}}` and shared pieces are `{{>partial}}` (see [Languages](../content/languages.md)). `index.html`
   is the landing ("Respiro"): a painted horizon behind the hero, the live

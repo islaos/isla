@@ -873,7 +873,7 @@
     "tools/monitors/layout-test.mjs": 117,
     "tools/polkit/real-polkitd-check.sh": 103,
     "tools/themes/contrast.mjs": 103,
-    "tools/ui/flows.mjs": 125,
+    "tools/ui/flows.mjs": 108,
     "tools/ui/flows/plugins.mjs": 106,
     "tools/ui/i18n.mjs": 106
   },

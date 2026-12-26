@@ -39,7 +39,7 @@ Every value is in the component's exported spec object, so a story, a test or a 
 
 ### Scroll bars
 
-Every scroll area uses one style, `theme/scrollbar.css`, imported by `.storybook/preview.jsx`; never set `scrollbarWidth` or `::-webkit-scrollbar` on a component. It ports the shell's ScrollRail: a 6 px pill thumb in `inkFaint` (`inkDim` under the pointer or while dragged), a `fill` track that shows only while the pointer is on the scroller, no arrows, and a faint thumb at rest so the position stays readable. The bar is 10 px wide, inset from the ends so it clears the island's corners. A scrolling page keeps its laid-out width: give its scroller `padding-right: padX - 10` plus `scrollbar-gutter: stable` (see `ControlCard`), and never rely on `overflow-x`. A strip that fades at its edge opts out with `data-scrollbar="none"` (the chat folder tabs).
+Every scroll area uses one style, `theme/scrollbar.css`, imported by `.storybook/preview.jsx`; never set `scrollbarWidth` or `::-webkit-scrollbar` on a component. It ports the shell's ScrollRail: a 6 px pill thumb in `inkFaint` (`inkDim` under the pointer or while dragged), a `fill` track that shows only while the pointer is on the scroller, no arrows, and nothing at rest. The bar is 10 px wide, inset from the ends so it clears the island's corners. A scrolling page keeps its laid-out width: give its scroller `padding-right: padX - 10` plus `scrollbar-gutter: stable` (see `ControlCard`), and never rely on `overflow-x`. A strip that fades at its edge opts out with `data-scrollbar="none"` (the chat folder tabs).
 
 ### Press, hover and focus (core)
 

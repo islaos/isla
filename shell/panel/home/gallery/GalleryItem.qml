@@ -20,7 +20,7 @@ Item {
     readonly property var def: Widgets.def(modelData)
     readonly property string size: gallery.sizeOf(modelData)
     readonly property bool added: gallery.on(modelData)
-    readonly property var span: Layout.footprint(Widgets.specs[modelData], size)
+    readonly property var span: Layout.footprint(Widgets.specs[modelData] ?? {}, size)
 
     height: card.y + card.height + 14
 
@@ -50,7 +50,7 @@ Item {
         spacing: 6
 
         Repeater {
-            model: Widgets.specs[entry.modelData].sizes
+            model: Widgets.specs[entry.modelData]?.sizes ?? []
 
             delegate: PillButton {
                 required property string modelData

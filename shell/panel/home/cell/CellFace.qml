@@ -36,7 +36,7 @@ Item {
         onClicked: event => {
             if (event.button === Qt.RightButton)
                 face.cell.grid.links.openMenu(face.cell, event.x, event.y);
-            else
+            else if (!hold.taken)
                 face.cell.grid.links.open(face.cell.wid);
         }
     }
@@ -64,6 +64,8 @@ Item {
     }
 
     HoldArea {
+        id: hold
+
         anchors.fill: parent
         cell: face.cell
     }

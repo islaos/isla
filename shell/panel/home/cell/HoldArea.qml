@@ -8,7 +8,14 @@ Item {
     readonly property var edit: cell.grid.edit
     // This press became the hold, and drives the drag until it ends.
     property bool held: false
+    // This press became a hold, even if Esc ended it since: its release opens nothing.
+    property bool taken: false
     property point start
+
+    function began() {
+        taken = false;
+        timer.restart();
+    }
 
     function moved() {
         const scene = handler.point.scenePosition;
@@ -25,12 +32,21 @@ Item {
         held = false;
     }
 
+    Connections {
+        target: area.edit
+
+        function onEditingChanged() {
+            if (!area.edit.editing)
+                area.held = false;
+        }
+    }
+
     PointHandler {
         id: handler
 
         acceptedButtons: Qt.LeftButton
         enabled: !area.edit.editing || area.held
-        onActiveChanged: active ? timer.restart() : area.ended()
+        onActiveChanged: active ? area.began() : area.ended()
         onPointChanged: if (active)
             area.moved()
     }
@@ -41,6 +57,7 @@ Item {
         interval: 450
         onTriggered: {
             area.held = true;
+            area.taken = true;
             area.start = area.cell.grid.drags.mapFromItem(null, handler.point.scenePosition.x, handler.point.scenePosition.y);
             area.edit.enter(area.cell.wid);
             area.cell.grid.drags.drag.lift(area.cell.wid, area.start, Qt.point(area.cell.x, area.cell.y));

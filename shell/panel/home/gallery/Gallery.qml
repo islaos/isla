@@ -25,7 +25,7 @@ Rectangle {
     radius: 34
 
     function sizeOf(id) {
-        const all = Widgets.specs[id].sizes;
+        const all = Widgets.specs[id]?.sizes ?? ["S"]; // i18n: not text
         return sizes[id] ?? (all.includes("Wide") ? "Wide" : all[0]); // i18n: not text
     }
 
@@ -61,6 +61,16 @@ Rectangle {
     Component.onCompleted: {
         const all = Widgets.ids.filter(id => Widgets.specs[id] !== undefined);
         ids = all.filter(id => !on(id)).concat(all.filter(id => on(id)));
+    }
+
+    // One that went away (a plugin turned off) leaves the list too.
+    Connections {
+        target: Widgets
+
+        function onSpecsChanged() {
+            if (gallery.ids.some(id => !Widgets.specs[id]))
+                gallery.ids = gallery.ids.filter(id => Widgets.specs[id]);
+        }
     }
 
     MouseArea {

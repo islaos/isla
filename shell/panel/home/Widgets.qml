@@ -22,12 +22,17 @@ Singleton {
             const d = def(id);
             if (d && d.available)
                 all[id] = {
-                    sizes: d.widget ? Array.from(d.sizes) : ["S", "Wide"] // i18n: not text
-                    ,
+                    sizes: sizesOf(d),
                     wide: d.wideColumns
                 };
         }
         return all;
+    }
+
+    // The sizes it can be drawn at. A plugin's list is its own code: unknown names are dropped, and none left means S and Wide.
+    function sizesOf(d) {
+        const own = d.widget ? ["S", "Wide", "Large"].filter(s => Array.from(d.sizes ?? []).includes(s)) : [];
+        return own.length > 0 ? own : ["S", "Wide"]; // i18n: not text
     }
 
     function def(id): GlanceDef {

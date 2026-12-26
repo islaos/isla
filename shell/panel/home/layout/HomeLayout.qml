@@ -16,9 +16,12 @@ Singleton {
     readonly property var parts: Store.split(saved, w => Layout.dim(Widgets.specs, w) !== null)
     readonly property var shown: Layout.compact(Widgets.specs, parts.shown, "")
     property var history: []
+    // Counts the changes and undos, so an Undo note knows whether its change is still the last.
+    property int serial: 0
 
     function write(widgets) {
         history = history.slice(-29).concat([saved]);
+        serial++;
         IslaState.setIslandPref("hubLayout", widgets);
     }
 
@@ -33,6 +36,7 @@ Singleton {
             return false;
         const last = history[history.length - 1];
         history = history.slice(0, -1);
+        serial++;
         IslaState.setIslandPref("hubLayout", Store.pack(last, []));
         return true;
     }

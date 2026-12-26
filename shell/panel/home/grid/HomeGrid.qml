@@ -52,8 +52,8 @@ Item {
     }
 
     function refreshParts() {
-        apps = stack.cell("apps")?.content?.item ?? null;
-        history = stack.cell("notifications")?.content?.item ?? null;
+        apps = stack.cell("apps")?.content ?? null;
+        history = stack.cell("notifications")?.content ?? null;
     }
 
     function reveal(id) {

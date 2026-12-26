@@ -20,6 +20,18 @@ Item {
 
     implicitHeight: 76
 
+    // The chips change with the selection, and a later edit starts on the widgets.
+    Connections {
+        target: bar.edit
+
+        function onSelectedChanged() {
+            bar.focusIndex = -1;
+        }
+        function onEditingChanged() {
+            bar.focusIndex = -1;
+        }
+    }
+
     function press(i) {
         if (i < sizes.length)
             edit.resize(edit.item.id, sizes[i]);

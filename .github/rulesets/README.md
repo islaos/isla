@@ -10,13 +10,16 @@ here, apply it again:
 
 ## Two rulesets
 
-- `main-review.json`: a pull request with 1 approval from a code owner, stale
-  approvals dismissed, threads resolved, squash only. An author cannot approve
-  their own pull request, so organization admins bypass it, in pull requests
-  only (`bypass_mode: "pull_request"`): the owner still cannot push to `main`.
+- `main-review.json`: a pull request with 1 approval from the code owner
+  (`@alysnnix`, for every file), stale approvals dismissed, threads resolved,
+  squash only. An author cannot approve their own pull request, so the owner's
+  account alone is exempt (`bypass_mode: "exempt"`): GitHub does not evaluate
+  this ruleset for it, and it merges without an approval or `--admin`. Everyone
+  else needs the owner's approval, organization admins included.
 - `main-protection.json`: the required check, linear history, no force push,
   no deletion. A bypass covers a whole ruleset, so these live apart and bind
-  everyone, the owner included.
+  everyone, the owner included: no one merges, or pushes to `main`, a commit
+  whose checks did not pass.
 
 ## Required checks
 

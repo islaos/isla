@@ -50,8 +50,9 @@ IpcHandler {
         IslaState.toggleDnd();
     }
 
-    // Whether the pill names what plays (title, artist, artwork, lyrics);
-    // off, only the equalizer shows. Persisted.
+    // Whether the pill and the lock screen name what plays (title, artist,
+    // artwork, lyrics); off, only the equalizer shows, and the lock's
+    // buttons. Persisted.
     function toggleShowPlaying(): void {
         IslaState.setIslandPref("showPlaying", !IslaState.showPlaying);
     }

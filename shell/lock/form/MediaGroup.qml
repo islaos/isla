@@ -1,4 +1,4 @@
-// The lock card's media group: the art, title and artist of what plays, and Previous, Play or Pause and Next.
+// The lock card's media group: the art, title and artist of what plays, unless they are hidden, and Previous, Play or Pause and Next.
 import QtQuick
 import qs.control.parts
 import qs.services.lock
@@ -8,7 +8,8 @@ import qs.ui
 // HANDOFF "Slice 14": padding 12, radius 22, `raised`; art 44 radius 10;
 // the title `fs(14)` bold over the artist `fs(12)` `inkDim`, 4 apart,
 // both eliding; Previous and Next round 32 buttons around Pause, filled
-// 40. Title and artist are all of the player the lock shows.
+// 40. Title and artist are all of the player the lock shows; hidden
+// (LockMedia.named), the buttons stand alone in the middle.
 Rectangle {
     id: group
 
@@ -20,12 +21,14 @@ Rectangle {
         id: art
 
         x: 12
+        visible: LockMedia.named
         anchors.verticalCenter: parent.verticalCenter
         size: 44
         source: LockMedia.art
     }
 
     Column {
+        visible: LockMedia.named
         anchors.left: art.right
         anchors.leftMargin: 12
         anchors.right: controls.left
@@ -60,8 +63,7 @@ Rectangle {
     Row {
         id: controls
 
-        anchors.right: parent.right
-        anchors.rightMargin: 12
+        x: LockMedia.named ? parent.width - width - 12 : Math.round((parent.width - width) / 2)
         anchors.verticalCenter: parent.verticalCenter
         spacing: 4
 

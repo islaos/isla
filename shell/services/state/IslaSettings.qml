@@ -22,7 +22,7 @@ JsonAdapter {
     property bool workspaces: false
     property bool wsNumber: false
     property bool trackPeek: true
-    // Off, the pill names nothing that plays: no title, artist, artwork or lyrics.
+    // Off, the pill and the lock screen name nothing that plays: no title, artist, artwork or lyrics.
     property bool showPlaying: true
     // Isla's own Spotify app (Island settings): off, it neither polls nor shows.
     property bool spotifyEnabled: true

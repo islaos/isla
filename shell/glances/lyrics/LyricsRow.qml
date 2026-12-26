@@ -10,7 +10,7 @@ import qs.ui
 GlanceRow {
     id: row
 
-    implicitWidth: 28 + 15 + 8 + Math.max(40, Math.min(360, line.contentWidth))
+    implicitWidth: 28 + 15 + (IslaState.showPlaying ? 8 + Math.max(40, Math.min(360, line.contentWidth)) : 0)
     implicitHeight: 32
 
     Glyph {
@@ -29,6 +29,7 @@ GlanceRow {
         x: mic.x + 15 + 8
         anchors.verticalCenter: parent.verticalCenter
         width: row.width - x - 14
+        visible: IslaState.showPlaying
         live: row.visible
         pixelSize: 13.5
         clipPadding: 4

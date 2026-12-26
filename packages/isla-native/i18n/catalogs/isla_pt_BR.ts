@@ -1802,6 +1802,14 @@
         <translation>Editar</translation>
     </message>
     <message>
+        <source>Show what is playing</source>
+        <translation>Mostrar o que está tocando</translation>
+    </message>
+    <message>
+        <source>Titles, artists and artwork in the pill</source>
+        <translation>Títulos, artistas e capas na pílula</translation>
+    </message>
+    <message>
         <source>Peek at the track on song change</source>
         <translation>Espiar a faixa quando a música mudar</translation>
     </message>
@@ -2638,6 +2646,10 @@
     <message>
         <source>Like</source>
         <translation>Curtir</translation>
+    </message>
+    <message>
+        <source>Show what is playing</source>
+        <translation>Mostrar o que está tocando</translation>
     </message>
 </context>
 <context>

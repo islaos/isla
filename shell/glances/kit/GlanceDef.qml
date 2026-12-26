@@ -39,6 +39,9 @@ QtObject {
     // glance's temperature); null shows `mini` there too.
     property Component hub: null
     property Component card: null
+    // Its module in the expanded Home, 32 tall with an implicit width; a
+    // glance with none is not offered there. Read from plugin glances only.
+    property Component expanded: null
 
     // Quick action rows for `entry` (the carousel entry, or a bubble's):
     // [{ label, glyph, keep, run }]. `keep` rows (toggles, steppers) keep

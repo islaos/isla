@@ -80,4 +80,16 @@ IslaStateSettings {
         const keys = keyText(id, chord);
         return keys ? label + " (" + keys + ")" : label; // i18n: not text
     }
+
+    // The calendar's choices (IslaSettings' calendar keys, without the
+    // prefix), for CalendarStore; changed through setIslandPref.
+    readonly property var calendarPrefs: ({
+            accounts: saved.calendarAccounts,
+            setUp: saved.calendarSetUp,
+            defaultId: saved.calendarDefault,
+            hidden: saved.calendarHidden,
+            shown: saved.calendarShown,
+            colors: saved.calendarColors,
+            labels: saved.calendarLabels
+        })
 }

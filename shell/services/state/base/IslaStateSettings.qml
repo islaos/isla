@@ -31,6 +31,7 @@ Singleton {
     readonly property bool workspaces: saved.workspaces
     readonly property bool wsNumber: saved.wsNumber
     readonly property bool trackPeek: saved.trackPeek
+    readonly property bool showPlaying: saved.showPlaying
     readonly property string sync: saved.sync
     // Keep awake's last duration in minutes (0: until turned off), and
     // what Game mode changed, to put back (GameMode).
@@ -109,17 +110,6 @@ Singleton {
     readonly property string filesSort: saved.filesSort
     readonly property bool filesSortDesc: saved.filesSortDesc
     readonly property bool filesHidden: saved.filesHidden
-    // The calendar's choices (IslaSettings' calendar keys, without the
-    // prefix), for CalendarStore; changed through setIslandPref.
-    readonly property var calendarPrefs: ({
-            accounts: saved.calendarAccounts,
-            setUp: saved.calendarSetUp,
-            defaultId: saved.calendarDefault,
-            hidden: saved.calendarHidden,
-            shown: saved.calendarShown,
-            colors: saved.calendarColors,
-            labels: saved.calendarLabels
-        })
     // The VPN's provider, NordVPN country/recents and Pritunl profile (Vpn);
     // changed through setIslandPref.
     readonly property string vpnProvider: saved.vpnProvider

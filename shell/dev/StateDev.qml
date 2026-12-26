@@ -31,6 +31,7 @@ Scope {
             workspaces: false,
             wsNumber: false,
             trackPeek: true,
+            showPlaying: true,
             spotifyEnabled: true,
             slackRestyle: true,
             sync: "monitor",

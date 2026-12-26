@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.spotify
 import qs.glances.kit
+import qs.services.state
 import qs.services.system
 
 // Shown while a player is active (Media: Spotify's own state when Spotify
@@ -17,6 +18,12 @@ GlanceDef {
     mini: Component {
         MediaMini {}
     }
+    // The hub is opened on purpose: its tile keeps the art.
+    hub: Component {
+        MediaMini {
+            onPurpose: true
+        }
+    }
     card: Component {
         NowPlayingCard {}
     }
@@ -31,8 +38,8 @@ GlanceDef {
         return {
             glyph: glyph,
             text: "",
-            bold: Media.title,
-            tail: Media.artist ? ", " + Media.artist : ""
+            bold: IslaState.showPlaying ? Media.title : label,
+            tail: IslaState.showPlaying && Media.artist ? ", " + Media.artist : ""
         };
     }
 
@@ -49,7 +56,7 @@ GlanceDef {
             rows.push({
                 label: qsTr("Next"),
                 glyph: String.fromCodePoint(0xF04AD),
-                hint: nextTitle(),
+                hint: IslaState.showPlaying ? nextTitle() : "",
                 run: () => Media.next()
             });
         if (Media.canLike)
@@ -60,6 +67,13 @@ GlanceDef {
                 keep: true,
                 run: () => Media.toggleLike()
             });
+        rows.push({
+            label: qsTr("Show what is playing"),
+            glyph: String.fromCodePoint(IslaState.showPlaying ? 0xF0208 : 0xF0209),
+            on: IslaState.showPlaying,
+            keep: true,
+            run: () => IslaState.setIslandPref("showPlaying", !IslaState.showPlaying)
+        });
         return rows;
     }
 }

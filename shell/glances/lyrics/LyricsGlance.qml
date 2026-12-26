@@ -18,6 +18,11 @@ GlanceDef {
     mini: Component {
         LyricsMini {}
     }
+    hub: Component {
+        LyricsMini {
+            onPurpose: true
+        }
+    }
     card: Component {
         LyricsCard {}
     }
@@ -26,8 +31,8 @@ GlanceDef {
         return {
             glyph: glyph,
             text: "",
-            bold: Media.title,
-            tail: Media.artist ? ", " + Media.artist : ""
+            bold: IslaState.showPlaying ? Media.title : label,
+            tail: IslaState.showPlaying && Media.artist ? ", " + Media.artist : ""
         };
     }
 }

@@ -1,9 +1,8 @@
 pragma ComponentBehavior: Bound
 
-// Home expanded: the user's modules (date, clock, media, next event, weather, workspaces, status) in their order, dot separated.
+// Home expanded: the user's modules (date, clock, media, next event, weather, workspaces, status, plugins') in their order, dot separated.
 import QtQuick
 import qs.glances.home.expanded
-import qs.services.calendar
 import qs.services.i18n
 import qs.services.state
 import qs.services.system
@@ -11,16 +10,15 @@ import qs.ui
 
 // IslaState.expandWith in order (gestures SPEC 2.1), 10 px apart with 3 px
 // dot separators, padding 0 16; each module is glyphs and text 6 px apart
-// (the mock's `.f-mod`). A module with nothing to show is skipped: media
-// while no player is up, the event while Calendar.next is null, the weather
-// until it loads. With nothing left the clock stands alone.
+// (the mock's `.f-mod`). A module with nothing to show is skipped
+// (ModuleSet). With nothing left the clock stands alone.
 Item {
     id: form
 
     property var monitor: null
 
     readonly property var modules: {
-        const shown = IslaState.expandWith.filter(m => form.has(m));
+        const shown = IslaState.expandWith.filter(m => ModuleSet.has(m));
         return shown.length > 0 ? shown : ["clock"]; // i18n: not text
     }
 
@@ -28,23 +26,6 @@ Item {
     implicitHeight: 32
     width: implicitWidth
     height: implicitHeight
-
-    function has(name) {
-        switch (name) {
-        case "date":
-        case "clock":
-        case "workspaces":
-        case "status":
-            return true;
-        case "media":
-            return Media.active;
-        case "event":
-            return Calendar.next !== null;
-        case "weather":
-            return Weather.ready;
-        }
-        return false;
-    }
 
     Row {
         id: content
@@ -76,8 +57,12 @@ Item {
                 }
 
                 Loader {
+                    id: module
+
+                    readonly property var plugin: ModuleSet.pluginOf(slot.modelData)
+
                     anchors.verticalCenter: parent.verticalCenter
-                    sourceComponent: ({
+                    sourceComponent: plugin ? plugin.expanded : ({
                             date: dateModule,
                             clock: clockModule,
                             media: mediaModule,
@@ -86,6 +71,12 @@ Item {
                             workspaces: workspacesModule,
                             status: statusModule
                         })[slot.modelData] ?? null
+
+                    // A plugin's module is 32 tall whatever it says.
+                    Binding on height {
+                        when: module.plugin !== null
+                        value: 32
+                    }
                 }
             }
         }

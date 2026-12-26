@@ -50,6 +50,12 @@ IpcHandler {
         IslaState.toggleDnd();
     }
 
+    // Whether the pill names what plays (title, artist, artwork, lyrics);
+    // off, only the equalizer shows. Persisted.
+    function toggleShowPlaying(): void {
+        IslaState.setIslandPref("showPlaying", !IslaState.showPlaying);
+    }
+
     // Pins the expanded Home as the rest form on every monitor, or the
     // minimal pill again (Home's Pin expanded pill). Persisted.
     function togglePinned(): void {

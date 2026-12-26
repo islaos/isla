@@ -52,7 +52,7 @@ Item {
         }
 
         MediaSlot {
-            open: form.media
+            open: form.media && IslaState.showPlaying
 
             Artwork {
                 anchors.verticalCenter: parent.verticalCenter

@@ -12,7 +12,7 @@ QtObject {
 
     // The defaults are IslaSettings' own: a fresh adapter holds them.
     readonly property IslaSettings fresh: IslaSettings {}
-    readonly property var islandKeys: ["hover", "pinned", "expandWith", "workspaces", "wsNumber", "idleDelay", "trackPeek", "spotifyEnabled", "sync", "glancePill", "reducedMotion", "demoHidesMusic", "uiScale", "textScale", "noticeScale"]
+    readonly property var islandKeys: ["hover", "pinned", "expandWith", "workspaces", "wsNumber", "idleDelay", "trackPeek", "showPlaying", "spotifyEnabled", "sync", "glancePill", "reducedMotion", "demoHidesMusic", "uiScale", "textScale", "noticeScale"]
     readonly property var island: islandKeys.reduce((o, k) => Object.assign(o, {
             [k]: fresh[k]
         }), {})

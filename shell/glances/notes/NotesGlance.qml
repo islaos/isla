@@ -23,6 +23,10 @@ GlanceDef {
     card: Component {
         NotesCard {}
     }
+    sizes: ["S", "Wide", "Large"] // i18n: not text
+    widget: Component {
+        NotesWidget {}
+    }
 
     function hubText(entry) {
         return Notes.firstLine;

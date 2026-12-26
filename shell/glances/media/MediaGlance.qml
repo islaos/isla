@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.spotify
 import qs.glances.kit
 import qs.services.state
+import qs.panel.home.widgets
 import qs.services.system
 
 // Shown while a player is active (Media: Spotify's own state when Spotify
@@ -26,6 +27,11 @@ GlanceDef {
     }
     card: Component {
         NowPlayingCard {}
+    }
+    sizes: ["S", "Wide", "Large"] // i18n: not text
+    wideColumns: 4
+    widget: Component {
+        MediaWidget {}
     }
 
     // Isla's own queue knows the next song; Spotify's does not reach here.

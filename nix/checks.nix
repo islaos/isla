@@ -107,6 +107,16 @@ system: pkgs: {
         node tools/monitors/layout-test.mjs >$out
         cat $out
       '';
+  # Home's widget grid: placement and the saved layout.
+  home-layout =
+    pkgs.runCommand "isla-home-layout-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }
+      ''
+        mkdir -p shell/panel/home tools/home
+        cp -r ${../shell/panel/home/layout} shell/panel/home/layout
+        cp ${../tools/home/layout-test.mjs} tools/home/layout-test.mjs
+        node --test tools/home/layout-test.mjs >$out || { cat $out; exit 1; }
+        cat $out
+      '';
   # The plugin host's pure rules (shell/services/plugins/rules.js).
   plugin-rules =
     pkgs.runCommand "isla-plugin-rules-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }

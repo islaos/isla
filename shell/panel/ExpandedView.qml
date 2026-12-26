@@ -1,25 +1,18 @@
-// The Home panel activity, Isla's hub: clock, weather, status, the live strip, media, every glance, the apps, tray and tools, and the latest notifications.
+// The Home panel activity, Isla's hub: clock, weather, status, the live strip, the widget grid, tray and tools.
 import QtQuick
-import qs.notifications
+import Quickshell
 import qs.panel.hub
-import qs.panel.hub.menu
 import qs.panel.sections
 import qs.pill
-import qs.services.island
-import qs.services.system
 import qs.services.state
-import qs.ui
 
 // The panel a click on Home (or Super+I) opens. The time grows where the
-// compact clock sat in spirit, with the weather beside it; the status trio
-// becomes buttons into the Control center, each at its page. Below, inset
-// sections concentric with the pill stack up: what is live or just
-// arrived (a call, a running timer, a notification), what
-// is playing, a tile per glance (the pill only carries what is live), the
-// island's own apps, the tray with the tools at its end, and the latest
-// notifications.
-// A glance tile or live chip opens that glance's card, which closes back
-// here. Keys: Tab between sections, arrows inside, Enter opens, Esc closes.
+// compact clock sat, with the weather beside it; the status trio becomes
+// buttons into the Control center. Those stay put, as does what is live.
+// Below, the user's widgets on a 4 column grid scroll past the height cap,
+// and the tray with the tools is the footer. A widget or live chip opens
+// its glance's card, which closes back here. Keys: Tab between sections,
+// arrows inside, Enter opens, Esc closes.
 Activity {
     id: expanded
 
@@ -32,34 +25,31 @@ Activity {
     // The parts' ids the panel's keys and sizes read.
     property alias buttons: head.buttons
     property alias strip: upper.strip
-    property alias media: upper.media
     property alias grid: upper.grid
-    property alias apps: upper.apps
     property alias tray: lower.tray
     property alias tools: lower.tools
-    property alias history: lower.history
     property alias trayMenu: lower.trayMenu
+    property alias editBar: lower.editBar
+    readonly property alias edit: editing.edit
 
     readonly property int pad: 16
     readonly property int gap: 12
-    readonly property bool hasMedia: Media.active
+    readonly property var screen: Quickshell.screens.find(s => s.name === screenName) ?? null
+    // 640 px at most, less on a small screen.
+    readonly property real cap: screen ? Math.min(640, screen.height / Theme.ui - 64) : 640
 
     readonly property real liveY: pad + 50 + gap
-    readonly property real mediaY: liveY + (strip.count > 0 ? strip.implicitHeight + gap : 0)
-    readonly property real gridY: mediaY + (hasMedia ? media.implicitHeight + gap : 0)
-    readonly property real appsY: gridY + (grid.count > 0 ? grid.implicitHeight + gap : 0)
-    readonly property real trayY: appsY + apps.implicitHeight + gap
-    readonly property real historyY: trayY + 40 + gap
-
-    // The hub's keyboard sections, top to bottom (HubKeys.group).
-    readonly property var sections: [keys.group("status", 3, 3, i => buttons.activate(i)), keys.group("live", strip.shown, strip.shown, i => strip.activate(i)), keys.group("media", hasMedia ? 1 : 0, 1, () => deck.hub.open(grid.entryFor("media"))), keys.group("glances", grid.count, grid.cols, i => grid.activate(i)), keys.group("apps", apps.count, apps.cols, i => apps.activate(i)), keys.group("tray", tray.stops + tools.count, tray.stops + tools.count, i => i < tray.stops ? tray.activate(i) : tools.activate(i - tray.stops)), keys.group("notifications", menuItem === null ? history.count : 0, 1, i => history.activate(i))]
+    readonly property real gridY: liveY + (strip.count > 0 ? strip.implicitHeight + gap : 0)
+    readonly property real footHeight: edit.editing ? 76 : 40 + (menuItem !== null ? gap + trayMenu.implicitHeight : 0)
+    readonly property real gridHeight: Math.min(grid.fullHeight, Math.max(136, cap - gridY - gap - footHeight - 14))
+    readonly property real footY: gridY + (gridHeight > 0 ? gridHeight + gap : 0)
 
     function hubState() {
         return link.report();
     }
 
-    // The tray item whose menu the panel shows in place of the history,
-    // drawn by the island (TrayMenu) instead of the app's toolkit.
+    // The tray item whose menu the panel shows under the tray, drawn by
+    // the island (TrayMenu) instead of the app's toolkit.
     property var menuItem: null
 
     function showMenu(item) {
@@ -80,10 +70,13 @@ Activity {
     keyboard: wanted
     onDismissRequested: {
         menuItem = null;
+        edit.exit();
         deck.close("outside");
     }
-    onWantedChanged: if (!wanted)
-        appMenu.close()
+    onWantedChanged: if (!wanted) {
+        appMenu.close();
+        edit.exit();
+    }
     // The hub's keys start fresh whenever the island closes (closed()
     // fires only then, not for a view the panel opened and gets back
     // from), so back from a card the focus is where it was. Taken after
@@ -104,11 +97,11 @@ Activity {
 
     radius: 34
     implicitWidth: 420
-    implicitHeight: historyY + (menuItem !== null ? trayMenu.implicitHeight : history.implicitHeight) + gap
+    implicitHeight: edit.gallery ? cap : footY + footHeight + 14
     Component.onCompleted: deck.panel = expanded
 
     property alias keys: keys
-    property alias appMenu: appMenu
+    readonly property alias appMenu: editing.menu
 
     HubLink {
         id: link
@@ -119,8 +112,14 @@ Activity {
     HubKeys {
         id: keys
 
-        sections: expanded.sections
+        sections: groups.list
         onEscapePressed: expanded.deck.close("esc")
+    }
+
+    HubGroups {
+        id: groups
+
+        panel: expanded
     }
 
     HubHeadRow {
@@ -141,12 +140,10 @@ Activity {
         panel: expanded
     }
 
-    // The apps' and the tray's menu, over the whole panel.
-    HubMenu {
-        id: appMenu
+    // The gallery and the pop-up menu lie over the whole panel.
+    HubEdit {
+        id: editing
 
-        screenName: expanded.screenName
-
-        onClosed: expanded.refocus()
+        panel: expanded
     }
 }

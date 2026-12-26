@@ -20,7 +20,7 @@ not "Pin Expanded Pill"), except the product names.
 |card|what a glance opens|
 |quick actions|the menu of a glance (right click)|
 |edit mode|reordering glances and choosing which ones show in the pill|
-|panel|what a click on Home, Super+I or a double tap of Super opens: the hub, with every glance and app|
+|panel|what a click on Home, Super+I or a double tap of Super opens: the hub, with the status head, the widgets and the tools|
 |rest|the pill when nothing is happening ("Return to rest after")|
 |window switcher|the Alt+Tab overlay: the open windows by recency, grouped per workspace; its head reads "Workspace {n}" and "Tab next, Shift+Tab back, Esc cancel. Release Alt to switch."; the windows Super+D minimized come last, in a group labelled "Minimized", and choosing one brings it back to the current workspace|
 |workspace overview|the Super+grave overlay: every workspace of every monitor at once, one section per monitor, each workspace a miniature of its windows; its head reads "Workspaces" and "Drag a window onto a workspace to move it."; each monitor's workspace on screen wears the accent ring, so two monitors show two rings; a workspace asking for attention keeps its `inkDim` label and gets the attention dot, as in the window switcher|
@@ -186,7 +186,7 @@ not "Pin Expanded Pill"), except the product names.
 
 |Term|Use|
 |---|---|
-|System|the glance, its hub tile and its card (Super+M)|
+|System|the glance, its Home widget and its card (Super+M)|
 |CPU, GPU, Memory, Disks, Network, Top processes|the card's tiles and groups|
 |Open btop|the card's head button and the glance's quick action: btop in the default terminal|
 |Up {n} days, {h} h; Up {h} h, {m} min; Up {m} min; load {n}|the card's line under "System"|

@@ -18,6 +18,10 @@ GlanceDef {
     card: Component {
         WeatherCard {}
     }
+    sizes: ["S", "Wide", "Large"] // i18n: not text
+    widget: Component {
+        WeatherWidget {}
+    }
 
     // "12 min ago", "now".
     function updatedLine() {

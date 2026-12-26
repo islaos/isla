@@ -15,6 +15,7 @@ The data comes from the `Calendar` provider in `shell/services/calendar/`; the g
 
 ## Small folders
 
+- `home/`: The Calendar's Home widget: the next event, and its day at Large.
 - `widgets/`: Small calendar parts shared with the meeting glance: clock, buttons, chips, faces and date words.
 
 ## Files

@@ -1,6 +1,7 @@
 // The settings IslaState keeps across restarts, with their defaults (state.json's keys).
 
 import Quickshell.Io
+import "base/defaults.js" as Defaults
 
 JsonAdapter {
     property bool reserve: false
@@ -36,6 +37,8 @@ JsonAdapter {
     // and false unpinned (the app's own `inHub` otherwise), and the glances hidden from its grid.
     property var hubApps: ({})
     property var hubGlancesHidden: []
+    // Home's widgets, {version, widgets: [{id, size, x, y}]}; null until the first edit.
+    property var hubLayout: null
     property bool reducedMotion: false
     // Demo mode (Demo, never saved itself) hides the playing song too.
     property bool demoHidesMusic: false
@@ -87,16 +90,7 @@ JsonAdapter {
     // Mail: which new messages show a banner ({mode: "off" | "rules" |
     // "all", rules: [{category, from, query}]}, docs/mail/README.md; only Primary
     // by default) and the account the app shows (a GOA id, "" the first).
-    property var mailNotify: ({
-            mode: "rules",
-            rules: [
-                {
-                    category: "primary",
-                    from: "",
-                    query: ""
-                }
-            ]
-        })
+    property var mailNotify: Defaults.mailNotify()
     property string mailAccount: ""
     // The VPN (NordVPN and Pritunl): active provider ("nordvpn" or
     // "pritunl"), NordVPN country for "Turn on" and recent countries, and

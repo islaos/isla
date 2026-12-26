@@ -28,6 +28,8 @@ The Interactive stories take the pointer and the keyboard: click, hover, right c
 
 `shell.spec.json` holds the numbers below for diffing.
 
+The hub stories and the hub rows below still draw the fixed hub the shell had before the widget grid (`shell/panel/home`); the `HubTile.qml`, `HubGrid.qml` and `AppGrid.qml` they cite are gone.
+
 ## Spec
 
 "Proposed" means the shell has no such part or value today.

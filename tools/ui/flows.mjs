@@ -1,10 +1,6 @@
 // Functional micro-interaction flows: real keys and pointer through the sandbox, state read back through the dev IPC.
 import { until, sleep } from "./lib/run.mjs";
-import { cameraFlow } from "./flows/camera.mjs";
-import { expandedFlow, hoverFlow } from "./flows/expanded.mjs";
-import { notificationFlow } from "./flows/notifications.mjs";
-import { pluginFlow } from "./flows/plugins.mjs";
-import { scrollbarFlow } from "./flows/scrollbar.mjs";
+import { FEATURE_FLOWS } from "./flows/features.mjs";
 
 export { installBinds } from "./flows/binds.mjs";
 
@@ -92,10 +88,5 @@ export const FLOWS = [
       await deckIs(sb, (d) => d.menu === "", "Esc did not close the glance menu");
     },
   },
-  hoverFlow,
-  notificationFlow,
-  cameraFlow,
-  expandedFlow,
-  pluginFlow,
-  scrollbarFlow,
+  ...FEATURE_FLOWS,
 ];

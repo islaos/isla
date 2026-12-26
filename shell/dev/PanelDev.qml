@@ -21,8 +21,8 @@ import qs.services.island
 // "ok" back after their shot. Returns "ok" or "no mock".
 // `hub(screen)` reports the panel's hub as JSON: open, height, the
 // keyboard sections ("name:count") and focus ("name:index", "" before a
-// key), the live strip's keys, the glance tiles, apps per row and the
-// notification rows. `tile(screen, name)` opens a glance from the hub as
+// key), the live strip's keys, the widgets drawn, apps per row, the
+// notification rows and the history's length. `tile(screen, name)` opens a glance as
 // a click on its tile does, `chip(screen, key)` a live strip entry (a
 // carousel key: "call", "notif:1", "timer") as a click on its chip
 // ("ok", "no deck", "no glance", "no chip"). `control(screen, page)`

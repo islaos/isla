@@ -168,6 +168,13 @@
     </message>
 </context>
 <context>
+    <name>AppMarks</name>
+    <message>
+        <source>Apps</source>
+        <translation>Apps</translation>
+    </message>
+</context>
+<context>
     <name>AppRow</name>
     <message>
         <source>Open in the island</source>
@@ -199,6 +206,13 @@
     <message>
         <source>Nothing matches “%1”. Start with = to calculate, : for emoji or &gt; for the clipboard.</source>
         <translation>Nada corresponde a “%1”. Comece com = para calcular, : para emoji ou &gt; para a área de transferência.</translation>
+    </message>
+</context>
+<context>
+    <name>AppsDef</name>
+    <message>
+        <source>Apps</source>
+        <translation>Apps</translation>
     </message>
 </context>
 <context>
@@ -270,6 +284,16 @@
     <message>
         <source>The site as its maker draws it</source>
         <translation>O site como o fabricante o desenha</translation>
+    </message>
+</context>
+<context>
+    <name>AppsWidget</name>
+    <message numerus="yes">
+        <source>%n more app(s)</source>
+        <translation>
+            <numerusform>Mais %n app</numerusform>
+            <numerusform>Mais %n apps</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -550,6 +574,13 @@
     </message>
 </context>
 <context>
+    <name>CalendarDay</name>
+    <message>
+        <source>Calendar</source>
+        <translation>Calendário</translation>
+    </message>
+</context>
+<context>
     <name>CalendarGlance</name>
     <message>
         <source>Calendar</source>
@@ -561,6 +592,13 @@
     <message>
         <source>invite</source>
         <translation>convite</translation>
+    </message>
+</context>
+<context>
+    <name>CalendarWidget</name>
+    <message>
+        <source>Calendar</source>
+        <translation>Calendário</translation>
     </message>
 </context>
 <context>
@@ -884,6 +922,13 @@
     <message>
         <source>Automatic, nothing playing</source>
         <translation>Automática, nada tocando</translation>
+    </message>
+</context>
+<context>
+    <name>CellEdit</name>
+    <message>
+        <source>Remove %1</source>
+        <translation>Remover %1</translation>
     </message>
 </context>
 <context>
@@ -1371,6 +1416,36 @@
     </message>
 </context>
 <context>
+    <name>EditActions</name>
+    <message>
+        <source>Add widget</source>
+        <translation>Adicionar widget</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Restaurar</translation>
+    </message>
+    <message>
+        <source>Reset layout</source>
+        <translation>Restaurar o layout</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+</context>
+<context>
+    <name>EditBar</name>
+    <message>
+        <source>Drag to move. Select a widget to resize it.</source>
+        <translation>Arraste para mover. Selecione um widget para mudar o tamanho.</translation>
+    </message>
+    <message>
+        <source>Size %1</source>
+        <translation>Tamanho %1</translation>
+    </message>
+</context>
+<context>
     <name>EditChip</name>
     <message>
         <source>Show in pill</source>
@@ -1645,10 +1720,24 @@
     </message>
 </context>
 <context>
+    <name>FocusWidget</name>
+    <message>
+        <source>Focus</source>
+        <translation>Foco</translation>
+    </message>
+</context>
+<context>
     <name>FoldButton</name>
     <message>
         <source>Close</source>
         <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLine</name>
+    <message>
+        <source>Scrolls below here</source>
+        <translation>Rola a partir daqui</translation>
     </message>
 </context>
 <context>
@@ -1739,6 +1828,40 @@
     <message>
         <source>All monitors</source>
         <translation>Todos os monitores</translation>
+    </message>
+</context>
+<context>
+    <name>Gallery</name>
+    <message>
+        <source>Back to Home</source>
+        <translation>Voltar ao Início</translation>
+    </message>
+    <message>
+        <source>Add widget</source>
+        <translation>Adicionar widget</translation>
+    </message>
+</context>
+<context>
+    <name>GalleryItem</name>
+    <message>
+        <source>Preview %1 %2</source>
+        <translation>Prévia de %1 %2</translation>
+    </message>
+    <message>
+        <source>On Home</source>
+        <translation>No Início</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Adicionar</translation>
+    </message>
+    <message>
+        <source>%1 is on Home</source>
+        <translation>%1 está no Início</translation>
+    </message>
+    <message>
+        <source>Add %1</source>
+        <translation>Adicionar %1</translation>
     </message>
 </context>
 <context>
@@ -1945,6 +2068,28 @@
     </message>
 </context>
 <context>
+    <name>HomeCell</name>
+    <message>
+        <source>%1, %2, column %3, row %4</source>
+        <translation>%1, %2, coluna %3, linha %4</translation>
+    </message>
+</context>
+<context>
+    <name>HomeEdit</name>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>%1 removed</source>
+        <translation>%1 removido</translation>
+    </message>
+    <message>
+        <source>Layout reset</source>
+        <translation>Layout restaurado</translation>
+    </message>
+</context>
+<context>
     <name>HomeGlance</name>
     <message>
         <source>Home</source>
@@ -1974,13 +2119,6 @@
     <message>
         <source>Island settings</source>
         <translation>Ajustes da ilha</translation>
-    </message>
-</context>
-<context>
-    <name>HubTile</name>
-    <message>
-        <source>%1, open</source>
-        <translation>%1, abrir</translation>
     </message>
 </context>
 <context>
@@ -2653,6 +2791,17 @@
     </message>
 </context>
 <context>
+    <name>MediaSmall</name>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+</context>
+<context>
     <name>MediaSource</name>
     <message>
         <source>Now playing</source>
@@ -2984,6 +3133,13 @@
     </message>
 </context>
 <context>
+    <name>NixosWidget</name>
+    <message>
+        <source>Cancel switch</source>
+        <translation>Cancelar a troca</translation>
+    </message>
+</context>
+<context>
     <name>NordVpn</name>
     <message>
         <source>Fastest server</source>
@@ -2991,10 +3147,39 @@
     </message>
 </context>
 <context>
+    <name>NoteCount</name>
+    <message>
+        <source>New</source>
+        <comment>notifications</comment>
+        <translation>Novas</translation>
+    </message>
+</context>
+<context>
     <name>NoteEditor</name>
     <message>
         <source>Scratchpad</source>
         <translation>Bloco de rascunho</translation>
+    </message>
+</context>
+<context>
+    <name>NoteEmpty</name>
+    <message>
+        <source>New notifications wait here quietly.</source>
+        <translation>As novas notificações esperam aqui em silêncio.</translation>
+    </message>
+    <message>
+        <source>You are all caught up.</source>
+        <translation>Você está em dia.</translation>
+    </message>
+</context>
+<context>
+    <name>NoteLatest</name>
+    <message numerus="yes">
+        <source>Show %n more</source>
+        <translation>
+            <numerusform>Mostrar mais %n</numerusform>
+            <numerusform>Mostrar mais %n</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -3006,6 +3191,17 @@
     <message>
         <source>Nothing scheduled</source>
         <translation>Nada marcado</translation>
+    </message>
+</context>
+<context>
+    <name>NoteList</name>
+    <message>
+        <source>History cleared</source>
+        <translation>Histórico limpo</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
     </message>
 </context>
 <context>
@@ -3059,6 +3255,28 @@
 </context>
 <context>
     <name>NotesRow</name>
+    <message>
+        <source>Scratchpad</source>
+        <translation>Bloco de rascunho</translation>
+    </message>
+</context>
+<context>
+    <name>NotesWidget</name>
+    <message numerus="yes">
+        <source>%n line(s)</source>
+        <translation>
+            <numerusform>%n linha</numerusform>
+            <numerusform>%n linhas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>Nota</translation>
+    </message>
+    <message>
+        <source>Nothing written yet</source>
+        <translation>Nada escrito ainda</translation>
+    </message>
     <message>
         <source>Scratchpad</source>
         <translation>Bloco de rascunho</translation>
@@ -3155,6 +3373,13 @@
     <message>
         <source>Earlier</source>
         <translation>Anteriores</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationsDef</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificações</translation>
     </message>
 </context>
 <context>
@@ -3300,6 +3525,13 @@
         <source>dddd, MMMM d</source>
         <extracomment>A date format: weekday, month, day.</extracomment>
         <translation>dddd, d &apos;de&apos; MMMM</translation>
+    </message>
+</context>
+<context>
+    <name>PanelTools</name>
+    <message>
+        <source>Edit Home</source>
+        <translation>Editar o Início</translation>
     </message>
 </context>
 <context>
@@ -4624,6 +4856,13 @@
     </message>
 </context>
 <context>
+    <name>SystemColumns</name>
+    <message>
+        <source>Temp</source>
+        <translation>Temp.</translation>
+    </message>
+</context>
+<context>
     <name>SystemGlance</name>
     <message>
         <source>System</source>
@@ -4632,6 +4871,13 @@
     <message>
         <source>Open btop</source>
         <translation>Abrir btop</translation>
+    </message>
+</context>
+<context>
+    <name>SystemMeters</name>
+    <message>
+        <source>%1. Network %2 down, %3 up.</source>
+        <translation>%1. Rede: %2 recebendo, %3 enviando.</translation>
     </message>
 </context>
 <context>
@@ -4770,6 +5016,20 @@
     </message>
 </context>
 <context>
+    <name>TimerDial</name>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message numerus="yes">
+        <source>Set %n minute(s)</source>
+        <translation>
+            <numerusform>Definir %n minuto</numerusform>
+            <numerusform>Definir %n minutos</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>TimerDoneGlance</name>
     <message>
         <source>Timer</source>
@@ -4876,6 +5136,25 @@
     </message>
 </context>
 <context>
+    <name>TimerWidget</name>
+    <message>
+        <source>Pause timer</source>
+        <translation>Pausar o timer</translation>
+    </message>
+    <message>
+        <source>Start timer</source>
+        <translation>Iniciar o timer</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>Timer</translation>
+    </message>
+    <message>
+        <source>Add one minute</source>
+        <translation>Adicionar um minuto</translation>
+    </message>
+</context>
+<context>
     <name>ToolGlance</name>
     <message>
         <source>Screen tool</source>
@@ -4939,6 +5218,13 @@
     <message>
         <source>Log in</source>
         <translation>Fazer login</translation>
+    </message>
+</context>
+<context>
+    <name>VpnPlaces</name>
+    <message>
+        <source>Connect to %1</source>
+        <translation>Conectar a %1</translation>
     </message>
 </context>
 <context>
@@ -5054,10 +5340,39 @@
     </message>
 </context>
 <context>
+    <name>WeatherHours</name>
+    <message>
+        <source>%1 in %2</source>
+        <translation>%1 em %2</translation>
+    </message>
+</context>
+<context>
     <name>WeatherState</name>
     <message>
         <source>rain at %1</source>
         <translation>chuva às %1</translation>
+    </message>
+</context>
+<context>
+    <name>WeatherWidget</name>
+    <message>
+        <source>H %1° L %2°</source>
+        <translation>Máx %1° Mín %2°</translation>
+    </message>
+    <message>
+        <source>Weather</source>
+        <translation>Clima</translation>
+    </message>
+</context>
+<context>
+    <name>WidgetRows</name>
+    <message>
+        <source>Edit Home</source>
+        <translation>Editar o Início</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
     </message>
 </context>
 <context>
@@ -7314,6 +7629,19 @@
     <message>
         <source>Versions of everything underneath</source>
         <translation>Versões de tudo que está por baixo</translation>
+    </message>
+</context>
+<context>
+    <name>sizes</name>
+    <message>
+        <source>Wide</source>
+        <comment>widget size</comment>
+        <translation>Largo</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <comment>widget size</comment>
+        <translation>Grande</translation>
     </message>
 </context>
 <context>

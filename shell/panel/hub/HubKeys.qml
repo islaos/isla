@@ -1,5 +1,6 @@
 // The hub's keyboard: Tab between sections, arrows inside one (in 2D for grids), Enter opens, Esc closes the panel.
 import QtQuick
+import "key-group.js" as Groups
 
 // Takes the focus while the panel is open (the panel calls
 // forceActiveFocus). `sections` lists the panel's focusable groups top to
@@ -33,17 +34,8 @@ Item {
         return next >= 0 ? next : live.length - 1;
     }
 
-    // One section: its name, items, items per row, what Enter on item `i`
-    // does, and optionally adjust(i, dir), true when item `i` took a Left
-    // (-1) or Right (1) itself.
-    function group(name, count, cols, run, adjust) {
-        return {
-            name: name,
-            count: count,
-            cols: cols,
-            run: run,
-            adjust: adjust ?? null
-        };
+    function group(name, count, cols, run, adjust, step) {
+        return Groups.group(name, count, cols, run, adjust, step);
     }
 
     // The focused item of section `name`, -1 when the focus is elsewhere.
@@ -83,16 +75,31 @@ Item {
             enterSection(section + dir, dir > 0 ? at % cols : live[(section - 1 + live.length) % live.length].count - 1);
     }
 
+    // Left and Right: a section's `adjust` first, else one item, stopping at its ends.
+    function sideways(at, dir) {
+        const s = live[section];
+        if (!s.adjust || !s.adjust(at, dir))
+            index = Math.max(0, Math.min(s.count - 1, at + dir));
+    }
+
+    // Arrows in a section that places its items freely: up and down leave it at its edge.
+    function free(at, key) {
+        const to = live[section].step(at, key);
+        if (to >= 0)
+            index = to;
+        else if (key === Qt.Key_Up || key === Qt.Key_Down)
+            enterSection(section + (key === Qt.Key_Down ? 1 : -1), 0);
+    }
+
     function move(key, shift) {
         const at = Math.min(index, live[section].count - 1);
         if (key === Qt.Key_Tab || key === Qt.Key_Backtab)
             enterSection(section + (key === Qt.Key_Backtab || shift ? -1 : 1), 0);
-        else if (key === Qt.Key_Left || key === Qt.Key_Right) {
-            const dir = key === Qt.Key_Right ? 1 : -1;
-            const s = live[section];
-            if (!s.adjust || !s.adjust(at, dir))
-                index = Math.max(0, Math.min(s.count - 1, at + dir));
-        } else if (key === Qt.Key_Up || key === Qt.Key_Down)
+        else if (live[section].step)
+            free(at, key);
+        else if (key === Qt.Key_Left || key === Qt.Key_Right)
+            sideways(at, key === Qt.Key_Right ? 1 : -1);
+        else
             vertical(key === Qt.Key_Down ? 1 : -1);
     }
 

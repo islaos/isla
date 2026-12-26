@@ -1,8 +1,7 @@
-// The hub's lower sections: the tray with the tools, the latest notifications or the open tray menu.
+// The hub's footer: the tray with the tools, and the open tray menu under them.
 import QtQuick
 import qs.panel
-import qs.notifications
-import qs.notifications.undo
+import qs.panel.home.edit
 import qs.panel.hub
 import qs.pill
 import qs.services.system
@@ -15,15 +14,32 @@ Item {
     required property var panel
     property alias tray: tray
     property alias tools: tools
-    property alias history: history
     property alias trayMenu: trayMenu
 
     anchors.fill: parent
 
+    property alias editBar: bar
+
     HubSection {
-        shown: part.panel.shown
+        shown: part.panel.shown && part.panel.edit.editing
+        delay: 40
+        x: 16
+        width: parent.width - 32
+        y: part.panel.footY
+        height: 76
+
+        EditBar {
+            id: bar
+
+            anchors.fill: parent
+            edit: part.panel.edit
+        }
+    }
+
+    HubSection {
+        shown: part.panel.shown && !part.panel.edit.editing
         delay: 170
-        y: part.panel.trayY
+        y: part.panel.footY
         height: 40
 
         TrayRow {
@@ -44,36 +60,16 @@ Item {
             anchors.rightMargin: 4
             anchors.verticalCenter: parent.verticalCenter
             screenName: part.panel.screenName
+            onEditRequested: part.panel.edit.enter("")
             tipSpan: parent.width - 8
             focusIndex: Math.max(-1, part.panel.keys.indexIn("tray") - tray.stops)
         }
     }
 
     HubSection {
-        shown: part.panel.shown && part.panel.menuItem === null
-        delay: 200
-        y: part.panel.historyY
-        height: history.implicitHeight
-
-        NotificationHistory {
-            id: history
-
-            anchors.fill: parent
-            hold: part.panel.shown
-            // The latest 2; 1 when the apps wrap to a second row (9 or
-            // more), so the busiest panel stays under 640 px.
-            maxRows: part.panel.apps.rows > 1 ? 1 : 2
-            screenName: part.panel.screenName
-            focusIndex: part.panel.keys.indexIn("notifications")
-            onMenuRequested: (n, row, x, y) => part.panel.appMenu.showNote(n, row, x, y)
-            onCleared: ToastBus.show(part.panel.screenName, "History cleared", "Undo", NotificationCenter.clearing.undo)
-        }
-    }
-
-    HubSection {
         shown: part.panel.shown && part.panel.menuItem !== null
         delay: 40
-        y: part.panel.historyY
+        y: part.panel.footY + 40 + part.panel.gap
         height: trayMenu.implicitHeight
         transformOrigin: Item.Top
 

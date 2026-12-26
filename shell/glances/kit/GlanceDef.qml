@@ -42,6 +42,12 @@ QtObject {
     // Its module in the expanded Home, 32 tall with an implicit width; a
     // glance with none is not offered there. Read from plugin glances only.
     property Component expanded: null
+    // Home's widget: its sizes ("S", "Wide", "Large"), the columns Wide
+    // spans (2 or 4) and its content, given `size`. Without `widget` the
+    // S and Wide forms are made from `hub` or `mini` and hubText().
+    property var sizes: ["S", "Wide"] // i18n: not text
+    property int wideColumns: 2
+    property Component widget: null
 
     // Quick action rows for `entry` (the carousel entry, or a bubble's):
     // [{ label, glyph, keep, run }]. `keep` rows (toggles, steppers) keep

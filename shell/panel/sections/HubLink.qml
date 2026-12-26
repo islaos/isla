@@ -1,5 +1,6 @@
 // What the hub tells the outside and follows from its deck: the dev hook's report, and the deck closing or letting go of the keys.
 import QtQuick
+import qs.notifications
 
 QtObject {
     id: link
@@ -16,9 +17,10 @@ QtObject {
             sections: p.keys.live.map(s => s.name + ":" + s.count),
             focus: p.keys.focused(),
             live: p.strip.entries.slice(0, p.strip.shown).map(e => e.key),
-            glances: p.grid.names,
-            apps: p.apps.cols,
-            notifications: p.history.rows
+            glances: p.grid.ordered.map(i => i.id),
+            apps: p.grid.apps?.cols ?? 0,
+            notifications: p.grid.history?.rows ?? 0,
+            history: NotificationCenter.history.length
         };
     }
 

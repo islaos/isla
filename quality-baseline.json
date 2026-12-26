@@ -674,7 +674,6 @@
     "shell/services/recorder/Recorder.qml": 111,
     "shell/services/sampler/Sampler.qml": 120,
     "shell/services/state/Theme.qml": 102,
-    "shell/services/state/base/IslaStateSettings.qml": 103,
     "shell/services/system/Media.qml": 118,
     "shell/services/theme/ThemeRegistry.qml": 111,
     "shell/services/theme/derive.js": 139,

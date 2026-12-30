@@ -6,11 +6,12 @@ import qs.glances.kit
 import qs.glances.parts
 import qs.services.state
 import qs.services.system
+import qs.services.system.media.sources
 import qs.ui
 
 // Mock .f-media: 32 tall, padding 0 14, 8 between parts (about 246 wide);
 // title and artist elide at 150. With "Show what is playing" off only the
-// wave is left. On screen it holds Spotify's polling,
+// wave is left. "+1" says something else plays too. On screen it holds Spotify's polling,
 // so a Spotify song's state and lyrics (the Lyrics glance) come in.
 GlanceRow {
     id: row
@@ -50,6 +51,13 @@ GlanceRow {
             elide: Text.ElideRight
             text: Media.artist
             visible: IslaState.showPlaying
+        }
+        Label {
+            anchors.verticalCenter: parent.verticalCenter
+            bold: true
+            color: Theme.inkDim
+            text: "+" + (MediaSources.playing.length - 1)
+            visible: MediaSources.several
         }
         Item {
             anchors.verticalCenter: parent.verticalCenter

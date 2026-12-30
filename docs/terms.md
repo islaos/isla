@@ -73,6 +73,8 @@ not "Pin Expanded Pill"), except the product names.
 |Pending, Earlier, All read|notifications screen sections|
 |Play, Pause, Previous, Next, Like, Liked, Repeat, Shuffle|media|
 |Now playing, Up next|media card|
+|Playing now|the media card's list when more than one thing plays|
+|Open player|the media glance's quick action for its card, since a click goes to where it plays; "Go to {title}" is the card's cover and titles to a screen reader|
 |Start, Pause, Resume, Reset, Stop, +1 min|timer and stopwatch|
 |Stopwatch, Alarm, Weekdays|timer card tabs and alarm days|
 |Answer, Decline, Message, Leave, Leave call|calls|

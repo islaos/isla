@@ -20,6 +20,9 @@ in
   isla-plugin = pkgs.callPackage ../packages/isla-plugin { };
   # How the island opens an app: its open window, or a new one.
   isla-launch = pkgs.callPackage ../packages/isla-launch { };
+  # The browser extension that tells the island which tabs play, and the
+  # host the browser runs for it (modules/nixos.nix, browserTabs).
+  isla-tabs = pkgs.callPackage ../packages/isla-tabs { };
   # The BlueZ pairing agent and the System glance's sampler, for
   # shell/services/core/IslaSystem.qml.
   isla-system = pkgs.callPackage ../packages/isla-system { };

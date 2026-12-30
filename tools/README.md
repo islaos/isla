@@ -26,6 +26,7 @@ Nothing here ships with Isla. A `fake-*` script replaces a real command or servi
 - `home/`: Node tests of the Home grid's placement and saved layout.
 - `i18n/`: The translation checks and the catalog refresh.
 - `lock/`: Runs the lock screen in the sandbox and measures it.
+- `media/`: Tests of the shell's list of what plays, from fake players and tabs.
 - `monitors/`: Node tests of the monitor layout rules.
 - `open/`: A fake `xdg-open` that only logs the link.
 - `perf/`: Scripts that measure frame rate, GUI thread load, stalls and latency in the sandbox.

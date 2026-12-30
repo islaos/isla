@@ -4,7 +4,7 @@ The Home Manager and NixOS modules that install Isla, and islaOS built on them.
 
 - `home.nix` is the main one. It runs the shell as the `quickshell` user service and gives it its tools through `PATH` and `ISLA_*` variables, so a new tool or switch the shell needs is added there. It expects Hyprland in the same Home Manager config.
 - `modules.isla.enable` turns the whole shell on. `palette`, `wallpaper`, `lock`, `polkit`, `bluetooth.defaultAgent` and `clipboardPersist` default to on, so a host can turn one off.
-- `nixos.nix` holds what needs root. Its `ddc`, `recorder` and `focus` parts are off by default, `lock` and `cache` are on. Focus needs `modules.isla.focus.enable` and `modules.isla.focus.user`, the user whose island edits it.
+- `nixos.nix` holds what needs root. Its `ddc`, `recorder`, `browserTabs` and `focus` parts are off by default, `lock` and `cache` are on. Focus needs `modules.isla.focus.enable` and `modules.isla.focus.user`, the user whose island edits it.
 
 What a user can set is in [`docs/configuration.md`](../docs/configuration.md). The Arch copy of this work is [`distro/arch`](../distro/arch/README.md).
 
@@ -23,6 +23,7 @@ What a user can set is in [`docs/configuration.md`](../docs/configuration.md). T
 
 ## Files
 
+- `browser-tabs.nix`: The Isla Tabs extension (packages/isla-tabs) in Chrome and Chromium, by policy, with the host it talks to.
 - `clip-store.sh`: isla-clip-store: what `wl-paste --watch` runs on every clipboard change.
 - `clipboard.nix`: The clipboard behind the launcher's clipboard mode: cliphist's watchers as user services (every copy goes through isla-clip-store: 200 items, copies apps mark as passwords skipped, a copy its app clears again soon after dropped, the copy time noted), and wl-clip-persist behind `modules.isla.clipboardPersist`, on by default.
 - `desktop.nix`: Isla's apps for the rest of the desktop: their desktop entries, the link and file types they take, and Isla Files as folder handler and file chooser.

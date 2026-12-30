@@ -63,6 +63,12 @@ QtObject {
         return false;
     }
 
+    // The same for a click on its bubble, which otherwise grows into the
+    // card in place.
+    function activateBubble(deck, entry) {
+        return false;
+    }
+
     // A few words beside the mini on Home's hub tile, when the mini alone
     // says too little (the Calendar's next event); "" for none.
     function hubText(entry) {

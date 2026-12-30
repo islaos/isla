@@ -581,8 +581,6 @@
     "shell/glances/calendar/widgets/fmt.js": 113,
     "shell/glances/call/Calls.qml": 111,
     "shell/glances/home/RestForm.qml": 102,
-    "shell/glances/media/MediaBox.qml": 117,
-    "shell/glances/media/NowPlayingCard.qml": 107,
     "shell/glances/meeting/card/MeetingChoice.qml": 106,
     "shell/glances/meeting/card/OptionCard.qml": 103,
     "shell/glances/meeting/card/RoomBlock.qml": 106,

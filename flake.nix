@@ -78,6 +78,7 @@
       checks = forAllSystems (
         system: pkgs:
         import ./nix/checks.nix { inherit self lib git-hooks; } system pkgs
+        // import ./nix/checks/media.nix pkgs
         // import ./nix/native-checks.nix { inherit self lib; } system pkgs
         // (import ./nix/coverage.nix { inherit self lib; } system pkgs).checks
       );

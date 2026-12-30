@@ -214,4 +214,5 @@ word. Runtime state
 |`iconStyle`|`tile`|The Isla icon theme: `tile`, `mono` or `color`|
 |`palette.enable`, `wallpaper.enable`, `lock.enable`, `polkit.enable`, `clipboardPersist`, `bluetooth.defaultAgent`|`true`|The parts of the shell a host can turn off|
 |`nixos.switchCommand`|`null`|The NixOS card's Switch|
+|`browserTabs.enable` (NixOS module)|`false`|The [Isla Tabs](../packages/isla-tabs/README.md) extension in Chrome and Chromium: a click on what plays goes to its tab|
 |`plugins`|`{ }`|Plugins to install ([plugins](plugins))|

@@ -1,7 +1,8 @@
-// The track's title (with the like heart) over its artist, in the panel player.
+// The track's title (with the like heart) over its artist and how many other things play, in the panel player.
 import QtQuick
 import qs.services.state
 import qs.services.system
+import qs.services.system.media.sources
 import qs.ui
 
 Column {
@@ -33,13 +34,30 @@ Column {
             visible: Media.canLike
         }
     }
-    Text {
+    Row {
         width: parent.width
-        elide: Text.ElideRight
-        text: Media.artist
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(13)
-        color: Theme.inkDim
-        renderType: Theme.textRendering
+        spacing: 6
+
+        Text {
+            width: Math.min(implicitWidth, parent.width - (more.visible ? more.width + parent.spacing : 0))
+            elide: Text.ElideRight
+            text: Media.artist
+            font.family: Theme.font
+            font.pixelSize: Theme.fs(13)
+            color: Theme.inkDim
+            renderType: Theme.textRendering
+        }
+        // Something else plays too; a click on the widget lists it all.
+        Text {
+            id: more
+
+            visible: MediaSources.several
+            text: "+" + (MediaSources.playing.length - 1)
+            font.family: Theme.font
+            font.pixelSize: Theme.fs(13)
+            font.weight: Font.Bold
+            color: Theme.inkDim
+            renderType: Theme.textRendering
+        }
     }
 }

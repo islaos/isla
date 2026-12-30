@@ -2,9 +2,11 @@
 import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.kit
+import qs.glances.media.box
 import qs.glances.parts
 import qs.services.state
 import qs.services.system
+import qs.services.system.media.sources
 import qs.ui
 
 // Mock x_media (420 x 240, r34). Spotify polls while the card is shown;
@@ -24,6 +26,14 @@ CardBody {
     function source() {
         const where = Media.fromSpotify ? "Spotify" + (Media.deviceName ? ", " + Media.deviceName : "") : Media.playerName; // i18n: not text
         return where === "" ? qsTr("Nothing playing") : Media.playing ? where : qsTr("%1, paused").arg(where);
+    }
+
+    // Gone to where it plays: the island gets out of the way.
+    function leave() {
+        if (inBubble)
+            deck.bubbles.closeCard();
+        else
+            deck.close("app"); // i18n: not text
     }
 
     ActiveHold {
@@ -58,74 +68,24 @@ CardBody {
         MediaBox {
             position: card.position
             onSought: seconds => card.mprisPosition = seconds
+            onOpened: if (MediaSources.openCurrent())
+                card.leave()
         }
+    }
+
+    SourceGroup {
+        shown: card.shown
+        delay: 120
+        visible: MediaSources.several
+        onOpened: card.leave()
     }
 
     Section {
         shown: card.shown
         delay: 140
 
-        Foot {
-            note: card.upNext !== "" ? qsTr("Up next: %1").arg(card.upNext) : ""
-
-            FootIcon {
-                on: Spotify.shuffle
-                text: String.fromCodePoint(0xF049D)
-                label: qsTr("Shuffle")
-                visible: Media.fromSpotify
-                onClicked: Spotify.toggleShuffle()
-            }
-            FootIcon {
-                on: Spotify.repeat !== "off"
-                text: String.fromCodePoint(Spotify.repeat === "track" ? 0xF0458 : 0xF0456)
-                label: qsTr("Repeat")
-                visible: Media.fromSpotify
-                onClicked: Spotify.cycleRepeat()
-            }
-            PillButton {
-                anchors.verticalCenter: parent.verticalCenter
-                width: 30
-                bare: true
-                on: Media.liked
-                glyph: String.fromCodePoint(Media.liked ? 0xF02D1 : 0xF02D5)
-                label: Media.liked ? qsTr("Liked") : qsTr("Like")
-                visible: Media.canLike
-                onClicked: Media.toggleLike()
-            }
-            Label {
-                anchors.verticalCenter: parent.verticalCenter
-                size: 13
-                color: Theme.inkDim
-                text: Media.isMusic ? "" : Media.playerName
-                visible: !Media.fromSpotify && text !== ""
-            }
-        }
-    }
-
-    // Mock .x-foot-icons: a bare 16 px glyph in ink dim (accent when on).
-    component FootIcon: Glyph {
-        id: icon
-
-        property bool on: false
-        property string label
-
-        signal clicked
-
-        anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-        size: 16
-        color: on ? Theme.accent : iconMouse.containsMouse ? Theme.ink : Theme.inkDim
-
-        Accessible.role: Accessible.Button
-        Accessible.name: label
-
-        MouseArea {
-            id: iconMouse
-
-            anchors.fill: parent
-            anchors.margins: -4
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: icon.clicked()
+        MediaFoot {
+            upNext: card.upNext
         }
     }
 }

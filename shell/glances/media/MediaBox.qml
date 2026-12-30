@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.spotify
 import qs.glances.parts
+import qs.glances.media.box
 import qs.panel
 import qs.services.state
 import qs.services.system
@@ -16,6 +17,8 @@ Rectangle {
     readonly property real shownPosition: bar.pressed ? bar.preview : position
 
     signal sought(real seconds)
+    // The cover or the titles were clicked: go to where it plays.
+    signal opened
 
     width: parent ? parent.width : 0
     implicitHeight: 106
@@ -54,45 +57,25 @@ Rectangle {
         }
     }
 
-    Row {
+    MouseArea {
+        x: art.x
+        y: art.y
+        width: transport.x - x - 12
+        height: art.height
+        cursorShape: Qt.PointingHandCursor
+        onClicked: box.opened()
+
+        Accessible.role: Accessible.Button
+        Accessible.name: qsTr("Go to %1").arg(Media.title)
+        Accessible.onPressAction: box.opened()
+    }
+
+    BoxTransport {
         id: transport
 
         anchors.right: parent.right
         anchors.rightMargin: 14
         anchors.verticalCenter: art.verticalCenter
-        spacing: 4
-
-        PillButton {
-            anchors.verticalCenter: parent.verticalCenter
-            bare: true
-            opacity: Media.canGoPrevious ? 1 : 0.4
-            label: qsTr("Previous")
-            glyph: Theme.glyph.previous
-            onClicked: Media.previous()
-        }
-        CircleButton {
-            anchors.verticalCenter: parent.verticalCenter
-            diameter: 40
-            glyphSize: 17
-            label: Media.playing ? qsTr("Pause") : qsTr("Play")
-            glyph: Media.playing ? Theme.glyph.pause : Theme.glyph.play
-            onClicked: Media.togglePlaying()
-
-            Rectangle {
-                anchors.fill: parent
-                radius: 20
-                color: Theme.fill
-                z: -1
-            }
-        }
-        PillButton {
-            anchors.verticalCenter: parent.verticalCenter
-            bare: true
-            opacity: Media.canGoNext ? 1 : 0.4
-            label: qsTr("Next")
-            glyph: Theme.glyph.next
-            onClicked: Media.next()
-        }
     }
 
     Time {

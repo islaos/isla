@@ -1929,8 +1929,8 @@
         <translation>Mostrar o que está tocando</translation>
     </message>
     <message>
-        <source>Titles, artists and artwork in the pill</source>
-        <translation>Títulos, artistas e capas na pílula</translation>
+        <source>Titles, artists and artwork in the pill and on the lock screen</source>
+        <translation>Títulos, artistas e capas na pílula e na tela de bloqueio</translation>
     </message>
     <message>
         <source>Peek at the track on song change</source>

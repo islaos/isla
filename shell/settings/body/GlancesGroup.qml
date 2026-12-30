@@ -45,7 +45,7 @@ SettingsCard {
     SettingRow {
         nixKey: "showPlaying" // i18n: not text
         title: qsTr("Show what is playing")
-        sub: qsTr("Titles, artists and artwork in the pill")
+        sub: qsTr("Titles, artists and artwork in the pill and on the lock screen")
 
         Toggle {
             label: qsTr("Show what is playing")

@@ -33,7 +33,7 @@ Scope {
             // The answer to the cancel of a conversation already over.
             if (events.restart.settling)
                 return;
-            console.warn("isla-greeter: greetd:", error);
+            console.warn("isla-greeter: greetd:", error); // i18n: not text
             events.auth.onFailure();
         }
     }

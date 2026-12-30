@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.services.system
 import "../system/wmo-codes.js" as Wmo
+import "../i18n/fill.js" as Sentence
 
 // isla-lock is a process of its own (shell/lock.qml) and asks the island
 // nothing: it reads this file, $XDG_RUNTIME_DIR/isla-lock.json, and
@@ -18,7 +19,7 @@ FileView {
 
     readonly property var weather: Weather.ready ? {
         glyph: Weather.glyph,
-        text: Weather.temperatureLabel + ", " + (Weather.rainHour >= 0 ? "rain from " + Weather.hourLabel(Weather.rainHour) : Wmo.english(Weather.code).toLowerCase())
+        text: Weather.rainHour >= 0 ? Sentence.fill(qsTr("%1, rain from %2"), [Weather.temperatureLabel, Weather.hourLabel(Weather.rainHour)]) : Sentence.fill(qsTr("%1, %2", "temperature, weather condition"), [Weather.temperatureLabel, Wmo.condition(Weather.code).toLowerCase()])
     } : null
     readonly property string facts: JSON.stringify({
         hidden: Pending.count,
@@ -27,7 +28,7 @@ FileView {
     // The first facts arrive before the path is set: written from completion on.
     property bool started: false
 
-    path: Quickshell.env("XDG_RUNTIME_DIR") + "/isla-lock.json"
+    path: Quickshell.env("XDG_RUNTIME_DIR") + "/isla-lock.json" // i18n: not text
     printErrors: false
     onFactsChanged: if (started)
         setText(facts)

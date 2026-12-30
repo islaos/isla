@@ -5,11 +5,13 @@ import qs.services.state
 Row {
     id: row
 
-    property string action: ""
+    // "Restart in %1 s": the seconds stand in a box of their own between its two halves.
+    property string sentence: "%1"
+    readonly property var halves: sentence.split("%1")
     property int seconds: 0
 
     Text {
-        text: row.action + " in "
+        text: row.halves[0]
         font: digits.font
         color: Theme.ink
         renderType: Theme.textRendering
@@ -35,7 +37,7 @@ Row {
         }
     }
     Text {
-        text: " s"
+        text: row.halves[1] ?? ""
         font: digits.font
         color: Theme.ink
         renderType: Theme.textRendering

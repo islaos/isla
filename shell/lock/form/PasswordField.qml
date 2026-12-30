@@ -25,8 +25,8 @@ Rectangle {
     // The password check this field answers to (LockAuth; the greeter's
     // GreeterAuth has the same surface), and the words that name it.
     property var auth: LockAuth
-    property string actionLabel: "Unlock"
-    property string busyText: "Unlocking"
+    property string actionLabel: qsTr("Unlock")
+    property string busyText: qsTr("Unlocking")
     // A turning ring around the button while the check runs.
     property bool spin: false
 
@@ -89,7 +89,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: (field.auth.busy ? field.busyText : "Password")
+            text: (field.auth.busy ? field.busyText : qsTr("Password"))
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             color: Theme.inkFaint

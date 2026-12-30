@@ -19,7 +19,7 @@ Singleton {
 
     readonly property int defaultLockAfter: 600
     readonly property int defaultMonitorsOffAfter: 300
-    readonly property string path: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla/idle.json"
+    readonly property string path: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla/idle.json" // i18n: not text
 
     property int lockAfter: defaultLockAfter
     property int monitorsOffAfter: defaultMonitorsOffAfter
@@ -35,7 +35,7 @@ Singleton {
         try {
             saved = JSON.parse(text) ?? {};
         } catch (e) {
-            console.warn("isla: idle.json does not parse, using the defaults");
+            console.warn("isla: idle.json does not parse, using the defaults"); // i18n: not text
         }
         lockAfter = seconds(saved.lockAfter, defaultLockAfter);
         monitorsOffAfter = seconds(saved.monitorsOffAfter, defaultMonitorsOffAfter);

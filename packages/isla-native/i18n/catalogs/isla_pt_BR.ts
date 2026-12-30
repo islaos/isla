@@ -1078,6 +1078,13 @@
     </message>
 </context>
 <context>
+    <name>Clock</name>
+    <message>
+        <source>dddd, MMMM d</source>
+        <translation>dddd, d &apos;de&apos; MMMM</translation>
+    </message>
+</context>
+<context>
     <name>ConnectedRow</name>
     <message>
         <source>Connected</source>
@@ -1100,6 +1107,13 @@
     <message>
         <source>Overlaps %1</source>
         <translation>Conflita com %1</translation>
+    </message>
+</context>
+<context>
+    <name>CountdownButtons</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
     </message>
 </context>
 <context>
@@ -1969,6 +1983,61 @@
     </message>
 </context>
 <context>
+    <name>GreeterChip</name>
+    <message>
+        <source>Keyboard layout %1</source>
+        <translation>Layout do teclado %1</translation>
+    </message>
+</context>
+<context>
+    <name>GreeterFooter</name>
+    <message>
+        <source>Power</source>
+        <translation>Energia</translation>
+    </message>
+    <message>
+        <source>Opens the power menu</source>
+        <translation>Abre o menu de energia</translation>
+    </message>
+</context>
+<context>
+    <name>GreeterForm</name>
+    <message>
+        <source>Sign in</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Signing in</source>
+        <translation>Entrando</translation>
+    </message>
+</context>
+<context>
+    <name>GreeterMenu</name>
+    <message>
+        <source>Sleep</source>
+        <translation>Suspender</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Reiniciar</translation>
+    </message>
+    <message>
+        <source>Shut down</source>
+        <translation>Desligar</translation>
+    </message>
+</context>
+<context>
+    <name>GreeterWho</name>
+    <message>
+        <source>%1, switch account</source>
+        <translation>%1, trocar de conta</translation>
+    </message>
+    <message>
+        <source>Signing in as %1</source>
+        <translation>Entrando como %1</translation>
+    </message>
+</context>
+<context>
     <name>GridSkeleton</name>
     <message>
         <source>Searching</source>
@@ -2631,6 +2700,40 @@
     </message>
 </context>
 <context>
+    <name>LockCountdown</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>LockFactsFile</name>
+    <message>
+        <source>%1, rain from %2</source>
+        <translation>%1, chuva a partir das %2</translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <comment>temperature, weather condition</comment>
+        <translation>%1, %2</translation>
+    </message>
+</context>
+<context>
+    <name>LockFooter</name>
+    <message>
+        <source>Sleep</source>
+        <translation>Suspender</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Reiniciar</translation>
+    </message>
+    <message>
+        <source>Shut down</source>
+        <translation>Desligar</translation>
+    </message>
+</context>
+<context>
     <name>LockIdlePage</name>
     <message>
         <source>Never</source>
@@ -2691,6 +2794,13 @@
     <message>
         <source>Preview the lock screen</source>
         <translation>Pré-visualizar a tela de bloqueio</translation>
+    </message>
+</context>
+<context>
+    <name>LockPower</name>
+    <message>
+        <source>logind refused</source>
+        <translation>o logind recusou</translation>
     </message>
 </context>
 <context>
@@ -2822,6 +2932,25 @@
     <message>
         <source>Show what is playing</source>
         <translation>Mostrar o que está tocando</translation>
+    </message>
+</context>
+<context>
+    <name>MediaGroup</name>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próxima</translation>
     </message>
 </context>
 <context>
@@ -3572,6 +3701,14 @@
     <message>
         <source>Show password</source>
         <translation>Mostrar senha</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>Desbloquear</translation>
+    </message>
+    <message>
+        <source>Unlocking</source>
+        <translation>Desbloqueando</translation>
     </message>
 </context>
 <context>
@@ -4558,6 +4695,13 @@
     </message>
 </context>
 <context>
+    <name>Session</name>
+    <message>
+        <source>isla-system is not running.</source>
+        <translation>O isla-system não está em execução.</translation>
+    </message>
+</context>
+<context>
     <name>SessionGroup</name>
     <message>
         <source>Lock</source>
@@ -4923,6 +5067,26 @@
         <source>Offline</source>
         <translation>Sem conexão</translation>
     </message>
+    <message>
+        <source>No output</source>
+        <translation>Sem saída</translation>
+    </message>
+    <message>
+        <source>Muted</source>
+        <translation>Mudo</translation>
+    </message>
+    <message>
+        <source>No microphone</source>
+        <translation>Nenhum microfone</translation>
+    </message>
+    <message>
+        <source>Bluetooth off</source>
+        <translation>Bluetooth desativado</translation>
+    </message>
+    <message>
+        <source>Bluetooth on</source>
+        <translation>Bluetooth ativado</translation>
+    </message>
 </context>
 <context>
     <name>TailscaleState</name>
@@ -5225,6 +5389,13 @@
     <message>
         <source>Another screen tool is running</source>
         <translation>Outra ferramenta de tela está em uso</translation>
+    </message>
+</context>
+<context>
+    <name>UnsavedRow</name>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; has unsaved changes in %2</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; tem alterações não salvas em %2</translation>
     </message>
 </context>
 <context>
@@ -5825,6 +5996,57 @@
     <message>
         <source>Image, %1</source>
         <translation>Imagem, %1</translation>
+    </message>
+</context>
+<context>
+    <name>countdown</name>
+    <message>
+        <source>Log out in %1 s</source>
+        <translation>Encerrando a sessão em %1 s</translation>
+    </message>
+    <message>
+        <source>Log out now</source>
+        <translation>Encerrar agora</translation>
+    </message>
+    <message>
+        <source>Could not log out: %1</source>
+        <translation>Não foi possível encerrar a sessão: %1</translation>
+    </message>
+    <message>
+        <source>Your apps close and Hyprland exits.</source>
+        <translation>Seus apps serão fechados e o Hyprland será encerrado.</translation>
+    </message>
+    <message>
+        <source>Restart in %1 s</source>
+        <translation>Reiniciando em %1 s</translation>
+    </message>
+    <message>
+        <source>Restart now</source>
+        <translation>Reiniciar agora</translation>
+    </message>
+    <message>
+        <source>Could not restart: %1</source>
+        <translation>Não foi possível reiniciar: %1</translation>
+    </message>
+    <message>
+        <source>Your apps close and the computer starts again.</source>
+        <translation>Seus apps serão fechados e o computador vai reiniciar.</translation>
+    </message>
+    <message>
+        <source>Shut down in %1 s</source>
+        <translation>Desligando em %1 s</translation>
+    </message>
+    <message>
+        <source>Shut down now</source>
+        <translation>Desligar agora</translation>
+    </message>
+    <message>
+        <source>Could not shut down: %1</source>
+        <translation>Não foi possível desligar: %1</translation>
+    </message>
+    <message>
+        <source>Your apps close and the computer turns off.</source>
+        <translation>Seus apps serão fechados e o computador vai desligar.</translation>
     </message>
 </context>
 <context>
@@ -8121,6 +8343,29 @@
     <message>
         <source>%1 %2 of %3</source>
         <translation>%1 %2 de %3</translation>
+    </message>
+    <message>
+        <source>That password did not work. Try again.</source>
+        <translation>A senha não funcionou. Tente de novo.</translation>
+    </message>
+    <message>
+        <source>Could not check the password. Try again.</source>
+        <translation>Não foi possível verificar a senha. Tente de novo.</translation>
+    </message>
+    <message>
+        <source>Caps Lock is on</source>
+        <translation>Caps Lock ativado</translation>
+    </message>
+    <message>
+        <source>Caps Lock is off</source>
+        <translation>Caps Lock desativado</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n notification(s) hidden</source>
+        <translation>
+            <numerusform>%n notificação oculta</numerusform>
+            <numerusform>%n notificações ocultas</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

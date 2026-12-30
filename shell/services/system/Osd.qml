@@ -77,7 +77,7 @@ Singleton {
                     if (main && root.layoutName === "")
                         root.layoutName = main.active_keymap;
                 } catch (e) {
-                    console.warn("isla: no keyboard layout from hyprctl", e);
+                    console.warn("isla: no keyboard layout from hyprctl", e); // i18n: not text
                 }
             }
         }

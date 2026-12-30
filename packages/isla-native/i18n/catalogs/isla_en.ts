@@ -457,5 +457,12 @@
             <numerusform>exit node off, %n peers</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>%n notification(s) hidden</source>
+        <translation>
+            <numerusform>%n notification hidden</numerusform>
+            <numerusform>%n notifications hidden</numerusform>
+        </translation>
+    </message>
 </context>
 </TS>

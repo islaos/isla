@@ -7,8 +7,8 @@ import qs.ui
 Reveal {
     id: buttons
 
-    // The action's title (Words.action), whether it is a log out, and the keyboard's button (-1 none).
-    property string title: ""
+    // The action's "… now" words (Words.action), whether it is a log out, and the keyboard's button (-1 none).
+    property string nowText: ""
     property bool logout: false
     property int focusIndex: -1
 
@@ -21,14 +21,14 @@ Reveal {
 
         PillButton {
             width: (parent.width - 8) / 2
-            text: "Cancel"
+            text: qsTr("Cancel")
             focused: buttons.focusIndex === 0
             available: !Session.running
             onClicked: Session.cancel()
         }
         PillButton {
             width: (parent.width - 8) / 2
-            text: buttons.title + " now"
+            text: buttons.nowText
             primary: buttons.logout
             danger: !buttons.logout
             available: !Session.running

@@ -8,6 +8,7 @@ Reveal {
 
     // The action's words (Words.action) and the seconds left.
     property var words: ({})
+    readonly property var halves: (words.countdown ?? "%1").split("%1")
     property int secondsLeft: 0
 
     height: line.y + line.implicitHeight
@@ -19,7 +20,7 @@ Reveal {
         anchors.horizontalCenter: parent.horizontalCenter
 
         Word {
-            text: heading.words.title + " in "
+            text: heading.halves[0]
         }
         Word {
             width: Math.ceil(digits.advanceWidth * 2)
@@ -40,7 +41,7 @@ Reveal {
             }
         }
         Word {
-            text: " s"
+            text: heading.halves[1] ?? ""
         }
     }
 

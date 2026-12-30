@@ -38,7 +38,7 @@ Singleton {
     Process {
         id: lookup
 
-        command: ["busctl", "--system", "call", "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", "GetSession", "s", "auto"]
+        command: ["busctl", "--system", "call", "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", "GetSession", "s", "auto"] // i18n: not text
         stdout: StdioCollector {
             onStreamFinished: {
                 // `o "/org/freedesktop/login1/session/_32"`
@@ -48,7 +48,7 @@ Singleton {
         }
         onExited: code => {
             if (code !== 0 || root.path === "") {
-                console.warn("isla-lock: no logind session for the locked hint");
+                console.warn("isla-lock: no logind session for the locked hint"); // i18n: not text
                 return;
             }
             root.next();
@@ -60,10 +60,10 @@ Singleton {
 
         property bool value: false
 
-        command: ["busctl", "--system", "call", "org.freedesktop.login1", root.path, "org.freedesktop.login1.Session", "SetLockedHint", "b", value ? "true" : "false"]
+        command: ["busctl", "--system", "call", "org.freedesktop.login1", root.path, "org.freedesktop.login1.Session", "SetLockedHint", "b", value ? "true" : "false"] // i18n: not text
         onExited: code => {
             if (code !== 0) {
-                console.warn("isla-lock: logind refused the locked hint", value);
+                console.warn("isla-lock: logind refused the locked hint", value); // i18n: not text
                 return;
             }
             root.sent = value;

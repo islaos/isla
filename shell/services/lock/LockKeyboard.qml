@@ -78,7 +78,7 @@ Singleton {
                     root.layoutName = main.active_keymap;
                     root.capsLock = main.capsLock === true;
                 } catch (e) {
-                    console.warn("isla-lock: no keyboard from hyprctl", e);
+                    console.warn("isla-lock: no keyboard from hyprctl", e); // i18n: not text
                 }
             }
         }

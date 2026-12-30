@@ -3,10 +3,10 @@
 # shellcheck shell=bash
 set -eu
 
-# The pages' injected scripts (web/) are not QML and hold no shell text.
+# The pages' injected scripts (apps/<app>/web/) hold no shell text; apps/web/ is the shell's own.
 sources=$(mktemp)
 trap 'rm -f "$sources"' EXIT
-find shell \( -name '*.qml' -o -name '*.js' \) -not -path '*/web/*' | LC_ALL=C sort >"$sources"
+find shell \( -name '*.qml' -o -name '*.js' \) -not -path 'shell/apps/*/web/*' | LC_ALL=C sort >"$sources"
 
 for catalog in "$1"/isla_*.ts; do
   plural=()

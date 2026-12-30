@@ -250,7 +250,7 @@
     <name>AllDayBand</name>
     <message>
         <source>all day</source>
-        <translation>o dia todo</translation>
+        <translation>dia todo</translation>
     </message>
 </context>
 <context>
@@ -5104,6 +5104,10 @@
         <source>All day</source>
         <translation>O dia todo</translation>
     </message>
+    <message>
+        <source>default</source>
+        <translation>padrão</translation>
+    </message>
 </context>
 <context>
     <name>QuickFooter</name>
@@ -5113,7 +5117,7 @@
     </message>
     <message>
         <source>More options</source>
-        <translation>Mais opções</translation>
+        <translation>Opções</translation>
     </message>
     <message>
         <source>Cancel</source>

@@ -53,7 +53,7 @@ Flow {
         dot: chips.calendar ? chips.calendar.color : "transparent"
         text: chips.calendar ? chips.calendar.name : ""
         mark: chips.marks && chips.account ? chips.account.glyph : ""
-        tag: chips.calendarIsDefault ? "default" : ""
+        tag: chips.calendarIsDefault ? qsTr("default") : ""
         onClicked: chips.pickCalendar(calChip)
     }
     Chip {

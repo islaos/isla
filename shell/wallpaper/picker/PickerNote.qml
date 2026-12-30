@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.services.wallpaper
+import "../../services/i18n/fill.js" as Fill
 
 Text {
     required property var picker
@@ -13,7 +14,7 @@ Text {
     wrapMode: Text.WordWrap
     lineHeight: 1.5
     textFormat: Text.PlainText
-    text: !picker.owner ? "Isla's wallpaper is off, so a pick changes nothing. Turn it on with modules.isla.wallpaper.enable." : picker.all.length > 0 && picker.count === 0 ? "Nothing here matches “" + picker.query + "”." : picker.workshop || picker.shading || picker.all.length > 0 ? "" : picker.playingVideos ? "Put videos (mp4, webm, mkv) in " + Wallpaper.dirLabel + " to choose them here." : "Put images in " + Wallpaper.dirLabel + " to choose them here."
+    text: !picker.owner ? qsTr("Isla's wallpaper is off, so a pick changes nothing. Turn it on with modules.isla.wallpaper.enable.") : picker.all.length > 0 && picker.count === 0 ? Fill.fill(qsTr("Nothing here matches “%1”."), [picker.query]) : picker.workshop || picker.shading || picker.all.length > 0 ? "" : picker.playingVideos ? Fill.fill(qsTr("Put videos (mp4, webm, mkv) in %1 to choose them here."), [Wallpaper.dirLabel]) : Fill.fill(qsTr("Put images in %1 to choose them here."), [Wallpaper.dirLabel])
     font.family: Theme.font
     font.pixelSize: Theme.fs(13)
     color: Theme.inkDim

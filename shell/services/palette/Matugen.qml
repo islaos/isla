@@ -21,7 +21,7 @@ Scope {
     readonly property bool loading: run.running
     // matugen from PATH (the Home Manager option puts it there), or
     // ISLA_MATUGEN (the sandbox, which runs with the service's PATH).
-    readonly property string bin: Quickshell.env("ISLA_MATUGEN") || "matugen"
+    readonly property string bin: Quickshell.env("ISLA_MATUGEN") || "matugen" // i18n: not text
 
     readonly property string key: active && image !== "" ? image + "\n" + scheme : ""
     // The key the last finished run was for, and the running one's.
@@ -53,15 +53,15 @@ Scope {
             if (code !== 0) {
                 // The last palette stays written; the page says why.
                 gen.json = null;
-                gen.problem = "matugen could not read this image";
-                console.warn("isla palette: matugen:", err.text.trim().split("\n")[0] || code);
+                gen.problem = "matugen could not read this image"; // i18n: not text
+                console.warn("isla palette: matugen:", err.text.trim().split("\n")[0] || code); // i18n: not text
             } else {
                 try {
                     gen.json = JSON.parse(out.text);
                     gen.problem = "";
                 } catch (e) {
                     gen.json = null;
-                    gen.problem = "matugen gave no colors";
+                    gen.problem = "matugen gave no colors"; // i18n: not text
                 }
             }
             gen.start();

@@ -13,14 +13,14 @@ import qs.services.state
 Singleton {
     id: root
 
-    readonly property bool enabled: Quickshell.env("ISLA_WALLPAPER") === "1"
+    readonly property bool enabled: Quickshell.env("ISLA_WALLPAPER") === "1" // i18n: not text
     readonly property var saved: IslaState.saved
 
-    readonly property string home: Quickshell.env("HOME")
+    readonly property string home: Quickshell.env("HOME") // i18n: not text
     // Inside an isla-sandbox (which shares $HOME) the folder is always the
     // sandbox's own <sandbox>/wallpapers, so a test never lists or writes
     // the user's wallpapers.
-    readonly property string sandbox: Quickshell.env("ISLA_SANDBOX_OWNED") || ""
+    readonly property string sandbox: Quickshell.env("ISLA_SANDBOX_OWNED") || "" // i18n: not text
     readonly property string dir: sandbox !== "" ? sandbox + "/wallpapers" : saved.wallpaperDir || home + "/Pictures/wallpapers"
     // The folder as the page says it ("~/Pictures/wallpapers").
     readonly property string dirLabel: dir.startsWith(home + "/") ? "~" + dir.slice(home.length) : dir

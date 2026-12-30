@@ -24,9 +24,9 @@ function extras(t, s, ink, accent, dark) {
         fillPress: C.alpha(ink.ink, fills[2]),
         accentTint: C.alpha(accent, dark ? 0.2 : 0.14),
         accentTint2: C.alpha(accent, dark ? 0.32 : 0.22),
-        scrim: dark ? C.rgba(0, 0, 0, 0.55) : C.parse("rgba(16, 24, 40, 0.28)"),
-        shadow: dark ? C.rgba(0, 0, 0, 0.55) : C.parse("rgba(16, 24, 40, 0.18)"),
-        restShadow: dark ? C.rgba(0, 0, 0, 0) : C.parse("rgba(16, 24, 40, 0.16)"),
+        scrim: dark ? C.rgba(0, 0, 0, 0.55) : C.parse("rgba(16, 24, 40, 0.28)"), // i18n: not text
+        shadow: dark ? C.rgba(0, 0, 0, 0.55) : C.parse("rgba(16, 24, 40, 0.18)"), // i18n: not text
+        restShadow: dark ? C.rgba(0, 0, 0, 0) : C.parse("rgba(16, 24, 40, 0.16)"), // i18n: not text
         knob: dark ? ink.ink : white,
         bubbleOut: C.mix(s.sheet, accent, dark ? 0.3 : 0.2),
     });

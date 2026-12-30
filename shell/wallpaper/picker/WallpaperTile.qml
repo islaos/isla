@@ -35,7 +35,7 @@ Item {
     // Read with `Files.thumbRevision`, so both follow an arrival.
     readonly property string thumb: {
         Files.thumbRevision;
-        return Files.thumbFor(entry, "large");
+        return Files.thumbFor(entry, "large"); // i18n: not text
     }
     readonly property bool none: {
         Files.thumbRevision;

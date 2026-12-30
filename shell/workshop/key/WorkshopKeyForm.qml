@@ -6,9 +6,9 @@ import "../../services/workshop/words.js" as Words
 
 KeyForm {
     service: Workshop
-    hint: Words.keyHint
-    placeholder: "Steam Web API key"
-    linkText: "Get a key"
+    hint: Words.keyHint()
+    placeholder: qsTr("Steam Web API key")
+    linkText: qsTr("Get a key")
     delay: 0
     onLinkPressed: Workshop.openUrl("https://steamcommunity.com/dev/apikey")
 }

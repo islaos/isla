@@ -117,6 +117,67 @@
     </message>
 </context>
 <context>
+    <name>AddApp</name>
+    <message>
+        <source>Search apps or type a window class</source>
+        <translation>Busque apps ou digite uma classe de janela</translation>
+    </message>
+    <message>
+        <source>Window class %1</source>
+        <translation>Classe de janela %1</translation>
+    </message>
+    <message>
+        <source>Already blocked</source>
+        <translation>Já bloqueado</translation>
+    </message>
+    <message>
+        <source>For an app with no menu entry</source>
+        <translation>Para um app sem item no menu</translation>
+    </message>
+    <message>
+        <source>Type an app&apos;s name. Apps with a window open show here.</source>
+        <translation>Digite o nome de um app. Apps com janela aberta aparecem aqui.</translation>
+    </message>
+</context>
+<context>
+    <name>AddGame</name>
+    <message>
+        <source>No program found in its folder</source>
+        <translation>Nenhum programa na pasta do jogo</translation>
+    </message>
+    <message>
+        <source>Already an exception</source>
+        <translation>Já é uma exceção</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n program(s), pick one</source>
+        <translation>
+            <numerusform>%n programa, escolha um</numerusform>
+            <numerusform>%n programas, escolha um</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Search your Steam games</source>
+        <translation>Busque seus jogos da Steam</translation>
+    </message>
+    <message>
+        <source>Reading the Steam library</source>
+        <translation>Lendo a biblioteca da Steam</translation>
+    </message>
+    <message>
+        <source>The Steam library can&apos;t be read. Close Add game and open it again.</source>
+        <translation>Não foi possível ler a biblioteca da Steam. Feche Adicionar jogo e abra de novo.</translation>
+    </message>
+    <message>
+        <source>Through Proton</source>
+        <translation>Via Proton</translation>
+    </message>
+    <message>
+        <source>Native</source>
+        <translation>Nativo</translation>
+    </message>
+</context>
+<context>
     <name>AgendaFooter</name>
     <message>
         <source>New event</source>
@@ -202,6 +263,100 @@
     </message>
 </context>
 <context>
+    <name>AppearanceGroup</name>
+    <message>
+        <source>Appearance</source>
+        <translation>Aparência</translation>
+    </message>
+    <message>
+        <source>%1 switches; GTK and apps follow</source>
+        <translation>%1 alterna; GTK e apps acompanham</translation>
+    </message>
+    <message>
+        <source>GTK and apps follow</source>
+        <translation>GTK e apps acompanham</translation>
+    </message>
+    <message>
+        <source>The island&apos;s own mode</source>
+        <translation>O modo da própria ilha</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Claro</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Escuro</translation>
+    </message>
+    <message>
+        <source>Colors from</source>
+        <translation>Cores de</translation>
+    </message>
+    <message>
+        <source>colors.json, as it is</source>
+        <translation>colors.json, como está</translation>
+    </message>
+    <message>
+        <source>Wallpaper</source>
+        <translation>Papel de parede</translation>
+    </message>
+    <message>
+        <source>Built-in</source>
+        <translation>Integrada</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Arquivo próprio</translation>
+    </message>
+    <message>
+        <source>Isla&apos;s palette writer is off (modules.isla.palette.enable): nothing writes colors.json, so the island reads it as it is.</source>
+        <translation>O gerador de paletas da Isla está desligado (modules.isla.palette.enable): nada grava o colors.json, então a ilha o lê como está.</translation>
+    </message>
+    <message>
+        <source>Scheme</source>
+        <translation>Esquema</translation>
+    </message>
+    <message>
+        <source>How matugen reads the wallpaper</source>
+        <translation>Como o matugen lê o papel de parede</translation>
+    </message>
+    <message>
+        <source>Tonal spot</source>
+        <translation>Tonal</translation>
+    </message>
+    <message>
+        <source>Vibrant</source>
+        <translation>Vibrante</translation>
+    </message>
+    <message>
+        <source>Monochrome</source>
+        <translation>Monocromático</translation>
+    </message>
+    <message>
+        <source>Palette</source>
+        <translation>Paleta</translation>
+    </message>
+    <message>
+        <source>Isla&apos;s own palettes</source>
+        <translation>Paletas da própria Isla</translation>
+    </message>
+</context>
+<context>
+    <name>AppearancePage</name>
+    <message>
+        <source>Appearance</source>
+        <translation>Aparência</translation>
+    </message>
+    <message>
+        <source>Light or dark, the palette, the apps it recolors</source>
+        <translation>Claro ou escuro, a paleta e os apps que ela colore</translation>
+    </message>
+</context>
+<context>
     <name>AppsBody</name>
     <message>
         <source>Nothing matches “%1”. Start with = to calculate, : for emoji or &gt; for the clipboard.</source>
@@ -213,6 +368,29 @@
     <message>
         <source>Apps</source>
         <translation>Apps</translation>
+    </message>
+</context>
+<context>
+    <name>AppsGroup</name>
+    <message>
+        <source>Apps</source>
+        <translation>Apps</translation>
+    </message>
+    <message>
+        <source>None yet. A blocked app&apos;s windows close as soon as they open.</source>
+        <translation>Nenhum ainda. As janelas de um app bloqueado fecham assim que abrem.</translation>
+    </message>
+    <message>
+        <source>Window class %1</source>
+        <translation>Classe de janela %1</translation>
+    </message>
+    <message>
+        <source>Close Add app</source>
+        <translation>Fechar lista de apps</translation>
+    </message>
+    <message>
+        <source>Add app</source>
+        <translation>Adicionar app</translation>
     </message>
 </context>
 <context>
@@ -1566,6 +1744,47 @@
     </message>
 </context>
 <context>
+    <name>EntryRow</name>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+</context>
+<context>
+    <name>ExceptionCard</name>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Sem limite</translation>
+    </message>
+    <message>
+        <source>%1 frame rate limit</source>
+        <translation>Limite de taxa de quadros de %1</translation>
+    </message>
+</context>
+<context>
+    <name>ExceptionsGroup</name>
+    <message>
+        <source>Exceptions</source>
+        <translation>Exceções</translation>
+    </message>
+    <message>
+        <source>A game here keeps its own limit instead of the one above. Add it from your Steam library.</source>
+        <translation>Um jogo aqui usa o próprio limite em vez do de cima. Adicione pela biblioteca da Steam.</translation>
+    </message>
+    <message>
+        <source>Close Add game</source>
+        <translation>Fechar lista de jogos</translation>
+    </message>
+    <message>
+        <source>Add game</source>
+        <translation>Adicionar jogo</translation>
+    </message>
+</context>
+<context>
     <name>ExitNodeGroup</name>
     <message>
         <source>Exit node</source>
@@ -1622,6 +1841,143 @@
     <message>
         <source>%1 of %2</source>
         <translation>%1 de %2</translation>
+    </message>
+</context>
+<context>
+    <name>FiltersGroup</name>
+    <message>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <source>Any size</source>
+        <translation>Qualquer tamanho</translation>
+    </message>
+    <message>
+        <source>At least %1</source>
+        <translation>Pelo menos %1</translation>
+    </message>
+    <message>
+        <source>Exactly %1</source>
+        <translation>Exatamente %1</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Qualquer</translation>
+    </message>
+    <message>
+        <source>At least</source>
+        <translation>Mínimo</translation>
+    </message>
+    <message>
+        <source>Exactly</source>
+        <translation>Exato</translation>
+    </message>
+    <message>
+        <source>Sort</source>
+        <translation>Ordenar</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Top</translation>
+    </message>
+    <message>
+        <source>Latest</source>
+        <translation>Recentes</translation>
+    </message>
+    <message>
+        <source>Random</source>
+        <translation>Aleatório</translation>
+    </message>
+    <message>
+        <source>Relevance</source>
+        <translation>Relevância</translation>
+    </message>
+    <message>
+        <source>Views</source>
+        <translation>Vistos</translation>
+    </message>
+    <message>
+        <source>Favorites</source>
+        <translation>Favoritos</translation>
+    </message>
+    <message>
+        <source>Hot</source>
+        <translation>Em alta</translation>
+    </message>
+    <message>
+        <source>Order</source>
+        <translation>Ordem</translation>
+    </message>
+    <message>
+        <source>Random has no order</source>
+        <translation>A ordem aleatória não tem direção</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>Decrescente</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>Crescente</translation>
+    </message>
+</context>
+<context>
+    <name>FindField</name>
+    <message>
+        <source>Search by title or tag</source>
+        <translation>Busque por título ou tag</translation>
+    </message>
+    <message>
+        <source>Clear the search</source>
+        <translation>Limpar a busca</translation>
+    </message>
+</context>
+<context>
+    <name>FlagRows</name>
+    <message>
+        <source>Categories</source>
+        <translation>Categorias</translation>
+    </message>
+    <message>
+        <source>At least one</source>
+        <translation>Pelo menos uma</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Geral</translation>
+    </message>
+    <message>
+        <source>Anime</source>
+        <translation>Anime</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Pessoas</translation>
+    </message>
+    <message>
+        <source>Rating</source>
+        <translation>Classificação</translation>
+    </message>
+    <message>
+        <source>NSFW comes with your API key</source>
+        <translation>NSFW liberado com sua chave de API</translation>
+    </message>
+    <message>
+        <source>NSFW needs an API key, under the key button</source>
+        <translation>NSFW exige uma chave de API, no botão da chave</translation>
+    </message>
+    <message>
+        <source>Safe</source>
+        <translation>Seguro</translation>
+    </message>
+    <message>
+        <source>Sketchy</source>
+        <translation>Sugestivo</translation>
+    </message>
+    <message>
+        <source>NSFW</source>
+        <translation>NSFW</translation>
     </message>
 </context>
 <context>
@@ -1736,6 +2092,41 @@
     <message>
         <source>Focus</source>
         <translation>Foco</translation>
+    </message>
+</context>
+<context>
+    <name>FocusPage</name>
+    <message>
+        <source>Time off through %1</source>
+        <translation>De folga até %1</translation>
+    </message>
+    <message>
+        <source>Blocking now, until %1</source>
+        <translation>Bloqueando agora, até %1</translation>
+    </message>
+    <message>
+        <source>Paused until %1</source>
+        <translation>Pausado até %1</translation>
+    </message>
+    <message>
+        <source>Not blocking now</source>
+        <translation>Sem bloqueio agora</translation>
+    </message>
+    <message>
+        <source>Focus isn&apos;t set up on this computer. Turn on modules.isla.focus in its NixOS config, then switch.</source>
+        <translation>O Foco não está configurado neste computador. Ative modules.isla.focus na configuração do NixOS e faça o switch.</translation>
+    </message>
+    <message>
+        <source>Until then you can add sites, apps and hours, not remove them</source>
+        <translation>Até lá, você pode adicionar sites, apps e horas, mas não remover</translation>
+    </message>
+    <message>
+        <source>Edits apply within a second</source>
+        <translation>As mudanças valem em um segundo</translation>
+    </message>
+    <message>
+        <source>To get in now, use Unlock on the Focus glance: a 60 second wait, then 15 minutes open.</source>
+        <translation>Para entrar agora, use Desbloquear no glance Foco: 60 segundos de espera e depois 15 minutos liberado.</translation>
     </message>
 </context>
 <context>
@@ -1904,6 +2295,13 @@
     <message>
         <source>Power settings</source>
         <translation>Ajustes de energia</translation>
+    </message>
+</context>
+<context>
+    <name>GamesPage</name>
+    <message>
+        <source>Isla&apos;s system helper is not running, so Games can&apos;t be changed.</source>
+        <translation>O processo auxiliar da Isla não está em execução; não dá para mudar os Jogos.</translation>
     </message>
 </context>
 <context>
@@ -2536,6 +2934,64 @@
     <message>
         <source>Input level</source>
         <translation>Nível de entrada</translation>
+    </message>
+</context>
+<context>
+    <name>LimitChoice</name>
+    <message>
+        <source>Off</source>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>Frame rate limit</source>
+        <translation>Limite de taxa de quadros</translation>
+    </message>
+    <message>
+        <source>%1, custom rate</source>
+        <translation>%1, valor personalizado</translation>
+    </message>
+    <message>
+        <source>Set</source>
+        <translation>Definir</translation>
+    </message>
+    <message>
+        <source>A whole number from 1 to 1000</source>
+        <translation>Um número inteiro de 1 a 1000</translation>
+    </message>
+</context>
+<context>
+    <name>LimitGroup</name>
+    <message>
+        <source>Frame rate limit</source>
+        <translation>Limite de taxa de quadros</translation>
+    </message>
+    <message>
+        <source>Every game launched from Steam, unless it has an exception</source>
+        <translation>Todo jogo aberto pela Steam, a menos que tenha uma exceção</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>Frame pacing</source>
+        <translation>Ritmo dos quadros</translation>
+    </message>
+    <message>
+        <source>Steadier frame times, a little more input delay</source>
+        <translation>Quadros mais estáveis, um pouco mais de atraso nos comandos</translation>
+    </message>
+    <message>
+        <source>Less input delay, frame times vary a little more</source>
+        <translation>Menos atraso nos comandos, quadros um pouco menos estáveis</translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation>Suave</translation>
+    </message>
+    <message>
+        <source>Low latency</source>
+        <translation>Baixa latência</translation>
     </message>
 </context>
 <context>
@@ -3537,6 +3993,89 @@
     </message>
 </context>
 <context>
+    <name>OverlayGroup</name>
+    <message>
+        <source>Frame rate and frame time</source>
+        <translation>Taxa de quadros e tempo de quadro</translation>
+    </message>
+    <message>
+        <source>One line: frame rate, CPU, GPU, memory and their temperatures</source>
+        <translation>Uma linha: taxa de quadros, CPU, GPU, memória e temperaturas</translation>
+    </message>
+    <message>
+        <source>Every core, GPU clocks and power, memory, a frame time graph</source>
+        <translation>Núcleos, clocks e consumo da GPU, memória, gráfico</translation>
+    </message>
+    <message>
+        <source>Overlay</source>
+        <translation>Overlay</translation>
+    </message>
+    <message>
+        <source>Show overlay</source>
+        <translation>Mostrar overlay</translation>
+    </message>
+    <message>
+        <source>Over every game launched from Steam</source>
+        <translation>Sobre todo jogo aberto pela Steam</translation>
+    </message>
+    <message>
+        <source>Hidden; the frame rate limit still applies</source>
+        <translation>Oculto; o limite de taxa de quadros continua valendo</translation>
+    </message>
+    <message>
+        <source>Shows</source>
+        <translation>Exibe</translation>
+    </message>
+    <message>
+        <source>Overlay shows</source>
+        <translation>O overlay exibe</translation>
+    </message>
+    <message>
+        <source>FPS</source>
+        <translation>FPS</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Compacto</translation>
+    </message>
+    <message>
+        <source>Detailed</source>
+        <translation>Detalhado</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Posição</translation>
+    </message>
+    <message>
+        <source>Corner of the game&apos;s window</source>
+        <translation>Canto da janela do jogo</translation>
+    </message>
+    <message>
+        <source>Overlay position</source>
+        <translation>Posição do overlay</translation>
+    </message>
+    <message>
+        <source>Top left</source>
+        <translation>Sup. esq.</translation>
+    </message>
+    <message>
+        <source>Top right</source>
+        <translation>Sup. dir.</translation>
+    </message>
+    <message>
+        <source>Bottom left</source>
+        <translation>Inf. esq.</translation>
+    </message>
+    <message>
+        <source>Bottom right</source>
+        <translation>Inf. dir.</translation>
+    </message>
+    <message>
+        <source>In game, Right Shift+F12 hides and shows the overlay, and Left Shift+F1 turns the frame rate limit off and on. Changes here reach running games at once, for games launched from Steam.</source>
+        <translation>No jogo, Shift direito+F12 oculta e mostra o overlay, e Shift esquerdo+F1 desliga e liga o limite de taxa de quadros. As mudanças chegam na hora aos jogos abertos pela Steam.</translation>
+    </message>
+</context>
+<context>
     <name>PanelHeader</name>
     <message>
         <source>%1 in %2</source>
@@ -3707,6 +4246,48 @@
     </message>
 </context>
 <context>
+    <name>PickerButtons</name>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próximo</translation>
+    </message>
+    <message>
+        <source>Random</source>
+        <translation>Aleatório</translation>
+    </message>
+    <message>
+        <source>Browse Workshop</source>
+        <translation>Ver Workshop</translation>
+    </message>
+    <message>
+        <source>Browse Wallhaven</source>
+        <translation>Ver Wallhaven</translation>
+    </message>
+</context>
+<context>
+    <name>PickerNote</name>
+    <message>
+        <source>Isla&apos;s wallpaper is off, so a pick changes nothing. Turn it on with modules.isla.wallpaper.enable.</source>
+        <translation>O papel de parede da Isla está desligado, então escolher não muda nada. Ative com modules.isla.wallpaper.enable.</translation>
+    </message>
+    <message>
+        <source>Nothing here matches “%1”.</source>
+        <translation>Nada aqui corresponde a “%1”.</translation>
+    </message>
+    <message>
+        <source>Put videos (mp4, webm, mkv) in %1 to choose them here.</source>
+        <translation>Coloque vídeos (mp4, webm, mkv) em %1 para escolhê-los aqui.</translation>
+    </message>
+    <message>
+        <source>Put images in %1 to choose them here.</source>
+        <translation>Coloque imagens em %1 para escolhê-las aqui.</translation>
+    </message>
+</context>
+<context>
     <name>PictureGroup</name>
     <message>
         <source>Picture</source>
@@ -3821,6 +4402,81 @@
     <message>
         <source>No place called %1. Try the nearest city.</source>
         <translation>Nenhum lugar chamado %1. Tente a cidade mais próxima.</translation>
+    </message>
+</context>
+<context>
+    <name>PlaybackGroup</name>
+    <message>
+        <source>A still wallpaper</source>
+        <translation>Um papel de parede estático</translation>
+    </message>
+    <message>
+        <source>Pick a video to set it</source>
+        <translation>Escolha um vídeo para defini-lo</translation>
+    </message>
+    <message>
+        <source>Pick a shader to set it</source>
+        <translation>Escolha um shader para defini-lo</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>Taxa de quadros</translation>
+    </message>
+    <message>
+        <source>The higher, the more power it uses</source>
+        <translation>Quanto maior, mais energia consome</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Da tela</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Velocidade</translation>
+    </message>
+    <message>
+        <source>How fast the shaders move</source>
+        <translation>A velocidade dos shaders</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Decodificador</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Graphics card</source>
+        <translation>Placa de vídeo</translation>
+    </message>
+    <message>
+        <source>Processor</source>
+        <translation>Processador</translation>
+    </message>
+    <message>
+        <source>Limit to 30 fps</source>
+        <translation>Limitar a 30 fps</translation>
+    </message>
+    <message>
+        <source>60 fps videos play at half the rate, for less power</source>
+        <translation>Vídeos de 60 fps tocam na metade, gastando menos energia</translation>
+    </message>
+    <message>
+        <source>Pause behind windows</source>
+        <translation>Pausar atrás das janelas</translation>
+    </message>
+    <message>
+        <source>Windows filling the monitor, maximized or fullscreen</source>
+        <translation>Janelas que ocupam o monitor, maximizadas ou em tela cheia</translation>
     </message>
 </context>
 <context>
@@ -4029,6 +4685,80 @@
             <numerusform>Ações de %1, %n item</numerusform>
             <numerusform>Ações de %1, %n itens</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>RatioPick</name>
+    <message>
+        <source>Any</source>
+        <translation>Qualquer</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>Paisagem</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Retrato</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>Proporção</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Escolher</translation>
+    </message>
+</context>
+<context>
+    <name>RecolorGroup</name>
+    <message>
+        <source>Hyprland borders</source>
+        <translation>Bordas do Hyprland</translation>
+    </message>
+    <message>
+        <source>isla-colors.lua, applied live</source>
+        <translation>isla-colors.lua, aplicado na hora</translation>
+    </message>
+    <message>
+        <source>colors.json, the island itself</source>
+        <translation>colors.json, a própria ilha</translation>
+    </message>
+    <message>
+        <source>GTK and libadwaita</source>
+        <translation>GTK e libadwaita</translation>
+    </message>
+    <message>
+        <source>adw-gtk3 and the GNOME color scheme</source>
+        <translation>adw-gtk3 e o esquema de cores do GNOME</translation>
+    </message>
+    <message>
+        <source>terminal colors</source>
+        <translation>cores do terminal</translation>
+    </message>
+    <message>
+        <source>qt6ct palette</source>
+        <translation>paleta do qt6ct</translation>
+    </message>
+    <message>
+        <source>system monitor in the terminal</source>
+        <translation>monitor do sistema no terminal</translation>
+    </message>
+    <message>
+        <source>editor theme</source>
+        <translation>tema do editor</translation>
+    </message>
+    <message>
+        <source>Recolor apps with the palette</source>
+        <translation>Colorir apps com a paleta</translation>
+    </message>
+    <message>
+        <source>Chrome is the browser here, so the Firefox theme is not offered.</source>
+        <translation>O navegador aqui é o Chrome, por isso não há tema do Firefox.</translation>
     </message>
 </context>
 <context>
@@ -4428,6 +5158,25 @@
     </message>
 </context>
 <context>
+    <name>RunningGroup</name>
+    <message>
+        <source>Running now</source>
+        <translation>Em execução</translation>
+    </message>
+    <message>
+        <source>No game is running. Games launched from Steam show here while they run.</source>
+        <translation>Nenhum jogo em execução. Jogos abertos pela Steam aparecem aqui enquanto rodam.</translation>
+    </message>
+    <message>
+        <source>Edit exception</source>
+        <translation>Editar exceção</translation>
+    </message>
+    <message>
+        <source>Add exception</source>
+        <translation>Criar exceção</translation>
+    </message>
+</context>
+<context>
     <name>ScheduleDetail</name>
     <message>
         <source>Stays as you set it until you turn it off.</source>
@@ -4460,6 +5209,29 @@
     <message>
         <source>To</source>
         <translation>Até</translation>
+    </message>
+</context>
+<context>
+    <name>ScheduleGroup</name>
+    <message>
+        <source>Schedule</source>
+        <translation>Programação</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Das</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Até</translation>
+    </message>
+    <message>
+        <source>No day is on, so nothing is ever blocked.</source>
+        <translation>Nenhum dia marcado, então nada é bloqueado.</translation>
+    </message>
+    <message>
+        <source>Sites and apps are blocked on these days between the two times.</source>
+        <translation>Sites e apps ficam bloqueados nesses dias entre os dois horários.</translation>
     </message>
 </context>
 <context>
@@ -4534,6 +5306,41 @@
         <source>Search countries</source>
         <translation>Buscar países</translation>
     </message>
+    <message>
+        <source>Hide filters</source>
+        <translation>Ocultar filtros</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtros</translation>
+    </message>
+    <message>
+        <source>Sort</source>
+        <translation>Ordenar</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Top</translation>
+    </message>
+    <message>
+        <source>Latest</source>
+        <translation>Recentes</translation>
+    </message>
+    <message>
+        <source>Random</source>
+        <translation>Aleatório</translation>
+    </message>
+</context>
+<context>
+    <name>SearchInput</name>
+    <message>
+        <source>Search Wallhaven</source>
+        <translation>Buscar no Wallhaven</translation>
+    </message>
+    <message>
+        <source>Search wallpapers</source>
+        <translation>Buscar papéis de parede</translation>
+    </message>
 </context>
 <context>
     <name>SectionLine</name>
@@ -4593,6 +5400,13 @@
     </message>
 </context>
 <context>
+    <name>ShaderTile</name>
+    <message>
+        <source>Shader</source>
+        <translation>Shader</translation>
+    </message>
+</context>
+<context>
     <name>SideMenu</name>
     <message>
         <source>Open</source>
@@ -4620,6 +5434,36 @@
     <message>
         <source>Settings</source>
         <translation>Ajustes</translation>
+    </message>
+</context>
+<context>
+    <name>SitesGroup</name>
+    <message>
+        <source>Sites</source>
+        <translation>Sites</translation>
+    </message>
+    <message>
+        <source>And its www., m. and app subdomains</source>
+        <translation>E os subdomínios www., m. e app</translation>
+    </message>
+    <message>
+        <source>Add a site</source>
+        <translation>Adicionar site</translation>
+    </message>
+    <message>
+        <source>Add a site, like youtube.com</source>
+        <translation>Adicione um site, como youtube.com</translation>
+    </message>
+    <message>
+        <source>That isn&apos;t a site&apos;s address. Type a name like youtube.com.</source>
+        <translation>Isso não é o endereço de um site. Digite algo como youtube.com.</translation>
+    </message>
+</context>
+<context>
+    <name>SizeField</name>
+    <message>
+        <source>Size, width by height</source>
+        <translation>Tamanho, largura por altura</translation>
     </message>
 </context>
 <context>
@@ -4825,6 +5669,13 @@
     </message>
 </context>
 <context>
+    <name>Swatches</name>
+    <message>
+        <source>Palette colors</source>
+        <translation>Cores da paleta</translation>
+    </message>
+</context>
+<context>
     <name>SwitchFoot</name>
     <message>
         <source>Hide log</source>
@@ -4996,6 +5847,33 @@
     <message>
         <source>Loading</source>
         <translation>Carregando</translation>
+    </message>
+</context>
+<context>
+    <name>TimeOffGroup</name>
+    <message>
+        <source>Time off</source>
+        <translation>Folga</translation>
+    </message>
+    <message>
+        <source>Last day off %1</source>
+        <translation>Último dia de folga %1</translation>
+    </message>
+    <message>
+        <source>End time off</source>
+        <translation>Encerrar folga</translation>
+    </message>
+    <message>
+        <source>Take time off</source>
+        <translation>Tirar folga</translation>
+    </message>
+    <message>
+        <source>Nothing is blocked through %1. The block comes back on its own the day after.</source>
+        <translation>Nada fica bloqueado até %1. O bloqueio volta sozinho no dia seguinte.</translation>
+    </message>
+    <message>
+        <source>Lifts the whole block through this day, even in working hours. For holidays.</source>
+        <translation>Suspende todo o bloqueio até esse dia, mesmo em horário de trabalho. Para férias e feriados.</translation>
     </message>
 </context>
 <context>
@@ -5228,6 +6106,28 @@
     </message>
 </context>
 <context>
+    <name>VideoBadge</name>
+    <message>
+        <source>Workshop</source>
+        <translation>Workshop</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Vídeo</translation>
+    </message>
+</context>
+<context>
+    <name>VideoTile</name>
+    <message>
+        <source>checking</source>
+        <translation>verificando</translation>
+    </message>
+    <message>
+        <source>Checking</source>
+        <translation>Verificando</translation>
+    </message>
+</context>
+<context>
     <name>ViewerHead</name>
     <message>
         <source>Show in folder</source>
@@ -5304,6 +6204,156 @@
     <message>
         <source>started</source>
         <translation>começou</translation>
+    </message>
+</context>
+<context>
+    <name>WallhavenFooter</name>
+    <message numerus="yes">
+        <source>%n wallpaper(s)</source>
+        <translation>
+            <numerusform>%n papel de parede</numerusform>
+            <numerusform>%n papéis de parede</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Baixar</translation>
+    </message>
+    <message>
+        <source>Set as wallpaper</source>
+        <translation>Definir como fundo</translation>
+    </message>
+</context>
+<context>
+    <name>WallhavenKey</name>
+    <message>
+        <source>Your key is under Account settings on wallhaven.cc. It lets NSFW results show, and Isla keeps it in the keyring, never in its files.</source>
+        <translation>Sua chave fica nas configurações da conta no wallhaven.cc. Ela libera resultados NSFW, e a Isla a guarda no chaveiro, nunca nos próprios arquivos.</translation>
+    </message>
+</context>
+<context>
+    <name>WallhavenKeyring</name>
+    <message>
+        <source>API key kept in the keyring</source>
+        <translation>Chave de API guardada no chaveiro</translation>
+    </message>
+    <message>
+        <source>API key removed</source>
+        <translation>Chave de API removida</translation>
+    </message>
+</context>
+<context>
+    <name>WallhavenPage</name>
+    <message>
+        <source>API key, kept in the keyring</source>
+        <translation>Chave de API, guardada no chaveiro</translation>
+    </message>
+</context>
+<context>
+    <name>WallhavenResults</name>
+    <message>
+        <source>Loading more</source>
+        <translation>Carregando mais</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+    <message>
+        <source>Nothing on Wallhaven matches. Try other words, or fewer filters.</source>
+        <translation>Nada no Wallhaven corresponde. Tente outras palavras ou menos filtros.</translation>
+    </message>
+    <message>
+        <source>Nothing on Wallhaven matches these filters. Try fewer of them.</source>
+        <translation>Nada no Wallhaven corresponde a esses filtros. Use menos deles.</translation>
+    </message>
+</context>
+<context>
+    <name>WallhavenSave</name>
+    <message>
+        <source>Saved to %1</source>
+        <translation>Salvo em %1</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Isla&apos;s wallpaper is off, so it was not set.</source>
+        <translation>Salvo em %1. O papel de parede da Isla está desligado, então não foi definido.</translation>
+    </message>
+    <message>
+        <source>Saved to %1. The monitor it was for is gone, so it was not set.</source>
+        <translation>Salvo em %1. O monitor de destino não está mais conectado, então não foi definido.</translation>
+    </message>
+</context>
+<context>
+    <name>WallhavenTile</name>
+    <message>
+        <source>%1 by %2</source>
+        <translation>%1 por %2</translation>
+    </message>
+    <message>
+        <source>sketchy</source>
+        <translation>sugestivo</translation>
+    </message>
+    <message>
+        <source>Sketchy</source>
+        <translation>Sugestivo</translation>
+    </message>
+    <message>
+        <source>Downloading</source>
+        <translation>Baixando</translation>
+    </message>
+    <message>
+        <source>Loading</source>
+        <translation>Carregando</translation>
+    </message>
+</context>
+<context>
+    <name>WallpaperPage</name>
+    <message>
+        <source>Wallpaper and theme</source>
+        <translation>Papel de parede e tema</translation>
+    </message>
+    <message>
+        <source>Isla&apos;s wallpaper is off</source>
+        <translation>O papel de parede da Isla está desligado</translation>
+    </message>
+    <message>
+        <source>Open in Settings</source>
+        <translation>Abrir nos Ajustes</translation>
+    </message>
+</context>
+<context>
+    <name>WallpaperPicker</name>
+    <message>
+        <source>Wallpapers</source>
+        <translation>Papéis de parede</translation>
+    </message>
+    <message>
+        <source>Images</source>
+        <translation>Imagens</translation>
+    </message>
+    <message>
+        <source>Shaders</source>
+        <translation>Shaders</translation>
+    </message>
+    <message>
+        <source>Videos</source>
+        <translation>Vídeos</translation>
+    </message>
+    <message>
+        <source>Workshop</source>
+        <translation>Workshop</translation>
+    </message>
+    <message>
+        <source>Monitors</source>
+        <translation>Monitores</translation>
+    </message>
+    <message>
+        <source>Both monitors</source>
+        <translation>Os dois monitores</translation>
+    </message>
+    <message>
+        <source>All monitors</source>
+        <translation>Todos os monitores</translation>
     </message>
 </context>
 <context>
@@ -5509,6 +6559,178 @@
     <message>
         <source>Not connected</source>
         <translation>Não conectada</translation>
+    </message>
+</context>
+<context>
+    <name>Workshop</name>
+    <message>
+        <source>Trending</source>
+        <translation>Em alta</translation>
+    </message>
+    <message>
+        <source>Most popular</source>
+        <translation>Populares</translation>
+    </message>
+    <message>
+        <source>Most recent</source>
+        <translation>Recentes</translation>
+    </message>
+    <message>
+        <source>Opened in Steam. Subscribe there, and it shows under Workshop</source>
+        <translation>Aberto na Steam. Inscreva-se lá e ele aparece em Workshop</translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopFoot</name>
+    <message numerus="yes">
+        <source>%n wallpaper(s)</source>
+        <translation>
+            <numerusform>%n papel de parede</numerusform>
+            <numerusform>%n papéis de parede</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Get in Steam</source>
+        <translation>Obter na Steam</translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopKey</name>
+    <message>
+        <source>API key kept in the keyring</source>
+        <translation>Chave de API guardada no chaveiro</translation>
+    </message>
+    <message>
+        <source>API key removed</source>
+        <translation>Chave de API removida</translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopKeyButton</name>
+    <message>
+        <source>API key, kept in the keyring</source>
+        <translation>Chave de API, guardada no chaveiro</translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopKeyForm</name>
+    <message>
+        <source>Steam Web API key</source>
+        <translation>Chave da API web da Steam</translation>
+    </message>
+    <message>
+        <source>Get a key</source>
+        <translation>Obter chave</translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopNote</name>
+    <message>
+        <source>Steam&apos;s libraries can&apos;t be listed</source>
+        <translation>Não foi possível listar as bibliotecas da Steam</translation>
+    </message>
+    <message>
+        <source>Isla&apos;s system helper is not running.</source>
+        <translation>O processo auxiliar da Isla não está em execução.</translation>
+    </message>
+    <message>
+        <source>Steam&apos;s libraries can&apos;t be read</source>
+        <translation>Não foi possível ler as bibliotecas da Steam</translation>
+    </message>
+    <message>
+        <source>Isla could not read libraryfolders.vdf. Open this page again to retry.</source>
+        <translation>A Isla não conseguiu ler o libraryfolders.vdf. Abra esta página de novo para tentar.</translation>
+    </message>
+    <message>
+        <source>Steam isn&apos;t installed</source>
+        <translation>A Steam não está instalada</translation>
+    </message>
+    <message>
+        <source>Isla finds Wallpaper Engine&apos;s Workshop items in Steam&apos;s libraries. Browsing works already.</source>
+        <translation>A Isla encontra os itens do Workshop do Wallpaper Engine nas bibliotecas da Steam. A busca já funciona.</translation>
+    </message>
+    <message>
+        <source>Wallpaper Engine isn&apos;t installed</source>
+        <translation>O Wallpaper Engine não está instalado</translation>
+    </message>
+    <message>
+        <source>Install it in Steam and never press Play: Isla plays its Workshop videos itself. Browsing works already.</source>
+        <translation>Instale pela Steam e não precisa clicar em Jogar: a própria Isla toca os vídeos do Workshop. A busca já funciona.</translation>
+    </message>
+    <message>
+        <source>The Workshop&apos;s library is unavailable</source>
+        <translation>A biblioteca do Workshop está indisponível</translation>
+    </message>
+    <message>
+        <source>Wallpaper Engine is installed on %1, which is not mounted. Mount it and its items show here.</source>
+        <translation>O Wallpaper Engine está instalado em %1, que não está montado. Monte para ver os itens aqui.</translation>
+    </message>
+    <message>
+        <source>No Workshop items yet</source>
+        <translation>Nenhum item do Workshop ainda</translation>
+    </message>
+    <message>
+        <source>Find a video with Browse Workshop and press Get in Steam, then Subscribe there. It shows here once Steam has downloaded it.</source>
+        <translation>Ache um vídeo em Ver Workshop, clique em Obter na Steam e inscreva-se lá. Ele aparece aqui quando a Steam terminar de baixar.</translation>
+    </message>
+    <message>
+        <source>%1 is not mounted, so its Workshop items are missing</source>
+        <translation>%1 não está montado, então faltam os itens dele</translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopPage</name>
+    <message>
+        <source>Wallpaper Engine videos rated for everyone</source>
+        <translation>Vídeos do Wallpaper Engine para todos os públicos</translation>
+    </message>
+    <message>
+        <source>Needs your Steam Web API key</source>
+        <translation>Precisa da sua chave da API web da Steam</translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopResults</name>
+    <message>
+        <source>Loading more</source>
+        <translation>Carregando mais</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+    <message>
+        <source>No Workshop video matches. Try other words.</source>
+        <translation>Nenhum vídeo do Workshop corresponde. Tente outras palavras.</translation>
+    </message>
+    <message>
+        <source>The Workshop has no videos to show.</source>
+        <translation>O Workshop não tem vídeos para mostrar.</translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopSearch</name>
+    <message>
+        <source>Search the Workshop</source>
+        <translation>Buscar no Workshop</translation>
+    </message>
+    <message>
+        <source>Sort</source>
+        <translation>Ordenar</translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopThumb</name>
+    <message>
+        <source>Loading</source>
+        <translation>Carregando</translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopTile</name>
+    <message>
+        <source>%1, subscribed</source>
+        <translation>%1, inscrito</translation>
     </message>
 </context>
 <context>
@@ -5828,10 +7050,80 @@
     </message>
 </context>
 <context>
+    <name>count</name>
+    <message numerus="yes">
+        <source>%n shader(s)</source>
+        <translation>
+            <numerusform>%n shader</numerusform>
+            <numerusform>%n shaders</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n video(s)</source>
+        <translation>
+            <numerusform>%n vídeo</numerusform>
+            <numerusform>%n vídeos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n itens</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n image(s)</source>
+        <translation>
+            <numerusform>%n imagem</numerusform>
+            <numerusform>%n imagens</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 of %n shader(s)</source>
+        <translation>
+            <numerusform>%1 de %n shader</numerusform>
+            <numerusform>%1 de %n shaders</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 of %n video(s)</source>
+        <translation>
+            <numerusform>%1 de %n vídeo</numerusform>
+            <numerusform>%1 de %n vídeos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 of %n item(s)</source>
+        <translation>
+            <numerusform>%1 de %n item</numerusform>
+            <numerusform>%1 de %n itens</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 of %n image(s)</source>
+        <translation>
+            <numerusform>%1 de %n imagem</numerusform>
+            <numerusform>%1 de %n imagens</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1, drawn on the GPU</source>
+        <translation>%1, desenhados na GPU</translation>
+    </message>
+</context>
+<context>
     <name>country-rank</name>
     <message>
         <source>Fastest server</source>
         <translation>Servidor mais rápido</translation>
+    </message>
+</context>
+<context>
+    <name>days</name>
+    <message>
+        <source>ddd, d MMM yyyy</source>
+        <translation>ddd, d MMM yyyy</translation>
     </message>
 </context>
 <context>
@@ -6946,6 +8238,84 @@
     </message>
 </context>
 <context>
+    <name>games</name>
+    <message>
+        <source>Custom</source>
+        <translation>Outro</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Sem limite</translation>
+    </message>
+    <message>
+        <source>%1.exe, through Proton</source>
+        <translation>%1.exe, via Proton</translation>
+    </message>
+    <message>
+        <source>%1, native</source>
+        <translation>%1, nativo</translation>
+    </message>
+    <message>
+        <source>%1, from its exception</source>
+        <translation>%1, da exceção do jogo</translation>
+    </message>
+    <message>
+        <source>%1, from the frame rate limit</source>
+        <translation>%1, do limite geral</translation>
+    </message>
+    <message>
+        <source>Overlay active</source>
+        <translation>Overlay ativo</translation>
+    </message>
+    <message>
+        <source>Restart the game to apply</source>
+        <translation>Reinicie o jogo para aplicar</translation>
+    </message>
+    <message>
+        <source>Isla&apos;s system helper refused the change: %1</source>
+        <translation>O processo auxiliar da Isla recusou a mudança: %1</translation>
+    </message>
+    <message>
+        <source>Isla&apos;s system helper is too old for Games. Update Isla, then open this page again.</source>
+        <translation>O processo auxiliar da Isla é antigo demais para os Jogos. Atualize a Isla e abra esta página de novo.</translation>
+    </message>
+    <message>
+        <source>Isla&apos;s system helper is not running, so the change was not saved.</source>
+        <translation>O processo auxiliar da Isla não está em execução, então a mudança não foi salva.</translation>
+    </message>
+    <message>
+        <source>The change could not be saved: %1</source>
+        <translation>Não foi possível salvar a mudança: %1</translation>
+    </message>
+    <message>
+        <source>The change could not be saved.</source>
+        <translation>Não foi possível salvar a mudança.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Showing 8 of %n game(s). Type to narrow them down.</source>
+        <translation>
+            <numerusform>Mostrando 8 de %n jogo. Digite para filtrar.</numerusform>
+            <numerusform>Mostrando 8 de %n jogos. Digite para filtrar.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Only the first 2000 games are listed.</source>
+        <translation>Só os primeiros 2000 jogos são listados.</translation>
+    </message>
+    <message>
+        <source>Steam isn&apos;t installed</source>
+        <translation>A Steam não está instalada</translation>
+    </message>
+    <message>
+        <source>No games installed in Steam yet</source>
+        <translation>Nenhum jogo instalado na Steam ainda</translation>
+    </message>
+    <message>
+        <source>No game matches %1</source>
+        <translation>Nenhum jogo corresponde a %1</translation>
+    </message>
+</context>
+<context>
     <name>glance</name>
     <message>
         <source>tomorrow %1 %2</source>
@@ -7016,6 +8386,41 @@
     <message>
         <source>ends %1</source>
         <translation>termina %1</translation>
+    </message>
+</context>
+<context>
+    <name>lines</name>
+    <message>
+        <source>No file yet: create ~/.config/isla/palette.json (see docs/themes.md)</source>
+        <translation>Sem arquivo ainda: crie ~/.config/isla/palette.json (veja docs/themes.md)</translation>
+    </message>
+    <message>
+        <source>No wallpaper yet: pick one and its colors follow</source>
+        <translation>Sem papel de parede ainda: escolha um e as cores vêm dele</translation>
+    </message>
+    <message>
+        <source>matugen could not read this image</source>
+        <translation>O matugen não conseguiu ler esta imagem</translation>
+    </message>
+    <message>
+        <source>matugen gave no colors</source>
+        <translation>O matugen não gerou cores</translation>
+    </message>
+    <message>
+        <source>palette.json is not valid JSON: %1</source>
+        <translation>palette.json não é um JSON válido: %1</translation>
+    </message>
+    <message>
+        <source>palette.json misses colors: %1</source>
+        <translation>Faltam cores no palette.json: %1</translation>
+    </message>
+    <message>
+        <source>Your file, ~/.config/isla/palette.json</source>
+        <translation>Seu arquivo, ~/.config/isla/palette.json</translation>
+    </message>
+    <message>
+        <source>Generated from the wallpaper with matugen</source>
+        <translation>Geradas do papel de parede com o matugen</translation>
     </message>
 </context>
 <context>
@@ -7670,6 +9075,44 @@
     </message>
 </context>
 <context>
+    <name>summary</name>
+    <message>
+        <source>safe for work</source>
+        <translation>seguro para o trabalho</translation>
+    </message>
+    <message>
+        <source>sketchy</source>
+        <translation>sugestivo</translation>
+    </message>
+    <message>
+        <source>%1 and %2</source>
+        <translation>%1 e %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ratio(s)</source>
+        <translation>
+            <numerusform>%n proporção</numerusform>
+            <numerusform>%n proporções</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>wide</source>
+        <translation>paisagem</translation>
+    </message>
+    <message>
+        <source>portrait</source>
+        <translation>retrato</translation>
+    </message>
+    <message>
+        <source>%1 and up</source>
+        <translation>%1 ou mais</translation>
+    </message>
+    <message>
+        <source>%1 only</source>
+        <translation>só %1</translation>
+    </message>
+</context>
+<context>
     <name>switch-result</name>
     <message>
         <source>Not authorized, or pkexec is not available. Nothing was switched.</source>
@@ -8121,6 +9564,418 @@
     <message>
         <source>%1 %2 of %3</source>
         <translation>%1 %2 de %3</translation>
+    </message>
+    <message>
+        <source>Wallhaven cannot be reached. Check the connection, then search again.</source>
+        <translation>Não foi possível acessar o Wallhaven. Verifique a conexão e busque de novo.</translation>
+    </message>
+    <message>
+        <source>Wallhaven cannot be reached. Check the connection, then try again.</source>
+        <translation>Não foi possível acessar o Wallhaven. Verifique a conexão e tente de novo.</translation>
+    </message>
+    <message>
+        <source>Wallhaven took too long to answer. Wait a moment, then search again.</source>
+        <translation>O Wallhaven demorou a responder. Espere um pouco e busque de novo.</translation>
+    </message>
+    <message>
+        <source>Wallhaven took too long to answer. Wait a moment, then try again.</source>
+        <translation>O Wallhaven demorou a responder. Espere um pouco e tente de novo.</translation>
+    </message>
+    <message>
+        <source>Wallhaven refused the API key. Change it with the key button, or remove it.</source>
+        <translation>O Wallhaven recusou a chave de API. Troque no botão da chave ou remova.</translation>
+    </message>
+    <message>
+        <source>Wallhaven asks to slow down. Wait a minute, then search again.</source>
+        <translation>O Wallhaven pediu para ir mais devagar. Espere um minuto e busque de novo.</translation>
+    </message>
+    <message>
+        <source>Wallhaven asks to slow down. Wait a minute, then try again.</source>
+        <translation>O Wallhaven pediu para ir mais devagar. Espere um minuto e tente de novo.</translation>
+    </message>
+    <message>
+        <source>Isla&apos;s system helper is not running, so Wallhaven cannot be searched.</source>
+        <translation>O processo auxiliar da Isla não está em execução, então não dá para buscar no Wallhaven.</translation>
+    </message>
+    <message>
+        <source>The search failed. Wait a moment, then search again.</source>
+        <translation>A busca falhou. Espere um pouco e busque de novo.</translation>
+    </message>
+    <message>
+        <source>The next page failed to load. Wait a moment, then try again.</source>
+        <translation>A próxima página não carregou. Espere um pouco e tente de novo.</translation>
+    </message>
+    <message>
+        <source>The download stalled. Try again.</source>
+        <translation>O download parou. Tente de novo.</translation>
+    </message>
+    <message>
+        <source>The image is over 50 MB, so it was not saved.</source>
+        <translation>A imagem passa de 50 MB, então não foi salva.</translation>
+    </message>
+    <message>
+        <source>Wallhaven sent something that is not an image, so it was not saved.</source>
+        <translation>O Wallhaven enviou algo que não é uma imagem, então não foi salvo.</translation>
+    </message>
+    <message>
+        <source>Wallhaven cannot be reached. Check the connection.</source>
+        <translation>Não foi possível acessar o Wallhaven. Verifique a conexão.</translation>
+    </message>
+    <message>
+        <source>That wallpaper is already downloading.</source>
+        <translation>Esse papel de parede já está sendo baixado.</translation>
+    </message>
+    <message>
+        <source>That result is gone. Search again.</source>
+        <translation>Esse resultado não existe mais. Busque de novo.</translation>
+    </message>
+    <message>
+        <source>The download failed. Try again.</source>
+        <translation>O download falhou. Tente de novo.</translation>
+    </message>
+    <message>
+        <source>That is not a Wallhaven API key: it has letters and digits only.</source>
+        <translation>Isso não é uma chave de API do Wallhaven: ela só tem letras e números.</translation>
+    </message>
+    <message>
+        <source>No keyring is running, so the key can&apos;t be saved.</source>
+        <translation>Nenhum chaveiro está em execução, então não dá para salvar a chave.</translation>
+    </message>
+    <message>
+        <source>Wallpaper set on %1</source>
+        <translation>Papel de parede definido em %1</translation>
+    </message>
+    <message>
+        <source>Wallpaper set</source>
+        <translation>Papel de parede definido</translation>
+    </message>
+    <message>
+        <source>Wallpaper set on both monitors</source>
+        <translation>Papel de parede definido nos dois monitores</translation>
+    </message>
+    <message>
+        <source>Wallpaper set on all monitors</source>
+        <translation>Papel de parede definido em todos os monitores</translation>
+    </message>
+    <message>
+        <source>Paused: a game is running</source>
+        <translation>Pausado: há um jogo em execução</translation>
+    </message>
+    <message>
+        <source>Paused: the screen is locked</source>
+        <translation>Pausado: a tela está bloqueada</translation>
+    </message>
+    <message>
+        <source>Paused: the monitor is off</source>
+        <translation>Pausado: o monitor está desligado</translation>
+    </message>
+    <message>
+        <source>Paused: Power saver is on</source>
+        <translation>Pausado: a Economia de energia está ligada</translation>
+    </message>
+    <message>
+        <source>Paused: Reduced motion is on</source>
+        <translation>Pausado: Movimento reduzido está ligado</translation>
+    </message>
+    <message>
+        <source>Paused</source>
+        <translation>Pausado</translation>
+    </message>
+    <message>
+        <source>Paused: a fullscreen window</source>
+        <translation>Pausado: janela em tela cheia</translation>
+    </message>
+    <message>
+        <source>Paused: a maximized window</source>
+        <translation>Pausado: janela maximizada</translation>
+    </message>
+    <message>
+        <source>Paused: windows cover the screen</source>
+        <translation>Pausado: janelas cobrem a tela</translation>
+    </message>
+    <message>
+        <source>Plays again when it closes</source>
+        <translation>Volta quando ele fechar</translation>
+    </message>
+    <message>
+        <source>Plays again after unlocking</source>
+        <translation>Volta após o desbloqueio</translation>
+    </message>
+    <message>
+        <source>Plays again when the monitor wakes</source>
+        <translation>Volta quando o monitor ligar</translation>
+    </message>
+    <message>
+        <source>Plays again in Balanced or Performance</source>
+        <translation>Volta em Equilibrado ou Desempenho</translation>
+    </message>
+    <message>
+        <source>Island settings, Reduced motion</source>
+        <translation>Ajustes da ilha, Movimento reduzido</translation>
+    </message>
+    <message>
+        <source>Play to start it again</source>
+        <translation>Toque para continuar</translation>
+    </message>
+    <message>
+        <source>Plays again when it leaves fullscreen</source>
+        <translation>Volta quando sair da tela cheia</translation>
+    </message>
+    <message>
+        <source>Plays again when it is restored</source>
+        <translation>Volta quando ela for restaurada</translation>
+    </message>
+    <message>
+        <source>Plays again when the desktop shows</source>
+        <translation>Volta quando a área de trabalho aparecer</translation>
+    </message>
+    <message>
+        <source>the graphics card</source>
+        <translation>na placa de vídeo</translation>
+    </message>
+    <message>
+        <source>the processor</source>
+        <translation>no processador</translation>
+    </message>
+    <message>
+        <source>Playing</source>
+        <translation>Tocando</translation>
+    </message>
+    <message>
+        <source>Running without resource limits</source>
+        <translation>Rodando sem limite de recursos</translation>
+    </message>
+    <message>
+        <source>%1 fps on %2</source>
+        <translation>%1 fps em %2</translation>
+    </message>
+    <message>
+        <source>%1, on %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>Less work for the processor, more power</source>
+        <translation>Menos trabalho para o processador, mais energia</translation>
+    </message>
+    <message>
+        <source>Keeps the graphics card idle, more work for the processor</source>
+        <translation>Deixa a placa de vídeo livre, mais trabalho para o processador</translation>
+    </message>
+    <message>
+        <source>Graphics card for this video</source>
+        <translation>Placa de vídeo neste vídeo</translation>
+    </message>
+    <message>
+        <source>Processor for this video</source>
+        <translation>Processador neste vídeo</translation>
+    </message>
+    <message>
+        <source>Picks per video, from its size and rate</source>
+        <translation>Escolhe por vídeo, conforme tamanho e taxa</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Não encontrado</translation>
+    </message>
+    <message>
+        <source>The file is gone</source>
+        <translation>O arquivo sumiu</translation>
+    </message>
+    <message>
+        <source>Not a video</source>
+        <translation>Não é um vídeo</translation>
+    </message>
+    <message>
+        <source>No video track Isla can read</source>
+        <translation>Nenhuma faixa de vídeo que a Isla leia</translation>
+    </message>
+    <message>
+        <source>Codec not supported</source>
+        <translation>Codec sem suporte</translation>
+    </message>
+    <message>
+        <source>Isla plays H.264, HEVC, VP8, VP9 and AV1</source>
+        <translation>A Isla toca H.264, HEVC, VP8, VP9 e AV1</translation>
+    </message>
+    <message>
+        <source>Can&apos;t be played</source>
+        <translation>Não dá para tocar</translation>
+    </message>
+    <message>
+        <source>The file is damaged or incomplete</source>
+        <translation>O arquivo está danificado ou incompleto</translation>
+    </message>
+    <message>
+        <source>Can&apos;t be shown</source>
+        <translation>Não dá para exibir</translation>
+    </message>
+    <message>
+        <source>The graphics card did not take its frames</source>
+        <translation>A placa de vídeo não aceitou os quadros</translation>
+    </message>
+    <message>
+        <source>The player stopped while reading it</source>
+        <translation>O player parou ao ler o arquivo</translation>
+    </message>
+    <message>
+        <source>Videos are off</source>
+        <translation>Vídeos desativados</translation>
+    </message>
+    <message>
+        <source>isla-wallpaper-player is not installed</source>
+        <translation>O isla-wallpaper-player não está instalado</translation>
+    </message>
+    <message>
+        <source>Video needs Landlock</source>
+        <translation>Vídeo exige o Landlock</translation>
+    </message>
+    <message>
+        <source>The system&apos;s Landlock is off or older than Linux 6.2</source>
+        <translation>O Landlock está desativado ou é anterior ao Linux 6.2</translation>
+    </message>
+    <message>
+        <source>Over 1 GB</source>
+        <translation>Mais de 1 GB</translation>
+    </message>
+    <message>
+        <source>Over 7680x4320</source>
+        <translation>Acima de 7680x4320</translation>
+    </message>
+    <message>
+        <source>Over 240 fps</source>
+        <translation>Acima de 240 fps</translation>
+    </message>
+    <message>
+        <source>Over 6 hours</source>
+        <translation>Mais de 6 horas</translation>
+    </message>
+    <message>
+        <source>Too large to play</source>
+        <translation>Grande demais para tocar</translation>
+    </message>
+    <message>
+        <source>Over 8K, 240 fps or 6 hours</source>
+        <translation>Acima de 8K, 240 fps ou 6 horas</translation>
+    </message>
+    <message>
+        <source>The player could not read it</source>
+        <translation>O player não conseguiu ler o arquivo</translation>
+    </message>
+    <message>
+        <source>Steam cannot be reached. Check the connection, then search again.</source>
+        <translation>Não foi possível acessar a Steam. Verifique a conexão e busque de novo.</translation>
+    </message>
+    <message>
+        <source>Steam cannot be reached. Check the connection, then try again.</source>
+        <translation>Não foi possível acessar a Steam. Verifique a conexão e tente de novo.</translation>
+    </message>
+    <message>
+        <source>Steam took too long to answer. Wait a moment, then search again.</source>
+        <translation>A Steam demorou a responder. Espere um pouco e busque de novo.</translation>
+    </message>
+    <message>
+        <source>Steam took too long to answer. Wait a moment, then try again.</source>
+        <translation>A Steam demorou a responder. Espere um pouco e tente de novo.</translation>
+    </message>
+    <message>
+        <source>Steam refused the API key. Change it with the key button, or remove it.</source>
+        <translation>A Steam recusou a chave de API. Troque no botão da chave ou remova.</translation>
+    </message>
+    <message>
+        <source>Searching the Workshop needs your Steam Web API key.</source>
+        <translation>Para buscar no Workshop, é preciso a sua chave da API web da Steam.</translation>
+    </message>
+    <message>
+        <source>Steam asks to slow down. Wait a minute, then search again.</source>
+        <translation>A Steam pediu para ir mais devagar. Espere um minuto e busque de novo.</translation>
+    </message>
+    <message>
+        <source>Steam asks to slow down. Wait a minute, then try again.</source>
+        <translation>A Steam pediu para ir mais devagar. Espere um minuto e tente de novo.</translation>
+    </message>
+    <message>
+        <source>Isla&apos;s system helper is not running, so the Workshop cannot be searched.</source>
+        <translation>O processo auxiliar da Isla não está em execução, então não dá para buscar no Workshop.</translation>
+    </message>
+    <message>
+        <source>That is not a Steam Web API key: it has 32 digits and letters A to F.</source>
+        <translation>Isso não é uma chave da API web da Steam: ela tem 32 dígitos e letras de A a F.</translation>
+    </message>
+    <message>
+        <source>Searching the Workshop needs your own key: register one at steamcommunity.com/dev/apikey (any domain name works). Isla keeps it in the keyring, never in its files.</source>
+        <translation>Para buscar no Workshop, você precisa da própria chave: registre em steamcommunity.com/dev/apikey (qualquer domínio serve). A Isla a guarda no chaveiro, nunca nos próprios arquivos.</translation>
+    </message>
+    <message>
+        <source>Scene</source>
+        <translation>Cena</translation>
+    </message>
+    <message>
+        <source>Isla plays Workshop videos only</source>
+        <translation>A Isla só toca vídeos do Workshop</translation>
+    </message>
+    <message>
+        <source>Web wallpaper</source>
+        <translation>Papel de parede web</translation>
+    </message>
+    <message>
+        <source>Isla never runs web pages</source>
+        <translation>A Isla nunca executa páginas web</translation>
+    </message>
+    <message>
+        <source>Application</source>
+        <translation>Aplicativo</translation>
+    </message>
+    <message>
+        <source>Isla never runs programs</source>
+        <translation>A Isla nunca executa programas</translation>
+    </message>
+    <message>
+        <source>Unknown kind</source>
+        <translation>Tipo desconhecido</translation>
+    </message>
+    <message>
+        <source>Can&apos;t be read</source>
+        <translation>Não dá para ler</translation>
+    </message>
+    <message>
+        <source>It has no project.json</source>
+        <translation>Não tem project.json</translation>
+    </message>
+    <message>
+        <source>Its project.json is over 64 KB</source>
+        <translation>O project.json passa de 64 KB</translation>
+    </message>
+    <message>
+        <source>Its project.json is damaged</source>
+        <translation>O project.json está danificado</translation>
+    </message>
+    <message>
+        <source>Its video&apos;s name is not allowed</source>
+        <translation>O nome do vídeo não é permitido</translation>
+    </message>
+    <message>
+        <source>Outside its folder</source>
+        <translation>Fora da pasta</translation>
+    </message>
+    <message>
+        <source>It links out of the item</source>
+        <translation>Tem um link para fora do item</translation>
+    </message>
+    <message>
+        <source>Video missing</source>
+        <translation>Vídeo ausente</translation>
+    </message>
+    <message>
+        <source>Steam may still be downloading it</source>
+        <translation>A Steam talvez ainda esteja baixando</translation>
+    </message>
+    <message>
+        <source>Isla plays mp4, webm and mkv</source>
+        <translation>A Isla toca mp4, webm e mkv</translation>
+    </message>
+    <message>
+        <source>Isla cannot read this item</source>
+        <translation>A Isla não consegue ler este item</translation>
     </message>
 </context>
 </TS>

@@ -7,6 +7,7 @@ import qs.services.workshop
 import qs.ui
 import qs.wallpaper.shader
 import qs.wallpaper.video
+import "count.js" as Count
 
 // Behaviour is unchanged from the picker it was split from; see
 // WallpaperPicker for the keys and the Workshop notes.
@@ -30,10 +31,10 @@ Reveal {
     property string kind: {
         const motion = Wallpaper.motionFor(Wallpaper.outputs[0]);
         if (motion?.kind === "shader" && canShade)
-            return "shaders";
+            return "shaders"; // i18n: not text
         if (motion?.kind === "video" && canPlay)
-            return WorkshopSource.owns(motion.source) ? "workshop" : "videos";
-        return "images";
+            return WorkshopSource.owns(motion.source) ? "workshop" : "videos"; // i18n: not text
+        return "images"; // i18n: not text
     }
     // A Features row asked for a source (Wallpaper.startKind): taken once.
     Component.onCompleted: {
@@ -66,16 +67,7 @@ Reveal {
     property var gridView: null
     property var sourceSwitch: null
     property var targetSwitch: null
-    readonly property string label: {
-        const noun = shading ? "shader" : playingVideos ? "video" : workshop ? "item" : "image";
-        const n = all.length;
-        const count = query !== "" ? picker.count + " of " + n + " " + noun + "s" : n === 1 ? "1 " + noun : n + " " + noun + "s";
-        if (shading)
-            return count + ", drawn on the GPU";
-        if (workshop)
-            return "Steam Workshop" + (WorkshopSource.loaded && n > 0 ? ", " + count : "");
-        return Wallpaper.dirLabel + ", " + count;
-    }
+    readonly property string label: Count.label(shading ? "shader" : playingVideos ? "video" : workshop ? "item" : "image", all.length, query !== "" ? count : -1, WorkshopSource.loaded, Wallpaper.dirLabel) // i18n: not text
 
     // Browse Wallhaven ("wallhaven") or Browse Workshop ("workshop").
     signal browse(string page)

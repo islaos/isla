@@ -25,7 +25,7 @@ Singleton {
 
     function colors(name, dark) {
         const e = find(name);
-        return e ? (dark ? e.dark : e.light) : ["black", "black", "black", "black"];
+        return e ? (dark ? e.dark : e.light) : ["black", "black", "black", "black"]; // i18n: not text
     }
 
     function title(source) {
@@ -40,6 +40,6 @@ Singleton {
     // What a poster depends on: the shader, the mode and the pixel size.
     // Bump the trailing version when a shader's look changes.
     function posterKey(name, dark, size) {
-        return ["shader", name, dark ? "dark" : "light", size.width + "x" + size.height, "1"].join(":");
+        return ["shader", name, dark ? "dark" : "light", size.width + "x" + size.height, "1"].join(":"); // i18n: not text
     }
 }

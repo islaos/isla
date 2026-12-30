@@ -30,8 +30,8 @@ ControlPage {
     readonly property KeyForm keyItem: keyForm.item as KeyForm
 
     cardWidth: 640
-    title: "Steam Workshop"
-    sub: Workshop.keyed ? "Wallpaper Engine videos rated for everyone" : "Needs your Steam Web API key"
+    title: "Steam Workshop" // i18n: not text
+    sub: Workshop.keyed ? qsTr("Wallpaper Engine videos rated for everyone") : qsTr("Needs your Steam Web API key")
     glyph: Theme.glyph.steam
     trailing: Component {
         WorkshopKeyButton {

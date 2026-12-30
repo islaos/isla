@@ -5,6 +5,7 @@ import qs.control.parts
 import qs.control.states
 import qs.settings
 import "games.js" as Rules
+import "../../../../services/i18n/fill.js" as Fill
 
 // The global limit and each exception use it. Custom shows the field
 // (Enter or Set keeps the rate typed); a rate set elsewhere that is not a
@@ -15,8 +16,8 @@ Column {
     id: choice
 
     property int value: 0
-    property string none: "Off"
-    property string label: "Frame rate limit"
+    property string none: qsTr("Off")
+    property string label: qsTr("Frame rate limit")
     property bool focused: false
     property bool fieldFocused: false
     property bool custom: false
@@ -73,8 +74,8 @@ Column {
 
             width: 132
             digits: true
-            unit: "fps"
-            label: choice.label + ", custom rate"
+            unit: "fps" // i18n: not text
+            label: Fill.fill(qsTr("%1, custom rate"), [choice.label])
             placeholder: "75"
             text: choice.value > 0 ? String(choice.value) : ""
             focused: choice.fieldFocused
@@ -86,14 +87,14 @@ Column {
         PillButton {
             anchors.verticalCenter: parent.verticalCenter
             small: true
-            text: "Set"
+            text: qsTr("Set")
             onClicked: choice.keep(field.text)
         }
 
         ErrorLine {
             width: 220
             anchors.verticalCenter: parent.verticalCenter
-            text: field.failed ? "A whole number from 1 to 1000" : ""
+            text: field.failed ? qsTr("A whole number from 1 to 1000") : ""
         }
     }
 }

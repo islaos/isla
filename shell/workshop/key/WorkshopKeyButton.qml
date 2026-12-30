@@ -4,6 +4,6 @@ import qs.control.parts
 import qs.services.state
 
 RoundButton {
-    label: "API key, kept in the keyring"
+    label: qsTr("API key, kept in the keyring")
     glyph: Theme.glyph.key
 }

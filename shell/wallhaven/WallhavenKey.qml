@@ -16,7 +16,7 @@ Loader {
 
     sourceComponent: KeyForm {
         service: Wallhaven
-        hint: "Your key is under Account settings on wallhaven.cc. It lets NSFW results show, and Isla keeps it in the keyring, never in its files."
+        hint: qsTr("Your key is under Account settings on wallhaven.cc. It lets NSFW results show, and Isla keeps it in the keyring, never in its files.")
         shown: loader.page.shown
         delay: 0
         focusIndex: loader.page.view.keys.indexIn("key")

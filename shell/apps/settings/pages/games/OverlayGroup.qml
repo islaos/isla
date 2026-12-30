@@ -19,9 +19,9 @@ Group {
 
     readonly property var overlay: settings.overlay
     readonly property var presetLines: ({
-            fps: "Frame rate and frame time",
-            compact: "One line: frame rate, CPU, GPU, memory and their temperatures",
-            detailed: "Every core, GPU clocks and power, memory, a frame time graph"
+            fps: qsTr("Frame rate and frame time"),
+            compact: qsTr("One line: frame rate, CPU, GPU, memory and their temperatures"),
+            detailed: qsTr("Every core, GPU clocks and power, memory, a frame time graph")
         })
 
     signal changed(var settings)
@@ -43,15 +43,15 @@ Group {
     }
 
     Caption {
-        text: "Overlay"
+        text: qsTr("Overlay")
     }
 
     SwitchRow {
         id: shown
 
         glyph: Theme.glyph.monitor
-        title: "Show overlay"
-        sub: group.overlay.shown ? "Over every game launched from Steam" : "Hidden; the frame rate limit still applies"
+        title: qsTr("Show overlay")
+        sub: group.overlay.shown ? qsTr("Over every game launched from Steam") : qsTr("Hidden; the frame rate limit still applies")
         checked: group.overlay.shown
         focused: group.focusAt === 0
         onToggled: value => group.set("shown", value)
@@ -59,14 +59,14 @@ Group {
 
     InfoRow {
         indent: true
-        title: "Shows"
+        title: qsTr("Shows")
         sub: group.presetLines[group.overlay.preset] ?? ""
 
         Segmented {
             id: preset
 
-            label: "Overlay shows"
-            options: [["fps", "FPS"], ["compact", "Compact"], ["detailed", "Detailed"]]
+            label: qsTr("Overlay shows")
+            options: [["fps", qsTr("FPS")], ["compact", qsTr("Compact")], ["detailed", qsTr("Detailed")]]
             current: group.overlay.preset
             available: group.overlay.shown
             focused: group.focusAt === 1
@@ -76,14 +76,14 @@ Group {
 
     InfoRow {
         indent: true
-        title: "Position"
-        sub: "Corner of the game's window"
+        title: qsTr("Position")
+        sub: qsTr("Corner of the game's window")
 
         Segmented {
             id: position
 
-            label: "Overlay position"
-            options: [["top-left", "Top left"], ["top-right", "Top right"], ["bottom-left", "Bottom left"], ["bottom-right", "Bottom right"]]
+            label: qsTr("Overlay position")
+            options: [["top-left", qsTr("Top left")], ["top-right", qsTr("Top right")], ["bottom-left", qsTr("Bottom left")], ["bottom-right", qsTr("Bottom right")]]
             current: group.overlay.position
             available: group.overlay.shown
             focused: group.focusAt === 2
@@ -93,6 +93,6 @@ Group {
 
     Hint {
         topPadding: 8
-        text: "In game, Right Shift+F12 hides and shows the overlay, and Left Shift+F1 turns the frame rate limit off and on. Changes here reach running games at once, for games launched from Steam."
+        text: qsTr("In game, Right Shift+F12 hides and shows the overlay, and Left Shift+F1 turns the frame rate limit off and on. Changes here reach running games at once, for games launched from Steam.")
     }
 }

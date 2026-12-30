@@ -20,6 +20,6 @@ Singleton {
 
     Component.onCompleted: {
         if (!ok)
-            console.warn("isla: shader wallpapers are off (Isla.Wallpaper did not load): " + (effect ? effect.errorString().trim() : "no component"));
+            console.warn("isla: shader wallpapers are off (Isla.Wallpaper did not load): " + (effect ? effect.errorString().trim() : "no component")); // i18n: not text
     }
 }

@@ -5,6 +5,7 @@ import QtQuick
 import qs.services.core
 import qs.services.wallpaper
 import "words.js" as Words
+import "../i18n/fill.js" as Fill
 
 QtObject {
     id: root
@@ -34,14 +35,14 @@ QtObject {
 
     function downloaded(path, apply, output) {
         Wallpaper.refresh();
-        const saved = "Saved to " + Wallpaper.dirLabel;
+        const saved = Fill.fill(qsTr("Saved to %1"), [Wallpaper.dirLabel]);
         if (!apply)
             wh.notice(saved);
         else if (!Wallpaper.enabled)
-            wh.notice(saved + ". Isla's wallpaper is off, so it was not set.");
+            wh.notice(Fill.fill(qsTr("Saved to %1. Isla's wallpaper is off, so it was not set."), [Wallpaper.dirLabel]));
         else if (Wallpaper.set(path, output))
-            wh.notice(("Wallpaper set " + Words.where(output, Wallpaper.outputs.length)).trim());
+            wh.notice(Words.wallpaperSet(output, Wallpaper.outputs.length));
         else
-            wh.notice(saved + ". The monitor it was for is gone, so it was not set.");
+            wh.notice(Fill.fill(qsTr("Saved to %1. The monitor it was for is gone, so it was not set."), [Wallpaper.dirLabel]));
     }
 }

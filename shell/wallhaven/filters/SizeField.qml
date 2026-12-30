@@ -68,7 +68,7 @@ Rectangle {
         selectedTextColor: Theme.ink
         clip: true
 
-        Accessible.name: "Size, width by height"
+        Accessible.name: qsTr("Size, width by height")
 
         Keys.onReturnPressed: field.done()
         Keys.onEnterPressed: field.done()

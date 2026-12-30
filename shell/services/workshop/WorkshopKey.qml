@@ -23,7 +23,7 @@ QtObject {
             }
             wk.keyed = result.stored;
             cb("");
-            wk.notice(result.stored ? "API key kept in the keyring" : "API key removed");
+            wk.notice(result.stored ? qsTr("API key kept in the keyring") : qsTr("API key removed"));
             // Without a key the search answers noKey: the form again.
             wk.search();
         });

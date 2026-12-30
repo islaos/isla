@@ -6,6 +6,7 @@ import qs.apps.settings.parts
 import qs.control.parts
 import qs.services.focus
 import qs.services.state
+import "../../../../services/i18n/fill.js" as Fill
 
 // While the block is up a blocked app's windows close as they open, with
 // a short note on the island (FocusGuard). Keyboard stops (`focusAt`):
@@ -41,11 +42,11 @@ Group {
     }
 
     Caption {
-        text: "Apps"
+        text: qsTr("Apps")
     }
 
     Hint {
-        text: group.count === 0 ? "None yet. A blocked app's windows close as soon as they open." : ""
+        text: group.count === 0 ? qsTr("None yet. A blocked app's windows close as soon as they open.") : ""
     }
 
     Repeater {
@@ -59,7 +60,7 @@ Group {
 
             glyph: Theme.glyph.program
             title: modelData.name
-            sub: "Window class " + modelData.class
+            sub: Fill.fill(qsTr("Window class %1"), [modelData.class])
             removable: FocusConfig.canNarrow
             focused: group.focusAt === index
             onRemoved: FocusConfig.removeApp(modelData.class)
@@ -77,7 +78,7 @@ Group {
             y: 8
             width: parent.width - 24
             small: true
-            text: group.adding ? "Close Add app" : "Add app"
+            text: group.adding ? qsTr("Close Add app") : qsTr("Add app")
             focused: group.focusAt === group.count
             onClicked: group.toggle()
         }

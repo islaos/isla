@@ -114,7 +114,7 @@ Item {
         x: 4
         y: results.gridHeight + 8
         width: parent.width - 8
-        label: "Loading more"
+        label: qsTr("Loading more")
         visible: Wallhaven.searching && Wallhaven.results.count > 0
     }
 
@@ -137,7 +137,7 @@ Item {
         y: results.gridHeight + 8
         visible: results.filled && Wallhaven.error !== ""
         small: true
-        text: "Try again"
+        text: qsTr("Try again")
         glyph: Theme.glyph.reload
         focused: results.retryFocused
         onClicked: Wallhaven.loadMore()
@@ -152,7 +152,7 @@ Item {
         topPadding: 8
         wrapMode: Text.WordWrap
         lineHeight: 1.5
-        text: Wallhaven.filters.query !== "" ? "Nothing on Wallhaven matches. Try other words, or fewer filters." : "Nothing on Wallhaven matches these filters. Try fewer of them."
+        text: Wallhaven.filters.query !== "" ? qsTr("Nothing on Wallhaven matches. Try other words, or fewer filters.") : qsTr("Nothing on Wallhaven matches these filters. Try fewer of them.")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim

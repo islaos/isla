@@ -2,6 +2,16 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="en">
 <context>
+    <name>AddGame</name>
+    <message numerus="yes">
+        <source>%n program(s), pick one</source>
+        <translation>
+            <numerusform>%n program, pick one</numerusform>
+            <numerusform>%n programs, pick one</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>AppsWidget</name>
     <message numerus="yes">
         <source>%n more app(s)</source>
@@ -302,6 +312,26 @@
     </message>
 </context>
 <context>
+    <name>WallhavenFooter</name>
+    <message numerus="yes">
+        <source>%n wallpaper(s)</source>
+        <translation>
+            <numerusform>%n wallpaper</numerusform>
+            <numerusform>%n wallpapers</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>WorkshopFoot</name>
+    <message numerus="yes">
+        <source>%n wallpaper(s)</source>
+        <translation>
+            <numerusform>%n wallpaper</numerusform>
+            <numerusform>%n wallpapers</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>about</name>
     <message numerus="yes">
         <source>%n day(s) ago</source>
@@ -322,12 +352,81 @@
     </message>
 </context>
 <context>
+    <name>count</name>
+    <message numerus="yes">
+        <source>%n shader(s)</source>
+        <translation>
+            <numerusform>%n shader</numerusform>
+            <numerusform>%n shaders</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n video(s)</source>
+        <translation>
+            <numerusform>%n video</numerusform>
+            <numerusform>%n videos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n image(s)</source>
+        <translation>
+            <numerusform>%n image</numerusform>
+            <numerusform>%n images</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 of %n shader(s)</source>
+        <translation>
+            <numerusform>%1 of %n shader</numerusform>
+            <numerusform>%1 of %n shaders</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 of %n video(s)</source>
+        <translation>
+            <numerusform>%1 of %n video</numerusform>
+            <numerusform>%1 of %n videos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 of %n item(s)</source>
+        <translation>
+            <numerusform>%1 of %n item</numerusform>
+            <numerusform>%1 of %n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 of %n image(s)</source>
+        <translation>
+            <numerusform>%1 of %n image</numerusform>
+            <numerusform>%1 of %n images</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>format</name>
     <message numerus="yes">
         <source>Up %n day(s), %1 h</source>
         <translation>
             <numerusform>Up %n day, %1 h</numerusform>
             <numerusform>Up %n days, %1 h</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>games</name>
+    <message numerus="yes">
+        <source>Showing 8 of %n game(s). Type to narrow them down.</source>
+        <translation>
+            <numerusform>Showing 8 of %n game. Type to narrow them down.</numerusform>
+            <numerusform>Showing 8 of %n games. Type to narrow them down.</numerusform>
         </translation>
     </message>
 </context>
@@ -396,6 +495,16 @@
         <translation>
             <numerusform>No lock and no monitors off for %n more minute</numerusform>
             <numerusform>No lock and no monitors off for %n more minutes</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>summary</name>
+    <message numerus="yes">
+        <source>%n ratio(s)</source>
+        <translation>
+            <numerusform>%n ratio</numerusform>
+            <numerusform>%n ratios</numerusform>
         </translation>
     </message>
 </context>

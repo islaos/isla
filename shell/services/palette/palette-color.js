@@ -72,5 +72,5 @@ function terminal(roles, mode, given) {
 // ANSI objects ({black, red, ...}) as lists.
 function ansiList(o) {
     if (!o || typeof o !== "object") return null;
-    return ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"].map((k) => o[k]);
+    return ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"].map((k) => o[k]); // i18n: not text
 }

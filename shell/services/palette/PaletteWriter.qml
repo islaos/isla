@@ -71,7 +71,7 @@ Scope {
         stderr: StdioCollector {
             onStreamFinished: {
                 if (text.trim() !== "")
-                    console.warn("isla palette:", text.trim());
+                    console.warn("isla palette:", text.trim()); // i18n: not text
             }
         }
     }

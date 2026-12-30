@@ -13,7 +13,7 @@ Item {
     DeskButton {
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        text: "Cancel"
+        text: qsTr("Cancel")
         quiet: true
         onClicked: bar.answered("cancel")
     }
@@ -23,15 +23,15 @@ Item {
         spacing: 8
 
         DeskButton {
-            text: "Skip"
+            text: qsTr("Skip")
             onClicked: bar.answered("skip")
         }
         DeskButton {
-            text: "Keep both"
+            text: qsTr("Keep both")
             onClicked: bar.answered("rename")
         }
         DeskButton {
-            text: "Replace"
+            text: qsTr("Replace")
             primary: true
             onClicked: bar.answered("replace")
         }

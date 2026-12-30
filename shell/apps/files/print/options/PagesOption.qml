@@ -11,7 +11,7 @@ OptionRow {
     // The range field gave the keyboard back (Enter or Esc).
     signal editingFinished
 
-    label: "Pages"
+    label: qsTr("Pages")
 
     Row {
         spacing: 10
@@ -22,11 +22,11 @@ OptionRow {
             options: [
                 {
                     "value": true,
-                    "label": "All"
+                    "label": qsTr("All")
                 },
                 {
                     "value": false,
-                    "label": "Range"
+                    "label": qsTr("Range")
                 }
             ]
             value: pagesOption.controller.allPages
@@ -80,7 +80,7 @@ OptionRow {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: !pagesOption.controller.allPages && pagesOption.controller.pages !== "" && !pagesOption.controller.pagesValid
-            text: "Use page numbers like 1-3, 5"
+            text: qsTr("Use page numbers like 1-3, 5")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.danger

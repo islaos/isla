@@ -20,7 +20,7 @@ FilesStore {
     id: root
 
     // ISLA_FILES_BIN runs a development build instead of the one on PATH.
-    readonly property string binary: Quickshell.env("ISLA_FILES_BIN") || "isla-files"
+    readonly property string binary: Quickshell.env("ISLA_FILES_BIN") || "isla-files" // i18n: not text
 
     // The core answered `ready`. False before the first start, while it
     // restarts, and when it cannot run at all (then `failed` is set too and
@@ -133,7 +133,7 @@ FilesStore {
 
         binary: root.binary
         environment: root.appOff ? ({
-                "ISLA_FILES_NO_BUS": "1"
+                "ISLA_FILES_NO_BUS": "1" // i18n: not text
             }) : ({})
         onEvent: message => router.handleEvent(message)
         onStopped: {

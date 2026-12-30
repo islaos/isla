@@ -116,7 +116,7 @@ Scope {
         if (!done.returnTo)
             return;
         Qt.callLater(() => {
-            if (picks.pick !== null || IslaState.launcherOpen || IslaState.filesScreen !== "" || IslaState.spotifyScreen !== "" || Viewer.screen !== "" || IslaState.webApps.some(app => IslaState[app + "Screen"] !== ""))
+            if (picks.pick !== null || IslaState.launcherOpen || IslaState.filesScreen !== "" || IslaState.spotifyScreen !== "" || Viewer.screen !== "" || IslaState.webApps.some(app => IslaState[app + "Screen"] !== "")) // i18n: not text
                 return;
             if (IslaState.webApps.includes(done.returnTo))
                 IslaState.openWebApp(done.returnTo, done.screen);
@@ -148,7 +148,7 @@ Scope {
         target: IslaState
 
         function onFilesScreenChanged() {
-            if (picks.pick !== null && IslaState.filesScreen !== picks.pick.screen)
+            if (picks.pick !== null && IslaState.filesScreen !== picks.pick.screen) // i18n: not text
                 picks.answerPick(null);
         }
     }

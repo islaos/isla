@@ -19,11 +19,11 @@ Item {
         spacing: 8
 
         DeskButton {
-            text: "Cancel"
+            text: qsTr("Cancel")
             onClicked: bar.sheet.open = false
         }
         DeskButton {
-            text: bar.sheet.backupId ? "Save" : "Back up " + bar.sheet.name
+            text: bar.sheet.backupId ? qsTr("Save") : qsTr("Back up %1").arg(bar.sheet.name)
             primary: true
             available: bar.sheet.remote !== "" && !bar.sheet.saving
             onClicked: bar.save()

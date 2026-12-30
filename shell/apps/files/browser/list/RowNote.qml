@@ -4,6 +4,7 @@ import qs.apps.files.widgets
 import qs.apps.files
 import qs.services.demo
 import qs.services.state
+import "../../../../services/i18n/fill.js" as Fill
 
 // The note says where a recent file lives or where a trashed one came
 // from; in Drive, which folder of this computer a backup folder is fed
@@ -17,16 +18,28 @@ Text {
     required property bool renaming
     readonly property string value: folder.isDrive ? driveNote() : (folder.isPacked ? Files.tilde(Files.drive.packed.sourceNote(folder.path, entry.name)) : (folder.isVirtual ? Files.tilde(folder.isTrash ? Files.parentOf(entry.origin || "") : entry.parent) : ""))
 
+    function modeWord(mode) {
+        //: Backup modes, inside "Backup of <folder>, <mode> every night".
+        const words = {
+            "copy": qsTr("copy"),
+            "mirror": qsTr("mirror"),
+            "packed": qsTr("packed")
+        };
+        return words[mode] || mode;
+    }
+
     function driveNote() {
         if (entry.olderVersions)
-            return "Removed and replaced files, by date";
+            return qsTr("Removed and replaced files, by date");
         if (entry.packed)
             return Files.drive.backups.filter(b => b.mode === "packed" && b.remote === folder.driveRemote).map(b => Files.baseName(b.source)).join(", ");
         const backup = entry.backup;
         if (!backup)
             return "";
         const kept = Files.drive.backups.find(b => b.id === backup.id);
-        return "Backup of " + Files.tilde(backup.source) + ", " + backup.mode + (!kept || kept.daily !== "" ? " every night" : " when asked");
+        const nightly = !kept || kept.daily !== "";
+        const sentence = nightly ? qsTr("Backup of %1, %2 every night") : qsTr("Backup of %1, %2 when asked");
+        return Fill.fill(sentence, [Files.tilde(backup.source), modeWord(backup.mode)]);
     }
 
     anchors.verticalCenter: parent.verticalCenter

@@ -46,7 +46,7 @@ Rectangle {
 
     Glyph {
         anchors.centerIn: parent
-        text: FileIcons.kinds[proxy.first ? proxy.first.kind : "other"]
+        text: FileIcons.kinds[proxy.first ? proxy.first.kind : "other"] // i18n: not text
         size: 18
         color: Theme.ink
     }

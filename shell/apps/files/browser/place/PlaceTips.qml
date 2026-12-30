@@ -16,7 +16,7 @@ Item {
         target: tips.rowItem
         shown: tips.place.kind === "cloud" && tips.dropHot
         label: true
-        text: "Copy " + tips.desk.dnd.paths.length + (tips.desk.dnd.paths.length === 1 ? " file" : " files") + " once to " + tips.place.name
+        text: qsTr("Copy %n file(s) once to %1", "", tips.desk.dnd.paths.length).arg(tips.place.name)
         dx: tips.rowItem.width
         dy: -18
     }
@@ -24,7 +24,7 @@ Item {
         desk: tips.desk
         target: tips.rowItem
         shown: tips.place.kind === "connect" && tips.hovered
-        text: "Connect Google account\nOpens Google's sign in page in your browser. The account then shows up here as a place, and you can back up any folder from its right click menu."
+        text: qsTr("Connect Google account\nOpens Google's sign in page in your browser. The account then shows up here as a place, and you can back up any folder from its right click menu.")
         dx: tips.rowItem.width - 2
         dy: tips.rowItem.height + 6
     }

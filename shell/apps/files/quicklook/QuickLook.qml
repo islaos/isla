@@ -24,7 +24,7 @@ Item {
     readonly property var entry: index >= 0 && index < entries.length ? entries[index] : null
     readonly property bool open: active
     // The arrows the host's layout moves with, for the footer hint.
-    property var navKeys: ["Up", "Down"]
+    property var navKeys: ["Up", "Down"] // i18n: not text
 
     property bool active: false
     property real progress: active ? 1 : 0

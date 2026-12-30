@@ -112,7 +112,7 @@ QtObject {
         } : {
             "paths": paths
         };
-        Files.request("open", args, (ok, result) => ok || root.toast("Could not open: " + result));
+        Files.request("open", args, (ok, result) => ok || root.toast(qsTr("Could not open: %1").arg(result)));
     }
 
     function preview(entries, index) {

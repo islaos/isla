@@ -21,7 +21,7 @@ Item {
 
     readonly property var crumbs: {
         const path = desk.folder.path;
-        const named = path === "recent:" ? "Recent" : (path === "trash:" ? "Trash" : "");
+        const named = path === "recent:" ? qsTr("Recent") : (path === "trash:" ? qsTr("Trash") : "");
         if (named !== "")
             return [
                 {
@@ -64,7 +64,7 @@ Item {
     function go() {
         const path = expand(field.text);
         if (!path.startsWith("/")) {
-            desk.toast("Type an absolute path or one starting with ~");
+            desk.toast(qsTr("Type an absolute path or one starting with ~"));
             return;
         }
         editing = false;

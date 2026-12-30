@@ -16,7 +16,7 @@ function marked(name, ranges, accent) {
         const end = Math.min(chars.length, span[1]);
         if (end <= start) continue;
         out += escapeHtml(chars.slice(at, start).join(""));
-        out += "<font color='" + accent + "'>" + escapeHtml(chars.slice(start, end).join("")) + "</font>";
+        out += "<font color='" + accent + "'>" + escapeHtml(chars.slice(start, end).join("")) + "</font>"; // i18n: not text
         at = end;
     }
     return out + escapeHtml(chars.slice(at).join(""));
@@ -31,7 +31,7 @@ function markedLine(line, query, accent) {
     return (
         (from > 0 ? "\u2026" : "") +
         escapeHtml(line.slice(from, at)) +
-        "<font color='" +
+        "<font color='" + // i18n: not text
         accent +
         "'>" +
         escapeHtml(line.slice(at, end)) +
@@ -50,7 +50,7 @@ function expand(text, home) {
 
 // Parent folder relative to home, "Documents / Lease", from its ~ form.
 function place(parent) {
-    if (parent === "~") return "Home";
+    if (parent === "~") return qsTr("Home");
     // Outside home the absolute path reads better as is.
     if (!parent.startsWith("~/")) return parent;
     return parent.slice(2).split("/").join(" / ");

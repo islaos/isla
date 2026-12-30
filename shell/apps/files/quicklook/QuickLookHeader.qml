@@ -72,7 +72,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: header.controller.current !== null && !header.controller.onDrive
             accent: true
-            text: header.controller.appName !== "" ? "Open in " + header.controller.appName : "Open"
+            text: header.controller.appName !== "" ? qsTr("Open in %1").arg(header.controller.appName) : qsTr("Open")
             onClicked: header.openClicked()
         }
 
@@ -80,7 +80,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 34
             glyph: FileIcons.close
-            label: "Close"
+            label: qsTr("Close")
             onClicked: header.closeClicked()
         }
     }

@@ -49,7 +49,7 @@ Item {
             // walking files; Ctrl+C copies the selection anyway.
             activeFocusOnPress: false
             persistentSelection: true
-            font.family: "JetBrainsMono Nerd Font Propo"
+            font.family: "JetBrainsMono Nerd Font Propo" // i18n: not text
             font.pixelSize: Theme.fs(13)
             color: Theme.ink
             selectionColor: Theme.accentTint2
@@ -65,7 +65,7 @@ Item {
             visible: textBody.answer.truncated === true
             height: visible ? implicitHeight : 0
             // No app opens a Drive file, so it only says how much shows.
-            text: "Showing the first " + Files.formatSize(textBody.answer.text.length) + (String(textBody.file.path).startsWith("drive:") ? "." : ". Open the file to see the rest.")
+            text: (String(textBody.file.path).startsWith("drive:") ? qsTr("Showing the first %1.") : qsTr("Showing the first %1. Open the file to see the rest.")).arg(Files.formatSize(textBody.answer.text.length))
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
@@ -88,7 +88,7 @@ Item {
         sourceComponent: GlyphCard {
             file: textBody.file
             meta: textBody.meta
-            note: textBody.answer.error !== "" ? textBody.answer.error : "This file is not text"
+            note: textBody.answer.error !== "" ? textBody.answer.error : qsTr("This file is not text")
         }
     }
 }

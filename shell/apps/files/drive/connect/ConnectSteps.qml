@@ -28,7 +28,7 @@ Rectangle {
         spacing: 4
 
         Repeater {
-            model: [["Browser opened", 1], ["Waiting for you to allow access", 2], ["Read how much space the account has", 3]]
+            model: [[qsTr("Browser opened"), 1], [qsTr("Waiting for you to allow access"), 2], [qsTr("Read how much space the account has"), 3]]
 
             Item {
                 id: step

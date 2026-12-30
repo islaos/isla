@@ -6,6 +6,7 @@ import qs.apps.files.widgets
 import qs.services.state
 import qs.ui.motion
 import "search-text.js" as SearchText
+import "../../../services/i18n/fill.js" as Fill
 
 Item {
     id: row
@@ -35,7 +36,7 @@ Item {
             return "";
         if (hit.lineNo !== undefined)
             return SearchText.markedLine(hit.line || "", finder.query, Theme.accent);
-        return SearchText.escapeHtml(finder.place(hit) + (hit.dir && hit.items >= 0 ? ", " + hit.items + (hit.items === 1 ? " item" : " items") : ""));
+        return SearchText.escapeHtml(finder.place(hit) + (hit.dir && hit.items >= 0 ? ", " + qsTr("%n item(s)", "", hit.items) : ""));
     }
 
     height: isHeader ? 30 : (best ? 58 : 44)
@@ -82,7 +83,7 @@ Item {
             lit: row.lit
             nameHtml: row.nameText()
             detailHtml: row.detailText()
-            placeText: row.hit ? row.finder.place(row.hit) + ", edited " + Files.formatDate(row.hit.mtime) : ""
+            placeText: row.hit ? Fill.fill(qsTr("%1, edited %2"), [row.finder.place(row.hit), Files.formatDate(row.hit.mtime)]) : ""
         }
 
         Text {
@@ -91,7 +92,7 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: 14
             anchors.verticalCenter: parent.verticalCenter
-            text: row.lit ? "Open \u21b5" : (row.hit ? Files.formatDate(row.hit.used || row.hit.mtime) : "")
+            text: row.lit ? qsTr("Open \u21b5") : (row.hit ? Files.formatDate(row.hit.used || row.hit.mtime) : "")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: row.lit ? Theme.inkDim : Theme.inkFaint

@@ -24,7 +24,7 @@ Item {
         const selection = desk.selection;
         const n = entries.length;
         if (selection.count === 0)
-            return desk.folder.loading && n === 0 ? "" : (desk.folder.isDrive ? driveSummary() : n + (n === 1 ? " item" : " items"));
+            return desk.folder.loading && n === 0 ? "" : (desk.folder.isDrive ? driveSummary() : qsTr("%n item(s)", "", n));
         let bytes = 0;
         let dirs = 0;
         for (const e of entries)
@@ -34,18 +34,18 @@ Item {
                 else
                     bytes += e.size;
             }
-        return selection.count + " selected" + (selection.count > dirs ? ", " + Files.formatSize(bytes) : "");
+        return qsTr("%n selected", "", selection.count) + (selection.count > dirs ? ", " + Files.formatSize(bytes) : "");
     }
 
     function driveSummary() {
         const folder = desk.folder;
         if (folder.driveError === "signedOut")
-            return "Signed out";
+            return qsTr("Signed out");
         if (folder.driveError === "offline")
-            return "Offline";
+            return qsTr("Offline");
         const n = folder.entries.length;
         const dirs = folder.entries.every(e => e.dir);
-        return n + (dirs ? (n === 1 ? " folder" : " folders") : (n === 1 ? " item" : " items")) + " in " + folder.driveLabel;
+        return (dirs ? qsTr("%n folder(s) in %1", "", n) : qsTr("%n item(s) in %1", "", n)).arg(folder.driveLabel);
     }
 
     height: 30
@@ -69,86 +69,102 @@ Item {
         const n = desk.selection.count;
         const view = ViewHints.viewHints(IslaState.filesView === "grid", desk.zoom.available);
         const search = {
+            // i18n: not text
             "keys": ["Ctrl", "F"],
-            "text": "Search"
+            "text": qsTr("Search")
         };
         if (desk.rename.path !== "")
             return [
                 {
+                    // i18n: not text
                     "keys": ["Enter"],
-                    "text": "Keep"
+                    "text": qsTr("Keep")
                 },
                 {
+                    // i18n: not text
                     "keys": ["Esc"],
-                    "text": "Cancel"
+                    "text": qsTr("Cancel")
                 }
             ];
         if (folder.isDrive)
             return [
                 {
+                    // i18n: not text
                     "keys": ["Space"],
-                    "text": "Quick Look",
+                    "text": qsTr("Quick Look"),
                     "hidden": !driveFile
                 },
                 {
+                    // i18n: not text
                     "keys": ["Enter"],
-                    "text": driveFile ? "Preview" : "Open"
+                    "text": driveFile ? qsTr("Preview") : qsTr("Open")
                 }
             ].filter(h => !h.hidden);
         if (folder.isTrash && n > 0)
             return [
                 {
+                    // i18n: not text
                     "keys": ["Enter"],
-                    "text": "Restore"
+                    "text": qsTr("Restore")
                 },
                 {
+                    // i18n: not text
                     "keys": ["Shift", "Del"],
-                    "text": "Delete forever"
+                    "text": qsTr("Delete forever")
                 }
             ];
         if (n > 1)
             return [
                 {
+                    // i18n: not text
                     "keys": ["Enter"],
-                    "text": "Open"
+                    "text": qsTr("Open")
                 },
                 {
+                    // i18n: not text
                     "keys": ["Ctrl", "C"],
-                    "text": "Copy"
+                    "text": qsTr("Copy")
                 },
                 {
+                    // i18n: not text
                     "keys": ["Del"],
-                    "text": "Trash"
+                    "text": qsTr("Trash")
                 },
                 {
+                    // i18n: not text
                     "keys": ["Esc"],
-                    "text": "Clear"
+                    "text": qsTr("Clear")
                 }
             ];
         if (n === 1)
             return [
                 {
+                    // i18n: not text
                     "keys": ["Space"],
-                    "text": "Look"
+                    "text": qsTr("Look")
                 },
                 {
+                    // i18n: not text
                     "keys": ["Enter"],
-                    "text": "Open"
+                    "text": qsTr("Open")
                 }
             ].concat(folder.isPacked || folder.isRecent ? [] : [
                 {
+                    // i18n: not text
                     "keys": ["F2"],
-                    "text": "Rename"
+                    "text": qsTr("Rename")
                 },
                 {
+                    // i18n: not text
                     "keys": ["Del"],
-                    "text": "Trash"
+                    "text": qsTr("Trash")
                 }
             ]);
         return desk.ops.canMakeFolder() ? [search,
             {
+                // i18n: not text
                 "keys": ["Ctrl", "Shift", "N"],
-                "text": "New folder"
+                "text": qsTr("New folder")
             },
             ...view] : [search, ...view];
     }

@@ -11,14 +11,15 @@ DeskOpsFiles {
     }
 
     function newFolder() {
+        const name = "New folder"; // i18n: not text
         if (folder.isDrive)
-            create("driveMkdir", "New folder");
+            create("driveMkdir", name);
         else
-            create("mkdir", "New folder");
+            create("mkdir", name);
     }
 
     function newFile() {
-        create("newFile", "Untitled");
+        create("newFile", "Untitled"); // i18n: not text
     }
 
     // Makes `name` here with `cmd`, then selects it and starts renaming

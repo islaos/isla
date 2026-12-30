@@ -1,5 +1,7 @@
 // Clock words for Drive backups: times, days and how long ago.
 .pragma library
+.import "../../../services/i18n/fill.js" as Fill
+.import "../../../services/i18n/locale.js" as Lang
 
 function time(seconds) {
     return Qt.formatTime(new Date(seconds * 1000), "hh:mm");
@@ -11,26 +13,32 @@ function when(seconds) {
     const now = new Date();
     const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const t = date.getTime();
-    const at = " at " + time(seconds);
-    if (t >= start && t < start + 86400000) return "today" + at;
-    if (t >= start + 86400000 && t < start + 2 * 86400000) return "tomorrow" + at;
-    return "on " + Qt.formatDate(date, "MMM d") + at;
+    const at = time(seconds);
+    if (t >= start && t < start + 86400000) return qsTr("today at %1").arg(at);
+    if (t >= start + 86400000 && t < start + 2 * 86400000) return qsTr("tomorrow at %1").arg(at);
+    return Fill.fill(qsTr("on %1 at %2"), [Lang.chosen().toString(date, qsTr("MMM d", "date format")), at]);
+}
+
+function startOfToday() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 }
 
 // "Oct 30", or "today", "yesterday".
 function day(seconds) {
     const date = new Date(seconds * 1000);
     const now = new Date();
-    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    if (date.getTime() >= start) return "today";
-    if (date.getTime() >= start - 86400000) return "yesterday";
-    return Qt.formatDate(date, date.getFullYear() === now.getFullYear() ? "MMM d" : "MMM d yyyy");
+    const start = startOfToday();
+    if (date.getTime() >= start) return qsTr("today");
+    if (date.getTime() >= start - 86400000) return qsTr("yesterday");
+    const format =
+        date.getFullYear() === now.getFullYear() ? qsTr("MMM d", "date format") : qsTr("MMM d yyyy", "date format");
+    return Lang.chosen().toString(date, format);
 }
 
 // "just now", "at 14:05", "yesterday", "Oct 30".
 function ago(seconds) {
     const passed = Date.now() / 1000 - seconds;
-    if (passed < 120) return "just now";
-    const d = day(seconds);
-    return d === "today" ? "at " + time(seconds) : d;
+    if (passed < 120) return qsTr("just now");
+    return seconds * 1000 >= startOfToday() ? qsTr("at %1").arg(time(seconds)) : day(seconds);
 }

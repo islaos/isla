@@ -17,28 +17,30 @@ QtObject {
         const list = unpack || write ? [basics.separator()] : [];
         if (unpack)
             list.push({
-                "text": "Extract here",
+                "text": qsTr("Extract here"),
                 "glyph": FileIcons.kinds.archive,
                 "action": () => root.desk.ops.extract(paths, "smart")
             }, {
-                "text": "Extract to folder",
+                "text": qsTr("Extract to folder"),
                 "glyph": FileIcons.newFolder,
                 "action": () => root.desk.ops.extract(paths, "folder")
             });
         if (write)
             list.push({
-                "text": "Compress",
+                "text": qsTr("Compress"),
                 "glyph": FileIcons.kinds.archive,
                 "sub": () => [
                         {
-                            "text": "Zip archive",
+                            "text": qsTr("Zip archive"),
                             "glyph": FileIcons.kinds.archive,
+                            // i18n: not text
                             "shortcut": ".zip",
                             "action": () => root.desk.ops.compress(paths, "zip")
                         },
                         {
-                            "text": "Tar archive",
+                            "text": qsTr("Tar archive"),
                             "glyph": FileIcons.kinds.archive,
+                            // i18n: not text
                             "shortcut": ".tar.gz",
                             "action": () => root.desk.ops.compress(paths, "tar.gz")
                         }
@@ -50,14 +52,16 @@ QtObject {
     function clipItems(one, files, paths, edits) {
         const list = [basics.separator(),
             {
-                "text": "Copy",
+                "text": qsTr("Copy"),
                 "glyph": FileIcons.copy,
+                // i18n: not text
                 "shortcut": "Ctrl C",
                 "action": () => root.desk.ops.copySelection(false)
             },
             {
-                "text": "Cut",
+                "text": qsTr("Cut"),
                 "glyph": FileIcons.cut,
+                // i18n: not text
                 "shortcut": "Ctrl X",
                 "enabled": edits,
                 "action": () => root.desk.ops.copySelection(true)
@@ -65,13 +69,14 @@ QtObject {
         ];
         if (one && one.dir && Files.clip.paths.length && edits)
             list.push({
-                "text": "Paste into folder",
+                "text": qsTr("Paste into folder"),
                 "glyph": FileIcons.paste,
                 "action": () => root.desk.ops.paste(one.path)
             });
         list.push(basics.copyPathItem(paths), {
-            "text": "Add to shelf",
+            "text": qsTr("Add to shelf"),
             "glyph": FileIcons.shelf,
+            // i18n: not text
             "shortcut": "Ctrl D",
             "action": () => root.desk.ops.addToShelf(paths)
         });
@@ -80,8 +85,9 @@ QtObject {
             list.push(sidebar);
         if (files.length)
             list.push({
-                "text": "Print",
+                "text": qsTr("Print"),
                 "glyph": FileIcons.printer,
+                // i18n: not text
                 "shortcut": "Ctrl P",
                 "action": () => root.desk.printPaths(files.map(e => e.path))
             });
@@ -92,20 +98,21 @@ QtObject {
         const list = [basics.separator()];
         if (one && edits)
             list.push({
-                "text": "Rename",
+                "text": qsTr("Rename"),
                 "glyph": FileIcons.rename,
                 "shortcut": "F2",
                 "action": () => root.desk.rename.start()
             });
         if (edits)
             list.push({
-                "text": "Move to Trash",
+                "text": qsTr("Move to Trash"),
                 "glyph": FileIcons.trash,
+                // i18n: not text
                 "shortcut": "Del",
                 "danger": true,
                 "action": () => root.desk.ops.trash(paths)
             }, basics.separator());
-        list.push(basics.propertiesItem(one, "Alt Enter"));
+        list.push(basics.propertiesItem(one, "Alt Enter")); // i18n: not text
         return list;
     }
 }

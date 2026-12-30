@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.controllers.ops
+import "../../../services/i18n/fill.js" as Fill
 
 // The last layer of DeskOps (the others are in ops/): the shelf and the
 // sidebar's places, on top of everything the layers below do.
@@ -13,7 +14,7 @@ DeskOpsMake {
         if (paths.length === 0)
             return;
         Files.shelfAdd(paths);
-        toast("Added " + paths.length + (paths.length === 1 ? " item" : " items") + " to the shelf");
+        toast(qsTr("Added %n item(s) to the shelf", "", paths.length));
     }
 
     // Adds the folder at `path` to the sidebar (the GTK bookmarks), or
@@ -23,7 +24,7 @@ DeskOpsMake {
             "path": path
         }, (ok, result) => {
             if (!ok)
-                root.toast((add ? "Could not add to the sidebar: " : "Could not remove from the sidebar: ") + result);
+                root.toast((add ? qsTr("Could not add to the sidebar: %1") : qsTr("Could not remove from the sidebar: %1")).arg(result));
         });
     }
 
@@ -46,7 +47,7 @@ DeskOpsMake {
             "device": place.device,
             "eject": true
         }, (ok, result) => {
-            root.toast(ok ? place.name + " can be removed" : "Could not eject " + place.name + ": " + result);
+            root.toast(ok ? qsTr("%1 can be removed").arg(place.name) : Fill.fill(qsTr("Could not eject %1: %2"), [place.name, result]));
         });
     }
 }

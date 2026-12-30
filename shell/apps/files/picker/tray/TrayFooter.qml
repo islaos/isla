@@ -18,29 +18,29 @@ Item {
 
         PickHint {
             factor: footer.factor
-            keys: ["Left", "Right"]
-            label: "Move"
+            keys: ["Left", "Right"] // i18n: not text
+            label: qsTr("Move")
         }
         PickHint {
             factor: footer.factor
-            keys: ["Space"]
-            label: "Select"
+            keys: ["Space"] // i18n: not text
+            label: qsTr("Select")
         }
         PickHint {
             factor: footer.factor
             keys: ["P"]
-            label: "Preview"
+            label: qsTr("Preview")
         }
         PickHint {
             factor: footer.factor
-            keys: ["Up"]
-            label: "Back"
+            keys: ["Up"] // i18n: not text
+            label: qsTr("Back")
             visible: footer.controller.stack.length > 0
         }
         PickHint {
             factor: footer.factor
-            keys: ["Tab"]
-            label: "Places"
+            keys: ["Tab"] // i18n: not text
+            label: qsTr("Places")
             visible: footer.controller.stack.length === 0
         }
     }
@@ -57,15 +57,15 @@ Item {
         PickHint {
             anchors.verticalCenter: parent.verticalCenter
             factor: footer.factor
-            keys: ["Esc"]
-            label: "Cancel"
+            keys: ["Esc"] // i18n: not text
+            label: qsTr("Cancel")
         }
 
         PickButton {
             size: Math.round(40 * footer.factor)
             accent: true
             glyph: FileIcons.attach
-            text: footer.controller.selected.length > 0 ? "Attach " + footer.controller.selected.length : "Attach"
+            text: footer.controller.selected.length > 0 ? qsTr("Attach %1").arg(footer.controller.selected.length) : qsTr("Attach")
             available: footer.controller.selected.length > 0 || (footer.controller.entries[footer.controller.cursor] !== undefined && !footer.controller.entries[footer.controller.cursor].dir)
             onClicked: footer.controller.attach()
         }

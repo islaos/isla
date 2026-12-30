@@ -31,14 +31,14 @@ Item {
         IconButton {
             diameter: 36
             glyph: FileIcons.back
-            label: "Back"
+            label: qsTr("Back")
             available: toolbar.desk.history.back.length > 0
             onClicked: toolbar.desk.history.goBack()
         }
         IconButton {
             diameter: 36
             glyph: FileIcons.forward
-            label: "Forward"
+            label: qsTr("Forward")
             available: toolbar.desk.history.forward.length > 0
             onClicked: toolbar.desk.history.goForward()
         }
@@ -80,13 +80,13 @@ Item {
             available: toolbar.desk.ops.canMakeFolder()
             diameter: 36
             glyph: FileIcons.newFolder
-            label: "New folder"
+            label: qsTr("New folder")
             onClicked: toolbar.desk.ops.newFolder()
         }
         DeskButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: toolbar.desk.folder.isTrash && toolbar.desk.folder.entries.length > 0 && !toolbar.desk.pick.picking
-            text: "Empty Trash"
+            text: qsTr("Empty Trash")
             danger: true
             fontSize: 12
             onClicked: toolbar.desk.ops.emptyTrash()
@@ -96,7 +96,7 @@ Item {
             visible: !toolbar.desk.pick.picking && (Files.shelf.length > 0 || toolbar.desk.shelfOpen)
             diameter: 36
             glyph: FileIcons.shelf
-            label: "Shelf"
+            label: qsTr("Shelf")
             on: toolbar.desk.shelfOpen
             badge: Files.shelf.length
             dropHot: shelfDrop.containsDrag

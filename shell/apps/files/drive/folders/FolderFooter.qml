@@ -47,7 +47,7 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: newName.text === ""
-                text: "New folder name"
+                text: qsTr("New folder name")
                 font: newName.font
                 color: Theme.inkFaint
             }
@@ -62,7 +62,7 @@ Item {
         spacing: 8
 
         DeskButton {
-            text: newName.text.trim() ? "Create" : "Cancel"
+            text: newName.text.trim() ? qsTr("Create") : qsTr("Cancel")
             onClicked: newName.text.trim() ? bar.sheet.make() : bar.sheet.open = false
         }
         DeskButton {

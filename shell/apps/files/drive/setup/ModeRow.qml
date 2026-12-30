@@ -26,8 +26,8 @@ Column {
 
             width: modes.cardWidth
             height: modes.cardHeight
-            title: "Copy"
-            body: "Adds new and changed files. Nothing in Drive is ever removed, even after you delete it here."
+            title: qsTr("Copy", "backup mode")
+            body: qsTr("Adds new and changed files. Nothing in Drive is ever removed, even after you delete it here.")
             selected: modes.mode === "copy"
             onClicked: modes.chosen("copy")
         }
@@ -36,8 +36,8 @@ Column {
 
             width: modes.cardWidth
             height: modes.cardHeight
-            title: "Mirror"
-            body: "Drive keeps exactly what is in " + modes.name + ". Files you delete here are removed from Drive too."
+            title: qsTr("Mirror", "backup mode")
+            body: qsTr("Drive keeps exactly what is in %1. Files you delete here are removed from Drive too.").arg(modes.name)
             selected: modes.mode === "mirror"
             onClicked: modes.chosen("mirror")
         }
@@ -46,9 +46,9 @@ Column {
 
             width: modes.cardWidth
             height: modes.cardHeight
-            title: "Packed"
-            body: "Best for folders with many small files. Fast to back up; in Drive it is one encrypted archive, so browse and restore it here in Isla."
-            hint: "Needs a repository password (modules.isla.drive.resticPasswordFile)"
+            title: qsTr("Packed", "backup mode")
+            body: qsTr("Best for folders with many small files. Fast to back up; in Drive it is one encrypted archive, so browse and restore it here in Isla.")
+            hint: qsTr("Needs a repository password (modules.isla.drive.resticPasswordFile)")
             available: Files.drive.packedAvailable
             selected: modes.mode === "packed"
             onClicked: modes.chosen("packed")
@@ -57,7 +57,7 @@ Column {
 
     Text {
         visible: modes.mode === "packed"
-        text: "Kept: last 7 days, 4 weeks, 12 months"
+        text: qsTr("Kept: last 7 days, 4 weeks, 12 months")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkDim

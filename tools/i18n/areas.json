@@ -1,4 +1,5 @@
 [
+    "shell/apps/files",
     "shell/apps/settings/SettingsAppView.qml",
     "shell/apps/settings/SettingsFrame.qml",
     "shell/apps/settings/SettingsIpc.qml",

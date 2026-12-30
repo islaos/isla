@@ -35,7 +35,7 @@ Rectangle {
                 width: removals.width
                 height: 29
                 verticalAlignment: Text.AlignVCenter
-                text: "<font color=\"" + Theme.inkDim + "\">" + Words.escape(modelData.slice(0, cut)) + "</font>" + Words.escape(modelData.slice(cut))
+                text: "<font color=\"" + Theme.inkDim + "\">" + Words.escape(modelData.slice(0, cut)) + "</font>" + Words.escape(modelData.slice(cut)) // i18n: not text
                 textFormat: Text.StyledText
                 elide: Text.ElideMiddle
                 font.family: Theme.font
@@ -48,7 +48,7 @@ Rectangle {
             height: 26
             verticalAlignment: Text.AlignVCenter
             visible: box.removes > box.shown.length
-            text: "and " + (box.removes - box.shown.length) + " more"
+            text: qsTr("and %n more", "", box.removes - box.shown.length)
         }
     }
 }

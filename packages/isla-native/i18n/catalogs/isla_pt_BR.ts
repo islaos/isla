@@ -946,7 +946,7 @@
     </message>
     <message>
         <source>Meet link created</source>
-        <translation>link do Meet criado</translation>
+        <translation>Link do Meet criado</translation>
     </message>
     <message>
         <source>invite sent</source>
@@ -7344,7 +7344,7 @@
     <name>calendar-days</name>
     <message>
         <source>d MMM yyyy</source>
-        <translation>d MMM yyyy</translation>
+        <translation>d &apos;de&apos; MMM &apos;de&apos; yyyy</translation>
     </message>
     <message>
         <source>%1 to %2</source>

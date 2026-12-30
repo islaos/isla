@@ -31,7 +31,7 @@ function people(m) {
             seen[key],
             p.comment
                 ? {
-                      comment: "See you there",
+                      comment: "See you there", // i18n: not text
                   }
                 : {}
         );
@@ -56,8 +56,8 @@ function meet(e) {
 // Lunch only at midday, "Focus time" for focus blocks, birthdays of
 // invented people.
 function title(e, seed) {
-    if (e.focus) return "Focus time";
-    if (/birthday|anivers/i.test(e.calendar)) return Words.pick(Words.PEOPLE, seed).split(" ")[0] + "'s birthday";
+    if (e.focus) return "Focus time"; // i18n: not text
+    if (/birthday|anivers/i.test(e.calendar)) return Words.pick(Words.PEOPLE, seed).split(" ")[0] + "'s birthday"; // i18n: not text
     const h = e.start.getHours();
     return Words.pick(e.allDay ? Words.ALL_DAY : h >= 12 && h < 14 ? Words.MIDDAY : Words.TITLES, seed);
 }
@@ -74,7 +74,7 @@ function event(e, m) {
             title: title(e, seed),
             location: place(e.location, Words.PLACES, seed + "l"),
             room: place(e.room, Words.ROOMS, seed + "r"),
-            description: e.description ? "Agenda and notes in the doc." : "",
+            description: e.description ? "Agenda and notes in the doc." : "", // i18n: not text
             organizer: rename(e.organizer),
             attendees: e.attendees.map(rename),
             invitedAs: rename({

@@ -118,22 +118,22 @@ IslaStateViews {
         if (!appsEnabled[appId])
             return;
         closeApps(appId);
-        saved[appId + "Running"] = true;
-        root[appId + "Screen"] = targetScreen(screen);
+        saved[appId + "Running"] = true; // i18n: not text
+        root[appId + "Screen"] = targetScreen(screen); // i18n: not text
     }
 
     function closeWebApp(appId) {
-        root[appId + "Screen"] = "";
+        root[appId + "Screen"] = ""; // i18n: not text
     }
 
     function toggleWebApp(appId) {
-        root[appId + "Screen"] !== "" ? closeWebApp(appId) : openWebApp(appId);
+        root[appId + "Screen"] !== "" ? closeWebApp(appId) : openWebApp(appId); // i18n: not text
     }
 
     // Stops the background page until the next open.
     function quitWebApp(appId) {
         closeWebApp(appId);
-        saved[appId + "Running"] = false;
+        saved[appId + "Running"] = false; // i18n: not text
     }
 
     // The island's own apps (IslaApp): buttons in the hover panel and

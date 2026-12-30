@@ -109,7 +109,7 @@ Singleton {
                 root.gpu = result.gpu === true;
                 root.gpuName = result.gpuName ?? "";
             } else if (!ok && result === "unknown") {
-                console.warn("isla-system has no sampler");
+                console.warn("isla-system has no sampler"); // i18n: not text
                 root.supported = false;
             }
         });

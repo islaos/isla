@@ -21,7 +21,8 @@ Singleton {
             "chrome": "google-chrome",
             "discord": "discord",
             "firefox": "firefox",
-            "google chrome": "google-chrome",
+            "google chrome": "google-chrome" // i18n: not text
+            ,
             "google-chrome": "google-chrome",
             "obsidian": "obsidian",
             "slack": "slack",
@@ -34,7 +35,8 @@ Singleton {
             "telegram-desktop": "telegram",
             "thunderbird": "thunderbird",
             "whatsapp": "whatsapp",
-            "youtube music": "youtube-music",
+            "youtube music": "youtube-music" // i18n: not text
+            ,
             "zed": "zed",
             "zed-editor": "zed"
         })

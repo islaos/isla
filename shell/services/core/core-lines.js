@@ -7,7 +7,7 @@ function handle(core, line) {
     try {
         message = JSON.parse(line);
     } catch (e) {
-        console.warn(core.name + ": bad line", line);
+        console.warn(core.name + ": bad line", line); // i18n: not text
         return;
     }
     if (message.event !== undefined) {
@@ -58,7 +58,7 @@ function lose(core) {
     const lost = core.pending;
     core.pending = {};
     core.parts = {};
-    for (const id in lost) lost[id](false, core.name + " stopped", "");
+    for (const id in lost) lost[id](false, core.name + " stopped", ""); // i18n: not text
 }
 
 // Handles the queued lines for about a millisecond, at least one; `all`
@@ -69,7 +69,7 @@ function drain(core, all) {
         try {
             core.handleLine(core.lines.shift());
         } catch (e) {
-            console.warn(core.name + ": a reply's handler failed:", e);
+            console.warn(core.name + ": a reply's handler failed:", e); // i18n: not text
         }
         if (!all && Date.now() - start >= 1) break;
     }

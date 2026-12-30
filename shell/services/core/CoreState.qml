@@ -9,7 +9,7 @@ Scope {
     // The whole command, when the binary takes arguments.
     property var argv: []
     // The helper's name in log lines.
-    property string name: "isla-files"
+    property string name: "isla-files" // i18n: not text
 
     // Starts the process while true (and allowed, not held and not failed).
     property bool wanted: false

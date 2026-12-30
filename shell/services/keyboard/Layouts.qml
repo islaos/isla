@@ -20,7 +20,7 @@ import "layouts.js" as Words
 Singleton {
     id: root
 
-    readonly property string rules: Quickshell.env("ISLA_XKB_RULES") ?? ""
+    readonly property string rules: Quickshell.env("ISLA_XKB_RULES") ?? "" // i18n: not text
     // [{ code, variant, name }], in order.
     property var layouts: []
     property var names: ({})
@@ -87,7 +87,7 @@ Singleton {
 
         property var then: null
 
-        command: ["sh", "-c", "hyprctl -j getoption input:kb_layout; printf '\\036'; hyprctl -j getoption input:kb_variant; printf '\\036'; [ -r \"$1\" ] && cat \"$1\"; printf '\\036'; hyprctl -j devices", "sh", root.rules]
+        command: ["sh", "-c", "hyprctl -j getoption input:kb_layout; printf '\\036'; hyprctl -j getoption input:kb_variant; printf '\\036'; [ -r \"$1\" ] && cat \"$1\"; printf '\\036'; hyprctl -j devices", "sh", root.rules] // i18n: not text
         stdout: StdioCollector {
             onStreamFinished: {
                 const parts = text.split("\x1e");

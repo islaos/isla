@@ -115,7 +115,7 @@ function decimals(q) {
 // commas read as points.
 function expression(q) {
     const c = conversion(q);
-    return decimals(c ? c.from + " to " + c.to : q);
+    return decimals(c ? c.from + " to " + c.to : q); // i18n: not text
 }
 
 // qalc one shot inside bubblewrap: no network, its own PID namespace (its
@@ -155,20 +155,20 @@ function args(q, dirs, path) {
         home + "/.cache/qalculate",
         "--clearenv",
         "--setenv",
-        "HOME",
+        "HOME", // i18n: not text
         home,
         "--setenv",
-        "PATH",
+        "PATH", // i18n: not text
         path,
         "--setenv",
-        "LANG",
-        "C.UTF-8",
+        "LANG", // i18n: not text
+        "C.UTF-8", // i18n: not text
         "--chdir",
         home,
         "--",
     ];
-    const set = ["-s", "conv none"].concat(conversion(q) ? ["-s", "maxdeci 2"] : []);
-    return sandbox.concat(["qalc", "-defaults", "-m", "2000"], set, ["-t", " " + expression(q)]);
+    const set = ["-s", "conv none"].concat(conversion(q) ? ["-s", "maxdeci 2"] : []); // i18n: not text
+    return sandbox.concat(["qalc", "-defaults", "-m", "2000"], set, ["-t", " " + expression(q)]); // i18n: not text
 }
 
 // What the block shows left of "=": the expression without its target.

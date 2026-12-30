@@ -17,7 +17,7 @@ Scope {
 
     property bool installed: false
     // "off", "connecting", "on" or "disconnecting".
-    property string state: "off"
+    property string state: "off" // i18n: not text
     property var profiles: []
     property string activeId: ""
     property string profileName: ""
@@ -95,7 +95,7 @@ Scope {
 
     Process {
         running: true
-        command: ["sh", "-c", "command -v \"$0\" >/dev/null 2>&1", root.cli]
+        command: ["sh", "-c", "command -v \"$0\" >/dev/null 2>&1", root.cli] // i18n: not text
         onExited: code => {
             root.installed = code === 0;
             if (root.installed)

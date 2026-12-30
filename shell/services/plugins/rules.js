@@ -66,7 +66,7 @@ function plan(loaded, entries) {
 // The CLI's arguments for a changed setting; `--` lets a value start
 // with a dash.
 function setArgs(plugin, key, value) {
-    return ["set", "--", plugin, key, String(value)];
+    return ["set", "--", plugin, key, String(value)]; // i18n: not text
 }
 
 // The listing's entries `status` reports: enabled or broken ones.

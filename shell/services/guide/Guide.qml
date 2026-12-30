@@ -158,7 +158,7 @@ Singleton {
         target: Hyprland
 
         function onRawEvent(event) {
-            if (event.name === "custom" && event.data === "isla-guide toggle")
+            if (event.name === "custom" && event.data === "isla-guide toggle") // i18n: not text
                 root.toggle();
         }
     }

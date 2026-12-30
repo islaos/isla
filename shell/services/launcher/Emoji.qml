@@ -30,18 +30,18 @@ Singleton {
         const component = Qt.createComponent(Qt.resolvedUrl("EmojiNative.qml"), Component.PreferSynchronous, root);
         if (component.status !== Component.Ready) {
             unavailable = true;
-            console.warn("isla: emoji search is unavailable (Isla.Emoji did not load): " + component.errorString().trim());
+            console.warn("isla: emoji search is unavailable (Isla.Emoji did not load): " + component.errorString().trim()); // i18n: not text
             component.destroy();
             return;
         }
         engine = component.createObject(root, {
-            path: Quickshell.env("ISLA_EMOJI_TEST") || ""
+            path: Quickshell.env("ISLA_EMOJI_TEST") || "" // i18n: not text
         });
         // A failed creation stays failed: no retry on every search, each
         // with a component of its own.
         if (engine === null) {
             unavailable = true;
-            console.warn("isla: emoji search is unavailable (EmojiNative could not be created)");
+            console.warn("isla: emoji search is unavailable (EmojiNative could not be created)"); // i18n: not text
             component.destroy();
         }
     }

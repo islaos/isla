@@ -24,7 +24,7 @@ Singleton {
         try {
             return JSON.parse(text || "{}");
         } catch (e) {
-            console.warn("isla: ISLA_NIX_CONFIG is not JSON:", e);
+            console.warn("isla: ISLA_NIX_CONFIG is not JSON:", e); // i18n: not text
             return {};
         }
     }
@@ -32,7 +32,7 @@ Singleton {
     readonly property FileView file: FileView {
         id: file
 
-        path: Quickshell.env("ISLA_NIX_CONFIG") || ""
+        path: Quickshell.env("ISLA_NIX_CONFIG") || "" // i18n: not text
         blockLoading: true
         printErrors: false
     }

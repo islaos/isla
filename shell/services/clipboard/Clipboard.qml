@@ -19,7 +19,7 @@ ClipboardBase {
     // The history, then the preview files of items it no longer has (past
     // the 200 cap, or deleted elsewhere) leave the runtime dir.
     function refresh() {
-        cmd.run("cliphist -preview-width 300 list 2>/dev/null; printf '\\036\\n'; cat \"$1\" 2>/dev/null", [times], (code, out) => {
+        cmd.run("cliphist -preview-width 300 list 2>/dev/null; printf '\\036\\n'; cat \"$1\" 2>/dev/null", [times], (code, out) => { // i18n: not text
             loaded = true;
             if (out === raw)
                 return;
@@ -36,7 +36,7 @@ ClipboardBase {
             if (previews[id])
                 kept[id] = previews[id];
         previews = kept;
-        cmd.run("dir=$1; shift; for f in \"$dir\"/*; do [ -e \"$f\" ] || continue; n=${f##*/}; case \" $* \" in *\" ${n%%.*} \"*) ;; *) rm -f \"$f\" ;; esac; done", [previewDir].concat(ids));
+        cmd.run("dir=$1; shift; for f in \"$dir\"/*; do [ -e \"$f\" ] || continue; n=${f##*/}; case \" $* \" in *\" ${n%%.*} \"*) ;; *) rm -f \"$f\" ;; esac; done", [previewDir].concat(ids)); // i18n: not text
     }
 
     // The row's line, "Pinned, 2 min ago", against `now` (ms).
@@ -73,14 +73,14 @@ ClipboardBase {
             return;
         }
         history = history.filter(h => h.key !== item.key);
-        cmd.run("printf '%s\\n' \"$1\" | cliphist delete; rm -f \"$2\"/\"$1\".*", [item.id, previewDir]);
+        cmd.run("printf '%s\\n' \"$1\" | cliphist delete; rm -f \"$2\"/\"$1\".*", [item.id, previewDir]); // i18n: not text
     }
 
     // Clear history: every unpinned item; pins stay.
     function clear() {
         history = [];
         previews = {};
-        cmd.run("cliphist wipe; rm -rf \"$1\"", [previewDir]);
+        cmd.run("cliphist wipe; rm -rf \"$1\"", [previewDir]); // i18n: not text
     }
 
     // The Settings app's Clear history (Clipboard and privacy): the
@@ -88,7 +88,7 @@ ClipboardBase {
     function clearAll() {
         clear();
         pins.clear();
-        cmd.run("rm -rf \"$1\"", [pins.blobs]);
+        cmd.run("rm -rf \"$1\"", [pins.blobs]); // i18n: not text
     }
 
     function togglePin(item) {
@@ -97,7 +97,7 @@ ClipboardBase {
             return;
         }
         const key = String(Date.now());
-        cmd.run("umask 077; mkdir -p \"$2\" && cliphist decode \"$1\" > \"$2/$3\"", [item.id, pins.blobs, key], code => {
+        cmd.run("umask 077; mkdir -p \"$2\" && cliphist decode \"$1\" > \"$2/$3\"", [item.id, pins.blobs, key], code => { // i18n: not text
             if (code === 0)
                 pins.add({
                     key: key,
@@ -114,7 +114,7 @@ ClipboardBase {
 
     function unpin(item) {
         pins.remove(item.pin);
-        cmd.run("rm -f \"$1\"", [pins.blob(item.pin)]);
+        cmd.run("rm -f \"$1\"", [pins.blob(item.pin)]); // i18n: not text
     }
 
     // The image's preview file for its row, "" until it is decoded (a pin's
@@ -131,7 +131,7 @@ ClipboardBase {
             return;
         decoding[item.id] = true;
         const path = previewDir + "/" + item.id + "." + item.ext;
-        cmd.run("umask 077; mkdir -p \"$2\" && cliphist decode \"$1\" > \"$3.part\" && mv \"$3.part\" \"$3\"", [item.id, previewDir, path], code => {
+        cmd.run("umask 077; mkdir -p \"$2\" && cliphist decode \"$1\" > \"$3.part\" && mv \"$3.part\" \"$3\"", [item.id, previewDir, path], code => { // i18n: not text
             delete decoding[item.id];
             if (code === 0)
                 previews = Object.assign({}, previews, {

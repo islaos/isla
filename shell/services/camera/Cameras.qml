@@ -12,15 +12,15 @@ import "camera.js" as Rules
 Singleton {
     id: root
 
-    readonly property string fake: Quickshell.env("ISLA_DEV") === "1" ? Quickshell.env("ISLA_CAMERA_FAKE") ?? "" : ""
+    readonly property string fake: Quickshell.env("ISLA_DEV") === "1" ? Quickshell.env("ISLA_CAMERA_FAKE") ?? "" : "" // i18n: not text
     readonly property var list: fake !== "" ? [
         {
             id: "fake0",
-            name: "Test camera"
+            name: "Test camera" // i18n: not text
         },
         {
             id: "fake1",
-            name: "Second test camera"
+            name: "Second test camera" // i18n: not text
         }
     ] : media.videoInputs.map(d => ({
                 id: String(d.id),

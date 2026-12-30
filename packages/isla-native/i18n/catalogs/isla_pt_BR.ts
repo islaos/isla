@@ -6865,6 +6865,89 @@
     </message>
 </context>
 <context>
+    <name>fakes</name>
+    <message>
+        <source>The new onboarding screens are up in #design, can you take a look before the review?</source>
+        <translation>As novas telas de boas-vindas estão no #design, consegue dar uma olhada antes da revisão?</translation>
+    </message>
+    <message>
+        <source>Lucas Prado: Shipped the icon refresh, thanks everyone!</source>
+        <translation>Lucas Prado: Os novos ícones estão no ar, valeu, pessoal!</translation>
+    </message>
+    <message>
+        <source>Lunch at 12:30? I&apos;m buying.</source>
+        <translation>Almoço às 12:30? É por minha conta.</translation>
+    </message>
+    <message>
+        <source>Are we still on for dinner on Friday? I booked a table for 8.</source>
+        <translation>O jantar de sexta continua de pé? Reservei uma mesa para 8.</translation>
+    </message>
+    <message>
+        <source>Beach trip</source>
+        <translation>Viagem para a praia</translation>
+    </message>
+    <message>
+        <source>Rafael Lima: Who&apos;s bringing the speaker?</source>
+        <translation>Rafael Lima: Quem vai levar a caixa de som?</translation>
+    </message>
+    <message>
+        <source>Landing in 20 min, see you at arrivals!</source>
+        <translation>Pouso em 20 min, te vejo no desembarque!</translation>
+    </message>
+    <message>
+        <source>Starting in 10, grab your gear!</source>
+        <translation>Começa em 10, peguem os equipamentos!</translation>
+    </message>
+    <message>
+        <source>Did you see the patch notes? The new map looks huge.</source>
+        <translation>Você viu as notas da atualização? O novo mapa parece enorme.</translation>
+    </message>
+    <message>
+        <source>Sent you the photos from the trip, check the shared album.</source>
+        <translation>Mandei as fotos da viagem, olha o álbum compartilhado.</translation>
+    </message>
+    <message>
+        <source>Book club</source>
+        <translation>Clube do livro</translation>
+    </message>
+    <message>
+        <source>Ana Souza: Next pick is up, vote by Sunday!</source>
+        <translation>Ana Souza: A próxima escolha saiu, votem até domingo!</translation>
+    </message>
+    <message>
+        <source>Daily standup</source>
+        <translation>Reunião diária</translation>
+    </message>
+    <message>
+        <source>In 10 min, Room 2</source>
+        <translation>Em 10 min, Sala 2</translation>
+    </message>
+    <message>
+        <source>Design review</source>
+        <translation>Revisão de design</translation>
+    </message>
+    <message>
+        <source>In 5 min, with Ana Souza and 3 others</source>
+        <translation>Em 5 min, com Ana Souza e mais 3</translation>
+    </message>
+    <message>
+        <source>Updates installed</source>
+        <translation>Atualizações instaladas</translation>
+    </message>
+    <message>
+        <source>Everything is up to date. Restart when you are ready.</source>
+        <translation>Está tudo atualizado. Reinicie quando quiser.</translation>
+    </message>
+    <message>
+        <source>Backup finished</source>
+        <translation>Backup concluído</translation>
+    </message>
+    <message>
+        <source>248 photos copied to the cloud.</source>
+        <translation>248 fotos copiadas para a nuvem.</translation>
+    </message>
+</context>
+<context>
     <name>feature-list</name>
     <message>
         <source>Isla Files</source>

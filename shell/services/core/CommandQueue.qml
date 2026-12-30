@@ -29,7 +29,7 @@ Process {
         if (running || current !== null || queue.length === 0)
             return;
         current = queue.shift();
-        command = ["sh", "-c", current.script + "\necho \"isla-exit:$?\"", "sh"].concat(current.args);
+        command = ["sh", "-c", current.script + "\necho \"isla-exit:$?\"", "sh"].concat(current.args); // i18n: not text
         stdinEnabled = current.input !== undefined;
         running = true;
     }

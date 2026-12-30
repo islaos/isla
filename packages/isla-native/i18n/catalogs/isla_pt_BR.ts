@@ -5252,7 +5252,7 @@
     </message>
     <message>
         <source>Add the redirect URI below to the app.</source>
-        <translation>Adicione ao app a URI de redirecionamento abaixo.</translation>
+        <translation>Adicione ao app a URI de retorno abaixo.</translation>
     </message>
     <message>
         <source>Save its client ID in the file below as</source>

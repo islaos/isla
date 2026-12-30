@@ -42,7 +42,7 @@ function say(sentence, values) {
 }
 
 function files(n) {
-    return Fill.fill(qsTr("%1 file(s)", "", n), [number(n)]);
+    return Fill.fill(qsTr("%1 file(s)", "", Number(n || 0)), [number(n)]);
 }
 
 // Text made safe inside StyledText.

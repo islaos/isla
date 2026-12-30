@@ -1844,7 +1844,7 @@
     </message>
     <message>
         <source>Back up to Google Drive</source>
-        <translation>Fazer backup no Google Drive</translation>
+        <translation>Fazer backup no Drive</translation>
     </message>
     <message>
         <source>Back up now</source>
@@ -1875,7 +1875,7 @@
     </message>
     <message>
         <source>Copy to Google Drive</source>
-        <translation>Copiar para o Google Drive</translation>
+        <translation>Copiar para o Drive</translation>
     </message>
     <message>
         <source>Copy %1, once to</source>
@@ -2408,7 +2408,7 @@
     </message>
     <message>
         <source>Drop the shelf here</source>
-        <translation>Soltar a prateleira aqui</translation>
+        <translation>Soltar prateleira</translation>
     </message>
 </context>
 <context>

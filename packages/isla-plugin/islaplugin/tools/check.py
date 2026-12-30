@@ -28,8 +28,8 @@ def check(folder):
     """Every problem of the plugin in `folder`, one line each."""
     root = Path(folder)
     data, found = manifest.load(root)
-    broken, asked = bool(found), []
     found += [f"{p}: leaves the folder or is a special file" for p in paths.bad_entries(root)]
+    broken, asked = bool(found), []
     for file in sorted([*root.rglob("*.qml"), *root.rglob("*.js")]):
         if file.is_file() and paths.inside(root, file):
             text = file.read_text(encoding="utf-8", errors="replace")

@@ -1,9 +1,12 @@
 # Reads the text files of a plugin, or of Isla itself: one JSON per language, or one folder of them.
-import json
 from pathlib import Path
+
+from ..model import paths, strict
 
 SOURCE = "en"
 LIMIT = 262144
+# A whole i18n folder; Isla's own has a file per area and language.
+MOST, TOTAL = 1000, 16 * 1024 * 1024
 FORMS = {"zero", "one", "two", "few", "many", "other"}
 
 
@@ -12,38 +15,73 @@ class TextError(ValueError):
 
 
 def _unique(pairs):
-    names = [name for name, _ in pairs]
-    for name in names:
-        if names.count(name) > 1:
+    found = {}
+    for name, value in pairs:
+        if name in found:
             raise TextError(f'"{name}" is written twice')
-    return dict(pairs)
+        found[name] = value
+    return found
 
 
-def read(file):
+def _bytes(file, root):
+    """The file's content: a regular file inside `root`, at most LIMIT bytes."""
+    if not paths.inside(root, file) or not file.is_file():
+        raise TextError("leaves the folder or is a special file")
+    with file.open("rb") as opened:
+        content = opened.read(LIMIT + 1)
+    if len(content) > LIMIT:
+        raise TextError(f"over {LIMIT} bytes")
+    return content
+
+
+def read(file, root):
     """One file's {key: text}."""
     try:
-        if Path(file).stat().st_size > LIMIT:
-            raise TextError(f"over {LIMIT} bytes")
-        content = json.loads(Path(file).read_text(encoding="utf-8"), object_pairs_hook=_unique)
+        content = strict.loads(_bytes(file, root).decode("utf-8"), object_pairs_hook=_unique)
     except (OSError, ValueError) as error:
-        raise TextError(f"{Path(file).name}: {error}") from error
+        raise TextError(f"{file.name}: {error}") from error
     if not isinstance(content, dict):
-        raise TextError(f"{Path(file).name}: not an object of texts")
+        raise TextError(f"{file.name}: not an object of texts")
     return content
+
+
+def _language(entry):
+    """(language, its files) of one entry: `en.json`, or a folder `en`."""
+    if entry.is_dir():
+        return entry.name, sorted(entry.glob("*.json"))
+    return entry.stem, [entry]
+
+
+def _bound(names):
+    if len(names) > MOST:
+        raise TextError(f"over {MOST} files")
+    if sum(file.stat().st_size for file in names if file.is_file()) > TOTAL:
+        raise TextError(f"over {TOTAL} bytes")
+
+
+def _found(root):
+    """[(language, its files)] of the folder `root`, bounded."""
+    if not paths.inside(root.parent, root):
+        raise TextError("the folder leaves the plugin")
+    found = [_language(entry) for entry in sorted(root.iterdir())]
+    _bound([file for _, names in found for file in names])
+    return found
+
+
+def _add(texts, file, root):
+    for key, text in read(file, root).items():
+        if key in texts:
+            raise TextError(f'{file.relative_to(root)}: "{key}" is in another file too')
+        texts[key] = text
 
 
 def load(folder):
     """Every language's {key: text}, its files put together."""
     languages = {}
-    for entry in sorted(Path(folder).iterdir()):
-        files = sorted(entry.glob("*.json")) if entry.is_dir() else [entry]
-        texts = {}
-        for file in files:
-            for key, text in read(file).items():
-                if key in texts:
-                    raise TextError(f'{entry.name}/{file.name}: "{key}" is in another file too')
-                texts[key] = text
-        languages[entry.name if entry.is_dir() else entry.stem] = texts
+    for name, names in _found(Path(folder)):
+        texts = languages.setdefault(name, {})
+        for file in names:
+            _add(texts, file, Path(folder))
     return languages
 
 

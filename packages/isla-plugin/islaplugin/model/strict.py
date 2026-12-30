@@ -12,9 +12,9 @@ def _float(text):
     return value if math.isfinite(value) else _refuse(text)
 
 
-def loads(text):
+def loads(text, **hooks):
     """`json.loads`, with every refusal a ValueError."""
     try:
-        return json.loads(text, parse_constant=_refuse, parse_float=_float)
+        return json.loads(text, parse_constant=_refuse, parse_float=_float, **hooks)
     except RecursionError:
         raise ValueError("nested too deeply") from None

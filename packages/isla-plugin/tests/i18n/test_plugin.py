@@ -39,3 +39,17 @@ class PluginTextsTest(Sandboxed):
         self.assertEqual(discover.get("demo")["texts"], {"en": {"title": "Hi"}})
         (folder / "i18n" / "en.json").write_text("{")
         self.assertIn("i18n: en.json", discover.get("demo")["error"])
+
+    def test_a_hostile_folder_breaks_only_its_plugin(self):
+        folder = self.plugin("config/isla/plugins/demo")
+        self.texts(folder, en={"title": "Hi"})
+        english, outside = folder / "i18n" / "en.json", self.root / "outside.json"
+        outside.write_text('{"title": "Hi"}')
+        english.write_text('{"a":' * 40000 + "1" + "}" * 40000)
+        self.assertIn("i18n: en", discover.get("demo")["error"])
+        english.write_text('"' + "x" * 262145 + '"')
+        self.assertIn("over 262144 bytes", discover.get("demo")["error"])
+        english.unlink()
+        english.symlink_to(outside)
+        self.assertIn("leaves the folder", discover.get("demo")["error"])
+        self.assertEqual(check.check(folder), ["i18n/en.json: leaves the folder or is a special file"])

@@ -3047,7 +3047,7 @@
     <name>LoadFailedCard</name>
     <message>
         <source>%1 didn’t load</source>
-        <translation>%1 não carregou</translation>
+        <translation>O %1 não carregou</translation>
     </message>
     <message>
         <source>Check the internet connection, then try again.</source>

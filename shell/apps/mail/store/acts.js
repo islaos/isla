@@ -1,5 +1,6 @@
-// Mail's triage ops as data: each op's inverse, whether it takes a row out of the listed box, its flag change, and its toast words.
+// Mail's triage ops as data: each op's inverse, whether it takes a row out of the listed box, its flag change, and its toast words (texts.js).
 .pragma library
+.import "texts.js" as Words
 
 const INVERSE = {
     archive: "unarchive",
@@ -14,7 +15,7 @@ const INVERSE = {
     unstar: "star",
     important: "notImportant",
     notImportant: "important",
-    label: "unlabel",
+    label: "unlabel", // i18n: not text
     unlabel: "label",
 };
 
@@ -26,42 +27,6 @@ const FLAGS = {
     unstar: { starred: false },
     important: { important: true },
     notImportant: { important: false },
-};
-
-// The toast: one conversation, then several ("Archived", "3 archived").
-const DONE = {
-    archive: "Archived",
-    unarchive: "Moved to Inbox",
-    trash: "Moved to Trash",
-    untrash: "Moved out of Trash",
-    spam: "Marked as spam",
-    notSpam: "Marked as not spam",
-    read: "Marked as read",
-    unread: "Marked as unread",
-    star: "Starred",
-    unstar: "Star removed",
-    important: "Marked as important",
-    notImportant: "Marked as not important",
-    label: "Label added",
-    unlabel: "Label removed",
-};
-
-// The verb of a failure ("Couldn't archive").
-const VERB = {
-    archive: "archive",
-    unarchive: "move to Inbox",
-    trash: "move to Trash",
-    untrash: "move out of Trash",
-    spam: "mark as spam",
-    notSpam: "mark as not spam",
-    read: "mark as read",
-    unread: "mark as unread",
-    star: "star",
-    unstar: "remove the star",
-    important: "mark as important",
-    notImportant: "mark as not important",
-    label: "add the label",
-    unlabel: "remove the label",
 };
 
 function known(op) {
@@ -118,10 +83,9 @@ function applyOpen(open, op, label) {
 }
 
 function done(op, count) {
-    const text = DONE[op] || "Done";
-    return count > 1 ? count + " conversations: " + text.charAt(0).toLowerCase() + text.slice(1) : text;
+    return Words.done(op, count);
 }
 
 function failed(op) {
-    return "Couldn't " + (VERB[op] || op);
+    return Words.failed(op);
 }

@@ -11,9 +11,11 @@ Item {
     property bool goPending: false
     readonly property string mode: mail.draft ? "compose" : mail.reading ? "read" : "list"
     readonly property var hints: ({
-            list: [[["J", "K"], "Move"], [["Enter"], "Open"], [["E"], "Archive"], [["S"], "Star"], [["R"], "Reply"], [["/"], "Search"], [["Esc"], "Close"]],
-            read: [[["J", "K"], "Next, previous"], [["E"], "Archive"], [["#"], "Delete"], [["R"], "Reply"], [["A"], "Reply all"], [["F"], "Forward"], [["U"], "Back"]],
-            compose: [[["Ctrl+Enter"], "Send"], [["Esc"], "Leave the draft"]]
+            list: [[["J", "K"], qsTr("Move")], [["Enter"], qsTr("Open")], [["E"], qsTr("Archive")], [["S"], qsTr("Star")], [["R"], qsTr("Reply")], [["/"], qsTr("Search")], [["Esc"], qsTr("Close")]] // i18n: not text
+            ,
+            read: [[["J", "K"], qsTr("Next, previous")], [["E"], qsTr("Archive")], [["#"], qsTr("Delete")], [["R"], qsTr("Reply")], [["A"], qsTr("Reply all")], [["F"], qsTr("Forward")], [["U"], qsTr("Back")]] // i18n: not text
+            ,
+            compose: [[["Ctrl+Enter"], qsTr("Send")], [["Esc"], qsTr("Leave the draft")]] // i18n: not text
         })
 
     height: 30
@@ -23,7 +25,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width - keys.width - 24
         elide: Text.ElideRight
-        text: foot.goPending ? "Go to: I Inbox, S Starred, T Sent, D Drafts, A All mail" : (MailStore.accounts || []).length === 1 ? MailStore.accounts[0].email : ""
+        text: foot.goPending ? qsTr("Go to: I Inbox, S Starred, T Sent, D Drafts, A All mail") : (MailStore.accounts || []).length === 1 ? MailStore.accounts[0].email : ""
         textFormat: Text.PlainText
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)

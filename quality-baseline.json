@@ -413,7 +413,6 @@
     "shell/apps/mail/MailView.qml": 116,
     "shell/apps/mail/store/MailList.qml": 101,
     "shell/apps/mail/store/MailParts.qml": 107,
-    "shell/apps/mail/store/acts.js": 106,
     "shell/apps/mail/store/disguise.js": 127,
     "shell/apps/mail/view/MailKeys.qml": 102,
     "shell/apps/mail/view/boxes/BoxPane.qml": 120,

@@ -31,13 +31,13 @@ ViewerActions {
         if (p.startsWith("file://"))
             p = decodeURIComponent(p.slice(7));
         if (!p.startsWith("/"))
-            return "missing";
+            return "missing"; // i18n: not text
         if (Media.mimeOfPath(p) === "")
-            return "unsupported";
+            return "unsupported"; // i18n: not text
         if (!ViewerKit.ok || !ViewerKit.available)
-            return "unavailable";
+            return "unavailable"; // i18n: not text
         if (IslaSystem.locked)
-            return "locked";
+            return "locked"; // i18n: not text
         const target = IslaState.targetScreen(where);
         if (Annotate.active && Annotate.screen === target) {
             waiting = {
@@ -45,10 +45,10 @@ ViewerActions {
                 "screen": target,
                 "files": fromFiles === true
             };
-            return "opened";
+            return "opened"; // i18n: not text
         }
         show(p, target, fromFiles);
-        return "opened";
+        return "opened"; // i18n: not text
     }
 
     Connections {

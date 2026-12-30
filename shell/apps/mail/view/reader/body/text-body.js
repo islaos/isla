@@ -14,7 +14,7 @@ function linkify(line, accent) {
     URL.lastIndex = 0;
     for (let m = URL.exec(line); m !== null; m = URL.exec(line)) {
         const url = escape(m[0]);
-        out += escape(line.slice(at, m.index)) + '<a href="' + url + '" style="color:' + accent + '">' + url + "</a>";
+        out += escape(line.slice(at, m.index)) + '<a href="' + url + '" style="color:' + accent + '">' + url + "</a>"; // i18n: not text
         at = m.index + m[0].length;
     }
     return out + escape(line.slice(at));
@@ -25,8 +25,9 @@ function html(text, faint, accent) {
     const lines = String(text || "")
         .replace(/\r\n?/g, "\n")
         .split("\n");
-    const out = lines.map((l) =>
-        /^\s*>/.test(l) ? '<span style="color:' + faint + '">' + linkify(l, accent) + "</span>" : linkify(l, accent)
+    const out = lines.map(
+        (l) =>
+            /^\s*>/.test(l) ? '<span style="color:' + faint + '">' + linkify(l, accent) + "</span>" : linkify(l, accent) // i18n: not text
     );
-    return '<div style="white-space:pre-wrap">' + out.join("<br>") + "</div>";
+    return '<div style="white-space:pre-wrap">' + out.join("<br>") + "</div>"; // i18n: not text
 }

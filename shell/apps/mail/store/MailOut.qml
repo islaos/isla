@@ -15,13 +15,13 @@ QtObject {
     required property var core
     required property var store
 
-    readonly property string cacheDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/mail-attachments"
-    readonly property string opener: Quickshell.env("ISLA_XDG_OPEN") || "xdg-open"
+    readonly property string cacheDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/mail-attachments" // i18n: not text
+    readonly property string opener: Quickshell.env("ISLA_XDG_OPEN") || "xdg-open" // i18n: not text
 
     // `draft`: {mode, source, to, cc, bcc, subject, text}.
     function send(draft, cb) {
         if (Demo.active)
-            return cb && cb(false, "Not sent: demo mode is on");
+            return cb && cb(false, qsTr("Not sent: demo mode is on"));
         core.request("send", Object.assign({
             account: store.account
         }, draft), (ok, r, message) => {
@@ -53,7 +53,7 @@ QtObject {
             if (ok)
                 AppLaunch.run([out.opener, result]);
             else
-                store.toast("Couldn't open the attachment: " + result, null);
+                store.toast(qsTr("Couldn't open the attachment: %1").arg(result), null);
         });
     }
 

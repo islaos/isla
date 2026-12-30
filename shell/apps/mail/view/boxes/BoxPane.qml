@@ -112,7 +112,7 @@ Item {
             color: settingsMouse.containsMouse ? Theme.fill : Qt.alpha(Theme.fill, 0)
 
             Accessible.role: Accessible.Button
-            Accessible.name: "Notifications settings"
+            Accessible.name: qsTr("Notifications settings")
 
             Glyph {
                 id: bell
@@ -129,7 +129,7 @@ Item {
                 anchors.leftMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !pane.rail
-                text: "Notifications"
+                text: qsTr("Notifications")
                 textFormat: Text.PlainText
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)

@@ -9,13 +9,13 @@ Column {
 
     required property var thread
     property int count: 0
-    readonly property var chips: (thread.important ? ["Important"] : []).concat(thread.labels || [])
+    readonly property var chips: (thread.important ? ["Important"] : []).concat(thread.labels || []) // i18n: not text
 
     spacing: 8
 
     Text {
         width: head.width
-        text: head.thread.subject || "(no subject)"
+        text: head.thread.subject || qsTr("(no subject)")
         wrapMode: Text.Wrap
         maximumLineCount: 3
         elide: Text.ElideRight
@@ -45,13 +45,13 @@ Column {
                 width: label.implicitWidth + 16
                 height: 22
                 radius: 11
-                color: chip.modelData === "Important" && chip.index === 0 && head.thread.important ? Theme.attentionTint : Theme.fill
+                color: chip.modelData === "Important" && chip.index === 0 && head.thread.important ? Theme.attentionTint : Theme.fill // i18n: not text
 
                 Text {
                     id: label
 
                     anchors.centerIn: parent
-                    text: chip.modelData
+                    text: chip.modelData === "Important" && chip.index === 0 && head.thread.important ? qsTr("Important") : chip.modelData // i18n: not text
                     textFormat: Text.PlainText
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(11.5)
@@ -65,7 +65,7 @@ Column {
             verticalAlignment: Text.AlignVCenter
             visible: head.count > 1
             leftPadding: head.chips.length ? 4 : 0
-            text: head.count + " messages"
+            text: qsTr("%n messages", "", head.count)
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)

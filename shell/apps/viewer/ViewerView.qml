@@ -29,7 +29,7 @@ Activity {
     readonly property int outputHeight: output ? output.height : outputHeight
     readonly property var frame: body.item
 
-    name: "viewer"
+    name: "viewer" // i18n: not text
     priority: 95
     keyboard: true
     radius: 34

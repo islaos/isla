@@ -26,14 +26,14 @@ Item {
             accent: true
             busy: row.sending
             glyph: G.send
-            text: row.sending ? "Sending" : "Send"
-            key: "Ctrl+Enter"
+            text: row.sending ? qsTr("Sending") : qsTr("Send")
+            key: "Ctrl+Enter" // i18n: not text
             onClicked: row.sendWanted()
         }
         PillButton {
             ghost: true
             busy: row.sending
-            text: "Discard"
+            text: qsTr("Discard")
             onClicked: row.discardWanted()
         }
     }
@@ -55,7 +55,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - 20
-            text: "Not sent. " + row.error
+            text: qsTr("Not sent. %1").arg(row.error)
             textFormat: Text.PlainText
             elide: Text.ElideRight
             font.family: Theme.font

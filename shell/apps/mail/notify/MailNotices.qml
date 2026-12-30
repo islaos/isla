@@ -18,7 +18,7 @@ import "notices.js" as Notices
 Singleton {
     id: root
 
-    readonly property string iconDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/mail-icons"
+    readonly property string iconDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/mail-icons" // i18n: not text
 
     // Nothing to arm: banners follow MailStore's `arrived`. Called from
     // shell.qml so the singleton exists from the start.
@@ -37,11 +37,11 @@ Singleton {
 
     function post(accountId, message) {
         const ic = icon();
-        const args = ["notify-send", "--app-name=Mail", "--hint=string:desktop-entry:isla-mail", "--icon=" + ic.path, "--action=default=Open", "--action=open=Open", "--action=archive=Archive", "--action=read=Mark as read"];
+        const args = ["notify-send", "--app-name=Mail", "--hint=string:desktop-entry:isla-mail", "--icon=" + ic.path, "--action=default=" + qsTr("Open"), "--action=open=" + qsTr("Open"), "--action=archive=" + qsTr("Archive"), "--action=read=" + qsTr("Mark as read")]; // i18n: not text
         sender.createObject(root, {
             accountId: accountId,
             threadId: message.thread,
-            command: ["sh", "-c", "mkdir -p \"$(dirname \"$1\")\" && [ -s \"$1\" ] || printf '%s' \"$2\" > \"$1\"; shift 2; exec \"$@\"", "sh", ic.path, ic.svg].concat(args, ["--", Notices.summary(message), Notices.body(message)])
+            command: ["sh", "-c", "mkdir -p \"$(dirname \"$1\")\" && [ -s \"$1\" ] || printf '%s' \"$2\" > \"$1\"; shift 2; exec \"$@\"", "sh", ic.path, ic.svg].concat(args, ["--", Notices.summary(message), Notices.body(message)]) // i18n: not text
         });
     }
 

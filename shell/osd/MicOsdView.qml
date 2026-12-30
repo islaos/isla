@@ -19,7 +19,7 @@ Activity {
     readonly property bool muted: SystemStatus.micMuted
     readonly property bool level: !none && !muted
 
-    name: "mic"
+    name: "mic" // i18n: not text
     priority: 40
     wanted: Osd.kind === "mic" && Osd.screen === screenName
     radius: implicitHeight / 2
@@ -91,7 +91,7 @@ Activity {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !osd.level
-                text: osd.none ? "No microphone" : "Microphone muted"
+                text: osd.none ? qsTr("No microphone") : qsTr("Microphone muted")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold

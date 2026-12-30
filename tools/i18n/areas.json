@@ -1,4 +1,5 @@
 [
+    "shell/IslaIpc.qml",
     "shell/annotate",
     "shell/apps/settings/SettingsAppView.qml",
     "shell/apps/settings/SettingsFrame.qml",
@@ -43,11 +44,15 @@
     "shell/glances/weather",
     "shell/greeter",
     "shell/guide",
+    "shell/ipc",
     "shell/launcher",
+    "shell/live",
     "shell/lock",
     "shell/notifications",
+    "shell/osd",
+    "shell/overview",
     "shell/pairing",
-    "shell/panel/home",
+    "shell/panel",
     "shell/pill",
     "shell/plugin",
     "shell/polkit",
@@ -86,5 +91,8 @@
     "shell/services/vpn/VpnAccount.qml",
     "shell/session",
     "shell/settings",
-    "shell/share"
+    "shell/share",
+    "shell/shell.qml",
+    "shell/switcher",
+    "shell/ui"
 ]

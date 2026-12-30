@@ -12,14 +12,14 @@ Row {
         diameter: 34
         quiet: true
         opacity: Media.canGoPrevious ? 1 : 0.4
-        label: "Previous track"
+        label: qsTr("Previous track")
         glyph: Theme.glyph.previous
         onClicked: Media.previous()
     }
     CircleButton {
         anchors.verticalCenter: parent.verticalCenter
         diameter: 40
-        label: Media.playing ? "Pause" : "Play"
+        label: Media.playing ? qsTr("Pause") : qsTr("Play")
         glyph: Media.playing ? Theme.glyph.pause : Theme.glyph.play
         onClicked: Media.togglePlaying()
     }
@@ -28,7 +28,7 @@ Row {
         diameter: 34
         quiet: true
         opacity: Media.canGoNext ? 1 : 0.4
-        label: "Next track"
+        label: qsTr("Next track")
         glyph: Theme.glyph.next
         onClicked: Media.next()
     }

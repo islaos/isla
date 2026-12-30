@@ -17,7 +17,7 @@ Rectangle {
     color: moreMouse.containsMouse ? Theme.fillHover : "transparent"
 
     Accessible.role: Accessible.Button
-    Accessible.name: row.hidden.length + " more tray apps"
+    Accessible.name: qsTr("%n more tray app(s)", "", row.hidden.length)
 
     Text {
         anchors.centerIn: parent

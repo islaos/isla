@@ -18,7 +18,7 @@ Activity {
     readonly property var monitor: Ddc.monitors.find(m => m.name === screenName) ?? null
     readonly property real level: monitor ? monitor.value / 100 : 0
 
-    name: "brightness"
+    name: "brightness" // i18n: not text
     priority: 40
     // Only with a known level: a key before the first read shows it once
     // the read lands (within the OSD's hold), never a 0% first.

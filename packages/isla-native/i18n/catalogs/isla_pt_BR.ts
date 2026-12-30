@@ -265,6 +265,20 @@
     </message>
 </context>
 <context>
+    <name>AppButton</name>
+    <message>
+        <source>Open %1</source>
+        <translation>Abrir %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation>
+            <numerusform>%n não lida</numerusform>
+            <numerusform>%n não lidas</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>AppMarks</name>
     <message>
         <source>Apps</source>
@@ -285,6 +299,29 @@
         <source>Open</source>
         <comment>open the selected result</comment>
         <translation>Abrir</translation>
+    </message>
+</context>
+<context>
+    <name>AppRows</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>New window</source>
+        <translation>Nova janela</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Recarregar</translation>
+    </message>
+    <message>
+        <source>Unpin from the hub</source>
+        <translation>Desafixar do painel</translation>
+    </message>
+    <message>
+        <source>Quit %1</source>
+        <translation>Encerrar %1</translation>
     </message>
 </context>
 <context>
@@ -1185,6 +1222,13 @@
     </message>
 </context>
 <context>
+    <name>CellLabel</name>
+    <message>
+        <source>Workspace %1</source>
+        <translation>Espaço de trabalho %1</translation>
+    </message>
+</context>
+<context>
     <name>ChoiceFoot</name>
     <message>
         <source>Both: switch at %1</source>
@@ -1527,6 +1571,21 @@
     <message>
         <source>New message</source>
         <translation>Nova mensagem</translation>
+    </message>
+</context>
+<context>
+    <name>DemoOsdView</name>
+    <message>
+        <source>Demo mode</source>
+        <translation>Modo demonstração</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ativado</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desativado</translation>
     </message>
 </context>
 <context>
@@ -2501,6 +2560,39 @@
     </message>
 </context>
 <context>
+    <name>HubLive</name>
+    <message numerus="yes">
+        <source>%n more in the pill</source>
+        <translation>
+            <numerusform>mais %n na pílula</numerusform>
+            <numerusform>mais %n na pílula</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>HubMenu</name>
+    <message>
+        <source>Notification</source>
+        <translation>Notificação</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Unmute %1</source>
+        <translation>Reativar o som de %1</translation>
+    </message>
+    <message>
+        <source>Mute %1 for an hour</source>
+        <translation>Silenciar %1 por uma hora</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dispensar</translation>
+    </message>
+</context>
+<context>
     <name>I18n</name>
     <message>
         <source>System</source>
@@ -2921,6 +3013,17 @@
     </message>
 </context>
 <context>
+    <name>LikeHeart</name>
+    <message>
+        <source>Remove from Liked Songs</source>
+        <translation>Remover das Músicas Curtidas</translation>
+    </message>
+    <message>
+        <source>Save to Liked Songs</source>
+        <translation>Salvar nas Músicas Curtidas</translation>
+    </message>
+</context>
+<context>
     <name>LinksGroup</name>
     <message>
         <source>VPN</source>
@@ -2957,6 +3060,47 @@
     <message>
         <source>Hidden networks, static IP, proxies</source>
         <translation>Redes ocultas, IP fixo, proxies</translation>
+    </message>
+</context>
+<context>
+    <name>LiveCard</name>
+    <message>
+        <source>Welcome to islaOS</source>
+        <translation>Boas-vindas ao islaOS</translation>
+    </message>
+    <message>
+        <source>Install it on this computer, or try it first. Nothing is written to your disks until you start the installer and confirm.</source>
+        <translation>Instale neste computador ou experimente antes. Nada é gravado nos seus discos até você abrir o instalador e confirmar.</translation>
+    </message>
+    <message>
+        <source>After Try islaOS, Install islaOS stays at the bottom right of the screen.</source>
+        <translation>Depois de Experimentar o islaOS, o botão Instalar o islaOS fica no canto inferior direito da tela.</translation>
+    </message>
+    <message>
+        <source>Try islaOS</source>
+        <translation>Experimentar o islaOS</translation>
+    </message>
+    <message>
+        <source>Install islaOS</source>
+        <translation>Instalar o islaOS</translation>
+    </message>
+</context>
+<context>
+    <name>LiveChip</name>
+    <message>
+        <source>Night light, %1 K, open</source>
+        <translation>Luz noturna, %1 K, abrir</translation>
+    </message>
+    <message>
+        <source>%1, open</source>
+        <translation>%1, abrir</translation>
+    </message>
+</context>
+<context>
+    <name>LiveInstallButton</name>
+    <message>
+        <source>Install islaOS</source>
+        <translation>Instalar o islaOS</translation>
     </message>
 </context>
 <context>
@@ -3267,6 +3411,13 @@
     </message>
 </context>
 <context>
+    <name>MediaSeekBar</name>
+    <message>
+        <source>Playback position</source>
+        <translation>Posição da reprodução</translation>
+    </message>
+</context>
+<context>
     <name>MediaSmall</name>
     <message>
         <source>Pause</source>
@@ -3293,6 +3444,25 @@
     <message>
         <source>Now playing</source>
         <translation>Tocando agora</translation>
+    </message>
+</context>
+<context>
+    <name>MediaTransport</name>
+    <message>
+        <source>Previous track</source>
+        <translation>Faixa anterior</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Next track</source>
+        <translation>Próxima faixa</translation>
     </message>
 </context>
 <context>
@@ -3329,6 +3499,17 @@
     <message>
         <source>Mute microphone</source>
         <translation>Silenciar microfone</translation>
+    </message>
+</context>
+<context>
+    <name>MicOsdView</name>
+    <message>
+        <source>No microphone</source>
+        <translation>Nenhum microfone</translation>
+    </message>
+    <message>
+        <source>Microphone muted</source>
+        <translation>Microfone silenciado</translation>
     </message>
 </context>
 <context>
@@ -3976,6 +4157,37 @@
     <message>
         <source>Pair</source>
         <translation>Parear</translation>
+    </message>
+</context>
+<context>
+    <name>OverviewHead</name>
+    <message>
+        <source>Workspaces</source>
+        <translation>Espaços de trabalho</translation>
+    </message>
+    <message>
+        <source>Drag a window onto a workspace to move it.</source>
+        <translation>Arraste uma janela até um espaço de trabalho para movê-la.</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <extracomment>The arrow keys, on a keycap.</extracomment>
+        <translation>Setas</translation>
+    </message>
+    <message>
+        <source>move</source>
+        <extracomment>After the arrow keys: what they do.</extracomment>
+        <translation>mover</translation>
+    </message>
+    <message>
+        <source>go</source>
+        <extracomment>After the Enter key: it goes to the selected workspace.</extracomment>
+        <translation>ir</translation>
+    </message>
+    <message>
+        <source>close</source>
+        <extracomment>After the Esc key: what it does.</extracomment>
+        <translation>fechar</translation>
     </message>
 </context>
 <context>
@@ -5401,6 +5613,17 @@
     </message>
 </context>
 <context>
+    <name>StatusButtons</name>
+    <message>
+        <source>Network: %1</source>
+        <translation>Rede: %1</translation>
+    </message>
+    <message>
+        <source>Volume %1</source>
+        <translation>Volume %1</translation>
+    </message>
+</context>
+<context>
     <name>StatusStrip</name>
     <message>
         <source>showing data from %1</source>
@@ -5532,6 +5755,24 @@
     <message>
         <source>Set in the Nix configuration</source>
         <translation>Definido na configuração do Nix</translation>
+    </message>
+</context>
+<context>
+    <name>SwitcherHead</name>
+    <message>
+        <source>next</source>
+        <extracomment>After the Tab key: it selects the next window.</extracomment>
+        <translation>próxima</translation>
+    </message>
+    <message>
+        <source>back</source>
+        <extracomment>After Shift+Tab: it selects the window before.</extracomment>
+        <translation>anterior</translation>
+    </message>
+    <message>
+        <source>cancel. Release Alt to switch.</source>
+        <extracomment>After the Esc key.</extracomment>
+        <translation>cancelar. Solte Alt para trocar.</translation>
     </message>
 </context>
 <context>
@@ -5920,6 +6161,38 @@
     </message>
 </context>
 <context>
+    <name>TrayMoreButton</name>
+    <message numerus="yes">
+        <source>%n more tray app(s)</source>
+        <translation>
+            <numerusform>mais %n app na bandeja</numerusform>
+            <numerusform>mais %n apps na bandeja</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>TrayRow</name>
+    <message>
+        <source>No tray apps running</source>
+        <translation>Bandeja vazia</translation>
+    </message>
+</context>
+<context>
+    <name>TrayRows</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>App menu</source>
+        <translation>Menu do app</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Encerrar</translation>
+    </message>
+</context>
+<context>
     <name>UnsavedRow</name>
     <message>
         <source>&lt;b&gt;%1&lt;/b&gt; has unsaved changes in %2</source>
@@ -5931,6 +6204,13 @@
     <message>
         <source>Show in folder</source>
         <translation>Mostrar na pasta</translation>
+    </message>
+</context>
+<context>
+    <name>VolumeOsdView</name>
+    <message>
+        <source>Muted</source>
+        <translation>Mudo</translation>
     </message>
 </context>
 <context>
@@ -8546,6 +8826,48 @@
     <message>
         <source>The switch could not start.</source>
         <translation>Não foi possível iniciar o switch.</translation>
+    </message>
+</context>
+<context>
+    <name>switcher</name>
+    <message>
+        <source>Minimized</source>
+        <translation>Minimizadas</translation>
+    </message>
+    <message>
+        <source>Workspace %1</source>
+        <translation>Espaço de trabalho %1</translation>
+    </message>
+</context>
+<context>
+    <name>tool-buttons</name>
+    <message>
+        <source>%1, %1 twice: panel</source>
+        <translation>%1, %1 duas vezes: painel</translation>
+    </message>
+    <message>
+        <source>Capture</source>
+        <translation>Captura</translation>
+    </message>
+    <message>
+        <source>Search apps</source>
+        <translation>Buscar apps</translation>
+    </message>
+    <message>
+        <source>Search apps (Super; Super twice opens the panel)</source>
+        <translation>Buscar apps (Super; Super duas vezes abre o painel)</translation>
+    </message>
+    <message>
+        <source>Features</source>
+        <translation>Recursos</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ajustes</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Energia</translation>
     </message>
 </context>
 <context>

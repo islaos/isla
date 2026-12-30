@@ -57,7 +57,7 @@ Singleton {
         try {
             list = JSON.parse(text);
         } catch (e) {
-            console.warn("isla: overview: unreadable j/clients answer:", e);
+            console.warn("isla: overview: unreadable j/clients answer:", e); // i18n: not text
         }
         const next = {};
         for (const c of list)

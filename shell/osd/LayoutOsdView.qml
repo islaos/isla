@@ -12,7 +12,7 @@ Activity {
 
     required property string screenName
 
-    name: "layout"
+    name: "layout" // i18n: not text
     priority: 40
     wanted: Osd.kind === "layout" && Osd.screen === screenName
     radius: implicitHeight / 2

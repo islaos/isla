@@ -58,7 +58,7 @@ QtObject {
         target: Hyprland
 
         function onRawEvent(event) {
-            if (event.name === "custom" && event.data.startsWith("isla-switcher "))
+            if (event.name === "custom" && event.data.startsWith("isla-switcher ")) // i18n: not text
                 links.command(event.data.substring(14));
         }
     }

@@ -35,6 +35,6 @@ Singleton {
 
     Component.onCompleted: {
         if (!ready)
-            console.warn("isla: Isla.Scroll is missing (" + windowType.errorString().trim() + "); long lists follow the scroll in QML");
+            console.warn("isla: Isla.Scroll is missing (" + windowType.errorString().trim() + "); long lists follow the scroll in QML"); // i18n: not text
     }
 }

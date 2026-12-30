@@ -35,7 +35,7 @@ Row {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: " K"
+            text: " K" // i18n: not text
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold

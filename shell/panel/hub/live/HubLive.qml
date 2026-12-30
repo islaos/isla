@@ -91,7 +91,7 @@ Item {
             visible: strip.shown < strip.count
 
             Accessible.role: Accessible.StaticText
-            Accessible.name: (strip.count - strip.shown) + " more in the pill"
+            Accessible.name: qsTr("%n more in the pill", "", strip.count - strip.shown)
 
             Text {
                 anchors.centerIn: parent

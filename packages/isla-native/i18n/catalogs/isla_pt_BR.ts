@@ -44,7 +44,7 @@
     </message>
     <message>
         <source>Disconnect from Isla</source>
-        <translation>Desconectar do Isla</translation>
+        <translation>Desconectar da Isla</translation>
     </message>
 </context>
 <context>
@@ -567,7 +567,7 @@
     </message>
     <message>
         <source>Leaves Isla; you can show it again in Calendars and accounts.</source>
-        <translation>Sai do Isla; você pode mostrar de novo em Agendas e contas.</translation>
+        <translation>Sai da Isla; você pode mostrar de novo em Agendas e contas.</translation>
     </message>
     <message>
         <source>close</source>
@@ -781,7 +781,7 @@
     <name>CalendarAccounts</name>
     <message>
         <source>%1 disconnected from Isla</source>
-        <translation>%1 desconectada do Isla</translation>
+        <translation>%1 desconectada da Isla</translation>
     </message>
     <message>
         <source>%1 is read only (ICS)</source>
@@ -909,7 +909,7 @@
     </message>
     <message>
         <source>%1 hidden in Isla</source>
-        <translation>%1 oculta no Isla</translation>
+        <translation>%1 oculta na Isla</translation>
     </message>
 </context>
 <context>
@@ -1773,15 +1773,15 @@
     <name>DisconnectSheet</name>
     <message>
         <source>%1 disconnected from Isla</source>
-        <translation>%1 desconectada do Isla</translation>
+        <translation>%1 desconectada da Isla</translation>
     </message>
     <message>
         <source>Disconnect %1 from Isla?</source>
-        <translation>Desconectar %1 do Isla?</translation>
+        <translation>Desconectar %1 da Isla?</translation>
     </message>
     <message>
         <source>The account stays in GNOME Online Accounts; Isla stops reading and showing its calendars. Its events disappear from here.</source>
-        <translation>A conta continua nas Contas online do GNOME; o Isla deixa de ler e mostrar as agendas dela. Os eventos dela somem daqui.</translation>
+        <translation>A conta continua nas Contas online do GNOME; a Isla deixa de ler e mostrar as agendas dela. Os eventos dela somem daqui.</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -2317,7 +2317,7 @@
     </message>
     <message>
         <source>Show %1 in Isla</source>
-        <translation>Mostrar %1 no Isla</translation>
+        <translation>Mostrar %1 na Isla</translation>
     </message>
     <message>
         <source>Turn on</source>
@@ -2335,7 +2335,7 @@
     </message>
     <message>
         <source>When on, the account&apos;s calendar shows in Isla. You can change it later in Calendars and accounts.</source>
-        <translation>Quando ativada, a agenda da conta aparece no Isla. Você pode mudar isso depois em Agendas e contas.</translation>
+        <translation>Quando ativada, a agenda da conta aparece na Isla. Você pode mudar isso depois em Agendas e contas.</translation>
     </message>
     <message>
         <source>Done</source>
@@ -2819,7 +2819,7 @@
     </message>
     <message>
         <source>Isla fetches the address every 15 min. Changes made in the browser may take that long to show.</source>
-        <translation>O Isla busca o endereço a cada 15 min. Mudanças feitas no navegador podem levar esse tempo para aparecer.</translation>
+        <translation>A Isla busca o endereço a cada 15 min. Mudanças feitas no navegador podem levar esse tempo para aparecer.</translation>
     </message>
     <message>
         <source>Refresh now</source>
@@ -2966,7 +2966,7 @@
     </message>
     <message>
         <source>Isla uses GNOME&apos;s accounts (Online Accounts). You sign in there once, on Google&apos;s own sign in page, and Isla only reads and writes the calendar.</source>
-        <translation>O Isla usa as contas do GNOME (Contas online). Você faz login lá uma vez, na página do próprio Google, e o Isla só lê e escreve na agenda.</translation>
+        <translation>A Isla usa as contas do GNOME (Contas online). Você faz login lá uma vez, na página do próprio Google, e a Isla só lê e escreve na agenda.</translation>
     </message>
     <message>
         <source>Open Online Accounts</source>
@@ -2978,7 +2978,7 @@
     </message>
     <message>
         <source>Isla never sees your password: it asks GNOME for temporary access and keeps it in memory only.</source>
-        <translation>O Isla nunca vê sua senha: ele pede ao GNOME um acesso temporário e o mantém só na memória.</translation>
+        <translation>A Isla nunca vê sua senha: ela pede ao GNOME um acesso temporário e o mantém só na memória.</translation>
     </message>
 </context>
 <context>
@@ -4111,7 +4111,7 @@
     </message>
     <message>
         <source>Add your account there (Gmail or Google Workspace) and leave Calendar on. Isla notices on its own when it shows up.</source>
-        <translation>Adicione sua conta lá (Gmail ou Google Workspace) e deixe a Agenda ativada. O Isla percebe sozinho quando ela aparecer.</translation>
+        <translation>Adicione sua conta lá (Gmail ou Google Workspace) e deixe a Agenda ativada. A Isla percebe sozinha quando ela aparecer.</translation>
     </message>
     <message>
         <source>Open Online Accounts</source>
@@ -6787,7 +6787,7 @@
     </message>
     <message>
         <source>Add a Google account and leave Calendar on. Isla notices on its own when it shows up.</source>
-        <translation>Adicione uma conta Google e deixe a Agenda ativada. O Isla percebe sozinho quando ela aparecer.</translation>
+        <translation>Adicione uma conta Google e deixe a Agenda ativada. A Isla percebe sozinha quando ela aparecer.</translation>
     </message>
     <message>
         <source>Pick Google in the list</source>
@@ -7096,7 +7096,7 @@
     </message>
     <message>
         <source>Hi! I use Isla, a Linux desktop app that reads my calendar through the GNOME Online Accounts sign in. Could you allow the app &quot;GNOME&quot; in API controls &gt; App access control for the account %1? It only needs the calendar.</source>
-        <translation>Olá! Eu uso o Isla, um app para desktop Linux que lê minha agenda pelo login das Contas online do GNOME. Você poderia liberar o app &quot;GNOME&quot; em Controles de API &gt; Controle de acesso a apps para a conta %1? Ele só precisa da agenda.</translation>
+        <translation>Olá! Eu uso a Isla, um app para desktop Linux que lê minha agenda pelo login das Contas online do GNOME. Você poderia liberar o app &quot;GNOME&quot; em Controles de API &gt; Controle de acesso a apps para a conta %1? Ele só precisa da agenda.</translation>
     </message>
     <message>
         <source>just now</source>

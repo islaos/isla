@@ -123,6 +123,16 @@
     </message>
 </context>
 <context>
+    <name>ListHead</name>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation>
+            <numerusform>%n unread</numerusform>
+            <numerusform>%n unread</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>MarkAllRead</name>
     <message numerus="yes">
         <source>Mark all as read (%n more)</source>
@@ -252,6 +262,16 @@
     </message>
 </context>
 <context>
+    <name>ReaderHead</name>
+    <message numerus="yes">
+        <source>%n messages</source>
+        <translation>
+            <numerusform>%n message</numerusform>
+            <numerusform>%n messages</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ScreenText</name>
     <message numerus="yes">
         <source>%n line(s) copied</source>
@@ -268,6 +288,16 @@
         <translation>
             <numerusform>%n event</numerusform>
             <numerusform>%n events</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>TeamButton</name>
+    <message numerus="yes">
+        <source>%1, %n mentions</source>
+        <translation>
+            <numerusform>%1, %n mention</numerusform>
+            <numerusform>%1, %n mentions</numerusform>
         </translation>
     </message>
 </context>
@@ -396,6 +426,107 @@
         <translation>
             <numerusform>No lock and no monitors off for %n more minute</numerusform>
             <numerusform>No lock and no monitors off for %n more minutes</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>texts</name>
+    <message numerus="yes">
+        <source>%n conversations: archived</source>
+        <translation>
+            <numerusform>%n conversation: archived</numerusform>
+            <numerusform>%n conversations: archived</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: moved to Inbox</source>
+        <translation>
+            <numerusform>%n conversation: moved to Inbox</numerusform>
+            <numerusform>%n conversations: moved to Inbox</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: moved to Trash</source>
+        <translation>
+            <numerusform>%n conversation: moved to Trash</numerusform>
+            <numerusform>%n conversations: moved to Trash</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: moved out of Trash</source>
+        <translation>
+            <numerusform>%n conversation: moved out of Trash</numerusform>
+            <numerusform>%n conversations: moved out of Trash</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as spam</source>
+        <translation>
+            <numerusform>%n conversation: marked as spam</numerusform>
+            <numerusform>%n conversations: marked as spam</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as not spam</source>
+        <translation>
+            <numerusform>%n conversation: marked as not spam</numerusform>
+            <numerusform>%n conversations: marked as not spam</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as read</source>
+        <translation>
+            <numerusform>%n conversation: marked as read</numerusform>
+            <numerusform>%n conversations: marked as read</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as unread</source>
+        <translation>
+            <numerusform>%n conversation: marked as unread</numerusform>
+            <numerusform>%n conversations: marked as unread</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: starred</source>
+        <translation>
+            <numerusform>%n conversation: starred</numerusform>
+            <numerusform>%n conversations: starred</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: star removed</source>
+        <translation>
+            <numerusform>%n conversation: star removed</numerusform>
+            <numerusform>%n conversations: star removed</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as important</source>
+        <translation>
+            <numerusform>%n conversation: marked as important</numerusform>
+            <numerusform>%n conversations: marked as important</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as not important</source>
+        <translation>
+            <numerusform>%n conversation: marked as not important</numerusform>
+            <numerusform>%n conversations: marked as not important</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: label added</source>
+        <translation>
+            <numerusform>%n conversation: label added</numerusform>
+            <numerusform>%n conversations: label added</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: label removed</source>
+        <translation>
+            <numerusform>%n conversation: label removed</numerusform>
+            <numerusform>%n conversations: label removed</numerusform>
         </translation>
     </message>
 </context>

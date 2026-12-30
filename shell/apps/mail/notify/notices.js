@@ -15,12 +15,12 @@ function plain(text) {
 // The sender's name, else the address.
 function summary(message) {
     const from = message.from || {};
-    return plain(from.name || from.email) || "New mail";
+    return plain(from.name || from.email) || qsTr("New mail");
 }
 
 // "Subject · snippet", as the calendar's banners join their parts.
 function body(message) {
-    const subject = plain(message.subject) || "(no subject)";
+    const subject = plain(message.subject) || qsTr("(no subject)");
     const snippet = plain(message.snippet);
     return snippet ? subject + " · " + snippet : subject;
 }
@@ -30,13 +30,13 @@ function body(message) {
 function iconSvg(codePoint, color, fill, font) {
     const cp = codePoint.toString(16).toUpperCase();
     return (
-        "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'>" +
-        "<rect width='40' height='40' rx='10' fill='" +
+        "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'>" + // i18n: not text
+        "<rect width='40' height='40' rx='10' fill='" + // i18n: not text
         fill +
         "'/>" +
-        "<text x='20' y='27' text-anchor='middle' font-family='" +
+        "<text x='20' y='27' text-anchor='middle' font-family='" + // i18n: not text
         font +
-        "' font-size='19' fill='" +
+        "' font-size='19' fill='" + // i18n: not text
         color +
         "'>&#x" +
         cp +

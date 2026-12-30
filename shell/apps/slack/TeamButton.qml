@@ -18,7 +18,12 @@ Item {
 
     height: iconSize + 6
     Accessible.role: Accessible.Button
-    Accessible.name: (Demo.active ? "Workspace" : modelData.name) + (modelData.mentions > 0 ? `, ${modelData.mentions} mentions` : modelData.unread ? ", unread" : "")
+    Accessible.name: {
+        const who = Demo.active ? qsTr("Workspace") : modelData.name;
+        if (modelData.mentions > 0)
+            return qsTr("%1, %n mentions", "", modelData.mentions).arg(who);
+        return modelData.unread ? qsTr("%1, unread").arg(who) : who;
+    }
 
     // The open workspace: a ring around its icon.
     Rectangle {
@@ -46,7 +51,7 @@ Item {
             anchors.centerIn: parent
             visible: picture.status !== Image.Ready
             // Demo mode: invented initials for the workspace, no picture.
-            text: Demo.active ? Demo.pick(["Ax", "Bo", "Ky", "Lu", "No", "Ve"], team.modelData.id) : team.modelData.initials || team.modelData.name.slice(0, 1)
+            text: Demo.active ? Demo.pick(["Ax", "Bo", "Ky", "Lu", "No", "Ve"], team.modelData.id) : team.modelData.initials || team.modelData.name.slice(0, 1) // i18n: not text
             font.family: Theme.font
             font.pixelSize: Theme.fs(Math.round(team.iconSize * 0.38))
             font.weight: Font.Bold

@@ -48,7 +48,7 @@ QtObject {
     // A link from a message, to the default browser or mail app (ISLA_XDG_OPEN in the sandbox).
     function openLink(url) {
         if (/^(https?|mailto):/i.test(url))
-            AppLaunch.run([Quickshell.env("ISLA_XDG_OPEN") || "xdg-open", url]);
+            AppLaunch.run([Quickshell.env("ISLA_XDG_OPEN") || "xdg-open", url]); // i18n: not text
     }
 
     function goBox(box, category) {

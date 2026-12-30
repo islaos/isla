@@ -8,6 +8,7 @@ import qs.ui
 import qs.ui.motion
 import "../../mail-format.js" as F
 import "../../kit/glyphs.js" as G
+import "../../../../../services/i18n/fill.js" as Fill
 
 Flow {
     id: flow
@@ -26,7 +27,7 @@ Flow {
     }
 
     function save(a) {
-        MailStore.saveAttachment(flow.message.id, a.index, (ok, result) => flow.noticed(ok ? "Saved " + String(result).split("/").pop() + " to Downloads" : "Couldn't save " + a.name + ": " + result));
+        MailStore.saveAttachment(flow.message.id, a.index, (ok, result) => flow.noticed(ok ? qsTr("Saved %1 to Downloads").arg(String(result).split("/").pop()) : Fill.fill(qsTr("Couldn't save %1: %2"), [a.name, result])));
     }
 
     spacing: 8
@@ -48,7 +49,7 @@ Flow {
             color: openMouse.containsMouse ? Theme.fillHover : Theme.fill
 
             Accessible.role: Accessible.Button
-            Accessible.name: "Open " + chip.modelData.name
+            Accessible.name: qsTr("Open %1").arg(chip.modelData.name)
 
             MotionArea {
                 id: openMouse
@@ -100,7 +101,7 @@ Flow {
                     dim: true
                     glyph: G.download
                     glyphSize: 15
-                    label: "Save " + chip.modelData.name + " to Downloads"
+                    label: qsTr("Save %1 to Downloads").arg(chip.modelData.name)
                     onClicked: flow.save(chip.modelData)
                 }
             }

@@ -66,7 +66,7 @@ Rectangle {
         selectedTextColor: Theme.inkOnAccent
         renderType: Theme.textRendering
         clip: true
-        Accessible.name: "Search mail"
+        Accessible.name: qsTr("Search mail")
         Keys.onPressed: event => {
             const k = event.key;
             if (k === Qt.Key_Return || k === Qt.Key_Enter) {
@@ -87,7 +87,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: "Search mail"
+            text: qsTr("Search mail")
             textFormat: Text.PlainText
             font: input.font
             color: Theme.inkFaint
@@ -114,7 +114,7 @@ Rectangle {
             quiet: true
             glyph: G.close
             glyphSize: 15
-            label: "Clear search"
+            label: qsTr("Clear search")
             onClicked: field.mail.triage.search("")
         }
     }

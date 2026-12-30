@@ -36,12 +36,12 @@ QtObject {
             return [];
         return [
             {
-                text: "Open link in browser",
+                text: qsTr("Open link in browser"),
                 glyph: Theme.glyph.openInNew,
                 action: () => openExternally(url)
             },
             {
-                text: "Copy link address",
+                text: qsTr("Copy link address"),
                 glyph: Theme.glyph.link,
                 action: act(WebEngineView.CopyLinkToClipboard)
             }
@@ -53,17 +53,17 @@ QtObject {
             return [];
         return [
             {
-                text: "Copy image",
+                text: qsTr("Copy image"),
                 glyph: Theme.glyph.image,
                 action: act(WebEngineView.CopyImageToClipboard)
             },
             {
-                text: "Copy image address",
+                text: qsTr("Copy image address"),
                 glyph: Theme.glyph.link,
                 action: act(WebEngineView.CopyImageUrlToClipboard)
             },
             {
-                text: "Save image to Downloads",
+                text: qsTr("Save image to Downloads"),
                 glyph: Theme.glyph.download,
                 action: act(WebEngineView.DownloadImageToDisk)
             }
@@ -73,7 +73,7 @@ QtObject {
     // A text field: each entry is enabled when the page says it can.
     // Shortcuts are spelled as the Desk's menus spell them.
     function editEntries(flags) {
-        const rows = [["Undo", Theme.glyph.undo, "Ctrl Z", ContextMenuRequest.CanUndo, WebEngineView.Undo], ["Redo", Theme.glyph.redo, "Ctrl Shift Z", ContextMenuRequest.CanRedo, WebEngineView.Redo], null, ["Cut", Theme.glyph.cut, "Ctrl X", ContextMenuRequest.CanCut, WebEngineView.Cut], ["Copy", Theme.glyph.copy, "Ctrl C", ContextMenuRequest.CanCopy, WebEngineView.Copy], ["Paste", Theme.glyph.paste, "Ctrl V", ContextMenuRequest.CanPaste, WebEngineView.Paste], ["Paste as plain text", Theme.glyph.pastePlain, "Ctrl Shift V", ContextMenuRequest.CanPaste, WebEngineView.PasteAndMatchStyle], ["Select all", Theme.glyph.selectAll, "Ctrl A", ContextMenuRequest.CanSelectAll, WebEngineView.SelectAll]];
+        const rows = [[qsTr("Undo"), Theme.glyph.undo, "Ctrl Z", ContextMenuRequest.CanUndo, WebEngineView.Undo], [qsTr("Redo"), Theme.glyph.redo, "Ctrl Shift Z", ContextMenuRequest.CanRedo, WebEngineView.Redo], null, [qsTr("Cut"), Theme.glyph.cut, "Ctrl X", ContextMenuRequest.CanCut, WebEngineView.Cut], [qsTr("Copy"), Theme.glyph.copy, "Ctrl C", ContextMenuRequest.CanCopy, WebEngineView.Copy], [qsTr("Paste"), Theme.glyph.paste, "Ctrl V", ContextMenuRequest.CanPaste, WebEngineView.Paste], [qsTr("Paste as plain text"), Theme.glyph.pastePlain, "Ctrl Shift V", ContextMenuRequest.CanPaste, WebEngineView.PasteAndMatchStyle], [qsTr("Select all"), Theme.glyph.selectAll, "Ctrl A", ContextMenuRequest.CanSelectAll, WebEngineView.SelectAll]]; // i18n: not text
         return rows.map(row => row === null ? {
                 separator: true
             } : {
@@ -88,13 +88,13 @@ QtObject {
     function selectionEntries(text) {
         return [
             {
-                text: "Copy",
+                text: qsTr("Copy"),
                 glyph: Theme.glyph.copy,
-                shortcut: "Ctrl C",
-                action: act(WebEngineView.Copy)
+                action: act(WebEngineView.Copy),
+                shortcut: "Ctrl C" // i18n: not text
             },
             {
-                text: "Search the web",
+                text: qsTr("Search the web"),
                 glyph: Theme.glyph.search,
                 action: () => openExternally("https://www.google.com/search?q=" + encodeURIComponent(text.trim()))
             }
@@ -106,17 +106,17 @@ QtObject {
     function pageEntries() {
         return [
             {
-                text: "Back",
+                text: qsTr("Back"),
                 glyph: Theme.glyph.back,
                 action: () => view.runJavaScript("window.__isla?.back()")
             },
             {
-                text: "Forward",
+                text: qsTr("Forward"),
                 glyph: Theme.glyph.forward,
                 action: () => view.runJavaScript("window.__isla?.forward()")
             },
             {
-                text: "Reload",
+                text: qsTr("Reload"),
                 glyph: Theme.glyph.reload,
                 action: act(WebEngineView.Reload)
             }

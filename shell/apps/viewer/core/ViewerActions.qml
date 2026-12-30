@@ -56,7 +56,7 @@ ViewerState {
     }
 
     function copyPath() {
-        Clipboard.copyText(Files.tilde(path), () => root.toast("Copied", false));
+        Clipboard.copyText(Files.tilde(path), () => root.toast(qsTr("Copied"), false));
     }
 
     // A picture shown or refused (the button's and E's gate): a refused

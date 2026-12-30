@@ -20,23 +20,23 @@ Item {
     readonly property bool empty: (MailStore.threads || []).length === 0
     readonly property string kind: {
         if (!MailStore.available)
-            return late.done ? "unavailable" : "loading";
+            return late.done ? "unavailable" : "loading"; // i18n: not text
         if ((MailStore.accounts || []).length === 0)
-            return "noAccount";
+            return "noAccount"; // i18n: not text
         if (empty && problem && problem.fix === "accounts")
-            return "problem";
+            return "problem"; // i18n: not text
         if (empty && MailStore.loading)
-            return "loading";
+            return "loading"; // i18n: not text
         if (empty && MailStore.error !== "")
-            return "error";
-        return empty ? "empty" : "list";
+            return "error"; // i18n: not text
+        return empty ? "empty" : "list"; // i18n: not text
     }
     readonly property var errors: ({
-            offline: "You're offline. Isla shows this list once Gmail answers.",
-            reauth: "Sign in again in Online Accounts.",
-            mailOff: "Mail is off for this account in Online Accounts.",
-            imap: "Gmail didn't answer.",
-            invalid: "Gmail didn't accept this search."
+            offline: qsTr("You're offline. Isla shows this list once Gmail answers."),
+            reauth: qsTr("Sign in again in Online Accounts."),
+            mailOff: qsTr("Mail is off for this account in Online Accounts."),
+            imap: qsTr("Gmail didn't answer."),
+            invalid: qsTr("Gmail didn't accept this search.")
         })
 
     // The helper gets 4 s to start before the column says it isn't running.
@@ -112,17 +112,17 @@ Item {
         if (k === "unavailable")
             return {
                 glyph: G.emailOff,
-                title: "Mail isn't running",
-                text: "Isla couldn't start its mail helper (isla-mail).",
+                title: qsTr("Mail isn't running"),
+                text: qsTr("Isla couldn't start its mail helper (isla-mail)."),
                 warn: true,
                 run: () => {}
             };
         if (k === "noAccount")
             return {
                 glyph: G.person,
-                title: "No Google account yet",
-                text: "Add one in Online Accounts, with Mail turned on.",
-                action: "Open Online Accounts",
+                title: qsTr("No Google account yet"),
+                text: qsTr("Add one in Online Accounts, with Mail turned on."),
+                action: qsTr("Open Online Accounts"),
                 run: () => MailStore.openAccounts()
             };
         if (k === "problem")
@@ -137,23 +137,23 @@ Item {
         if (k === "error")
             return {
                 glyph: G.alert,
-                title: "Couldn't load this list",
-                text: errors[MailStore.error] || "Gmail answered with an error.",
-                action: "Try again",
+                title: qsTr("Couldn't load this list"),
+                text: errors[MailStore.error] || qsTr("Gmail answered with an error."),
+                action: qsTr("Try again"),
                 warn: true,
                 run: () => MailStore.refresh()
             };
         if (q !== "")
             return {
                 glyph: G.magnify,
-                title: "No messages match",
-                text: "Try other words, or Gmail's search words such as from: or has:attachment.",
+                title: qsTr("No messages match"),
+                text: qsTr("Try other words, or Gmail's search words such as from: or has:attachment."),
                 run: () => {}
             };
         return {
             glyph: G.inbox,
-            title: "Nothing in " + head.title,
-            text: "New mail shows here as it arrives.",
+            title: qsTr("Nothing in %1").arg(head.title),
+            text: qsTr("New mail shows here as it arrives."),
             run: () => {}
         };
     }

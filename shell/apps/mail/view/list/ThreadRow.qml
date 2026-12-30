@@ -25,7 +25,7 @@ Rectangle {
     color: open ? Theme.accentTint : cursor ? Theme.fillHover : mouse.hot ? Theme.fill : Qt.alpha(Theme.fill, 0)
 
     Accessible.role: Accessible.ListItem
-    Accessible.name: (unread ? "Unread, " : "") + F.people(t.people) + ", " + t.subject + ", " + F.listDate(t.date, now)
+    Accessible.name: F.spoken(t, unread, now)
 
     MotionArea {
         id: mouse
@@ -62,7 +62,7 @@ Rectangle {
         x: row.wide ? who.x + who.width + 14 : 18
         y: row.wide ? who.y : 30
         width: row.wide ? Math.min(Math.ceil(subjectWidth.advanceWidth) + 2, row.width - x - right.width - 24) : row.width - x - star.width - 16
-        text: row.t.subject || "(no subject)"
+        text: row.t.subject || qsTr("(no subject)")
         textFormat: Text.PlainText
         elide: Text.ElideRight
         font.family: Theme.font

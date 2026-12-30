@@ -66,7 +66,7 @@ Item {
             id: sender
 
             width: Math.min(implicitWidth, line.width)
-            text: F.name(head.m.from)
+            text: F.sender(head.m.from)
             textFormat: Text.PlainText
             elide: Text.ElideRight
             font.family: Theme.font
@@ -101,7 +101,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "to " + (F.recipients((head.m.to || []).concat(head.m.cc || [])) || "undisclosed recipients")
+                text: qsTr("to %1").arg(F.recipients((head.m.to || []).concat(head.m.cc || [])) || qsTr("undisclosed recipients"))
                 textFormat: Text.PlainText
                 width: Math.min(implicitWidth, column.width - 30)
                 elide: Text.ElideRight
@@ -116,7 +116,7 @@ Item {
                 dim: true
                 glyph: head.details ? G.chevronUp : G.chevronDown
                 glyphSize: 13
-                label: head.details ? "Hide details" : "Show details"
+                label: head.details ? qsTr("Hide details") : qsTr("Show details")
                 onClicked: head.details = !head.details
             }
         }

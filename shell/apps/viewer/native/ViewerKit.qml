@@ -35,6 +35,6 @@ Singleton {
 
     Component.onCompleted: {
         if (!ok)
-            console.warn("isla: Isla Viewer is off (Isla.Viewer did not load): " + [image, video, port, minimap, progress].filter(c => c && c.status === Component.Error).map(c => c.errorString().trim()).join("; "));
+            console.warn("isla: Isla Viewer is off (Isla.Viewer did not load): " + [image, video, port, minimap, progress].filter(c => c && c.status === Component.Error).map(c => c.errorString().trim()).join("; ")); // i18n: not text
     }
 }

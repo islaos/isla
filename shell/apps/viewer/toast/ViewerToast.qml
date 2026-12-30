@@ -15,11 +15,11 @@ Item {
     id: toast
 
     property var port: null
-    property string hint: ""
+    property bool hint: false
 
     readonly property bool zoomed: port !== null && port.zoomed
-    readonly property string text: hint !== "" ? hint : Viewer.toastText
-    readonly property bool undo: hint === "" && Viewer.toastUndo
+    readonly property string text: hint ? qsTr("Scroll to zoom, drag to move, 0 to fit") : Viewer.toastText
+    readonly property bool undo: !hint && Viewer.toastUndo
     readonly property bool shown: timer.running && text !== ""
 
     width: row.implicitWidth + (undo ? 20 : 32)
@@ -32,7 +32,7 @@ Item {
         if (!zoomed || Viewer.hinted)
             return;
         Viewer.hinted = true;
-        hint = "Scroll to zoom, drag to move, 0 to fit";
+        hint = true;
         timer.interval = 3000;
         timer.restart();
     }
@@ -41,7 +41,7 @@ Item {
         target: Viewer
 
         function onToastSerialChanged() {
-            toast.hint = "";
+            toast.hint = false;
             timer.interval = Viewer.toastUndo ? 8000 : 2600;
             timer.restart();
         }
@@ -51,7 +51,7 @@ Item {
         id: timer
 
         onTriggered: {
-            toast.hint = "";
+            toast.hint = false;
             if (Viewer.toastUndo)
                 Viewer.toastText = "";
         }
@@ -113,8 +113,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: toast.undo
             glyph: Theme.glyph.undo
-            text: "Undo"
-            hint: "Ctrl+Z"
+            text: qsTr("Undo")
+            hint: "Ctrl+Z" // i18n: not text
             onClicked: Viewer.undo()
         }
     }

@@ -32,6 +32,21 @@
     </message>
 </context>
 <context>
+    <name>AccountSwitch</name>
+    <message>
+        <source>Account %1, switch to the next</source>
+        <translation>Conta %1, mudar para a próxima</translation>
+    </message>
+    <message>
+        <source>Account %1</source>
+        <translation>Conta %1</translation>
+    </message>
+    <message>
+        <source>Switch to %1</source>
+        <translation>Mudar para %1</translation>
+    </message>
+</context>
+<context>
     <name>AccountsGroup</name>
     <message>
         <source>Accounts</source>
@@ -48,6 +63,49 @@
     <message>
         <source>Online Accounts</source>
         <translation>Contas online</translation>
+    </message>
+</context>
+<context>
+    <name>ActionBar</name>
+    <message>
+        <source>Back to the list (U)</source>
+        <translation>Voltar para a lista (U)</translation>
+    </message>
+    <message>
+        <source>Archive (E)</source>
+        <translation>Arquivar (E)</translation>
+    </message>
+    <message>
+        <source>Delete (#)</source>
+        <translation>Excluir (#)</translation>
+    </message>
+    <message>
+        <source>Report spam (!)</source>
+        <translation>Denunciar spam (!)</translation>
+    </message>
+    <message>
+        <source>Mark as unread (Shift+U)</source>
+        <translation>Marcar como não lida (Shift+U)</translation>
+    </message>
+    <message>
+        <source>Remove star (S)</source>
+        <translation>Remover estrela (S)</translation>
+    </message>
+    <message>
+        <source>Add star (S)</source>
+        <translation>Adicionar estrela (S)</translation>
+    </message>
+    <message>
+        <source>Reply (R)</source>
+        <translation>Responder (R)</translation>
+    </message>
+    <message>
+        <source>Reply all (A)</source>
+        <translation>Responder a todos (A)</translation>
+    </message>
+    <message>
+        <source>Forward (F)</source>
+        <translation>Encaminhar (F)</translation>
     </message>
 </context>
 <context>
@@ -326,6 +384,25 @@
     </message>
 </context>
 <context>
+    <name>Attachments</name>
+    <message>
+        <source>Saved %1 to Downloads</source>
+        <translation>%1 foi salvo em Downloads</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t save %1: %2</source>
+        <translation>Não foi possível salvar %1: %2</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>Abrir %1</translation>
+    </message>
+    <message>
+        <source>Save %1 to Downloads</source>
+        <translation>Salvar %1 em Downloads</translation>
+    </message>
+</context>
+<context>
     <name>Attention</name>
     <message>
         <source>A window</source>
@@ -462,6 +539,28 @@
     <message>
         <source>Bluetooth settings</source>
         <translation>Ajustes de Bluetooth</translation>
+    </message>
+</context>
+<context>
+    <name>BodyEditor</name>
+    <message>
+        <source>Message</source>
+        <translation>Mensagem</translation>
+    </message>
+    <message>
+        <source>Write your message</source>
+        <translation>Escreva sua mensagem</translation>
+    </message>
+</context>
+<context>
+    <name>BoxPane</name>
+    <message>
+        <source>Notifications settings</source>
+        <translation>Configurações de notificações</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificações</translation>
     </message>
 </context>
 <context>
@@ -1078,6 +1177,44 @@
     </message>
 </context>
 <context>
+    <name>Composer</name>
+    <message>
+        <source>Add someone to send it to.</source>
+        <translation>Adicione um destinatário.</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Para</translation>
+    </message>
+    <message>
+        <source>Cc</source>
+        <translation>Cc</translation>
+    </message>
+    <message>
+        <source>Bcc</source>
+        <translation>Cco</translation>
+    </message>
+</context>
+<context>
+    <name>ComposerTitle</name>
+    <message>
+        <source>Reply</source>
+        <translation>Responder</translation>
+    </message>
+    <message>
+        <source>Reply all</source>
+        <translation>Responder a todos</translation>
+    </message>
+    <message>
+        <source>Forward</source>
+        <translation>Encaminhar</translation>
+    </message>
+    <message>
+        <source>Cc and Bcc</source>
+        <translation>Cc e Cco</translation>
+    </message>
+</context>
+<context>
     <name>ConnectedRow</name>
     <message>
         <source>Connected</source>
@@ -1625,6 +1762,29 @@
     </message>
 </context>
 <context>
+    <name>FileRequests</name>
+    <message>
+        <source>Supported files (%1)</source>
+        <translation>Arquivos compatíveis (%1)</translation>
+    </message>
+    <message>
+        <source>All files (*)</source>
+        <translation>Todos os arquivos (*)</translation>
+    </message>
+    <message>
+        <source>Save File</source>
+        <translation>Salvar arquivo</translation>
+    </message>
+    <message>
+        <source>Upload a Folder</source>
+        <translation>Enviar uma pasta</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Enviar</translation>
+    </message>
+</context>
+<context>
     <name>FlashForm</name>
     <message>
         <source>asks for attention</source>
@@ -2166,6 +2326,17 @@
     </message>
 </context>
 <context>
+    <name>ImagesBar</name>
+    <message>
+        <source>Remote images are hidden</source>
+        <translation>As imagens remotas estão ocultas</translation>
+    </message>
+    <message>
+        <source>Show images</source>
+        <translation>Mostrar imagens</translation>
+    </message>
+</context>
+<context>
     <name>InUseGroup</name>
     <message>
         <source>Microphone muted for every app</source>
@@ -2201,10 +2372,85 @@
     </message>
 </context>
 <context>
+    <name>InfoHead</name>
+    <message>
+        <source>Info</source>
+        <translation>Informações</translation>
+    </message>
+    <message>
+        <source>Close Info</source>
+        <translation>Fechar informações</translation>
+    </message>
+</context>
+<context>
     <name>InfoPanel</name>
     <message>
         <source>Show in folder</source>
         <translation>Mostrar na pasta</translation>
+    </message>
+    <message>
+        <source>%1, animated</source>
+        <translation>%1, animado</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Informações</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <source>Dimensions</source>
+        <translation>Dimensões</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>Formato</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Duração</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Vídeo</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Som</translation>
+    </message>
+    <message>
+        <source>Plays through Isla</source>
+        <translation>Toca pelo Isla</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Modified</source>
+        <translation>Modificado</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Pasta</translation>
+    </message>
+    <message>
+        <source>Show in Isla Files</source>
+        <translation>Mostrar no Isla Files</translation>
+    </message>
+    <message>
+        <source>Copy path</source>
+        <translation>Copiar caminho</translation>
     </message>
 </context>
 <context>
@@ -2463,6 +2709,106 @@
         <source>Show in folder</source>
         <translation>Mostrar na pasta</translation>
     </message>
+    <message>
+        <source>Previous, next file</source>
+        <translation>Arquivo anterior, próximo</translation>
+    </message>
+    <message>
+        <source>First, last file</source>
+        <translation>Primeiro, último arquivo</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Show in Isla Files</source>
+        <translation>Mostrar no Isla Files</translation>
+    </message>
+    <message>
+        <source>Move to Trash</source>
+        <translation>Mover para a lixeira</translation>
+    </message>
+    <message>
+        <source>Undo Move to Trash</source>
+        <translation>Desfazer envio para a lixeira</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Informações</translation>
+    </message>
+    <message>
+        <source>Pin the folder strip</source>
+        <translation>Fixar a faixa da pasta</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Zoom in, out</source>
+        <translation>Ampliar, reduzir</translation>
+    </message>
+    <message>
+        <source>Fit, 100%</source>
+        <translation>Ajustar, 100%</translation>
+    </message>
+    <message>
+        <source>Previous, next file while zoomed</source>
+        <translation>Arquivo anterior, próximo com zoom</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>Setas</translation>
+    </message>
+    <message>
+        <source>Move around while zoomed</source>
+        <translation>Mover pela imagem com zoom</translation>
+    </message>
+    <message>
+        <source>Edit in Annotate</source>
+        <translation>Editar no Annotate</translation>
+    </message>
+    <message>
+        <source>Play or pause</source>
+        <translation>Reproduzir ou pausar</translation>
+    </message>
+    <message>
+        <source>Back, forward 5 s</source>
+        <translation>Voltar, avançar 5 s</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>Silenciar</translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation>Repetir</translation>
+    </message>
+    <message>
+        <source>Slower, faster</source>
+        <translation>Mais lento, mais rápido</translation>
+    </message>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>Atalhos de teclado</translation>
+    </message>
+    <message>
+        <source>All files</source>
+        <translation>Todos os arquivos</translation>
+    </message>
+    <message>
+        <source>Videos</source>
+        <translation>Vídeos</translation>
+    </message>
+    <message>
+        <source>Pictures</source>
+        <translation>Imagens</translation>
+    </message>
 </context>
 <context>
     <name>LanguageGroup</name>
@@ -2578,10 +2924,138 @@
     </message>
 </context>
 <context>
+    <name>ListHead</name>
+    <message>
+        <source>Primary</source>
+        <translation>Principal</translation>
+    </message>
+    <message>
+        <source>Promotions</source>
+        <translation>Promoções</translation>
+    </message>
+    <message>
+        <source>Social</source>
+        <translation>Social</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Atualizações</translation>
+    </message>
+    <message>
+        <source>Forums</source>
+        <translation>Fóruns</translation>
+    </message>
+    <message>
+        <source>Search results</source>
+        <translation>Resultados da pesquisa</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation>
+            <numerusform>%n não lida</numerusform>
+            <numerusform>%n não lidas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Updating</source>
+        <translation>Atualizando</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atualizar</translation>
+    </message>
+</context>
+<context>
+    <name>ListPane</name>
+    <message>
+        <source>You&apos;re offline. Isla shows this list once Gmail answers.</source>
+        <translation>Você está offline. O Isla mostra esta lista quando o Gmail responder.</translation>
+    </message>
+    <message>
+        <source>Sign in again in Online Accounts.</source>
+        <translation>Faça login novamente em Contas online.</translation>
+    </message>
+    <message>
+        <source>Mail is off for this account in Online Accounts.</source>
+        <translation>O e-mail está desativado para esta conta em Contas online.</translation>
+    </message>
+    <message>
+        <source>Gmail didn&apos;t answer.</source>
+        <translation>O Gmail não respondeu.</translation>
+    </message>
+    <message>
+        <source>Gmail didn&apos;t accept this search.</source>
+        <translation>O Gmail não aceitou esta pesquisa.</translation>
+    </message>
+    <message>
+        <source>Mail isn&apos;t running</source>
+        <translation>O E-mail não está em execução</translation>
+    </message>
+    <message>
+        <source>Isla couldn&apos;t start its mail helper (isla-mail).</source>
+        <translation>O Isla não conseguiu iniciar o auxiliar de e-mail (isla-mail).</translation>
+    </message>
+    <message>
+        <source>No Google account yet</source>
+        <translation>Nenhuma conta do Google ainda</translation>
+    </message>
+    <message>
+        <source>Add one in Online Accounts, with Mail turned on.</source>
+        <translation>Adicione uma em Contas online, com o E-mail ativado.</translation>
+    </message>
+    <message>
+        <source>Open Online Accounts</source>
+        <translation>Abrir Contas online</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t load this list</source>
+        <translation>Não foi possível carregar a lista</translation>
+    </message>
+    <message>
+        <source>Gmail answered with an error.</source>
+        <translation>O Gmail respondeu com um erro.</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+    <message>
+        <source>No messages match</source>
+        <translation>Nenhuma mensagem encontrada</translation>
+    </message>
+    <message>
+        <source>Try other words, or Gmail&apos;s search words such as from: or has:attachment.</source>
+        <translation>Tente outras palavras ou os operadores do Gmail, como from: ou has:attachment.</translation>
+    </message>
+    <message>
+        <source>Nothing in %1</source>
+        <translation>Nada em %1</translation>
+    </message>
+    <message>
+        <source>New mail shows here as it arrives.</source>
+        <translation>Os novos e-mails aparecem aqui quando chegam.</translation>
+    </message>
+</context>
+<context>
     <name>LiveMeeting</name>
     <message>
         <source>in room</source>
         <translation>na sala</translation>
+    </message>
+</context>
+<context>
+    <name>LoadFailedCard</name>
+    <message>
+        <source>%1 didn’t load</source>
+        <translation>%1 não carregou</translation>
+    </message>
+    <message>
+        <source>Check the internet connection, then try again.</source>
+        <translation>Verifique a conexão com a internet e tente de novo.</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
     </message>
 </context>
 <context>
@@ -2723,6 +3197,102 @@
     </message>
 </context>
 <context>
+    <name>MailFoot</name>
+    <message>
+        <source>Move</source>
+        <translation>Mover</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Archive</source>
+        <translation>Arquivar</translation>
+    </message>
+    <message>
+        <source>Star</source>
+        <translation>Estrela</translation>
+    </message>
+    <message>
+        <source>Reply</source>
+        <translation>Responder</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Pesquisar</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Next, previous</source>
+        <translation>Próxima, anterior</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Excluir</translation>
+    </message>
+    <message>
+        <source>Reply all</source>
+        <translation>Responder a todos</translation>
+    </message>
+    <message>
+        <source>Forward</source>
+        <translation>Encaminhar</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Enviar</translation>
+    </message>
+    <message>
+        <source>Leave the draft</source>
+        <translation>Sair do rascunho</translation>
+    </message>
+    <message>
+        <source>Go to: I Inbox, S Starred, T Sent, D Drafts, A All mail</source>
+        <translation>Ir para: I Entrada, S Com estrela, T Enviados, D Rascunhos, A Todos</translation>
+    </message>
+</context>
+<context>
+    <name>MailList</name>
+    <message>
+        <source>Couldn&apos;t load more</source>
+        <translation>Não foi possível carregar mais</translation>
+    </message>
+</context>
+<context>
+    <name>MailNotices</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Archive</source>
+        <translation>Arquivar</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marcar como lida</translation>
+    </message>
+</context>
+<context>
+    <name>MailOut</name>
+    <message>
+        <source>Not sent: demo mode is on</source>
+        <translation>Não enviado: o modo de demonstração está ativado</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t open the attachment: %1</source>
+        <translation>Não foi possível abrir o anexo: %1</translation>
+    </message>
+</context>
+<context>
     <name>MailPage</name>
     <message>
         <source>Notifications</source>
@@ -2743,6 +3313,31 @@
     <message>
         <source>A new message shows a banner when it matches any rule. Within a rule, every part you set must match; a rule with nothing set matches every message. From takes a name or an address; the search takes Gmail&apos;s own words (from:, subject:, has:attachment, label:).</source>
         <translation>Uma mensagem nova mostra um banner quando atende a qualquer regra. Dentro de uma regra, todas as partes preenchidas precisam bater; uma regra vazia vale para todas as mensagens. Remetente aceita um nome ou um endereço; a busca aceita os operadores do próprio Gmail (from:, subject:, has:attachment, label:).</translation>
+    </message>
+</context>
+<context>
+    <name>MailReader</name>
+    <message>
+        <source>Couldn&apos;t open the conversation: %1</source>
+        <translation>Não foi possível abrir a conversa: %1</translation>
+    </message>
+</context>
+<context>
+    <name>MailReplies</name>
+    <message>
+        <source>The message was not sent.</source>
+        <translation>A mensagem não foi enviada.</translation>
+    </message>
+</context>
+<context>
+    <name>MailView</name>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>Message sent</source>
+        <translation>Mensagem enviada</translation>
     </message>
 </context>
 <context>
@@ -2854,6 +3449,25 @@
     </message>
 </context>
 <context>
+    <name>MediaWell</name>
+    <message>
+        <source>Isla Viewer&apos;s module didn&apos;t load.</source>
+        <translation>O módulo do Isla Viewer não carregou.</translation>
+    </message>
+    <message>
+        <source>Isla.Viewer is missing from the shell&apos;s QML import path</source>
+        <translation>Isla.Viewer não está no caminho de importação QML do shell</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próximo</translation>
+    </message>
+</context>
+<context>
     <name>MeetingChoice</name>
     <message>
         <source>Two events at %1</source>
@@ -2879,6 +3493,111 @@
     </message>
 </context>
 <context>
+    <name>MenuEntries</name>
+    <message>
+        <source>Open link in browser</source>
+        <translation>Abrir link no navegador</translation>
+    </message>
+    <message>
+        <source>Copy link address</source>
+        <translation>Copiar endereço do link</translation>
+    </message>
+    <message>
+        <source>Copy image</source>
+        <translation>Copiar imagem</translation>
+    </message>
+    <message>
+        <source>Copy image address</source>
+        <translation>Copiar endereço da imagem</translation>
+    </message>
+    <message>
+        <source>Save image to Downloads</source>
+        <translation>Salvar imagem em Downloads</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>Refazer</translation>
+    </message>
+    <message>
+        <source>Cut</source>
+        <translation>Recortar</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>Colar</translation>
+    </message>
+    <message>
+        <source>Paste as plain text</source>
+        <translation>Colar como texto simples</translation>
+    </message>
+    <message>
+        <source>Select all</source>
+        <translation>Selecionar tudo</translation>
+    </message>
+    <message>
+        <source>Search the web</source>
+        <translation>Pesquisar na Web</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>Forward</source>
+        <translation>Avançar</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Recarregar</translation>
+    </message>
+</context>
+<context>
+    <name>MessageDetails</name>
+    <message>
+        <source>From</source>
+        <translation>De</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Para</translation>
+    </message>
+    <message>
+        <source>Cc</source>
+        <translation>Cc</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+</context>
+<context>
+    <name>MessageHead</name>
+    <message>
+        <source>to %1</source>
+        <translation>para %1</translation>
+    </message>
+    <message>
+        <source>undisclosed recipients</source>
+        <translation>destinatários ocultos</translation>
+    </message>
+    <message>
+        <source>Hide details</source>
+        <translation>Ocultar detalhes</translation>
+    </message>
+    <message>
+        <source>Show details</source>
+        <translation>Mostrar detalhes</translation>
+    </message>
+</context>
+<context>
     <name>MicButton</name>
     <message>
         <source>Unmute microphone</source>
@@ -2887,6 +3606,21 @@
     <message>
         <source>Mute microphone</source>
         <translation>Silenciar microfone</translation>
+    </message>
+</context>
+<context>
+    <name>MissedHuddle</name>
+    <message>
+        <source>in #%1</source>
+        <translation>em #%1</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Missed huddle</source>
+        <translation>Huddle perdido</translation>
     </message>
 </context>
 <context>
@@ -3537,6 +4271,13 @@
     </message>
 </context>
 <context>
+    <name>PageNotifier</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+</context>
+<context>
     <name>PanelHeader</name>
     <message>
         <source>%1 in %2</source>
@@ -4032,6 +4773,46 @@
     </message>
 </context>
 <context>
+    <name>ReaderFailed</name>
+    <message>
+        <source>Couldn&apos;t open this conversation</source>
+        <translation>Não foi possível abrir esta conversa</translation>
+    </message>
+    <message>
+        <source>It may have moved, or Gmail didn&apos;t answer.</source>
+        <translation>Ela pode ter sido movida, ou o Gmail não respondeu.</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+</context>
+<context>
+    <name>ReaderHead</name>
+    <message>
+        <source>(no subject)</source>
+        <translation>(sem assunto)</translation>
+    </message>
+    <message>
+        <source>Important</source>
+        <translation>Importante</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n messages</source>
+        <translation>
+            <numerusform>%n mensagem</numerusform>
+            <numerusform>%n mensagens</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>RecipientChip</name>
+    <message>
+        <source>Remove %1</source>
+        <translation>Remover %1</translation>
+    </message>
+</context>
+<context>
     <name>RecordNoteGlance</name>
     <message>
         <source>Screen recorder</source>
@@ -4193,6 +4974,21 @@
     <message>
         <source>Stop recording</source>
         <translation>Parar gravação</translation>
+    </message>
+</context>
+<context>
+    <name>ReplyButtons</name>
+    <message>
+        <source>Reply</source>
+        <translation>Responder</translation>
+    </message>
+    <message>
+        <source>Reply all</source>
+        <translation>Responder a todos</translation>
+    </message>
+    <message>
+        <source>Forward</source>
+        <translation>Encaminhar</translation>
     </message>
 </context>
 <context>
@@ -4534,6 +5330,14 @@
         <source>Search countries</source>
         <translation>Buscar países</translation>
     </message>
+    <message>
+        <source>Search mail</source>
+        <translation>Pesquisar e-mail</translation>
+    </message>
+    <message>
+        <source>Clear search</source>
+        <translation>Limpar pesquisa</translation>
+    </message>
 </context>
 <context>
     <name>SectionLine</name>
@@ -4555,6 +5359,32 @@
             <numerusform>%n evento</numerusform>
             <numerusform>%n eventos</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>SeekBar</name>
+    <message>
+        <source>Seek</source>
+        <translation>Posição</translation>
+    </message>
+</context>
+<context>
+    <name>SendRow</name>
+    <message>
+        <source>Sending</source>
+        <translation>Enviando</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Enviar</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Descartar</translation>
+    </message>
+    <message>
+        <source>Not sent. %1</source>
+        <translation>Não enviado. %1</translation>
     </message>
 </context>
 <context>
@@ -4736,6 +5566,17 @@
     </message>
 </context>
 <context>
+    <name>StarButton</name>
+    <message>
+        <source>Remove star</source>
+        <translation>Remover estrela</translation>
+    </message>
+    <message>
+        <source>Add star</source>
+        <translation>Adicionar estrela</translation>
+    </message>
+</context>
+<context>
     <name>StatusStrip</name>
     <message>
         <source>showing data from %1</source>
@@ -4795,6 +5636,13 @@
     <message>
         <source>Reset</source>
         <translation>Zerar</translation>
+    </message>
+</context>
+<context>
+    <name>SubjectLine</name>
+    <message>
+        <source>Subject</source>
+        <translation>Assunto</translation>
     </message>
 </context>
 <context>
@@ -4940,6 +5788,24 @@
     </message>
 </context>
 <context>
+    <name>TeamButton</name>
+    <message>
+        <source>Workspace</source>
+        <translation>Workspace</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1, %n mentions</source>
+        <translation>
+            <numerusform>%1, %n menção</numerusform>
+            <numerusform>%1, %n menções</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1, unread</source>
+        <translation>%1, não lidas</translation>
+    </message>
+</context>
+<context>
     <name>TempArrivals</name>
     <message>
         <source>Playing %1</source>
@@ -4967,6 +5833,13 @@
     <message>
         <source>Gone</source>
         <translation>Removido</translation>
+    </message>
+</context>
+<context>
+    <name>ThreadRow</name>
+    <message>
+        <source>(no subject)</source>
+        <translation>(sem assunto)</translation>
     </message>
 </context>
 <context>
@@ -5228,10 +6101,118 @@
     </message>
 </context>
 <context>
+    <name>Transport</name>
+    <message>
+        <source>Play</source>
+        <translation>Reproduzir</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Unmute</source>
+        <translation>Ativar som</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>Silenciar</translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation>Repetir</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Velocidade</translation>
+    </message>
+</context>
+<context>
+    <name>ViewerActions</name>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+</context>
+<context>
+    <name>ViewerCopy</name>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+</context>
+<context>
     <name>ViewerHead</name>
     <message>
         <source>Show in folder</source>
         <translation>Mostrar na pasta</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Edit in Annotate</source>
+        <translation>Editar no Annotate</translation>
+    </message>
+    <message>
+        <source>Show in Isla Files</source>
+        <translation>Mostrar no Isla Files</translation>
+    </message>
+    <message>
+        <source>Move to Trash</source>
+        <translation>Mover para a lixeira</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Informações</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>ViewerRemoval</name>
+    <message>
+        <source>Moved to Trash</source>
+        <translation>Movido para a lixeira</translation>
+    </message>
+</context>
+<context>
+    <name>ViewerState</name>
+    <message>
+        <source>Home</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <source>%1 of %2 in %3</source>
+        <translation>%1 de %2 em %3</translation>
+    </message>
+</context>
+<context>
+    <name>ViewerToast</name>
+    <message>
+        <source>Scroll to zoom, drag to move, 0 to fit</source>
+        <translation>Role para ampliar, arraste para mover, 0 para ajustar</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+</context>
+<context>
+    <name>ViewerTrash</name>
+    <message>
+        <source>The file was not moved to Trash</source>
+        <translation>O arquivo não foi movido para a lixeira</translation>
+    </message>
+</context>
+<context>
+    <name>VolumeBar</name>
+    <message>
+        <source>Volume</source>
+        <translation>Volume</translation>
     </message>
 </context>
 <context>
@@ -5512,6 +6493,25 @@
     </message>
 </context>
 <context>
+    <name>ZoomControls</name>
+    <message>
+        <source>Zoom out</source>
+        <translation>Reduzir</translation>
+    </message>
+    <message>
+        <source>Zoom %1</source>
+        <translation>Zoom %1</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>Ampliar</translation>
+    </message>
+    <message>
+        <source>Fit</source>
+        <translation>Ajustar</translation>
+    </message>
+</context>
+<context>
     <name>about</name>
     <message>
         <source>just now</source>
@@ -5567,6 +6567,53 @@
     <message>
         <source>GPU driver</source>
         <translation>Driver da GPU</translation>
+    </message>
+</context>
+<context>
+    <name>account-state</name>
+    <message>
+        <source>This account</source>
+        <translation>Esta conta</translation>
+    </message>
+    <message>
+        <source>Sign in again</source>
+        <translation>Faça login novamente</translation>
+    </message>
+    <message>
+        <source>%1 needs you to sign in again in Online Accounts.</source>
+        <translation>%1 precisa que você faça login novamente em Contas online.</translation>
+    </message>
+    <message>
+        <source>Open Online Accounts</source>
+        <translation>Abrir Contas online</translation>
+    </message>
+    <message>
+        <source>Mail is off</source>
+        <translation>E-mail desativado</translation>
+    </message>
+    <message>
+        <source>Mail is turned off for %1 in Online Accounts.</source>
+        <translation>O e-mail está desativado para %1 em Contas online.</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Offline</translation>
+    </message>
+    <message>
+        <source>Showing saved mail. Isla reconnects by itself.</source>
+        <translation>Mostrando e-mails salvos. O Isla se reconecta sozinho.</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+    <message>
+        <source>Gmail isn&apos;t answering</source>
+        <translation>O Gmail não está respondendo</translation>
+    </message>
+    <message>
+        <source>Isla couldn&apos;t sync %1.</source>
+        <translation>O Isla não conseguiu sincronizar %1.</translation>
     </message>
 </context>
 <context>
@@ -5797,6 +6844,33 @@
     <message>
         <source>Back to panel</source>
         <translation>Voltar ao painel</translation>
+    </message>
+</context>
+<context>
+    <name>box-items</name>
+    <message>
+        <source>Primary</source>
+        <translation>Principal</translation>
+    </message>
+    <message>
+        <source>Promotions</source>
+        <translation>Promoções</translation>
+    </message>
+    <message>
+        <source>Social</source>
+        <translation>Social</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Atualizações</translation>
+    </message>
+    <message>
+        <source>Forums</source>
+        <translation>Fóruns</translation>
+    </message>
+    <message>
+        <source>Labels</source>
+        <translation>Marcadores</translation>
     </message>
 </context>
 <context>
@@ -7027,6 +8101,225 @@
     </message>
 </context>
 <context>
+    <name>mail-format</name>
+    <message>
+        <source>me</source>
+        <comment>the account itself, as a sender</comment>
+        <translation>eu</translation>
+    </message>
+    <message>
+        <source>me</source>
+        <comment>the account itself, as a recipient</comment>
+        <translation>mim</translation>
+    </message>
+    <message>
+        <source>MMM d</source>
+        <translation>d &apos;de&apos; MMM</translation>
+    </message>
+    <message>
+        <source>ddd, MMM d</source>
+        <translation>ddd, d &apos;de&apos; MMM</translation>
+    </message>
+    <message>
+        <source>ddd, MMM d, yyyy</source>
+        <translation>ddd, d &apos;de&apos; MMM &apos;de&apos; yyyy</translation>
+    </message>
+    <message>
+        <source>Unread, %1, %2, %3</source>
+        <translation>Não lida, %1, %2, %3</translation>
+    </message>
+</context>
+<context>
+    <name>media</name>
+    <message>
+        <source>PNG image</source>
+        <translation>Imagem PNG</translation>
+    </message>
+    <message>
+        <source>JPEG image</source>
+        <translation>Imagem JPEG</translation>
+    </message>
+    <message>
+        <source>WebP image</source>
+        <translation>Imagem WebP</translation>
+    </message>
+    <message>
+        <source>GIF image</source>
+        <translation>Imagem GIF</translation>
+    </message>
+    <message>
+        <source>AVIF image</source>
+        <translation>Imagem AVIF</translation>
+    </message>
+    <message>
+        <source>MP4 video</source>
+        <translation>Vídeo MP4</translation>
+    </message>
+    <message>
+        <source>WebM video</source>
+        <translation>Vídeo WebM</translation>
+    </message>
+    <message>
+        <source>MKV video</source>
+        <translation>Vídeo MKV</translation>
+    </message>
+    <message>
+        <source>MOV video</source>
+        <translation>Vídeo MOV</translation>
+    </message>
+    <message>
+        <source>d MMM yyyy, HH:mm</source>
+        <translation>d &apos;de&apos; MMM &apos;de&apos; yyyy, HH:mm</translation>
+    </message>
+</context>
+<context>
+    <name>media-words</name>
+    <message>
+        <source>This video can&apos;t be shown</source>
+        <translation>Não é possível mostrar este vídeo</translation>
+    </message>
+    <message>
+        <source>This picture can&apos;t be shown</source>
+        <translation>Não é possível mostrar esta imagem</translation>
+    </message>
+    <message>
+        <source>Isla can&apos;t open this file</source>
+        <translation>O Isla não consegue abrir este arquivo</translation>
+    </message>
+    <message>
+        <source>It is not a picture or a video Isla knows</source>
+        <translation>Não é uma imagem nem um vídeo que o Isla reconheça</translation>
+    </message>
+    <message>
+        <source>This file is gone</source>
+        <translation>Este arquivo não existe mais</translation>
+    </message>
+    <message>
+        <source>It was moved or deleted after the folder was read</source>
+        <translation>Ele foi movido ou excluído depois que a pasta foi lida</translation>
+    </message>
+    <message>
+        <source>Isla can&apos;t open this format</source>
+        <translation>O Isla não consegue abrir este formato</translation>
+    </message>
+    <message>
+        <source>Pictures: PNG, JPEG, WebP, GIF, AVIF. Videos: H.264, HEVC, VP8, VP9, AV1</source>
+        <translation>Imagens: PNG, JPEG, WebP, GIF, AVIF. Vídeos: H.264, HEVC, VP8, VP9, AV1</translation>
+    </message>
+    <message>
+        <source>This file is damaged or incomplete</source>
+        <translation>Este arquivo está danificado ou incompleto</translation>
+    </message>
+    <message>
+        <source>The player could not read it to the end</source>
+        <translation>O player não conseguiu lê-lo até o fim</translation>
+    </message>
+    <message>
+        <source>Isla Viewer needs Landlock</source>
+        <translation>O Isla Viewer precisa do Landlock</translation>
+    </message>
+    <message>
+        <source>The system&apos;s Landlock is off or older than Linux 6.2</source>
+        <translation>O Landlock do sistema está desativado ou é anterior ao Linux 6.2</translation>
+    </message>
+    <message>
+        <source>Isla Viewer&apos;s player isn&apos;t installed</source>
+        <translation>O player do Isla Viewer não está instalado</translation>
+    </message>
+    <message>
+        <source>Its player or bubblewrap is missing from the system</source>
+        <translation>O player ou o bubblewrap não está no sistema</translation>
+    </message>
+    <message>
+        <source>The graphics card did not take its frames</source>
+        <translation>A placa de vídeo não aceitou os quadros</translation>
+    </message>
+    <message>
+        <source>The player stopped while reading it</source>
+        <translation>O player parou durante a leitura</translation>
+    </message>
+    <message>
+        <source>The player took too long to answer</source>
+        <translation>O player demorou demais para responder</translation>
+    </message>
+    <message>
+        <source>This video is too large (%1)</source>
+        <translation>Este vídeo é grande demais (%1)</translation>
+    </message>
+    <message>
+        <source>Isla plays videos up to 7680x4320, 240 fps and 6 hours</source>
+        <translation>O Isla reproduz vídeos de até 7680x4320, 240 fps e 6 horas</translation>
+    </message>
+    <message>
+        <source>This picture is too large (%1)</source>
+        <translation>Esta imagem é grande demais (%1)</translation>
+    </message>
+    <message>
+        <source>Isla opens pictures up to 16384 pixels a side and 64 megapixels</source>
+        <translation>O Isla abre imagens de até 16384 pixels de lado e 64 megapixels</translation>
+    </message>
+    <message>
+        <source>This picture is too large to copy (over 64 megapixels or 16384 pixels a side)</source>
+        <translation>Esta imagem é grande demais para copiar (mais de 64 megapixels ou 16384 pixels de lado)</translation>
+    </message>
+    <message>
+        <source>This picture is too large to edit (over 64 megapixels or 16384 pixels a side)</source>
+        <translation>Esta imagem é grande demais para editar (mais de 64 megapixels ou 16384 pixels de lado)</translation>
+    </message>
+    <message>
+        <source>This picture can&apos;t be copied until it shows</source>
+        <translation>Só é possível copiar a imagem depois que ela aparecer</translation>
+    </message>
+    <message>
+        <source>This picture can&apos;t be edited until it shows</source>
+        <translation>Só é possível editar a imagem depois que ela aparecer</translation>
+    </message>
+    <message>
+        <source>This picture can&apos;t be copied</source>
+        <translation>Não é possível copiar esta imagem</translation>
+    </message>
+    <message>
+        <source>This picture can&apos;t be edited</source>
+        <translation>Não é possível editar esta imagem</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Isla has no runtime folder (XDG_RUNTIME_DIR)</source>
+        <translation>o Isla não tem pasta de execução (XDG_RUNTIME_DIR)</translation>
+    </message>
+    <message>
+        <source>the file is gone</source>
+        <translation>o arquivo não existe mais</translation>
+    </message>
+    <message>
+        <source>it is not a picture Isla knows</source>
+        <translation>não é uma imagem que o Isla reconheça</translation>
+    </message>
+    <message>
+        <source>the file is damaged or incomplete</source>
+        <translation>o arquivo está danificado ou incompleto</translation>
+    </message>
+    <message>
+        <source>the player stopped while reading it</source>
+        <translation>o player parou durante a leitura</translation>
+    </message>
+    <message>
+        <source>the player took too long to answer</source>
+        <translation>o player demorou demais para responder</translation>
+    </message>
+    <message>
+        <source>the player isn&apos;t installed</source>
+        <translation>o player não está instalado</translation>
+    </message>
+    <message>
+        <source>Isla could not write its copy</source>
+        <translation>o Isla não conseguiu gravar a cópia</translation>
+    </message>
+</context>
+<context>
     <name>menu</name>
     <message>
         <source>Meeting</source>
@@ -7217,6 +8510,17 @@
     <message>
         <source>I&apos;ll watch the recording</source>
         <translation>Vou ver a gravação</translation>
+    </message>
+</context>
+<context>
+    <name>notices</name>
+    <message>
+        <source>New mail</source>
+        <translation>Novo e-mail</translation>
+    </message>
+    <message>
+        <source>(no subject)</source>
+        <translation>(sem assunto)</translation>
     </message>
 </context>
 <context>
@@ -7682,6 +8986,309 @@
     <message>
         <source>The switch could not start.</source>
         <translation>Não foi possível iniciar o switch.</translation>
+    </message>
+</context>
+<context>
+    <name>texts</name>
+    <message>
+        <source>Inbox</source>
+        <translation>Caixa de entrada</translation>
+    </message>
+    <message>
+        <source>Starred</source>
+        <translation>Com estrela</translation>
+    </message>
+    <message>
+        <source>Important</source>
+        <translation>Importantes</translation>
+    </message>
+    <message>
+        <source>Sent</source>
+        <translation>Enviados</translation>
+    </message>
+    <message>
+        <source>Drafts</source>
+        <translation>Rascunhos</translation>
+    </message>
+    <message>
+        <source>Spam</source>
+        <translation>Spam</translation>
+    </message>
+    <message>
+        <source>Trash</source>
+        <translation>Lixeira</translation>
+    </message>
+    <message>
+        <source>All mail</source>
+        <translation>Todos os e-mails</translation>
+    </message>
+    <message>
+        <source>Sign in again in Online Accounts</source>
+        <translation>Faça login novamente em Contas online</translation>
+    </message>
+    <message>
+        <source>Mail is off for this account in Online Accounts</source>
+        <translation>O e-mail está desativado para esta conta em Contas online</translation>
+    </message>
+    <message>
+        <source>You&apos;re offline</source>
+        <translation>Você está offline</translation>
+    </message>
+    <message>
+        <source>It&apos;s no longer there</source>
+        <translation>Não existe mais</translation>
+    </message>
+    <message>
+        <source>Gmail didn&apos;t accept it</source>
+        <translation>O Gmail não aceitou</translation>
+    </message>
+    <message>
+        <source>Gmail didn&apos;t answer</source>
+        <translation>O Gmail não respondeu</translation>
+    </message>
+    <message>
+        <source>Gmail didn&apos;t take the message</source>
+        <translation>O Gmail não aceitou a mensagem</translation>
+    </message>
+    <message>
+        <source>Online Accounts didn&apos;t answer</source>
+        <translation>Contas online não respondeu</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: archived</source>
+        <translation>
+            <numerusform>%n conversa arquivada</numerusform>
+            <numerusform>%n conversas arquivadas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Archived</source>
+        <comment>toast after the act</comment>
+        <translation>Arquivada</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: moved to Inbox</source>
+        <translation>
+            <numerusform>%n conversa movida para a caixa de entrada</numerusform>
+            <numerusform>%n conversas movidas para a caixa de entrada</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Moved to Inbox</source>
+        <comment>toast after the act</comment>
+        <translation>Movida para a caixa de entrada</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: moved to Trash</source>
+        <translation>
+            <numerusform>%n conversa movida para a lixeira</numerusform>
+            <numerusform>%n conversas movidas para a lixeira</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Moved to Trash</source>
+        <comment>toast after the act</comment>
+        <translation>Movida para a lixeira</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: moved out of Trash</source>
+        <translation>
+            <numerusform>%n conversa retirada da lixeira</numerusform>
+            <numerusform>%n conversas retiradas da lixeira</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Moved out of Trash</source>
+        <comment>toast after the act</comment>
+        <translation>Retirada da lixeira</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as spam</source>
+        <translation>
+            <numerusform>%n conversa marcada como spam</numerusform>
+            <numerusform>%n conversas marcadas como spam</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Marked as spam</source>
+        <comment>toast after the act</comment>
+        <translation>Marcada como spam</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as not spam</source>
+        <translation>
+            <numerusform>%n conversa marcada como não spam</numerusform>
+            <numerusform>%n conversas marcadas como não spam</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Marked as not spam</source>
+        <comment>toast after the act</comment>
+        <translation>Marcada como não spam</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as read</source>
+        <translation>
+            <numerusform>%n conversa marcada como lida</numerusform>
+            <numerusform>%n conversas marcadas como lidas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Marked as read</source>
+        <comment>toast after the act</comment>
+        <translation>Marcada como lida</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as unread</source>
+        <translation>
+            <numerusform>%n conversa marcada como não lida</numerusform>
+            <numerusform>%n conversas marcadas como não lidas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Marked as unread</source>
+        <comment>toast after the act</comment>
+        <translation>Marcada como não lida</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: starred</source>
+        <translation>
+            <numerusform>%n conversa marcada com estrela</numerusform>
+            <numerusform>%n conversas marcadas com estrela</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Starred</source>
+        <comment>toast after the act</comment>
+        <translation>Marcada com estrela</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: star removed</source>
+        <translation>
+            <numerusform>Estrela removida de %n conversa</numerusform>
+            <numerusform>Estrela removida de %n conversas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Star removed</source>
+        <comment>toast after the act</comment>
+        <translation>Estrela removida</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as important</source>
+        <translation>
+            <numerusform>%n conversa marcada como importante</numerusform>
+            <numerusform>%n conversas marcadas como importantes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Marked as important</source>
+        <comment>toast after the act</comment>
+        <translation>Marcada como importante</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: marked as not important</source>
+        <translation>
+            <numerusform>%n conversa marcada como não importante</numerusform>
+            <numerusform>%n conversas marcadas como não importantes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Marked as not important</source>
+        <comment>toast after the act</comment>
+        <translation>Marcada como não importante</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: label added</source>
+        <translation>
+            <numerusform>Marcador adicionado a %n conversa</numerusform>
+            <numerusform>Marcador adicionado a %n conversas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Label added</source>
+        <comment>toast after the act</comment>
+        <translation>Marcador adicionado</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conversations: label removed</source>
+        <translation>
+            <numerusform>Marcador removido de %n conversa</numerusform>
+            <numerusform>Marcador removido de %n conversas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Label removed</source>
+        <comment>toast after the act</comment>
+        <translation>Marcador removido</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t archive</source>
+        <translation>Não foi possível arquivar</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t move to Inbox</source>
+        <translation>Não foi possível mover para a caixa de entrada</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t move to Trash</source>
+        <translation>Não foi possível mover para a lixeira</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t move out of Trash</source>
+        <translation>Não foi possível tirar da lixeira</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t mark as spam</source>
+        <translation>Não foi possível marcar como spam</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t mark as not spam</source>
+        <translation>Não foi possível marcar como não spam</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t mark as read</source>
+        <translation>Não foi possível marcar como lida</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t mark as unread</source>
+        <translation>Não foi possível marcar como não lida</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t star</source>
+        <translation>Não foi possível adicionar estrela</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t remove the star</source>
+        <translation>Não foi possível remover a estrela</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t mark as important</source>
+        <translation>Não foi possível marcar como importante</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t mark as not important</source>
+        <translation>Não foi possível marcar como não importante</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t add the label</source>
+        <translation>Não foi possível adicionar o marcador</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t remove the label</source>
+        <translation>Não foi possível remover o marcador</translation>
+    </message>
+    <message>
+        <source>Something went wrong</source>
+        <translation>Algo deu errado</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t %1</source>
+        <translation>Não foi possível executar: %1</translation>
     </message>
 </context>
 <context>

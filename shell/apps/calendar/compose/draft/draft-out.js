@@ -24,7 +24,7 @@ function range(f) {
 function toCreate(f) {
     const r = range(f);
     return {
-        title: f.title.trim() || "Untitled",
+        title: f.title.trim() || "Untitled", // i18n: not text
         start: r.start,
         end: r.end,
         allDay: f.allDay,

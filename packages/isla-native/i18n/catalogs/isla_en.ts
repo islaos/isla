@@ -52,6 +52,26 @@
     </message>
 </context>
 <context>
+    <name>CalendarEdits</name>
+    <message numerus="yes">
+        <source>%n event(s) deleted</source>
+        <translation>
+            <numerusform>%n event deleted</numerusform>
+            <numerusform>%n events deleted</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>CalendarWrites</name>
+    <message numerus="yes">
+        <source>%n invite(s) sent</source>
+        <translation>
+            <numerusform>%n invite sent</numerusform>
+            <numerusform>%n invites sent</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ClipFooter</name>
     <message numerus="yes">
         <source>%n item(s). Copies that apps mark as passwords are skipped.</source>
@@ -78,6 +98,16 @@
         <translation>
             <numerusform>%n feature</numerusform>
             <numerusform>%n features</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>FoundStep</name>
+    <message numerus="yes">
+        <source>Found %n Google account(s)</source>
+        <translation>
+            <numerusform>Found %n Google account</numerusform>
+            <numerusform>Found %n Google accounts</numerusform>
         </translation>
     </message>
 </context>
@@ -119,6 +149,16 @@
         <translation>
             <numerusform>Show %n more</numerusform>
             <numerusform>Show %n more</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>JumpPreview</name>
+    <message numerus="yes">
+        <source>%n event(s)</source>
+        <translation>
+            <numerusform>%n event</numerusform>
+            <numerusform>%n events</numerusform>
         </translation>
     </message>
 </context>
@@ -194,12 +234,32 @@
     </message>
 </context>
 <context>
+    <name>NotifyRow</name>
+    <message numerus="yes">
+        <source>%n person(s) get(s) an email from Google</source>
+        <translation>
+            <numerusform>%n person gets an email from Google</numerusform>
+            <numerusform>%n people get an email from Google</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>OptionCard</name>
     <message numerus="yes">
         <source>%n people</source>
         <translation>
             <numerusform>%n person</numerusform>
             <numerusform>%n people</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PanelTitle</name>
+    <message numerus="yes">
+        <source>%n account(s)</source>
+        <translation>
+            <numerusform>%n account</numerusform>
+            <numerusform>%n accounts</numerusform>
         </translation>
     </message>
 </context>
@@ -242,6 +302,16 @@
     </message>
 </context>
 <context>
+    <name>People</name>
+    <message numerus="yes">
+        <source>%n guest(s)</source>
+        <translation>
+            <numerusform>%n guest</numerusform>
+            <numerusform>%n guests</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>QuickActions</name>
     <message numerus="yes">
         <source>%1 actions, %n item(s)</source>
@@ -252,12 +322,32 @@
     </message>
 </context>
 <context>
+    <name>RecurringScopeSheet</name>
+    <message numerus="yes">
+        <source>Send a Google email about the change to %n guest(s)?</source>
+        <translation>
+            <numerusform>Send a Google email about the change to %n guest?</numerusform>
+            <numerusform>Send a Google email about the change to %n guests?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ScreenText</name>
     <message numerus="yes">
         <source>%n line(s) copied</source>
         <translation>
             <numerusform>%n line copied</numerusform>
             <numerusform>%n lines copied</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>SearchField</name>
+    <message numerus="yes">
+        <source>%n result(s)</source>
+        <translation>
+            <numerusform>%n result</numerusform>
+            <numerusform>%n results</numerusform>
         </translation>
     </message>
 </context>
@@ -312,6 +402,16 @@
     </message>
 </context>
 <context>
+    <name>accounts</name>
+    <message numerus="yes">
+        <source>%n hour(s) ago</source>
+        <translation>
+            <numerusform>%n hour ago</numerusform>
+            <numerusform>%n hours ago</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>agenda-events</name>
     <message numerus="yes">
         <source>%n ahead · free after %1</source>
@@ -345,6 +445,58 @@
         <translation>
             <numerusform>+%n · no times</numerusform>
             <numerusform>+%n · no times</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>jump-calc</name>
+    <message numerus="yes">
+        <source>in %n week(s)</source>
+        <translation>
+            <numerusform>in %n week</numerusform>
+            <numerusform>in %n weeks</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>in %n month(s)</source>
+        <translation>
+            <numerusform>in %n month</numerusform>
+            <numerusform>in %n months</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>in %n year(s)</source>
+        <translation>
+            <numerusform>in %n year</numerusform>
+            <numerusform>in %n years</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>in %n day(s)</source>
+        <translation>
+            <numerusform>in %n day</numerusform>
+            <numerusform>in %n days</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n week(s) ago</source>
+        <translation>
+            <numerusform>%n week ago</numerusform>
+            <numerusform>%n weeks ago</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n month(s) ago</source>
+        <translation>
+            <numerusform>%n month ago</numerusform>
+            <numerusform>%n months ago</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) ago</source>
+        <translation>
+            <numerusform>%n day ago</numerusform>
+            <numerusform>%n days ago</numerusform>
         </translation>
     </message>
 </context>
@@ -396,6 +548,30 @@
         <translation>
             <numerusform>No lock and no monitors off for %n more minute</numerusform>
             <numerusform>No lock and no monitors off for %n more minutes</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>status-line</name>
+    <message numerus="yes">
+        <source>Syncing %n account(s)</source>
+        <translation>
+            <numerusform>Syncing %n account</numerusform>
+            <numerusform>Syncing %n accounts</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Synced just now, %n account(s)</source>
+        <translation>
+            <numerusform>Synced just now, %n account</numerusform>
+            <numerusform>Synced just now, %n accounts</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Synced %1 min ago, %n account(s)</source>
+        <translation>
+            <numerusform>Synced %1 min ago, %n account</numerusform>
+            <numerusform>Synced %1 min ago, %n accounts</numerusform>
         </translation>
     </message>
 </context>

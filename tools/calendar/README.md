@@ -91,5 +91,6 @@ desk.
 - `run-scenes.sh`: Plays the calendar mock's scenes (scenes/*.steps) in a running isla sandbox and screenshots each end state for compare_report.py.
 - `trace-mock.sh`: Plays a calendar mock scene in live mode and records the island's and the bubbles' shapes on every animation frame as JSON lines.
 - `trace-shell.sh`: Plays named calendar motions (motions.steps) in a running isla sandbox while isladevtrace records DP-2's deck on every frame.
+- `words.test.mjs`: The calendar's quick add and "Go to" parsers read Portuguese words in Portuguese, and English ones as before.
 
 <!-- pages:end -->

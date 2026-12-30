@@ -1,5 +1,6 @@
 // The ICS form's check line: valid, reading or what went wrong with the pasted address.
 import QtQuick
+import "../../../../services/i18n/fill.js" as Fill
 import qs.services.state
 import qs.ui
 import qs.apps.calendar.accounts.parts
@@ -31,11 +32,11 @@ Item {
         color: root.phase === "bad" || root.phase === "failed" ? Theme.danger : Theme.inkDim
         text: {
             if (root.phase === "ok")
-                return "<font color=\"" + Theme.ink + "\"><b>Valid secret address.</b></font> Read just now: " + root.count + " events from " + root.label + ".";
+                return Fill.fill(qsTr("<font color=\"%1\"><b>Valid secret address.</b></font> Read just now: %2 events from %3."), [Theme.ink, root.count, root.label]);
             if (root.phase === "reading")
-                return "Reading the address…";
+                return qsTr("Reading the address…");
             if (root.phase === "failed")
-                return "Could not read this address" + (root.message !== "" ? ": " + root.message : ".");
+                return root.message !== "" ? qsTr("Could not read this address: %1").arg(root.message) : qsTr("Could not read this address.");
             return root.message;
         }
     }

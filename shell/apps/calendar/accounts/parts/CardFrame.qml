@@ -49,7 +49,7 @@ FocusScope {
     }
 
     Loader {
-        active: frame.devName !== "" && Quickshell.env("ISLA_DEV") === "1"
+        active: frame.devName !== "" && Quickshell.env("ISLA_DEV") === "1" // i18n: not text
         source: Quickshell.shellPath("dev/calendar/ViewHook.qml")
         onLoaded: {
             item.name = frame.devName;

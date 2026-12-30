@@ -1,30 +1,31 @@
-// The "Go to" field's parser (English, the locale's day and month names): today, tomorrow, weekdays, "15", "Nov 15", "11/20", months, "next week", "+2 weeks", "in 3 days", "-2".
+// The "Go to" field's parser (English or Portuguese words, the locale's day and month names): today, tomorrow, weekdays, "15", "Nov 15", "11/20", months, "next week", "+2 weeks", "in 3 days", "-2".
 .pragma library
 .import "../../core/dates.js" as Dates
 .import "jump-words.js" as Words
 .import "jump-calc.js" as Calc
 
-const AHEAD = new RegExp("^(?:\\+|in )?\\s*(\\d{1,3}) ?(days?|weeks?|months?|years?)$");
-const BACK = new RegExp("^-\\s*(\\d{1,3}) ?(days?|weeks?|months?)?$");
-const NAMED = new RegExp("^(next )?([a-z]+)$");
+const AHEAD = new RegExp("^(?:\\+|in )?\\s*(\\d{1,3}) ?(days?|weeks?|months?|years?)$"); // i18n: not text
+const BACK = new RegExp("^-\\s*(\\d{1,3}) ?(days?|weeks?|months?)?$"); // i18n: not text
+const NAMED = new RegExp("^(next )?([a-z]+)$"); // i18n: not text
 const SLASHED = new RegExp("^(\\d{1,2})/(\\d{1,2})(?:/(\\d{2,4}))?$");
 const UNITS = { day: 1, days: 1, week: 7, weeks: 7, month: "m", months: "m", year: "y", years: "y" };
 
 function fixed(t, today) {
-    const words = {
-        today: [0, "today"],
-        tomorrow: [1, "tomorrow"],
-        yesterday: [-1, "yesterday"],
-        "day after tomorrow": [2, "day after tomorrow"],
-    };
-    if (words[t]) return { date: Calc.addDays(today, words[t][0]), how: words[t][1] };
+    const days = { today: 0, tomorrow: 1, yesterday: -1 };
+    if (days[t] !== undefined) {
+        const date = Calc.addDays(today, days[t]);
+        return { date, how: Calc.rel(date, today) };
+    }
+    if (t === "day after tomorrow") return { date: Calc.addDays(today, 2), how: qsTr("day after tomorrow") }; // i18n: not text
+    // i18n: not text
     if (t === "next week")
         return {
-            date: Calc.addDays(today, 7 - ((today.getDay() - (Qt.locale().firstDayOfWeek % 7) + 7) % 7)),
-            how: "start of next week",
+            date: Calc.addDays(today, 7 - ((today.getDay() - Dates.FIRST_DAY + 7) % 7)),
+            how: qsTr("start of next week"),
         };
+    // i18n: not text
     if (t === "next month")
-        return { date: new Date(today.getFullYear(), today.getMonth() + 1, 1), how: "start of next month" };
+        return { date: new Date(today.getFullYear(), today.getMonth() + 1, 1), how: qsTr("start of next month") };
     return null;
 }
 
@@ -39,7 +40,7 @@ function relative(t, today) {
                 : u === "y"
                   ? Calc.addMonths(today, 12 * n)
                   : Calc.addDays(today, n * u);
-        return { date, how: "in " + Calc.plural(n, m[2]) };
+        return { date, how: Calc.inUnits(n, m[2]) };
     }
     m = t.match(BACK);
     if (!m) return null;
@@ -48,7 +49,7 @@ function relative(t, today) {
     const u = UNITS[unit];
     return {
         date: u === "m" ? Calc.addMonths(today, -n) : Calc.addDays(today, -n * u),
-        how: Calc.plural(n, unit) + " ago",
+        how: Calc.unitsAgo(n, unit),
     };
 }
 
@@ -64,7 +65,7 @@ function named(t, today) {
     const mi = Words.monthIndex(m[2]);
     if (mi < 0 || m[1]) return null;
     const y = mi < today.getMonth() ? today.getFullYear() + 1 : today.getFullYear();
-    return { date: new Date(y, mi, 1), how: "start of the month" };
+    return { date: new Date(y, mi, 1), how: qsTr("start of the month") };
 }
 
 // A target on day `day` of month `mi`: the given year, else this year, next year when the month has passed.
@@ -77,8 +78,8 @@ function onDate(day, mi, year, today) {
 }
 
 // "15 nov 2027" -> { day, word, year }, or "nov 15, 2027" the same; null otherwise.
-const DAY_FIRST = new RegExp("^(\\d{1,2})(?:st|nd|rd|th)?(?: ([a-z]+))?(?:,? (\\d{4}))?$");
-const WORD_FIRST = new RegExp("^([a-z]+) (\\d{1,2})(?:st|nd|rd|th)?(?:,? (\\d{4}))?$");
+const DAY_FIRST = new RegExp("^(\\d{1,2})(?:st|nd|rd|th)?(?: ([a-z]+))?(?:,? (\\d{4}))?$"); // i18n: not text
+const WORD_FIRST = new RegExp("^([a-z]+) (\\d{1,2})(?:st|nd|rd|th)?(?:,? (\\d{4}))?$"); // i18n: not text
 
 function dayWords(t) {
     let m = t.match(DAY_FIRST);
@@ -106,13 +107,13 @@ function slashed(t, today) {
 
 // The field's hint, in the locale's date order.
 function hint() {
-    return "15, friday, " + (Words.monthFirstLocale() ? "11/20" : "20/11") + ", next week, +2 weeks";
+    return qsTr("15, friday, %1, next week, +2 weeks").arg(Words.monthFirstLocale() ? "11/20" : "20/11");
 }
 
 // Where to go for `text` relative to `now`: { date, how } or null.
 function parse(text, now) {
     const today = Dates.dayStart(now);
-    const t = Dates.fold(text).trim().replace(/\s+/g, " ");
+    const t = Words.typed(Dates.fold(text).trim().replace(/\s+/g, " "));
     if (!t) return null;
     return fixed(t, today) || relative(t, today) || named(t, today) || dayOfMonth(t, today) || slashed(t, today);
 }

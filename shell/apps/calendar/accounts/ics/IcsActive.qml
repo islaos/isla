@@ -21,11 +21,11 @@ Column {
     StepHead {
         width: parent.width
         glyph: Icons.rss
-        title: active.account.label + " is read only (ICS)"
+        title: qsTr("%1 is read only (ICS)").arg(active.account.label)
         sub: {
             const at = active.account.syncedAt ? active.account.syncedAt.getTime() : 0;
             const age = Rules.ago(at, Clock.now.getTime());
-            return "Secret address" + (age !== "" ? " · updated " + age : "");
+            return age !== "" ? qsTr("Secret address · updated %1").arg(age) : qsTr("Secret address");
         }
     }
     Grid {
@@ -38,19 +38,19 @@ Column {
             model: [
                 {
                     on: true,
-                    text: "See events and details"
+                    text: qsTr("See events and details")
                 },
                 {
                     on: true,
-                    text: "Join meetings with a Meet link"
+                    text: qsTr("Join meetings with a Meet link")
                 },
                 {
                     on: false,
-                    text: "Reply to invites"
+                    text: qsTr("Reply to invites")
                 },
                 {
                     on: false,
-                    text: "Create or edit events in this account"
+                    text: qsTr("Create or edit events in this account")
                 }
             ]
 
@@ -84,19 +84,19 @@ Column {
     NoteBox {
         width: parent.width
         glyph: Icons.refresh
-        text: "Isla fetches the address every 15 min. Changes made in the browser may take that long to show."
+        text: qsTr("Isla fetches the address every 15 min. Changes made in the browser may take that long to show.")
     }
     Row {
         spacing: 8
 
         ActionButton {
             glyph: Icons.refresh
-            text: "Refresh now"
+            text: qsTr("Refresh now")
             onClicked: CalendarStore.refresh()
         }
         ActionButton {
             ghost: true
-            text: "Change address"
+            text: qsTr("Change address")
             onClicked: active.change()
         }
     }

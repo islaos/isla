@@ -108,8 +108,8 @@ Item {
 
         EmptyState {
             glyph: G.calBlank
-            title: pane.view.searching ? "Nothing found" : "No event selected"
-            text: pane.view.searching ? "Try another word." : "Pick an event to see its details."
+            title: pane.view.searching ? qsTr("Nothing found") : qsTr("No event selected")
+            text: pane.view.searching ? qsTr("Try another word.") : qsTr("Pick an event to see its details.")
         }
     }
     Component {

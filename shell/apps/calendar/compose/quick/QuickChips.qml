@@ -32,7 +32,7 @@ Flow {
         size: 26
         glyph: G.calBlank
         dashed: !chips.parsed || !chips.parsed.day
-        text: chips.parsed && chips.parsed.day ? chips.dayText(chips.parsed.day) : "day"
+        text: chips.parsed && chips.parsed.day ? chips.dayText(chips.parsed.day) : qsTr("day")
         clickable: dashed
         onClicked: chips.missing()
     }
@@ -41,7 +41,7 @@ Flow {
         glyph: G.clock
         numeric: true
         dashed: !chips.parsed || (!chips.parsed.allDay && !chips.parsed.start)
-        text: !chips.parsed ? "time" : chips.parsed.allDay ? "All day" : chips.parsed.start ? Dates.hm(new Date(2000, 0, 1, chips.parsed.start[0], chips.parsed.start[1])) + " · " + Dates.dur(chips.parsed.min) : "time"
+        text: !chips.parsed ? qsTr("time") : chips.parsed.allDay ? qsTr("All day") : chips.parsed.start ? Dates.hm(new Date(2000, 0, 1, chips.parsed.start[0], chips.parsed.start[1])) + " · " + Dates.dur(chips.parsed.min) : qsTr("time")
         clickable: dashed
         onClicked: chips.missing()
     }
@@ -59,7 +59,7 @@ Flow {
     Chip {
         size: 26
         glyph: G.videoOutline
-        text: "Google Meet"
+        text: "Google Meet" // i18n: not text
         tint: chips.meet
         dashed: !chips.meet
         onClicked: chips.toggleMeet()

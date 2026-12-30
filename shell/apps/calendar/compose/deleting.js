@@ -29,7 +29,7 @@ function run(state, store, ev, scope, notify, done) {
         if (!ok) return;
         state.closeSheet();
         state.select(next ? next.id : "");
-        state.toast("Event deleted" + (notify ? " · guests notified" : ""), "Undo", () =>
+        state.toast(notify ? qsTr("Event deleted · guests notified") : qsTr("Event deleted"), qsTr("Undo"), () =>
             store.undo(result.undo, (undone, back) => {
                 if (undone && back) Targets.selectWhenReady(store, state, back.id);
             })

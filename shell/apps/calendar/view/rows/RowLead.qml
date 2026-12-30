@@ -50,7 +50,7 @@ Row {
         spacing: 2
 
         Text {
-            text: lead.ev.allDay ? "all day" : Dates.hm(lead.ev.start)
+            text: lead.ev.allDay ? qsTr("all day") : Dates.hm(lead.ev.start)
             font.family: Theme.font
             font.pointSize: Theme.pt(lead.ev.allDay ? 11.5 : 13.5)
             font.weight: lead.ev.allDay || lead.searchRow ? Font.Normal : Font.Bold

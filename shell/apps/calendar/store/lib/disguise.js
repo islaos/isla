@@ -12,7 +12,7 @@ function accounts(list) {
         const kind = a.kind === "workspace" ? "work" : "personal";
         count[kind] = (count[kind] || 0) + 1;
         const user = count[kind] > 1 ? "you" + count[kind] : "you";
-        const generic = a.label === "Work" || a.label === "Personal";
+        const generic = a.generic || a.label === "Work" || a.label === "Personal"; // i18n: not text
         return Object.assign({}, a, {
             email: user + "@" + kind + ".example",
             label: generic ? a.label : Words.LABELS[other++ % Words.LABELS.length],

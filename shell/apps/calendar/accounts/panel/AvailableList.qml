@@ -32,7 +32,7 @@ Rectangle {
         Text {
             leftPadding: 8
             topPadding: 4
-            text: "Also in Online Accounts"
+            text: qsTr("Also in Online Accounts")
             font.family: Theme.font
             font.pointSize: Theme.pt(11.5)
             color: Theme.inkFaint
@@ -88,7 +88,7 @@ Rectangle {
                         renderType: Theme.textRendering
                     }
                     Text {
-                        text: entry.off ? "Calendar is off in Online Accounts" : Rules.kindLabel(entry.modelData)
+                        text: entry.off ? qsTr("Calendar is off in Online Accounts") : Rules.kindLabel(entry.modelData)
                         font.family: Theme.font
                         font.pointSize: Theme.pt(11.5)
                         color: Theme.inkFaint
@@ -102,7 +102,7 @@ Rectangle {
                     anchors.rightMargin: 4
                     anchors.verticalCenter: parent.verticalCenter
                     small: true
-                    text: entry.off ? "Turn on" : "Show"
+                    text: entry.off ? qsTr("Turn on") : qsTr("Show")
                     onClicked: entry.off ? list.enable(entry.modelData.id) : list.show(entry.modelData.id)
                 }
             }

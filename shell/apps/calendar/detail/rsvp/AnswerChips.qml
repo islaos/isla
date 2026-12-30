@@ -17,9 +17,9 @@ Item {
     Segmented {
         id: seg
 
-        label: "Your answer"
+        label: qsTr("Your answer")
         current: chips.pending || chips.response
-        options: [["accepted", "Going"], ["tentative", "Maybe"], ["declined", "No"]]
+        options: [["accepted", qsTr("Going")], ["tentative", qsTr("Maybe")], ["declined", qsTr("No")]]
         onPicked: value => chips.answer(value)
     }
 }

@@ -1,5 +1,6 @@
 // The quick add parser's shared tools: cutting a match out of the sentence, 12 h clocks and ordered rule lists.
 .pragma library
+.import "../../../core/dates.js" as Dates
 
 // Cuts the first match of `re` that `accept` (optional) takes out of the sentence box `s`.
 function take(s, re, accept) {
@@ -35,4 +36,19 @@ function first(s, rules, ctx) {
 
 function minutes(h, m, ampm) {
     return hour(+h, ampm) * 60 + +(m || 0);
+}
+
+// "#personal" -> Personal, "#family" -> Family, "#team" -> Reservations team (writable `calendars`).
+function calendarOf(tag, calendars) {
+    const t = Dates.fold(tag);
+    if (t.length < 3) return null;
+    return (
+        calendars.find((c) => Dates.fold(c.name).startsWith(t)) ||
+        calendars.find((c) =>
+            Dates.fold(c.name)
+                .split(" ")
+                .some((w) => w.startsWith(t))
+        ) ||
+        null
+    );
 }

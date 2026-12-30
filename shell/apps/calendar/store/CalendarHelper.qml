@@ -16,8 +16,8 @@ CoreProcess {
 
     allowed: IslaState.appsEnabled.calendar
     held: !IslaState.file.settled
-    binary: Quickshell.env("ISLA_CALENDAR_BIN") || "isla-calendar"
-    name: "isla-calendar"
+    binary: Quickshell.env("ISLA_CALENDAR_BIN") || "isla-calendar" // i18n: not text
+    name: "isla-calendar" // i18n: not text
     onEvent: m => {
         if (m.event !== "ready")
             return model.handle(m);

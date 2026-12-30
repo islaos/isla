@@ -55,7 +55,7 @@ function when(ev, now) {
     if (ev.allDay) {
         const n = Math.round((ev.end - ev.start) / 86400000);
         const last = new Date(ev.end.getTime() - 86400000);
-        return day + (n > 1 ? " to " + Dates.dateLong(last) : "") + " · all day";
+        return day + (n > 1 ? qsTr(" to %1").arg(Dates.dateLong(last)) : "") + qsTr(" · all day");
     }
     return day + ", " + Dates.span(ev) + " · " + Dates.dur((ev.end - ev.start) / 60000);
 }
@@ -74,11 +74,11 @@ function status(ev, nowMs) {
         };
     if (nowMs < ev.end.getTime())
         return {
-            text: "now · ends " + Dates.rel(ev.end.getTime() - nowMs),
+            text: qsTr("now · ends %1").arg(Dates.rel(ev.end.getTime() - nowMs)),
             kind: "now",
         };
     return {
-        text: "ended",
+        text: qsTr("ended"),
         kind: "off",
     };
 }
@@ -86,9 +86,9 @@ function status(ev, nowMs) {
 // "Reminder 10 min before", "Reminders 10 min and 1h before", "No reminder".
 function reminders(ev) {
     const list = ev.reminders || [];
-    if (!list.length) return "No reminder";
-    if (list.length === 1) return "Reminder " + Dates.dur(list[0]) + " before";
-    return "Reminders " + list.map(Dates.dur).join(" and ") + " before";
+    if (!list.length) return qsTr("No reminder");
+    if (list.length === 1) return qsTr("Reminder %1 before").arg(Dates.dur(list[0]));
+    return qsTr("Reminders %1 before").arg(list.map(Dates.dur).join(qsTr(" and ")));
 }
 
 // "5 yes, 1 maybe, 1 no reply".
@@ -100,10 +100,10 @@ function counts(people) {
         needsAction: 0,
     };
     for (const p of people) c[p.response] = (c[p.response] || 0) + 1;
-    const bits = [c.accepted + " yes"];
-    if (c.tentative) bits.push(c.tentative + " maybe");
-    if (c.declined) bits.push(c.declined + " no");
-    if (c.needsAction) bits.push(c.needsAction + " no reply");
+    const bits = [qsTr("%1 yes").arg(c.accepted)];
+    if (c.tentative) bits.push(qsTr("%1 maybe").arg(c.tentative));
+    if (c.declined) bits.push(qsTr("%1 no").arg(c.declined));
+    if (c.needsAction) bits.push(qsTr("%1 no reply").arg(c.needsAction));
     return bits.join(", ");
 }
 
@@ -122,7 +122,7 @@ function people(ev) {
 // The organizer's name for "Invite from X".
 function host(ev) {
     const o = (ev.attendees || []).find((p) => p.organizer);
-    return o ? o.name : (ev.organizer && ev.organizer.name) || "someone";
+    return o ? o.name : (ev.organizer && ev.organizer.name) || qsTr("someone");
 }
 
 // The RSVP footer shows when I am a guest, not the organizer.

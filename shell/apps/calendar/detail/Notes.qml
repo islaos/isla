@@ -31,7 +31,7 @@ InfoLine {
     Text {
         visible: notes.long
         topPadding: -4
-        text: notes.open ? "Show less" : "Show full description"
+        text: notes.open ? qsTr("Show less") : qsTr("Show full description")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold

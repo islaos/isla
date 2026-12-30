@@ -13,15 +13,15 @@ FocusScope {
     readonly property var scopes: [
         {
             "value": "instance",
-            "text": "Only this event"
+            "text": qsTr("Only this event")
         },
         {
             "value": "following",
-            "text": "This and following events"
+            "text": qsTr("This and following events")
         },
         {
             "value": "all",
-            "text": "All events"
+            "text": qsTr("All events")
         }
     ]
 

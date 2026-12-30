@@ -45,7 +45,7 @@ function repeatRows(form) {
                 Object.assign({}, f, {
                     recur: k,
                 })
-            ) + (k === "weekdays" ? " (Mon to Fri)" : ""),
+            ) + (k === "weekdays" ? qsTr(" (Mon to Fri)") : ""),
         glyph: G.repeat,
         checked: f.recur === k,
         action: () => form.set("recur", k),

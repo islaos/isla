@@ -44,7 +44,7 @@ Rectangle {
 
         x: 12
         y: 10
-        text: "Color of " + picker.calendar.name
+        text: qsTr("Color of %1").arg(picker.calendar.name)
         font.family: Theme.font
         font.pointSize: Theme.pt(11.5)
         color: Theme.inkFaint

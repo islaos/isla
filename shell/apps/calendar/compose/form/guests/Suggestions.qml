@@ -57,7 +57,7 @@ Rectangle {
             visible: list.byEmail !== ""
             width: column.width
             name: list.byEmail
-            email: "Invite by email"
+            email: qsTr("Invite by email")
             glyph: G.email
             lit: true
             onClicked: list.picked({

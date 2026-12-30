@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
 // Sources that mean the same thing, gender included, in every file that shares them.
-const same = ["actions|Turn off|", "actions|Turn on|", "words|Turning off|"];
+const same = ["RowMeta|invite|", "RowMeta|overlap|", "actions|Turn off|", "actions|Turn on|", "words|Turning off|"];
 const call = /\b(?:qsTr|QT_TR_NOOP)\(\s*"((?:[^"\\]|\\.)*)"(?:\s*,\s*"([^"]*)")?/g;
 
 // Directory entries do not follow symlinks, so the dev trees that link back are walked once.

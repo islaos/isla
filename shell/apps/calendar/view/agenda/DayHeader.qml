@@ -21,7 +21,7 @@ Rectangle {
         x: 10
         anchors.verticalCenter: parent.verticalCenter
         textFormat: Text.StyledText
-        text: "<b><font color=\"" + (header.today ? Theme.accent : Theme.ink) + "\">" + header.head.bold + "</font></b>" + (header.head.rest !== "" ? "&nbsp;" + header.head.rest : "")
+        text: "<b><font color=\"" + (header.today ? Theme.accent : Theme.ink) + "\">" + header.head.bold + "</font></b>" + (header.head.rest !== "" ? "&nbsp;" + header.head.rest : "") // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim

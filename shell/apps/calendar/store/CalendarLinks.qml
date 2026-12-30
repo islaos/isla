@@ -30,7 +30,7 @@ QtObject {
         if (!e || !e.meetUrl)
             return false;
         open(meetUrl(e));
-        store.saved("Opening Meet as " + e.account);
+        store.saved(qsTr("Opening Meet as %1").arg(e.account));
         return true;
     }
 
@@ -40,7 +40,7 @@ QtObject {
             return;
         const url = e.meetUrl || e.htmlLink;
         Quickshell.clipboardText = url;
-        store.saved(e.meetUrl ? "Link copied: " + url.replace(/^https:\/\//, "") : "Event link copied");
+        store.saved(e.meetUrl ? qsTr("Link copied: %1").arg(url.replace(/^https:\/\//, "")) : qsTr("Event link copied"));
     }
 
     function openMaps(id) {
@@ -49,7 +49,7 @@ QtObject {
         if (!place)
             return;
         open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place));
-        store.saved("Opening in Maps: " + place.split(",")[0]);
+        store.saved(qsTr("Opening in Maps: %1").arg(place.split(",")[0]));
     }
 
     function openInBrowser(id) {
@@ -57,6 +57,6 @@ QtObject {
         if (!e || !e.htmlLink)
             return;
         open(e.htmlLink + (e.htmlLink.includes("?") ? "&" : "?") + "authuser=" + encodeURIComponent((e.real || e).account));
-        store.saved("Opening the event in the browser · " + e.account);
+        store.saved(qsTr("Opening the event in the browser · %1").arg(e.account));
     }
 }

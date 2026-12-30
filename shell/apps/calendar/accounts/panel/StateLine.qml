@@ -13,16 +13,16 @@ Item {
     readonly property string message: {
         switch (kind) {
         case "blocked":
-            return "The admin blocked app access.";
+            return qsTr("The admin blocked app access.");
         case "reauth":
-            return "Access expired. Showing what was already saved.";
+            return qsTr("Access expired. Showing what was already saved.");
         case "ics":
-            return "Secret address · updates every 15 min · no replies or new events";
+            return qsTr("Secret address · updates every 15 min · no replies or new events");
         case "calendarOff":
-            return "Calendar is off in Online Accounts.";
+            return qsTr("Calendar is off in Online Accounts.");
         case "apiDisabled":
         case "error":
-            return account.reason || "Could not sync.";
+            return account.reason || qsTr("Could not sync.");
         default:
             return "";
         }
@@ -63,7 +63,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         visible: stateLine.kind === "blocked"
         small: true
-        text: "See options"
+        text: qsTr("See options")
         onClicked: stateLine.options()
     }
 }

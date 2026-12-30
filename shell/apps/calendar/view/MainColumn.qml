@@ -122,9 +122,9 @@ Item {
         EmptyState {
             big: true
             glyph: G.calAccount
-            title: "No calendar accounts"
-            text: "Add a Google account to see your events here and in the island."
-            action: "Add account"
+            title: qsTr("No calendar accounts")
+            text: qsTr("Add a Google account to see your events here and in the island.")
+            action: qsTr("Add account")
             actionGlyph: G.plus
             onActivated: main.connectWanted()
         }

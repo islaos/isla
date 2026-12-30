@@ -16,11 +16,11 @@ Column {
         width: parent.width
         glyph: Icons.calAccount
         tone: "accent"
-        title: "Connect your Google Calendar"
+        title: qsTr("Connect your Google Calendar")
     }
     BodyText {
         width: parent.width
-        text: "Isla uses GNOME's accounts (Online Accounts). You sign in there once, on Google's own sign in page, and Isla only reads and writes the calendar."
+        text: qsTr("Isla uses GNOME's accounts (Online Accounts). You sign in there once, on Google's own sign in page, and Isla only reads and writes the calendar.")
     }
     Column {
         width: parent.width
@@ -30,15 +30,15 @@ Column {
             width: parent.width
             accent: true
             glyph: Icons.openInNew
-            text: "Open Online Accounts"
-            keyCap: "Enter"
+            text: qsTr("Open Online Accounts")
+            keyCap: "Enter" // i18n: not text
             onClicked: intro.openGoa()
         }
         ActionButton {
             width: parent.width
             ghost: true
             glyph: Icons.magnify
-            text: "Already connected, look for accounts"
+            text: qsTr("Already connected, look for accounts")
             onClicked: intro.scan()
         }
     }
@@ -60,7 +60,7 @@ Column {
             size: 12
             line: 16
             color: Theme.inkFaint
-            text: "Isla never sees your password: it asks GNOME for temporary access and keeps it in memory only."
+            text: qsTr("Isla never sees your password: it asks GNOME for temporary access and keeps it in memory only.")
         }
     }
 }

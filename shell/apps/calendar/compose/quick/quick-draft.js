@@ -3,7 +3,7 @@
 
 function build(parsed, range, calendar, meet) {
     return {
-        title: parsed.title || "New event",
+        title: parsed.title || "New event", // i18n: not text
         start: range.start,
         end: range.end,
         allDay: range.allDay,

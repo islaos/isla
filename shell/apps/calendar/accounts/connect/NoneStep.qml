@@ -13,11 +13,11 @@ Column {
     StepHead {
         width: parent.width
         glyph: Icons.accountAlert
-        title: "No Google account in Online Accounts"
+        title: qsTr("No Google account in Online Accounts")
     }
     BodyText {
         width: parent.width
-        text: "Add your account there (Gmail or Google Workspace) and leave Calendar on. Isla notices on its own when it shows up."
+        text: qsTr("Add your account there (Gmail or Google Workspace) and leave Calendar on. Isla notices on its own when it shows up.")
     }
     Row {
         spacing: 8
@@ -25,13 +25,13 @@ Column {
         ActionButton {
             accent: true
             glyph: Icons.openInNew
-            text: "Open Online Accounts"
-            keyCap: "Enter"
+            text: qsTr("Open Online Accounts")
+            keyCap: "Enter" // i18n: not text
             onClicked: none.openGoa()
         }
         ActionButton {
             ghost: true
-            text: "Look again"
+            text: qsTr("Look again")
             onClicked: none.scan()
         }
     }

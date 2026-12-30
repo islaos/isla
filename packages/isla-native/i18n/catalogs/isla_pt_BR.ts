@@ -1121,7 +1121,7 @@
     <name>CopyableFacts</name>
     <message>
         <source>Redirect URI</source>
-        <translation>URI de redirecionamento</translation>
+        <translation>URI de retorno</translation>
     </message>
     <message>
         <source>Client ID file</source>
@@ -8743,7 +8743,7 @@
     </message>
     <message>
         <source>Island</source>
-        <translation>Island</translation>
+        <translation>Ilha</translation>
     </message>
     <message>
         <source>Open or close Spotify</source>
@@ -8755,7 +8755,7 @@
     </message>
     <message>
         <source>Media keys play, skip</source>
-        <translation>Teclas de mídia tocam e pulam</translation>
+        <translation>Mídia: tocar e pular</translation>
     </message>
     <message>
         <source>This sheet</source>

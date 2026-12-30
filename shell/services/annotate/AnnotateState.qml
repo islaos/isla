@@ -8,7 +8,7 @@ import "../capture/folders.js" as Folders
 Singleton {
     id: root
 
-    readonly property var colorNames: ["Coral", "Blue", "Green", "White"]
+    readonly property var colorNames: ["Coral", "Blue", "Green", "White"] // i18n: not text
     readonly property var tools: ["pen", "marker", "arrow", "box", "text", "pixelate", "eraser"]
 
     property string screen: ""
@@ -92,11 +92,11 @@ Singleton {
     }
 
     function savePath() {
-        return folder + "/Screenshot from " + Qt.formatDateTime(new Date(), "yyyy-MM-dd HH-mm-ss") + ".png";
+        return folder + "/Screenshot from " + Qt.formatDateTime(new Date(), "yyyy-MM-dd HH-mm-ss") + ".png"; // i18n: not text
     }
 
     function copyPath() {
-        return (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla/annotate.png";
+        return (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla/annotate.png"; // i18n: not text
     }
 
     function textPath() {

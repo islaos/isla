@@ -38,7 +38,7 @@ AnnotateState {
     function open(screenName, path, stage, replace, target) {
         if (active || !screenName || IslaSystem.locked)
             return false;
-        return ToolRun.start("annotate", () => {
+        return ToolRun.start("annotate", () => { // i18n: not text
             if (IslaSystem.locked || !Quickshell.screens.some(s => s.name === screenName)) {
                 ToolRun.finish();
                 return;
@@ -141,9 +141,9 @@ AnnotateState {
     // and the session ends. `identity` is the file's as written.
     function savedTo(path, kind, identity) {
         const dir = path.substring(0, path.lastIndexOf("/"));
-        const where = dir === folder ? Folders.label("shot", IslaState.saved.captureFolder) : dir.replace(Quickshell.env("HOME") + "/", "");
+        const where = dir === folder ? Folders.label("shot", IslaState.saved.captureFolder) : dir.replace(Quickshell.env("HOME") + "/", ""); // i18n: not text
         Ops.remember(root, path, identity);
-        Clipboard.copyFile(path, ["--type", "image/png"], () => ShotNotice.show(path, dir, kind === "shot" ? "Screenshot captured" : "Annotated screenshot", where));
+        Clipboard.copyFile(path, ["--type", "image/png"], () => ShotNotice.show(path, dir, kind === "shot" ? qsTr("Screenshot captured") : qsTr("Annotated screenshot"), where));
         finish();
     }
 
@@ -153,9 +153,10 @@ AnnotateState {
         ScreenText.read(path);
     }
 
-    function failed(error) {
-        console.warn("isla: annotate could not write the image: " + error);
-        Quickshell.execDetached(["notify-send", "--app-name=Isla", "The screenshot was not saved", error]);
+    // `shown` is InkOutput's reason in the chosen language; the writer's own stay as they come.
+    function failed(error, shown) {
+        console.warn("isla: annotate could not write the image: " + error); // i18n: not text
+        Quickshell.execDetached(["notify-send", "--app-name=Isla", qsTr("The screenshot was not saved"), shown ?? error]);
         if (phase === "closing")
             finish();
         else

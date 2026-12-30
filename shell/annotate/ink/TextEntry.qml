@@ -50,7 +50,7 @@ TextInput {
     Keys.onEnterPressed: commit()
     Keys.onEscapePressed: cancel()
 
-    Accessible.name: "Text"
+    Accessible.name: qsTr("Text")
 
     FontMetrics {
         id: metrics

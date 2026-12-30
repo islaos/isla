@@ -168,6 +168,103 @@
     </message>
 </context>
 <context>
+    <name>Annotate</name>
+    <message>
+        <source>Screenshot captured</source>
+        <translation>Captura de tela feita</translation>
+    </message>
+    <message>
+        <source>Annotated screenshot</source>
+        <translation>Captura de tela anotada</translation>
+    </message>
+    <message>
+        <source>The screenshot was not saved</source>
+        <translation>A captura de tela não foi salva</translation>
+    </message>
+</context>
+<context>
+    <name>AnnotateToolbar</name>
+    <message>
+        <source>Pen</source>
+        <translation>Caneta</translation>
+    </message>
+    <message>
+        <source>Highlighter</source>
+        <translation>Marca-texto</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Seta</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation>Retângulo</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Texto</translation>
+    </message>
+    <message>
+        <source>Pixelate</source>
+        <translation>Pixelar</translation>
+    </message>
+    <message>
+        <source>Eraser</source>
+        <translation>Borracha</translation>
+    </message>
+    <message>
+        <source>Coral</source>
+        <translation>Coral</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Azul</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Branco</translation>
+    </message>
+    <message>
+        <source>Annotate the screen</source>
+        <translation>Anotar na tela</translation>
+    </message>
+    <message>
+        <source>Freeze the screen</source>
+        <translation>Congelar a tela</translation>
+    </message>
+    <message>
+        <source>Crop</source>
+        <translation>Cortar</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+</context>
+<context>
+    <name>AnnotateView</name>
+    <message>
+        <source>Annotate is unavailable</source>
+        <translation>A anotação não está disponível</translation>
+    </message>
+</context>
+<context>
     <name>AppMarks</name>
     <message>
         <source>Apps</source>
@@ -862,10 +959,147 @@
     </message>
 </context>
 <context>
+    <name>CaptureAudio</name>
+    <message>
+        <source>No sound</source>
+        <translation>Sem som</translation>
+    </message>
+    <message>
+        <source>Microphone</source>
+        <translation>Microfone</translation>
+    </message>
+    <message>
+        <source>System audio</source>
+        <translation>Áudio do sistema</translation>
+    </message>
+    <message>
+        <source>System audio and mic</source>
+        <translation>Áudio do sistema e microfone</translation>
+    </message>
+</context>
+<context>
+    <name>CaptureBar</name>
+    <message>
+        <source>Capture</source>
+        <translation>Captura</translation>
+    </message>
+    <message>
+        <source>Screenshot</source>
+        <translation>Captura de tela</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>Gravar</translation>
+    </message>
+    <message>
+        <source>Area</source>
+        <translation>Área</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Janela</translation>
+    </message>
+    <message>
+        <source>Monitor</source>
+        <translation>Monitor</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>Região</translation>
+    </message>
+    <message>
+        <source>Annotate the screen</source>
+        <translation>Anotar na tela</translation>
+    </message>
+    <message>
+        <source>Pick a color</source>
+        <translation>Selecionar uma cor</translation>
+    </message>
+    <message>
+        <source>Text from a region</source>
+        <translation>Texto de uma região</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Opções</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
     <name>CaptureItems</name>
     <message>
         <source>Set in the Nix configuration</source>
         <translation>Definido na configuração do Nix</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Áudio</translation>
+    </message>
+    <message>
+        <source>No sound</source>
+        <translation>Sem som</translation>
+    </message>
+    <message>
+        <source>Microphone</source>
+        <translation>Microfone</translation>
+    </message>
+    <message>
+        <source>System audio</source>
+        <translation>Áudio do sistema</translation>
+    </message>
+    <message>
+        <source>System audio and microphone</source>
+        <translation>Áudio do sistema e microfone</translation>
+    </message>
+    <message>
+        <source>System audio is what the speakers play.</source>
+        <translation>O áudio do sistema é o que os alto-falantes tocam.</translation>
+    </message>
+    <message>
+        <source>The record keys use this too.</source>
+        <translation>Os atalhos de gravação também usam isto.</translation>
+    </message>
+    <message>
+        <source>Show the pointer</source>
+        <translation>Mostrar o ponteiro</translation>
+    </message>
+    <message>
+        <source>Save to %1</source>
+        <translation>Salvar em %1</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>Última: %1</translation>
+    </message>
+    <message>
+        <source>Delay</source>
+        <translation>Atraso</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 segundos</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 segundos</translation>
+    </message>
+</context>
+<context>
+    <name>CaptureRecord</name>
+    <message>
+        <source>Stop recording</source>
+        <translation>Parar gravação</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>Gravar</translation>
     </message>
 </context>
 <context>
@@ -1128,6 +1362,29 @@
     </message>
 </context>
 <context>
+    <name>CountdownRow</name>
+    <message>
+        <source>Recording in %1</source>
+        <translation>Gravando em %1</translation>
+    </message>
+    <message>
+        <source>Text in %1</source>
+        <translation>Texto em %1</translation>
+    </message>
+    <message>
+        <source>Screenshot in %1</source>
+        <translation>Captura em %1</translation>
+    </message>
+    <message>
+        <source>%1 seconds</source>
+        <translation>%1 segundos</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
     <name>CountryPicker</name>
     <message>
         <source>No country matches</source>
@@ -1147,6 +1404,29 @@
     <message>
         <source>Connecting</source>
         <translation>Conectando</translation>
+    </message>
+</context>
+<context>
+    <name>CropBar</name>
+    <message>
+        <source>Crop</source>
+        <translation>Cortar</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>Proporção</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>Livre</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Aplicar</translation>
     </message>
 </context>
 <context>
@@ -2299,6 +2579,21 @@
     <message>
         <source>Set in the Nix configuration</source>
         <translation>Definido na configuração do Nix</translation>
+    </message>
+</context>
+<context>
+    <name>InkOutput</name>
+    <message>
+        <source>the screen could not be copied</source>
+        <translation>não foi possível copiar a tela</translation>
+    </message>
+    <message>
+        <source>the image was empty</source>
+        <translation>a imagem estava vazia</translation>
+    </message>
+    <message>
+        <source>the drawing could not be grabbed</source>
+        <translation>não foi possível capturar o desenho</translation>
     </message>
 </context>
 <context>
@@ -4850,6 +5145,17 @@
     </message>
 </context>
 <context>
+    <name>Selection</name>
+    <message>
+        <source>Click a window</source>
+        <translation>Clique em uma janela</translation>
+    </message>
+    <message>
+        <source>Drag a region or click for the whole screen</source>
+        <translation>Arraste uma região ou clique para a tela inteira</translation>
+    </message>
+</context>
+<context>
     <name>Session</name>
     <message>
         <source>isla-system is not running.</source>
@@ -4930,6 +5236,25 @@
     <message>
         <source>Windows</source>
         <translation>Janelas</translation>
+    </message>
+</context>
+<context>
+    <name>ShotNotice</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Editar</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Pasta</translation>
+    </message>
+    <message>
+        <source>Copied, and saved to %1</source>
+        <translation>Copiada e salva em %1</translation>
     </message>
 </context>
 <context>
@@ -5327,6 +5652,13 @@
     <message>
         <source>Gone</source>
         <translation>Removido</translation>
+    </message>
+</context>
+<context>
+    <name>TextEntry</name>
+    <message>
+        <source>Text</source>
+        <translation>Texto</translation>
     </message>
 </context>
 <context>

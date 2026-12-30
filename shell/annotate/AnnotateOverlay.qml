@@ -97,7 +97,7 @@ PanelWindow {
         onStatusChanged: {
             if (status !== Loader.Error)
                 return;
-            console.warn("isla: Annotate is unavailable (Isla.Ink did not load)");
+            console.warn("isla: Annotate is unavailable (Isla.Ink did not load)"); // i18n: not text
             Qt.callLater(Annotate.unavailable);
         }
     }

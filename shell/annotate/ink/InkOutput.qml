@@ -24,7 +24,7 @@ Item {
         if (picture !== null || Annotate.frozen)
             grab(kind, area);
         else
-            snap.take(ok => ok ? grab(kind, area) : Annotate.failed("the screen could not be copied"));
+            snap.take(ok => ok ? grab(kind, area) : Annotate.failed("the screen could not be copied", qsTr("the screen could not be copied"))); // i18n: not text
     }
 
     // Pixels per layer unit: the image's, or the copy's from its area,
@@ -67,10 +67,10 @@ Item {
                 snap.drop();
             exporter.kind = kind;
             if (!exporter.write(result.image, crop, [pathFor(kind)], kind === "shot" || (kind === "done" && !replace), expect))
-                Qt.callLater(Annotate.failed, "the image was empty");
+                Qt.callLater(Annotate.failed, "the image was empty", qsTr("the image was empty")); // i18n: not text
         }, size);
         if (!ok)
-            Annotate.failed("the drawing could not be grabbed");
+            Annotate.failed("the drawing could not be grabbed", qsTr("the drawing could not be grabbed")); // i18n: not text
     }
 
     // Ending the session destroys this layer: never inside the exporter's

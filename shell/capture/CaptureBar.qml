@@ -40,12 +40,12 @@ Row {
     spacing: 4
 
     Accessible.role: Accessible.ToolBar
-    Accessible.name: "Capture"
+    Accessible.name: qsTr("Capture")
 
     Segmented {
         anchors.verticalCenter: parent.verticalCenter
-        label: "Capture"
-        options: [["screenshot", "Screenshot", Theme.glyph.capture], ["record", "Record", Theme.glyph.recordCircle]]
+        label: qsTr("Capture")
+        options: [["screenshot", qsTr("Screenshot"), Theme.glyph.capture], ["record", qsTr("Record"), Theme.glyph.recordCircle]]
         current: Capture.mode
         onPicked: value => bar.use(() => Capture.setMode(value))
     }
@@ -55,7 +55,7 @@ Row {
     }
 
     Repeater {
-        model: bar.shots ? [["area", Theme.glyph.selectionDrag, IslaState.withKey("Area", "capture", true)], ["window", Theme.glyph.window, IslaState.withKey("Window", "shot-window")], ["monitor", Theme.glyph.monitor, IslaState.withKey("Monitor", "shot-monitor")]] : [["region", Theme.glyph.selectionDrag, IslaState.withKey("Region", "record-region")], ["monitor", Theme.glyph.monitor, IslaState.withKey("Monitor", "record-monitor")]]
+        model: bar.shots ? [["area", Theme.glyph.selectionDrag, IslaState.withKey(qsTr("Area"), "capture", true)], ["window", Theme.glyph.window, IslaState.withKey(qsTr("Window"), "shot-window")], ["monitor", Theme.glyph.monitor, IslaState.withKey(qsTr("Monitor"), "shot-monitor")]] : [["region", Theme.glyph.selectionDrag, IslaState.withKey(qsTr("Region"), "record-region")], ["monitor", Theme.glyph.monitor, IslaState.withKey(qsTr("Monitor"), "record-monitor")]]
 
         ToolButton {
             required property var modelData
@@ -77,21 +77,21 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         visible: bar.shots
         glyph: Theme.glyph.pen
-        label: IslaState.withKey("Annotate the screen", "annotate")
+        label: IslaState.withKey(qsTr("Annotate the screen"), "annotate") // i18n: not text
         onClicked: bar.use(Capture.annotate)
     }
     ToolButton {
         anchors.verticalCenter: parent.verticalCenter
         visible: bar.shots
         glyph: Theme.glyph.eyedropper
-        label: IslaState.withKey("Pick a color", "color")
+        label: IslaState.withKey(qsTr("Pick a color"), "color") // i18n: not text
         onClicked: Capture.pickColor()
     }
     ToolButton {
         anchors.verticalCenter: parent.verticalCenter
         visible: bar.shots
         glyph: Theme.glyph.textRecognition
-        label: IslaState.withKey("Text from a region", "text")
+        label: IslaState.withKey(qsTr("Text from a region"), "text") // i18n: not text
         on: Capture.target === "text"
         onClicked: bar.use(() => Capture.setTarget("text"))
     }
@@ -114,7 +114,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         small: true
         trailing: Theme.glyph.chevronDown
-        text: "Options"
+        text: qsTr("Options")
         onClicked: bar.use(() => bar.menu("options", options))
     }
 
@@ -127,7 +127,7 @@ Row {
     ToolButton {
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.close
-        label: "Close"
+        label: qsTr("Close")
         onClicked: Annotate.cancel()
     }
 }

@@ -14,7 +14,7 @@ Scope {
         target: Hyprland
 
         function onRawEvent(event) {
-            if (event.name === "custom" && event.data.startsWith("isla-capture "))
+            if (event.name === "custom" && event.data.startsWith("isla-capture ")) // i18n: not text
                 root.session.command(event.data.substring(13));
         }
     }

@@ -57,7 +57,7 @@ Item {
         busy = false;
         if (!ok) {
             copy.active = false;
-            console.warn("isla: annotate could not copy the screen");
+            console.warn("isla: annotate could not copy the screen"); // i18n: not text
         }
         const then = after;
         after = null;

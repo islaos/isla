@@ -121,7 +121,7 @@ CaptureSession {
     // fallback quickshell.service's stop bound them to (ISLA_SHOT_FALLBACK,
     // modules/shot-fallback.sh). shell.qml calls it once at start.
     function start() {
-        const fallback = Quickshell.env("ISLA_SHOT_FALLBACK");
+        const fallback = Quickshell.env("ISLA_SHOT_FALLBACK"); // i18n: not text
         if (fallback)
             Quickshell.execDetached([fallback, "disarm"]);
     }

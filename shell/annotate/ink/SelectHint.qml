@@ -44,7 +44,7 @@ Rectangle {
                 id: esc
 
                 anchors.centerIn: parent
-                text: "Esc"
+                text: "Esc" // i18n: not text
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(11)
                 color: Theme.inkDim

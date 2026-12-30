@@ -6,6 +6,7 @@ import qs.apps.spotify
 import qs.apps.spotify.browse.results.kit
 import qs.services.state
 import "../selection.js" as Selection
+import "../../service/rows/words.js" as Words
 
 // Slot k of a pool of N shows the row i in [first, first + N) with
 // i = k (mod N): when the window moves by a row, one slot changes rows.
@@ -104,8 +105,8 @@ Item {
 
         sourceComponent: NoteRow {
             glyph: slot.modelData.glyph || "info"
-            title: slot.modelData.title || ""
-            text: slot.modelData.text || ""
+            title: Words.of(slot.modelData, "title") // i18n: not text
+            text: Words.of(slot.modelData, "text") // i18n: not text
         }
     }
 

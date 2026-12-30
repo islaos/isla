@@ -337,6 +337,21 @@
     </message>
 </context>
 <context>
+    <name>AuthProcs</name>
+    <message>
+        <source>Spotify sign-in ended.</source>
+        <translation>O login do Spotify expirou.</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t refresh the Spotify sign-in.</source>
+        <translation>Não foi possível renovar o login do Spotify.</translation>
+    </message>
+    <message>
+        <source>Sign-in stopped before Spotify answered.</source>
+        <translation>O login parou antes de o Spotify responder.</translation>
+    </message>
+</context>
+<context>
     <name>AwakeGroup</name>
     <message>
         <source>Keep awake</source>
@@ -1092,6 +1107,32 @@
     </message>
 </context>
 <context>
+    <name>CopyBadge</name>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+</context>
+<context>
+    <name>CopyableFacts</name>
+    <message>
+        <source>Redirect URI</source>
+        <translation>URI de redirecionamento</translation>
+    </message>
+    <message>
+        <source>Client ID file</source>
+        <translation>Arquivo do ID</translation>
+    </message>
+    <message>
+        <source>Copy %1</source>
+        <translation>Copiar %1</translation>
+    </message>
+</context>
+<context>
     <name>CountRow</name>
     <message>
         <source>started %1 ago</source>
@@ -1260,6 +1301,17 @@
     </message>
 </context>
 <context>
+    <name>DeviceChip</name>
+    <message>
+        <source>Choose a device</source>
+        <translation>Escolher um dispositivo</translation>
+    </message>
+    <message>
+        <source>No device</source>
+        <translation>Nenhum dispositivo</translation>
+    </message>
+</context>
+<context>
     <name>DeviceGroup</name>
     <message>
         <source>Sound plays on %1</source>
@@ -1303,6 +1355,31 @@
     </message>
 </context>
 <context>
+    <name>DeviceLabel</name>
+    <message>
+        <source>No device</source>
+        <translation>Nenhum dispositivo</translation>
+    </message>
+    <message>
+        <source>Playing on %1</source>
+        <translation>Tocando em %1</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceList</name>
+    <message>
+        <source>Playing on %1</source>
+        <translation>Tocando em %1</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceLookup</name>
+    <message>
+        <source>“%1” is offline. Is spotifyd running?</source>
+        <translation>“%1” está offline. O spotifyd está em execução?</translation>
+    </message>
+</context>
+<context>
     <name>DevicePick</name>
     <message>
         <source>Input</source>
@@ -1342,6 +1419,46 @@
     <message>
         <source>Connect</source>
         <translation>Conectar</translation>
+    </message>
+    <message>
+        <source>Can’t be controlled</source>
+        <translation>Não pode ser controlado</translation>
+    </message>
+    <message>
+        <source>Playing here</source>
+        <translation>Tocando aqui</translation>
+    </message>
+    <message>
+        <source>Playing now</source>
+        <translation>Tocando agora</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>Conectando…</translation>
+    </message>
+    <message>
+        <source>This computer</source>
+        <translation>Este computador</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>Celular</translation>
+    </message>
+    <message>
+        <source>Speaker</source>
+        <translation>Alto-falante</translation>
+    </message>
+    <message>
+        <source>TV</source>
+        <translation>TV</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>Computador</translation>
+    </message>
+    <message>
+        <source>Fixed volume</source>
+        <translation>Volume fixo</translation>
     </message>
 </context>
 <context>
@@ -1410,6 +1527,39 @@
     <message>
         <source>Notifications</source>
         <translation>Notificações</translation>
+    </message>
+</context>
+<context>
+    <name>DrawerHead</name>
+    <message>
+        <source>Play on</source>
+        <translation>Tocar em</translation>
+    </message>
+</context>
+<context>
+    <name>DrillHeader</name>
+    <message>
+        <source>Back</source>
+        <translation>Voltar</translation>
+    </message>
+</context>
+<context>
+    <name>DrillHero</name>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Shuffle</source>
+        <translation>Aleatório</translation>
+    </message>
+    <message>
+        <source>Remove from your library</source>
+        <translation>Remover da biblioteca</translation>
+    </message>
+    <message>
+        <source>Save to your library</source>
+        <translation>Salvar na biblioteca</translation>
     </message>
 </context>
 <context>
@@ -1633,6 +1783,13 @@
     </message>
 </context>
 <context>
+    <name>FlyingCover</name>
+    <message>
+        <source>Open the album</source>
+        <translation>Abrir o álbum</translation>
+    </message>
+</context>
+<context>
     <name>FocusBlockGlance</name>
     <message>
         <source>Focus</source>
@@ -1757,6 +1914,13 @@
     <message>
         <source>Scrolls below here</source>
         <translation>Rola a partir daqui</translation>
+    </message>
+</context>
+<context>
+    <name>FollowChip</name>
+    <message>
+        <source>Back to the current line</source>
+        <translation>Voltar ao verso atual</translation>
     </message>
 </context>
 <context>
@@ -2166,6 +2330,25 @@
     </message>
 </context>
 <context>
+    <name>IdleState</name>
+    <message>
+        <source>Nothing playing</source>
+        <translation>Nada tocando</translation>
+    </message>
+    <message>
+        <source>Start something here, or from Spotify on any of your devices.</source>
+        <translation>Comece algo aqui ou pelo Spotify em qualquer dispositivo seu.</translation>
+    </message>
+    <message>
+        <source>Play Liked Songs</source>
+        <translation>Tocar músicas curtidas</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Buscar</translation>
+    </message>
+</context>
+<context>
     <name>InUseGroup</name>
     <message>
         <source>Microphone muted for every app</source>
@@ -2539,6 +2722,44 @@
     </message>
 </context>
 <context>
+    <name>LikeButton</name>
+    <message>
+        <source>Remove from Your Episodes</source>
+        <translation>Remover de Seus episódios</translation>
+    </message>
+    <message>
+        <source>Save episode</source>
+        <translation>Salvar episódio</translation>
+    </message>
+    <message>
+        <source>Remove from Liked Songs</source>
+        <translation>Remover de Músicas curtidas</translation>
+    </message>
+    <message>
+        <source>Save to Liked Songs</source>
+        <translation>Salvar em Músicas curtidas</translation>
+    </message>
+</context>
+<context>
+    <name>LikeToggle</name>
+    <message>
+        <source>Saved to Your Episodes</source>
+        <translation>Salvo em Seus episódios</translation>
+    </message>
+    <message>
+        <source>Saved to Liked Songs</source>
+        <translation>Salva em Músicas curtidas</translation>
+    </message>
+    <message>
+        <source>Removed from Your Episodes</source>
+        <translation>Removido de Seus episódios</translation>
+    </message>
+    <message>
+        <source>Removed from Liked Songs</source>
+        <translation>Removida de Músicas curtidas</translation>
+    </message>
+</context>
+<context>
     <name>LinksGroup</name>
     <message>
         <source>VPN</source>
@@ -2575,6 +2796,17 @@
     <message>
         <source>Hidden networks, static IP, proxies</source>
         <translation>Redes ocultas, IP fixo, proxies</translation>
+    </message>
+</context>
+<context>
+    <name>ListStates</name>
+    <message>
+        <source>Couldn’t load this list</source>
+        <translation>Não foi possível carregar a lista</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar novamente</translation>
     </message>
 </context>
 <context>
@@ -2705,6 +2937,35 @@
     </message>
 </context>
 <context>
+    <name>LyricSlot</name>
+    <message>
+        <source>Lyrics start in %1</source>
+        <translation>A letra começa em %1</translation>
+    </message>
+</context>
+<context>
+    <name>LyricStrip</name>
+    <message>
+        <source>Open the lyrics</source>
+        <translation>Abrir a letra</translation>
+    </message>
+    <message>
+        <source>No lyrics for this song</source>
+        <translation>Sem letra para esta música</translation>
+    </message>
+</context>
+<context>
+    <name>LyricViewport</name>
+    <message>
+        <source>Lyrics from LRCLIB · no timing, scroll to read</source>
+        <translation>Letra do LRCLIB · sem sincronia, role para ler</translation>
+    </message>
+    <message>
+        <source>Lyrics from LRCLIB</source>
+        <translation>Letra do LRCLIB</translation>
+    </message>
+</context>
+<context>
     <name>LyricsCard</name>
     <message>
         <source>%1, synced lyrics</source>
@@ -2720,6 +2981,81 @@
     <message>
         <source>Lyrics</source>
         <translation>Letras</translation>
+    </message>
+</context>
+<context>
+    <name>LyricsHeader</name>
+    <message>
+        <source>Word by word</source>
+        <translation>Palavra a palavra</translation>
+    </message>
+    <message>
+        <source>Synced</source>
+        <translation>Sincronizada</translation>
+    </message>
+    <message>
+        <source>Not synced</source>
+        <translation>Sem sincronia</translation>
+    </message>
+    <message>
+        <source>Timing %1 s</source>
+        <translation>Ajuste %1 s</translation>
+    </message>
+    <message>
+        <source>en</source>
+        <comment>locale code for day and month names</comment>
+        <translation>pt_BR</translation>
+    </message>
+    <message>
+        <source>Back to the player (Esc)</source>
+        <translation>Voltar ao player (Esc)</translation>
+    </message>
+</context>
+<context>
+    <name>LyricsView</name>
+    <message>
+        <source>Instrumental</source>
+        <translation>Instrumental</translation>
+    </message>
+    <message>
+        <source>This track has no words. Enjoy the music.</source>
+        <translation>Esta faixa não tem letra. Aproveite a música.</translation>
+    </message>
+    <message>
+        <source>No lyrics for this song</source>
+        <translation>Sem letra para esta música</translation>
+    </message>
+    <message>
+        <source>LRCLIB doesn’t have them yet. They may show up later.</source>
+        <translation>O LRCLIB ainda não tem. Ela pode aparecer depois.</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar novamente</translation>
+    </message>
+    <message>
+        <source>Can’t reach LRCLIB</source>
+        <translation>Sem acesso ao LRCLIB</translation>
+    </message>
+    <message>
+        <source>Lyrics come back when the connection does.</source>
+        <translation>A letra volta quando a conexão voltar.</translation>
+    </message>
+    <message>
+        <source>Lyrics are unavailable</source>
+        <translation>Letra indisponível</translation>
+    </message>
+    <message>
+        <source>Isla’s playback module didn’t load.</source>
+        <translation>O módulo de reprodução da Isla não carregou.</translation>
+    </message>
+    <message>
+        <source>Episodes have no lyrics</source>
+        <translation>Episódios não têm letra</translation>
+    </message>
+    <message>
+        <source>Lyrics come back with the next song.</source>
+        <translation>A letra volta na próxima música.</translation>
     </message>
 </context>
 <context>
@@ -2887,6 +3223,44 @@
     <message>
         <source>Mute microphone</source>
         <translation>Silenciar microfone</translation>
+    </message>
+</context>
+<context>
+    <name>MiniButtons</name>
+    <message>
+        <source>Lyrics</source>
+        <translation>Letra</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próxima</translation>
+    </message>
+</context>
+<context>
+    <name>MiniPlayer</name>
+    <message>
+        <source>Nothing playing</source>
+        <translation>Nada tocando</translation>
+    </message>
+    <message>
+        <source>Type to search</source>
+        <translation>Digite para buscar</translation>
+    </message>
+    <message>
+        <source>Show the player</source>
+        <translation>Mostrar o player</translation>
     </message>
 </context>
 <context>
@@ -3178,6 +3552,17 @@
     <message>
         <source>Cancel switch</source>
         <translation>Cancelar a troca</translation>
+    </message>
+</context>
+<context>
+    <name>NoDevices</name>
+    <message>
+        <source>No devices online</source>
+        <translation>Nenhum dispositivo online</translation>
+    </message>
+    <message>
+        <source>Start spotifyd, or open Spotify on a phone or speaker.</source>
+        <translation>Inicie o spotifyd ou abra o Spotify em um celular ou alto-falante.</translation>
     </message>
 </context>
 <context>
@@ -3480,6 +3865,25 @@
     </message>
 </context>
 <context>
+    <name>OfflineRow</name>
+    <message>
+        <source>Can’t reach Spotify. %1</source>
+        <translation>Sem acesso ao Spotify. %1</translation>
+    </message>
+    <message>
+        <source>Can’t reach Spotify</source>
+        <translation>Sem acesso ao Spotify</translation>
+    </message>
+    <message>
+        <source>Retrying in %1 s</source>
+        <translation>Nova tentativa em %1 s</translation>
+    </message>
+    <message>
+        <source>Retrying now</source>
+        <translation>Tentando novamente</translation>
+    </message>
+</context>
+<context>
     <name>OptionCard</name>
     <message>
         <source>invite</source>
@@ -3534,6 +3938,13 @@
     <message>
         <source>Pair</source>
         <translation>Parear</translation>
+    </message>
+</context>
+<context>
+    <name>PageFill</name>
+    <message>
+        <source>Couldn’t load the whole list to sort it</source>
+        <translation>Não foi possível carregar a lista toda para ordenar</translation>
     </message>
 </context>
 <context>
@@ -3664,6 +4075,16 @@
     <message>
         <source>No other devices in this tailnet yet.</source>
         <translation>Ainda não há outros dispositivos nesta tailnet.</translation>
+    </message>
+</context>
+<context>
+    <name>PendingChip</name>
+    <message numerus="yes">
+        <source>%n change(s) waiting</source>
+        <translation>
+            <numerusform>%n alteração pendente</numerusform>
+            <numerusform>%n alterações pendentes</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -3824,6 +4245,43 @@
     </message>
 </context>
 <context>
+    <name>PlayHereSwitch</name>
+    <message>
+        <source>Always play on %1</source>
+        <translation>Sempre tocar em %1</translation>
+    </message>
+    <message>
+        <source>When you press play with no device active</source>
+        <translation>Ao tocar sem nenhum dispositivo ativo</translation>
+    </message>
+</context>
+<context>
+    <name>PlayerCommands</name>
+    <message>
+        <source>No device online to play on</source>
+        <translation>Nenhum dispositivo online para tocar</translation>
+    </message>
+    <message>
+        <source>Playing on the selected device</source>
+        <translation>Tocando no dispositivo selecionado</translation>
+    </message>
+</context>
+<context>
+    <name>PlayerShortcuts</name>
+    <message>
+        <source>Search</source>
+        <translation>Buscar</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Fila</translation>
+    </message>
+    <message>
+        <source>Lyrics</source>
+        <translation>Letra</translation>
+    </message>
+</context>
+<context>
     <name>PluginItem</name>
     <message>
         <source>%1 by %2</source>
@@ -3877,6 +4335,17 @@
     </message>
 </context>
 <context>
+    <name>PositionRow</name>
+    <message>
+        <source>Playback position</source>
+        <translation>Posição da reprodução</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+</context>
+<context>
     <name>Power</name>
     <message>
         <source>an app</source>
@@ -3912,6 +4381,21 @@
     <message>
         <source>Control center</source>
         <translation>Central de controle</translation>
+    </message>
+</context>
+<context>
+    <name>PremiumCard</name>
+    <message>
+        <source>Playing from Isla needs Spotify Premium. Browsing and lyrics still work.</source>
+        <translation>Tocar pela Isla exige o Spotify Premium. Navegação e letras continuam funcionando.</translation>
+    </message>
+    <message>
+        <source>Playing from Isla needs Spotify Premium</source>
+        <translation>Tocar pela Isla exige o Spotify Premium</translation>
+    </message>
+    <message>
+        <source>Browsing and lyrics still work.</source>
+        <translation>Navegação e letras continuam funcionando.</translation>
     </message>
 </context>
 <context>
@@ -4019,6 +4503,46 @@
     <message>
         <source>Connecting</source>
         <translation>Conectando</translation>
+    </message>
+</context>
+<context>
+    <name>QueueCountChip</name>
+    <message>
+        <source>Queue</source>
+        <translation>Fila</translation>
+    </message>
+</context>
+<context>
+    <name>QueueDevices</name>
+    <message>
+        <source>Signed in as %1</source>
+        <translation>Conectado como %1</translation>
+    </message>
+</context>
+<context>
+    <name>QueueGrip</name>
+    <message>
+        <source>Drag to reorder</source>
+        <translation>Arraste para reordenar</translation>
+    </message>
+</context>
+<context>
+    <name>QueueHint</name>
+    <message>
+        <source> to queue</source>
+        <extracomment>After the Shift and Enter key caps.</extracomment>
+        <translation> para a fila</translation>
+    </message>
+</context>
+<context>
+    <name>QueueStore</name>
+    <message>
+        <source>Added to the queue</source>
+        <translation>Adicionada à fila</translation>
+    </message>
+    <message>
+        <source>Removed from the queue</source>
+        <translation>Removida da fila</translation>
     </message>
 </context>
 <context>
@@ -4370,6 +4894,25 @@
     </message>
 </context>
 <context>
+    <name>RowTrail</name>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Remove from the queue</source>
+        <translation>Remover da fila</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>Abrir %1</translation>
+    </message>
+</context>
+<context>
     <name>RsvpBlock</name>
     <message>
         <source>Read only (ICS): reply in Google Calendar</source>
@@ -4534,6 +5077,18 @@
         <source>Search countries</source>
         <translation>Buscar países</translation>
     </message>
+    <message>
+        <source>Search Spotify</source>
+        <translation>Buscar no Spotify</translation>
+    </message>
+    <message>
+        <source>Search songs, artists, albums and podcasts</source>
+        <translation>Busque músicas, artistas, álbuns e podcasts</translation>
+    </message>
+    <message>
+        <source>Clear the search</source>
+        <translation>Limpar a busca</translation>
+    </message>
 </context>
 <context>
     <name>SectionLine</name>
@@ -4555,6 +5110,49 @@
             <numerusform>%n evento</numerusform>
             <numerusform>%n eventos</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>SectionTabs</name>
+    <message>
+        <source>Home</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <source>Playlists</source>
+        <translation>Playlists</translation>
+    </message>
+    <message>
+        <source>Albums</source>
+        <translation>Álbuns</translation>
+    </message>
+    <message>
+        <source>Artists</source>
+        <translation>Artistas</translation>
+    </message>
+    <message>
+        <source>Liked</source>
+        <translation>Curtidas</translation>
+    </message>
+    <message>
+        <source>Recent</source>
+        <translation>Recentes</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Fila</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tudo</translation>
+    </message>
+    <message>
+        <source>Songs</source>
+        <translation>Músicas</translation>
+    </message>
+    <message>
+        <source>Podcasts</source>
+        <translation>Podcasts</translation>
     </message>
 </context>
 <context>
@@ -4590,6 +5188,101 @@
     <message>
         <source>Set in the Nix configuration</source>
         <translation>Definido na configuração do Nix</translation>
+    </message>
+</context>
+<context>
+    <name>SetupCard</name>
+    <message>
+        <source>Your session ended. Sign in again.</source>
+        <translation>Sua sessão expirou. Entre novamente.</translation>
+    </message>
+    <message>
+        <source>Open the dashboard</source>
+        <translation>Abrir o painel</translation>
+    </message>
+    <message>
+        <source>Open the page again</source>
+        <translation>Abrir a página de novo</translation>
+    </message>
+    <message>
+        <source>Sign in with Spotify</source>
+        <translation>Entrar com o Spotify</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>SetupHead</name>
+    <message>
+        <source>Set up Spotify</source>
+        <translation>Configurar o Spotify</translation>
+    </message>
+    <message>
+        <source>Finish in your browser</source>
+        <translation>Conclua no navegador</translation>
+    </message>
+    <message>
+        <source>Connect Spotify</source>
+        <translation>Conectar o Spotify</translation>
+    </message>
+    <message>
+        <source>Isla talks to Spotify through an app of your own. Three steps, once.</source>
+        <translation>A Isla fala com o Spotify por um app seu. Três passos, uma vez só.</translation>
+    </message>
+    <message>
+        <source>Approve Isla on the Spotify page that just opened. This card moves on by itself.</source>
+        <translation>Autorize a Isla na página do Spotify que abriu. Este cartão avança sozinho.</translation>
+    </message>
+    <message>
+        <source>Sign in once in your browser. Isla stays signed in after that.</source>
+        <translation>Entre uma vez no navegador. Depois a Isla continua conectada.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSteps</name>
+    <message>
+        <source>Create an app in the Spotify dashboard with &lt;b&gt;Web API&lt;/b&gt; ticked.</source>
+        <translation>Crie um app no painel do Spotify com &lt;b&gt;Web API&lt;/b&gt; marcada.</translation>
+    </message>
+    <message>
+        <source>Add the redirect URI below to the app.</source>
+        <translation>Adicione ao app a URI de redirecionamento abaixo.</translation>
+    </message>
+    <message>
+        <source>Save its client ID in the file below as</source>
+        <translation>Salve o ID do cliente no arquivo abaixo como</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWaiting</name>
+    <message>
+        <source>Waiting for Spotify</source>
+        <translation>Aguardando o Spotify</translation>
+    </message>
+    <message>
+        <source>listening on %1</source>
+        <translation>escutando em %1</translation>
+    </message>
+</context>
+<context>
+    <name>ShortcutSheet</name>
+    <message>
+        <source>Keyboard shortcuts</source>
+        <translation>Atalhos de teclado</translation>
+    </message>
+    <message>
+        <source>Close the shortcuts</source>
+        <translation>Fechar os atalhos</translation>
+    </message>
+    <message>
+        <source>to close</source>
+        <translation>para fechar</translation>
     </message>
 </context>
 <context>
@@ -4678,6 +5371,13 @@
     </message>
 </context>
 <context>
+    <name>SortButton</name>
+    <message>
+        <source>Sorting, %1 of %2</source>
+        <translation>Ordenando, %1 de %2</translation>
+    </message>
+</context>
+<context>
     <name>SoundPage</name>
     <message>
         <source>Sound</source>
@@ -4733,6 +5433,17 @@
     <message>
         <source>Playing now</source>
         <translation>Tocando agora</translation>
+    </message>
+</context>
+<context>
+    <name>SpotifyApi</name>
+    <message>
+        <source>Spotify is off in Island settings.</source>
+        <translation>O Spotify está desativado nos ajustes da Island.</translation>
+    </message>
+    <message>
+        <source>Not signed in to Spotify.</source>
+        <translation>Sem login no Spotify.</translation>
     </message>
 </context>
 <context>
@@ -5228,10 +5939,87 @@
     </message>
 </context>
 <context>
+    <name>TrackHeader</name>
+    <message>
+        <source>Nothing playing</source>
+        <translation>Nada tocando</translation>
+    </message>
+    <message>
+        <source>Spotify has nothing loaded</source>
+        <translation>O Spotify não tem nada carregado</translation>
+    </message>
+</context>
+<context>
+    <name>TransportControls</name>
+    <message>
+        <source>Back 15 seconds</source>
+        <translation>Voltar 15 segundos</translation>
+    </message>
+    <message>
+        <source>Shuffle on</source>
+        <translation>Aleatório ativado</translation>
+    </message>
+    <message>
+        <source>Shuffle off</source>
+        <translation>Aleatório desativado</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próxima</translation>
+    </message>
+    <message>
+        <source>Forward 30 seconds</source>
+        <translation>Avançar 30 segundos</translation>
+    </message>
+    <message>
+        <source>Repeat this song</source>
+        <translation>Repetir esta música</translation>
+    </message>
+    <message>
+        <source>Repeat on</source>
+        <translation>Repetir ativado</translation>
+    </message>
+    <message>
+        <source>Repeat off</source>
+        <translation>Repetir desativado</translation>
+    </message>
+</context>
+<context>
     <name>ViewerHead</name>
     <message>
         <source>Show in folder</source>
         <translation>Mostrar na pasta</translation>
+    </message>
+</context>
+<context>
+    <name>VolumeControl</name>
+    <message>
+        <source>Unmute</source>
+        <translation>Ativar som</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>Silenciar</translation>
+    </message>
+    <message>
+        <source>Spotify volume</source>
+        <translation>Volume do Spotify</translation>
+    </message>
+    <message>
+        <source>This device has a fixed volume</source>
+        <translation>Este dispositivo tem volume fixo</translation>
     </message>
 </context>
 <context>
@@ -5767,6 +6555,29 @@
     </message>
 </context>
 <context>
+    <name>api-transport</name>
+    <message>
+        <source>Can’t reach Spotify</source>
+        <translation>Sem acesso ao Spotify</translation>
+    </message>
+    <message>
+        <source>Playing from Isla needs Spotify Premium</source>
+        <translation>Tocar pela Isla exige o Spotify Premium</translation>
+    </message>
+    <message>
+        <source>No device online to play on</source>
+        <translation>Nenhum dispositivo online para tocar</translation>
+    </message>
+    <message>
+        <source>Spotify asked to slow down. Back in %1 s.</source>
+        <translation>O Spotify pediu uma pausa. Volta em %1 s.</translation>
+    </message>
+    <message>
+        <source>Spotify answered %1.</source>
+        <translation>O Spotify respondeu %1.</translation>
+    </message>
+</context>
+<context>
     <name>apps</name>
     <message>
         <source>An app</source>
@@ -5832,6 +6643,125 @@
     <message>
         <source>Fastest server</source>
         <translation>Servidor mais rápido</translation>
+    </message>
+</context>
+<context>
+    <name>dates</name>
+    <message>
+        <source>MMM d</source>
+        <translation>d &apos;de&apos; MMM</translation>
+    </message>
+    <message>
+        <source>MMM yyyy</source>
+        <translation>MMM &apos;de&apos; yyyy</translation>
+    </message>
+    <message>
+        <source>dddd</source>
+        <translation>dddd</translation>
+    </message>
+    <message>
+        <source>en</source>
+        <comment>locale code for day and month names</comment>
+        <translation>pt_BR</translation>
+    </message>
+</context>
+<context>
+    <name>empty</name>
+    <message>
+        <source>Nothing here yet</source>
+        <translation>Nada aqui ainda</translation>
+    </message>
+    <message>
+        <source>Play something in Spotify and Home fills up from your history.</source>
+        <translation>Toque algo no Spotify e o Início se enche com seu histórico.</translation>
+    </message>
+    <message>
+        <source>No results for “%1”</source>
+        <translation>Nenhum resultado para “%1”</translation>
+    </message>
+    <message>
+        <source>Check the spelling, or try an artist or album name.</source>
+        <translation>Confira a grafia ou tente o nome de um artista ou álbum.</translation>
+    </message>
+    <message>
+        <source>No playlists yet</source>
+        <translation>Nenhuma playlist ainda</translation>
+    </message>
+    <message>
+        <source>Playlists you make or follow in Spotify show up here.</source>
+        <translation>Playlists que você cria ou segue no Spotify aparecem aqui.</translation>
+    </message>
+    <message>
+        <source>No saved albums yet</source>
+        <translation>Nenhum álbum salvo ainda</translation>
+    </message>
+    <message>
+        <source>Albums you save in Spotify show up here.</source>
+        <translation>Álbuns que você salva no Spotify aparecem aqui.</translation>
+    </message>
+    <message>
+        <source>You don’t follow any artists yet</source>
+        <translation>Você ainda não segue artistas</translation>
+    </message>
+    <message>
+        <source>Artists you follow in Spotify show up here.</source>
+        <translation>Artistas que você segue no Spotify aparecem aqui.</translation>
+    </message>
+    <message>
+        <source>No liked songs yet</source>
+        <translation>Nenhuma música curtida ainda</translation>
+    </message>
+    <message>
+        <source>Tap the heart next to a title and the song shows up here.</source>
+        <translation>Toque no coração ao lado do título e a música aparece aqui.</translation>
+    </message>
+    <message>
+        <source>Nothing played yet</source>
+        <translation>Nada tocado ainda</translation>
+    </message>
+    <message>
+        <source>What you play in Spotify shows up here, from any device.</source>
+        <translation>O que você toca no Spotify aparece aqui, de qualquer dispositivo.</translation>
+    </message>
+    <message>
+        <source>The queue is empty</source>
+        <translation>A fila está vazia</translation>
+    </message>
+    <message>
+        <source>Play something, or press Shift Enter on a song to queue it.</source>
+        <translation>Toque algo ou pressione Shift Enter em uma música para pôr na fila.</translation>
+    </message>
+    <message>
+        <source>This playlist is empty</source>
+        <translation>Esta playlist está vazia</translation>
+    </message>
+    <message>
+        <source>Add songs to it in Spotify.</source>
+        <translation>Adicione músicas pelo Spotify.</translation>
+    </message>
+    <message>
+        <source>This album has no playable songs</source>
+        <translation>Este álbum não tem músicas disponíveis</translation>
+    </message>
+    <message>
+        <source>Spotify may not offer it in your country.</source>
+        <translation>O Spotify pode não oferecê-lo no seu país.</translation>
+    </message>
+    <message>
+        <source>No albums from this artist</source>
+        <translation>Nenhum álbum deste artista</translation>
+    </message>
+    <message>
+        <source>Try playing the artist from search instead.</source>
+        <translation>Tente tocar o artista pela busca.</translation>
+    </message>
+    <message>
+        <source>No episodes yet</source>
+        <translation>Nenhum episódio ainda</translation>
+    </message>
+    <message>
+        <source>New episodes of this podcast show up here.</source>
+        <translation>Novos episódios deste podcast aparecem aqui.</translation>
     </message>
 </context>
 <context>
@@ -7019,6 +7949,36 @@
     </message>
 </context>
 <context>
+    <name>helper-text</name>
+    <message>
+        <source>Sign-in timed out; start again from Isla</source>
+        <translation>O login demorou demais; comece de novo pela Isla</translation>
+    </message>
+    <message>
+        <source>The browser returned an unexpected sign-in state; start again</source>
+        <translation>O navegador devolveu um estado de login inesperado; comece de novo</translation>
+    </message>
+    <message>
+        <source>Spotify sign-in was cancelled</source>
+        <translation>O login no Spotify foi cancelado</translation>
+    </message>
+    <message>
+        <source>Spotify answered without the expected tokens</source>
+        <translation>O Spotify respondeu sem os tokens esperados</translation>
+    </message>
+    <message>
+        <source>Could not reach Spotify: %1</source>
+        <translation>Não foi possível acessar o Spotify: %1</translation>
+    </message>
+</context>
+<context>
+    <name>lists</name>
+    <message>
+        <source>This list doesn’t page.</source>
+        <translation>Esta lista não tem páginas.</translation>
+    </message>
+</context>
+<context>
     <name>locale</name>
     <message>
         <source>en</source>
@@ -7217,6 +8177,21 @@
     <message>
         <source>I&apos;ll watch the recording</source>
         <translation>Vou ver a gravação</translation>
+    </message>
+</context>
+<context>
+    <name>pages</name>
+    <message>
+        <source>Recently added</source>
+        <translation>Adicionadas recentemente</translation>
+    </message>
+    <message>
+        <source>Your order</source>
+        <translation>Sua ordem</translation>
+    </message>
+    <message>
+        <source>A to Z</source>
+        <translation>De A a Z</translation>
     </message>
 </context>
 <context>
@@ -7654,6 +8629,173 @@
     <message>
         <source>Versions of everything underneath</source>
         <translation>Versões de tudo que está por baixo</translation>
+    </message>
+</context>
+<context>
+    <name>shortcuts</name>
+    <message>
+        <source>Playback</source>
+        <translation>Reprodução</translation>
+    </message>
+    <message>
+        <source>Play or pause</source>
+        <translation>Tocar ou pausar</translation>
+    </message>
+    <message>
+        <source>Play or pause, even in search</source>
+        <translation>Tocar ou pausar, até na busca</translation>
+    </message>
+    <message>
+        <source>Previous, next song</source>
+        <translation>Música anterior, próxima</translation>
+    </message>
+    <message>
+        <source>Seek 10 s</source>
+        <translation>Avançar ou voltar 10 s</translation>
+    </message>
+    <message>
+        <source>Volume down, up</source>
+        <translation>Diminuir, aumentar volume</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>Silenciar</translation>
+    </message>
+    <message>
+        <source>Shuffle</source>
+        <translation>Aleatório</translation>
+    </message>
+    <message>
+        <source>Repeat</source>
+        <translation>Repetir</translation>
+    </message>
+    <message>
+        <source>Like</source>
+        <translation>Curtir</translation>
+    </message>
+    <message>
+        <source>Lyrics</source>
+        <translation>Letra</translation>
+    </message>
+    <message>
+        <source>Open or close the lyrics</source>
+        <translation>Abrir ou fechar a letra</translation>
+    </message>
+    <message>
+        <source>Follow the song again</source>
+        <translation>Voltar a seguir a música</translation>
+    </message>
+    <message>
+        <source>Timing earlier, later</source>
+        <translation>Adiantar, atrasar a letra</translation>
+    </message>
+    <message>
+        <source>Pick a line, play from it</source>
+        <translation>Escolher verso e tocar dele</translation>
+    </message>
+    <message>
+        <source>Navigate</source>
+        <translation>Navegação</translation>
+    </message>
+    <message>
+        <source>Search (or just type)</source>
+        <translation>Buscar (ou só digite)</translation>
+    </message>
+    <message>
+        <source>Library lists</source>
+        <translation>Listas da biblioteca</translation>
+    </message>
+    <message>
+        <source>Move in a list</source>
+        <translation>Mover na lista</translation>
+    </message>
+    <message>
+        <source>First, last in a list</source>
+        <translation>Primeiro, último da lista</translation>
+    </message>
+    <message>
+        <source>Sort the list</source>
+        <translation>Ordenar a lista</translation>
+    </message>
+    <message>
+        <source>Play the selection</source>
+        <translation>Tocar a seleção</translation>
+    </message>
+    <message>
+        <source>Add to queue</source>
+        <translation>Adicionar à fila</translation>
+    </message>
+    <message>
+        <source>Open, go back</source>
+        <translation>Abrir, voltar</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Dispositivos</translation>
+    </message>
+    <message>
+        <source>Move focus between controls</source>
+        <translation>Mover o foco nos controles</translation>
+    </message>
+    <message>
+        <source>Step back, then close</source>
+        <translation>Voltar e depois fechar</translation>
+    </message>
+    <message>
+        <source>Island</source>
+        <translation>Island</translation>
+    </message>
+    <message>
+        <source>Open or close Spotify</source>
+        <translation>Abrir ou fechar o Spotify</translation>
+    </message>
+    <message>
+        <source>Hold for key hints</source>
+        <translation>Segure para ver as teclas</translation>
+    </message>
+    <message>
+        <source>Media keys play, skip</source>
+        <translation>Teclas de mídia tocam e pulam</translation>
+    </message>
+    <message>
+        <source>This sheet</source>
+        <translation>Esta lista</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Seta para a esquerda</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Seta para a direita</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Seta para cima</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Seta para baixo</translation>
+    </message>
+    <message>
+        <source>Enter</source>
+        <translation>Enter</translation>
+    </message>
+    <message>
+        <source>Play pause key</source>
+        <translation>Tecla tocar/pausar</translation>
+    </message>
+    <message>
+        <source>Previous track key</source>
+        <translation>Tecla faixa anterior</translation>
+    </message>
+    <message>
+        <source>Next track key</source>
+        <translation>Tecla próxima faixa</translation>
+    </message>
+    <message>
+        <source> or </source>
+        <translation> ou </translation>
     </message>
 </context>
 <context>
@@ -8121,6 +9263,182 @@
     <message>
         <source>%1 %2 of %3</source>
         <translation>%1 %2 de %3</translation>
+    </message>
+    <message>
+        <source>Liked Songs</source>
+        <translation>Músicas curtidas</translation>
+    </message>
+    <message>
+        <source>Your playlists</source>
+        <translation>Suas playlists</translation>
+    </message>
+    <message>
+        <source>Your albums</source>
+        <translation>Seus álbuns</translation>
+    </message>
+    <message>
+        <source>Your artists</source>
+        <translation>Seus artistas</translation>
+    </message>
+    <message>
+        <source>Artists you follow</source>
+        <translation>Artistas que você segue</translation>
+    </message>
+    <message>
+        <source>Jump back in</source>
+        <translation>Retome de onde parou</translation>
+    </message>
+    <message>
+        <source>Your top songs this month</source>
+        <translation>Suas mais tocadas no mês</translation>
+    </message>
+    <message>
+        <source>only you see this</source>
+        <translation>só você vê</translation>
+    </message>
+    <message>
+        <source>Your most played</source>
+        <translation>Suas mais tocadas</translation>
+    </message>
+    <message>
+        <source>from your history</source>
+        <translation>do seu histórico</translation>
+    </message>
+    <message>
+        <source>Songs</source>
+        <translation>Músicas</translation>
+    </message>
+    <message>
+        <source>Artists</source>
+        <translation>Artistas</translation>
+    </message>
+    <message>
+        <source>Albums</source>
+        <translation>Álbuns</translation>
+    </message>
+    <message>
+        <source>Playlists</source>
+        <translation>Playlists</translation>
+    </message>
+    <message>
+        <source>Podcasts</source>
+        <translation>Podcasts</translation>
+    </message>
+    <message>
+        <source>Singles and EPs</source>
+        <translation>Singles e EPs</translation>
+    </message>
+    <message>
+        <source>Episodes</source>
+        <translation>Episódios</translation>
+    </message>
+    <message>
+        <source>Album</source>
+        <translation>Álbum</translation>
+    </message>
+    <message>
+        <source>Single</source>
+        <translation>Single</translation>
+    </message>
+    <message>
+        <source>Artist</source>
+        <translation>Artista</translation>
+    </message>
+    <message>
+        <source>Playlist</source>
+        <translation>Playlist</translation>
+    </message>
+    <message>
+        <source>Podcast</source>
+        <translation>Podcast</translation>
+    </message>
+    <message>
+        <source>Collaborative playlist</source>
+        <translation>Playlist colaborativa</translation>
+    </message>
+    <message>
+        <source>Playlist · %1</source>
+        <translation>Playlist · %1</translation>
+    </message>
+    <message>
+        <source>Podcast · %1</source>
+        <translation>Podcast · %1</translation>
+    </message>
+    <message>
+        <source>Playing now</source>
+        <translation>Tocando agora</translation>
+    </message>
+    <message>
+        <source>Playing</source>
+        <translation>Tocando</translation>
+    </message>
+    <message>
+        <source>Skip to</source>
+        <translation>Pular para</translation>
+    </message>
+    <message>
+        <source>Next from %1</source>
+        <translation>A seguir de %1</translation>
+    </message>
+    <message>
+        <source>set by Spotify</source>
+        <translation>definido pelo Spotify</translation>
+    </message>
+    <message>
+        <source>Queued by you</source>
+        <translation>Adicionadas por você</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Hoje</translation>
+    </message>
+    <message>
+        <source>Yesterday</source>
+        <translation>Ontem</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>há %1 min</translation>
+    </message>
+    <message>
+        <source>%1 h ago</source>
+        <translation>há %1 h</translation>
+    </message>
+    <message>
+        <source>Spotify doesn’t list this playlist’s songs</source>
+        <translation>O Spotify não lista as músicas desta playlist</translation>
+    </message>
+    <message>
+        <source>It only lists songs of playlists you own. Playing it works as usual.</source>
+        <translation>Ele só lista músicas de playlists suas. Tocar funciona normalmente.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n song(s)</source>
+        <translation>
+            <numerusform>%n música</numerusform>
+            <numerusform>%n músicas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n artist(s)</source>
+        <translation>
+            <numerusform>%n artista</numerusform>
+            <numerusform>%n artistas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n album(s)</source>
+        <translation>
+            <numerusform>%n álbum</numerusform>
+            <numerusform>%n álbuns</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n playlist(s)</source>
+        <translation>
+            <numerusform>%n playlist</numerusform>
+            <numerusform>%n playlists</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

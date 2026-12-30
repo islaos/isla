@@ -31,11 +31,11 @@ Item {
     implicitHeight: 24
 
     function deviceGlyph(type) {
-        if (type === "Smartphone" || type === "Tablet")
+        if (type === "Smartphone" || type === "Tablet") // i18n: not text
             return Icons.phone;
-        if (type === "Computer")
+        if (type === "Computer") // i18n: not text
             return Icons.computer;
-        return type === "TV" ? Icons.television : Icons.speaker;
+        return type === "TV" ? Icons.television : Icons.speaker; // i18n: not text
     }
 
     // Remote: the ink fill clears and the accent tint fades in over it.
@@ -74,8 +74,8 @@ Item {
         }
         activeFocusOnTab: false
         Accessible.role: Accessible.Button
-        Accessible.name: "Choose a device"
-        Accessible.description: slot.device ? slot.device.name : "No device"
+        Accessible.name: qsTr("Choose a device")
+        Accessible.description: slot.device ? slot.device.name : qsTr("No device")
         Accessible.onPressAction: slot.clicked()
         Keys.onReturnPressed: slot.clicked()
         Keys.onSpacePressed: slot.clicked()
@@ -120,7 +120,7 @@ Item {
 
         KeyTip {
             side: "right"
-            text: "Ctrl D"
+            text: "Ctrl D" // i18n: not text
             shown: slot.showKeys
         }
     }

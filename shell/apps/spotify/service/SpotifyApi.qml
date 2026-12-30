@@ -80,18 +80,19 @@ Scope {
                         serial: api.lastWrite.serial + 1,
                         keys: stale,
                         uris: String(query.uris || "").split(",").filter(u => u),
-                        removed: method === "DELETE"
+                        removed: method === "DELETE" // i18n: not text
                     };
                 done(status, body, err);
             };
         }
 
         if (!auth.enabled) {
-            cb(401, null, "Spotify is off in Island settings.");
+            cb(401, null, qsTr("Spotify is off in Island settings."));
             return;
         }
         if (mock) {
             mockRunner.push({
+                // i18n: not text
                 due: Date.now() + (method === "GET" ? mockLatency : 60),
                 method: method,
                 path: split.path,
@@ -103,7 +104,7 @@ Scope {
             return;
         }
         if (!auth.token) {
-            cb(401, null, "Not signed in to Spotify.");
+            cb(401, null, qsTr("Not signed in to Spotify."));
             return;
         }
         const retry = () => request(method, path, Object.assign({}, opts, {

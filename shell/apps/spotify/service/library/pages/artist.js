@@ -3,14 +3,15 @@
 .import "../../rows/base.js" as Base
 .import "../../rows/items.js" as Items
 .import "../../rows/layout.js" as Layout
+.import "../../rows/words.js" as Words
 .import "../join.js" as Join
 .import "uri.js" as Uri
 
 function artistHero(a, saved) {
     return Layout.hero({
-        kindLabel: "Artist",
+        kindLabel: Words.phrase(Words.ARTIST),
         title: a.name,
-        facts: (a.genres || []).join(", ") || "Artist",
+        facts: (a.genres || []).join(", ") || Words.phrase(Words.ARTIST),
         image: Base.bigImage(a.images),
         round: true,
         glyph: "artist",
@@ -34,7 +35,7 @@ function mostPlayed(id, res) {
     const uris = list.map((t) => t.uri);
     if (list.length === 0) return [];
     return [
-        Layout.header("Your most played", "from your history"),
+        Layout.header(Words.phrase(Words.MOST_PLAYED), Words.phrase(Words.FROM_HISTORY)),
         ...list.map((t, i) => Items.trackRow(t, Base.listPlay(uris, i))),
     ];
 }
@@ -43,11 +44,11 @@ function albumSections(answer) {
     const albums = answer.ok ? Base.itemsOf(answer.body) : [];
     const rows = [];
     for (const [group, title] of [
-        ["album", "Albums"],
-        ["single", "Singles and EPs"],
+        ["album", Words.ALBUMS],
+        ["single", Words.SINGLES],
     ]) {
         const list = albums.filter((a) => String(a.album_group || a.album_type || "").toLowerCase() === group);
-        if (list.length > 0) rows.push(Layout.header(title), ...list.map(Items.albumRow));
+        if (list.length > 0) rows.push(Layout.header(Words.phrase(title)), ...list.map(Items.albumRow));
     }
     return rows;
 }

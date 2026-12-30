@@ -5,6 +5,7 @@ import QtQuick
 import qs.apps.spotify.browse.results.kit
 import qs.ui
 import qs.services.state
+import "../../service/rows/words.js" as Words
 
 Item {
     id: header
@@ -20,7 +21,7 @@ Item {
         anchors.bottomMargin: 7
         width: parent.width - x - (side.visible ? side.implicitWidth + 32 : 20) - (header.control ? header.control.width + 8 : 0)
         elide: Text.ElideRight
-        text: header.info.title || ""
+        text: Words.of(header.info, "title") // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold
@@ -37,7 +38,7 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 7
         visible: text !== "" && !sort.active
-        text: header.info.side || ""
+        text: Words.of(header.info, "side") // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         height: 16

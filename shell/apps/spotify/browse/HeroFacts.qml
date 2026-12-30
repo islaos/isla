@@ -2,6 +2,7 @@
 import QtQuick
 import qs.ui
 import qs.services.state
+import "../service/rows/words.js" as Words
 
 Column {
     id: facts
@@ -11,7 +12,7 @@ Column {
     Text {
         width: parent.width
         elide: Text.ElideRight
-        text: facts.row.kindLabel || ""
+        text: Words.of(facts.row, "kindLabel") // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         height: 16
@@ -22,7 +23,7 @@ Column {
     Text {
         width: parent.width
         elide: Text.ElideRight
-        text: facts.row.title || ""
+        text: Words.of(facts.row, "title") // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(20)
         font.weight: Font.Bold
@@ -35,7 +36,7 @@ Column {
         width: parent.width
         topPadding: 1
         elide: Text.ElideRight
-        text: facts.row.facts || ""
+        text: Words.of(facts.row, "facts") // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         height: 17

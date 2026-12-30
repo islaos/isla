@@ -6,6 +6,7 @@ import QtQuick.Effects
 import qs.services.state
 import qs.ui.motion
 import qs.apps.spotify.browse.results.row
+import "../../service/rows/words.js" as Words
 
 // 150 tall; cards 96 wide, 12 apart, from x 8. The pointer lifts a card's
 // cover 2 px with a shadow. A click hands the card to `picked`.
@@ -36,7 +37,7 @@ Item {
                 width: 96
                 height: 140
                 Accessible.role: Accessible.Button
-                Accessible.name: modelData.title
+                Accessible.name: Words.of(modelData, "title") // i18n: not text
 
                 RectangularShadow {
                     anchors.fill: cover
@@ -81,7 +82,7 @@ Item {
                     Text {
                         width: parent.width
                         elide: Text.ElideRight
-                        text: card.modelData.title || ""
+                        text: Words.of(card.modelData, "title") // i18n: not text
                         font.family: Theme.font
                         font.pixelSize: Theme.fs(13)
                         font.weight: Font.Bold
@@ -93,7 +94,7 @@ Item {
                     Text {
                         width: parent.width
                         elide: Text.ElideRight
-                        text: card.modelData.subtitle || ""
+                        text: Words.of(card.modelData, "subtitle") // i18n: not text
                         font.family: Theme.font
                         font.pixelSize: Theme.fs(12)
                         height: 14

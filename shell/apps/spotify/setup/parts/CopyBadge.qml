@@ -1,4 +1,4 @@
-// The "Copy" / "Copied" badge at the right of a copyable fact: a check and a label that pops in once copied.
+// The qsTr("Copy") / qsTr("Copied") badge at the right of a copyable fact: a check and a label that pops in once copied.
 import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.kit
@@ -26,7 +26,7 @@ Row {
         id: copyLabel
 
         anchors.verticalCenter: parent.verticalCenter
-        text: copyState.copied ? "Copied" : "Copy"
+        text: copyState.copied ? qsTr("Copied") : qsTr("Copy")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: copyState.copied ? Theme.accent : Theme.inkFaint

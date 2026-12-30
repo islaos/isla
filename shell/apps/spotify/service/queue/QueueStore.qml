@@ -19,7 +19,7 @@ Scope {
     required property bool mock
     property bool ready: false
 
-    readonly property string path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + (mock ? "/isla/spotify-queue-mock.json" : "/isla/spotify-queue.json")
+    readonly property string path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + (mock ? "/isla/spotify-queue-mock.json" : "/isla/spotify-queue.json") // i18n: not text
 
     // Rows as the browser draws them: { kind, key, uri, title, subtitle, image, meta }.
     property var rows: []
@@ -55,7 +55,7 @@ Scope {
         if (!ready || !row || !row.uri)
             return;
         commit(rows.concat([entry(row)]), true);
-        commands.say("Added to the queue", "ok", "playlistPlus", 2000);
+        commands.say(qsTr("Added to the queue"), "ok", "playlistPlus", 2000);
     }
 
     // Moves row `index` by `delta` places; false when it can't move.
@@ -73,21 +73,21 @@ Scope {
         if (index < 0 || index >= rows.length)
             return;
         commit(rows.filter((r, i) => i !== index), true);
-        commands.say("Removed from the queue", "info", "playlistRemove", 4000);
+        commands.say(qsTr("Removed from the queue"), "info", "playlistRemove", 4000);
     }
 
     function undo() {
         if (_before === null)
             return;
         commit(_before, false);
-        commands.clearNotice("Removed from the queue");
+        commands.clearNotice(qsTr("Removed from the queue"));
     }
 
     // Hands the head to Spotify; then() runs once Spotify answered.
     function feed(then) {
         const head = rows[0];
         _fedDuring = trackUri;
-        commands.command("POST", "/me/player/queue", {
+        commands.command("POST", "/me/player/queue", { // i18n: not text
             uri: head.uri
         }, null, ok => {
             if (ok)

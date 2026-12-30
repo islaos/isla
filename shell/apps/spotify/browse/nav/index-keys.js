@@ -1,14 +1,20 @@
 // The fast-scroll bubble's key for every row of a long list: its letter (A to Z), its month added, or its position.
 .pragma library
 .import "paging.js" as Paging
+.import "../../service/rows/dates.js" as Dates
+.import "../../../../services/i18n/locale.js" as Lang
 
 // Memos shared by every list: formatted positions and months.
-const positions = [];
+let positions = [];
+let grouping = "";
 const months = {};
 
-// "1,240" in the system locale (tabular digits are the bubble's).
+// "1,240" in the interface's locale (tabular digits are the bubble's).
 function positionOf(n) {
-    while (positions.length < n) positions.push(Number(positions.length + 1).toLocaleString(Qt.locale(), "f", 0));
+    const locale = Lang.chosen();
+    if (grouping !== locale.name) positions = [];
+    grouping = locale.name;
+    while (positions.length < n) positions.push(Number(positions.length + 1).toLocaleString(locale, "f", 0));
     return positions[n - 1];
 }
 
@@ -18,8 +24,8 @@ function monthOf(iso) {
     if (!iso) return "";
     const d = new Date(iso);
     if (isNaN(d.getTime())) return "";
-    const ym = d.getFullYear() * 12 + d.getMonth();
-    if (months[ym] === undefined) months[ym] = Qt.formatDate(new Date(d.getFullYear(), d.getMonth(), 1), "MMM yyyy");
+    const ym = Dates.code() + (d.getFullYear() * 12 + d.getMonth());
+    if (months[ym] === undefined) months[ym] = Dates.format(new Date(d.getFullYear(), d.getMonth(), 1), Dates.MONTH);
     return months[ym];
 }
 
@@ -28,7 +34,7 @@ function monthOf(iso) {
 // that are neither paged nor whole (search, Home, Recent, the Queue).
 function modeOf(p) {
     if (!p || (!p.paged && !p.natural)) return "";
-    return p.natural ? "name" : p.sort === "added" ? "added" : "order";
+    return p.natural ? "name" : p.sort === "added" ? "added" : "order"; // i18n: not text
 }
 
 // One key per row; the head rows take the first item's key. Rows not

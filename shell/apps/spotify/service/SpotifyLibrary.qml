@@ -63,7 +63,7 @@ Scope {
     function fetchMe() {
         if (me || !ready)
             return;
-        api.request("GET", "/me", {}, (status, body) => {
+        api.request("GET", "/me", {}, (status, body) => { // i18n: not text
             if (status === 200 && body)
                 library.me = {
                     id: body.id,
@@ -114,7 +114,7 @@ Scope {
 
     // Saves (on) or removes an album, playlist, artist or show; cb(ok).
     function saveToLibrary(uri, on, cb) {
-        api.request(on ? "PUT" : "DELETE", "/me/library", {
+        api.request(on ? "PUT" : "DELETE", "/me/library", { // i18n: not text
             query: {
                 uris: uri
             }

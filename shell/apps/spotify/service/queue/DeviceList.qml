@@ -34,7 +34,7 @@ Scope {
 
     // GET /me/player/devices; then() runs after the list is updated.
     function refresh(then) {
-        api.request("GET", "/me/player/devices", {}, (status, body) => {
+        api.request("GET", "/me/player/devices", {}, (status, body) => { // i18n: not text
             if (status === 200)
                 list.devices = ((body && body.devices) || []).map(list.normalize);
             if (then)
@@ -53,7 +53,7 @@ Scope {
             list.refresh(() => {
                 list.transferringId = "";
                 if (ok)
-                    list.commands.say("Playing on " + target.name, "ok", "castConnected", 2600);
+                    list.commands.say(qsTr("Playing on %1").arg(target.name), "ok", "castConnected", 2600);
             });
         });
     }

@@ -3,6 +3,7 @@
 .import "../rows/base.js" as Base
 .import "../rows/items.js" as Items
 .import "../rows/layout.js" as Layout
+.import "../rows/words.js" as Words
 .import "contexts.js" as Contexts
 .import "join.js" as Join
 
@@ -24,7 +25,7 @@ function topSongs(answer) {
     const uris = list.map((t) => t.uri);
     if (list.length === 0) return [];
     return [
-        Layout.header("Your top songs this month", "only you see this"),
+        Layout.header(Words.phrase(Words.TOP_SONGS), Words.phrase(Words.ONLY_YOU)),
         ...list.map((t, i) => Items.trackRow(t, Base.listPlay(uris, i))),
     ];
 }
@@ -34,7 +35,7 @@ function homeRows(env, res, contexts) {
     const rows = [];
     if (contexts.length > 0)
         rows.push(
-            Layout.header("Jump back in"),
+            Layout.header(Words.phrase(Words.JUMP_BACK_IN)),
             Layout.cards(
                 "c:jump",
                 contexts.map((info) => Contexts.card(info, total, env.me))
@@ -43,9 +44,13 @@ function homeRows(env, res, contexts) {
     rows.push(...topSongs(res.top));
     const artists = itemsOf(res.artists, 5);
     if (artists.length > 0)
-        rows.push(Layout.header("Your artists"), Layout.cards("c:artists", artists.map(Layout.artistCard)));
+        rows.push(
+            Layout.header(Words.phrase(Words.YOUR_ARTISTS)),
+            Layout.cards("c:artists", artists.map(Layout.artistCard))
+        );
     const lists = itemsOf(res.playlists, 4);
-    if (lists.length > 0) rows.push(Layout.header("Your playlists"), ...lists.map((p) => Items.playlistRow(p, env.me)));
+    if (lists.length > 0)
+        rows.push(Layout.header(Words.phrase(Words.YOUR_PLAYLISTS)), ...lists.map((p) => Items.playlistRow(p, env.me)));
     return rows;
 }
 

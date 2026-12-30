@@ -11,7 +11,7 @@ Item {
 
     height: 52
     Accessible.role: Accessible.CheckBox
-    Accessible.name: "Always play on " + Spotify.deviceName
+    Accessible.name: qsTr("Always play on %1").arg(Spotify.deviceName)
     Accessible.checkable: true
     Accessible.checked: on
 
@@ -31,7 +31,7 @@ Item {
         Text {
             width: parent.width
             elide: Text.ElideRight
-            text: "Always play on " + Spotify.deviceName
+            text: qsTr("Always play on %1").arg(Spotify.deviceName)
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             color: Theme.ink
@@ -40,7 +40,7 @@ Item {
         Text {
             width: parent.width
             elide: Text.ElideRight
-            text: "When you press play with no device active"
+            text: qsTr("When you press play with no device active")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim

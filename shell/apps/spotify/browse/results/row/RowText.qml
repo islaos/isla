@@ -2,6 +2,7 @@
 import QtQuick
 import qs.ui
 import qs.services.state
+import "../../../service/rows/words.js" as Words
 
 Column {
     id: root
@@ -41,7 +42,7 @@ Column {
         Text {
             width: parent.width - (explicitBadge.visible ? 21 : 0)
             elide: Text.ElideRight
-            text: root.row.title || ""
+            text: Words.of(root.row, "title") // i18n: not text
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             height: 18
@@ -53,7 +54,7 @@ Column {
     Text {
         width: parent.width
         elide: Text.ElideRight
-        text: root.row.subtitle || ""
+        text: Words.of(root.row, "subtitle") // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         height: 16

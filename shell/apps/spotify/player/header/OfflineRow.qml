@@ -16,7 +16,7 @@ Row {
     height: 24
     spacing: 6
     Accessible.role: Accessible.StaticText
-    Accessible.name: "Can\u2019t reach Spotify. " + retry.text
+    Accessible.name: qsTr("Can\u2019t reach Spotify. %1").arg(retry.text)
 
     Timer {
         interval: 1000
@@ -34,7 +34,7 @@ Row {
     }
     Text {
         anchors.verticalCenter: parent.verticalCenter
-        text: "Can\u2019t reach Spotify"
+        text: qsTr("Can\u2019t reach Spotify")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.danger
@@ -58,7 +58,7 @@ Row {
         id: retry
 
         anchors.verticalCenter: parent.verticalCenter
-        text: row.secondsLeft > 0 ? "Retrying in " + row.secondsLeft + " s" : "Retrying now"
+        text: row.secondsLeft > 0 ? qsTr("Retrying in %1 s").arg(row.secondsLeft) : qsTr("Retrying now")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.features: {

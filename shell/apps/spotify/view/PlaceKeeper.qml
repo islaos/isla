@@ -20,7 +20,7 @@ QtObject {
     readonly property var lasting: ["player", "browse", "lyrics"]
 
     function presentationOf(name) {
-        return lasting.indexOf(name) >= 0 ? name : "player";
+        return lasting.indexOf(name) >= 0 ? name : "player"; // i18n: not text
     }
 
     function save() {

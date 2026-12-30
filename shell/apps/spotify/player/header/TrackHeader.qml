@@ -38,7 +38,7 @@ Item {
         width: Math.min(implicitWidth, header.width - 34)
         height: 24
         verticalAlignment: Text.AlignVCenter
-        text: header.track ? header.track.title : "Nothing playing"
+        text: header.track ? header.track.title : qsTr("Nothing playing")
         font.pixelSize: Theme.fs(18)
         font.weight: Font.Bold
         font.letterSpacing: -0.09
@@ -68,7 +68,7 @@ Item {
             width: Math.min(implicitWidth, header.width - (album.visible ? Math.min(album.implicitWidth + 12, header.width * 0.45) : 0))
             height: 18
             verticalAlignment: Text.AlignVCenter
-            text: header.track ? header.track.artists : "Spotify has nothing loaded"
+            text: header.track ? header.track.artists : qsTr("Spotify has nothing loaded")
             font.pixelSize: Theme.fs(14)
             font.underline: artistMouse.containsMouse
             color: artistMouse.containsMouse ? Theme.ink : Theme.inkDim

@@ -18,7 +18,7 @@ Singleton {
     id: root
 
     // ISLA_SPOTIFY_MOCK=1 swaps the network for dev/mock-backend.js.
-    property bool mock: Quickshell.env("ISLA_SPOTIFY_MOCK") === "1"
+    property bool mock: Quickshell.env("ISLA_SPOTIFY_MOCK") === "1" // i18n: not text
     // In mock mode: unconfigured | signedOut | authorizing | ready
     property alias mockAuth: svc.mockAuth
     // In mock mode: how long a GET takes, to see loading states.

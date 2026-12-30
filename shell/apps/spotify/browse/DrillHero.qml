@@ -95,7 +95,7 @@ Item {
                 glyphSize: 20
                 solid: true
                 glyph: Icons.play
-                label: "Play"
+                label: qsTr("Play")
                 onClicked: hero.start(false)
             }
             IconButton {
@@ -103,7 +103,7 @@ Item {
                 visible: hero.row.shuffle === true && hero.row.play !== null && hero.row.play !== undefined
                 diameter: 36
                 glyph: Icons.shuffle
-                label: "Shuffle"
+                label: qsTr("Shuffle")
                 onClicked: hero.start(true)
             }
             IconButton {
@@ -112,7 +112,7 @@ Item {
                 diameter: 36
                 active: hero.saved
                 glyph: hero.saved ? Icons.heart : Icons.heartOutline
-                label: hero.saved ? "Remove from your library" : "Save to your library"
+                label: hero.saved ? qsTr("Remove from your library") : qsTr("Save to your library")
                 onClicked: hero.toggleSaved()
             }
             Loader {

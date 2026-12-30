@@ -12,7 +12,7 @@ Scope {
     id: cache
 
     property bool memoryOnly: false
-    readonly property string dir: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache") + "/isla/lyrics"
+    readonly property string dir: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache") + "/isla/lyrics" // i18n: not text
     readonly property real missTtlMs: 24 * 3600 * 1000
 
     property var _memory: ({})

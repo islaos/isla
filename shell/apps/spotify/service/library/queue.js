@@ -2,6 +2,7 @@
 .pragma library
 .import "../rows/items.js" as Items
 .import "../rows/layout.js" as Layout
+.import "../rows/words.js" as Words
 .import "contexts.js" as Contexts
 .import "join.js" as Join
 
@@ -10,8 +11,8 @@ function queueRows(body, contextName) {
     if (body.currently_playing) {
         const current = Items.itemRow(body.currently_playing, null);
         current.queueable = false;
-        current.action = "Playing";
-        rows.push(Layout.header("Playing now", "", "h:playing"), current);
+        Words.set(current, "action", Words.phrase(Words.PLAYING));
+        rows.push(Layout.header(Words.phrase(Words.PLAYING_NOW), "", "h:playing"), current);
     }
     const next = [];
     // No API jumps into the queue, so Enter skips forward i + 1 times.
@@ -19,10 +20,11 @@ function queueRows(body, contextName) {
         if (!t || !t.uri) return;
         const row = Items.itemRow(t, { skip: i + 1 });
         row.key = t.uri + "#" + i;
-        row.action = "Skip to";
+        Words.set(row, "action", Words.phrase(Words.SKIP_TO));
         next.push(row);
     });
-    if (next.length > 0) rows.push(Layout.header("Next from " + contextName, "set by Spotify", "h:next"), ...next);
+    const title = Words.phrase(Words.NEXT_FROM, contextName);
+    if (next.length > 0) rows.push(Layout.header(title, Words.phrase(Words.SET_BY_SPOTIFY), "h:next"), ...next);
     return rows;
 }
 

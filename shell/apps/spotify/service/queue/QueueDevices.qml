@@ -25,7 +25,7 @@ Scope {
             return;
         }
         auth.justSignedIn = false;
-        commands.say("Signed in as " + library.me.name, "ok", "check", 2600);
+        commands.say(qsTr("Signed in as %1").arg(library.me.name), "ok", "check", 2600);
     }
 
     Connections {

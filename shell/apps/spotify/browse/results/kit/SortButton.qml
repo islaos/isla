@@ -3,6 +3,8 @@ import QtQuick
 import qs.services.state
 import qs.ui
 import qs.ui.motion
+import "../../../../../services/i18n/fill.js" as Fill
+import "../../../../../services/i18n/locale.js" as Lang
 
 // 24 tall, radius 12, padding 0 8, gap 4: the sort glyph (14) and the
 // label at fs(12) in inkDim; under the pointer a `fillHover` overlay, ink
@@ -20,7 +22,7 @@ Item {
     signal clicked
 
     function number(n) {
-        return Number(n).toLocaleString(Qt.locale(), "f", 0);
+        return Number(n).toLocaleString(Lang.chosen(), "f", 0);
     }
 
     width: Math.ceil(content.implicitWidth) + 16
@@ -48,7 +50,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: button.sorting ? "Sorting, " + button.number(button.loaded) + " of " + button.number(button.total) : button.label
+            text: button.sorting ? Fill.fill(qsTr("Sorting, %1 of %2"), [button.number(button.loaded), button.number(button.total)]) : button.label
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.features: {

@@ -17,7 +17,7 @@ Scope {
     }
 
     SettingsFile {
-        dir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/isla"
+        dir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/isla" // i18n: not text
         path: root.mock ? "" : dir + "/spotify-lyrics.json"
         adapter: root.mock ? null : data
     }

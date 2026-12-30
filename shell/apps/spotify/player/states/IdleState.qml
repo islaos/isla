@@ -4,7 +4,7 @@ import qs.apps.spotify
 import qs.services.state
 import qs.ui
 
-// Centred in the card: a 48 round note, "Nothing playing", one line of
+// Centred in the card: a 48 round note, qsTr("Nothing playing"), one line of
 // help and two small pills, 10 apart (the mock's Idle.jsx).
 Reveal {
     id: idle
@@ -101,7 +101,7 @@ Reveal {
 
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "Nothing playing"
+                text: qsTr("Nothing playing")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(16)
                 font.weight: Font.Bold
@@ -110,7 +110,7 @@ Reveal {
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "Start something here, or from Spotify on any of your devices."
+                text: qsTr("Start something here, or from Spotify on any of your devices.")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 color: Theme.inkDim
@@ -124,12 +124,12 @@ Reveal {
             Pill {
                 accent: true
                 glyph: Icons.heartOutline
-                text: "Play Liked Songs"
+                text: qsTr("Play Liked Songs")
                 onClicked: idle.playLiked()
             }
             Pill {
                 glyph: Icons.search
-                text: "Search"
+                text: qsTr("Search")
                 onClicked: idle.search()
             }
         }

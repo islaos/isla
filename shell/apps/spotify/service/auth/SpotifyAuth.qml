@@ -112,7 +112,7 @@ Scope {
     // Spotify refused the refresh token: drop it and ask to sign in again,
     // calmly (the technical message goes to the log).
     function expire(message) {
-        console.warn("Spotify sign-in ended:", message);
+        console.warn("Spotify sign-in ended:", message); // i18n: not text
         authReason = "expired";
         token = null;
         if (mock)

@@ -26,7 +26,7 @@ Row {
 
         diameter: 36
         dim: true
-        label: "Search"
+        label: qsTr("Search")
         glyph: Icons.search
         keyHint: "/"
         showKeys: shortcuts.showKeys
@@ -37,9 +37,9 @@ Row {
 
         diameter: 36
         dim: true
-        label: "Queue"
+        label: qsTr("Queue")
         glyph: Icons.queue
-        keyHint: "Tab"
+        keyHint: "Tab" // i18n: not text
         showKeys: shortcuts.showKeys
         onClicked: shortcuts.browse("queue")
     }
@@ -50,9 +50,9 @@ Row {
         diameter: 36
         dim: true
         faint: shortcuts.lyricsMissing
-        label: "Lyrics"
+        label: qsTr("Lyrics")
         glyph: Icons.microphone
-        keyHint: "Ctrl Y"
+        keyHint: "Ctrl Y" // i18n: not text
         showKeys: shortcuts.showKeys
         onClicked: shortcuts.openLyrics()
     }

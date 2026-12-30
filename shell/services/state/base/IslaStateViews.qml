@@ -32,6 +32,8 @@ IslaStateApps {
     property string whatsappScreen: ""
     // Output the Files view is open on; empty when closed.
     property string filesScreen: ""
+    // The height of its list rows in a folder with previews (row-size.js).
+    readonly property int filesRowHeight: saved.filesRowHeight
     // Output the Slack view is open on; empty when closed.
     property string slackScreen: ""
     // Output the Discord view is open on; empty when closed.

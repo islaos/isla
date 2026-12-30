@@ -1,4 +1,4 @@
-// The Desk's View options menu (sort, order, hidden files) and the pick's filter list.
+// The Desk's View options menu (sort, order, hidden files, preview size) and the pick's filter list.
 import QtQuick
 import qs.apps.files
 import qs.services.state
@@ -44,7 +44,33 @@ QtObject {
             {
                 "separator": true
             },
-            root.folder.hiddenItem()]);
+            root.folder.hiddenItem()].concat(previewItems()));
+    }
+
+    // The size of the list's previews, where the folder has any.
+    function previewItems() {
+        const zoom = desk.zoom;
+        if (!zoom.available)
+            return [];
+        return [
+            {
+                "separator": true
+            },
+            {
+                "text": "Larger previews",
+                "glyph": FileIcons.plus,
+                "shortcut": "Ctrl +",
+                "enabled": zoom.canGrow,
+                "action": () => zoom.step("in")
+            },
+            {
+                "text": "Smaller previews",
+                "glyph": FileIcons.minus,
+                "shortcut": "Ctrl -",
+                "enabled": zoom.canShrink,
+                "action": () => zoom.step("out")
+            }
+        ];
     }
 
     // The pick's filter list, right-aligned over the chip at (x, y) in the

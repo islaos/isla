@@ -70,7 +70,7 @@ QtObject {
         Qt.callLater(() => {
             const v = root.history.scroller;
             if (v)
-                v.contentY = Math.min(target, Math.max(0, v.contentHeight - v.height));
+                v.contentY = v.originY + Math.min(target, Math.max(0, v.contentHeight - v.height));
         });
     }
 }

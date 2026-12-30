@@ -60,6 +60,11 @@ QtObject {
         // Ctrl 1 Grid, Ctrl 2 List, as the mock sets them.
         actions[Qt.Key_1] = () => IslaState.setFilesPref("filesView", "grid");
         actions[Qt.Key_2] = () => IslaState.setFilesPref("filesView", "list");
+        // The size of the list's previews; + is Shift = on many layouts.
+        actions[Qt.Key_Equal] = () => root.desk.zoom.step("in");
+        actions[Qt.Key_Plus] = actions[Qt.Key_Equal];
+        actions[Qt.Key_Minus] = () => root.desk.zoom.step("out");
+        actions[Qt.Key_0] = () => root.desk.zoom.step("reset");
         return actions;
     }
 }

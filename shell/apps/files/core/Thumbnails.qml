@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 import qs.services.core
 
-// Thumbnails by path and mtime. `thumbFor` answers from the cache or queues
+// Thumbnails by size, path and mtime. `thumbFor` answers from the cache or queues
 // the path; queued paths go to the core as one `thumbs` request per size
 // every 30 ms, and arrivals bump `revision` (batched every 50 ms) so
 // bindings that read it re-evaluate.
@@ -24,39 +24,46 @@ Scope {
             return "";
         // Never hand an SVG to QtSvg in the shell: it parses untrusted input.
         // Only a thumbnail made by the core's jail may stand in for it.
-        const key = entry.path + "|" + entry.mtime;
+        const wanted = size || "large";
+        const key = keyOf(entry, wanted);
         const known = thumbs[key];
         if (known !== undefined)
             return known;
-        if (entry.thumb && size !== "x-large") {
+        if (entry.thumb && wanted === "large") {
             thumbs[key] = entry.thumb;
             return entry.thumb;
         }
-        if (!thumbQueue[entry.path]) {
-            thumbQueue[entry.path] = {
+        const slot = wanted + "|" + entry.path;
+        if (!thumbQueue[slot]) {
+            thumbQueue[slot] = {
                 "key": key,
-                "size": size || "large"
+                "path": entry.path,
+                "size": wanted
             };
             thumbBatch.restart();
         }
         return "";
     }
 
-    // Whether `entry`'s thumbnail is known: made, or failed for good
+    function keyOf(entry, size) {
+        return size + "|" + entry.path + "|" + entry.mtime;
+    }
+
+    // Whether `entry`'s `large` thumbnail is known: made, or failed for good
     // (thumbFor then answers "" for ever).
     function settled(entry) {
-        return thumbs[entry.path + "|" + entry.mtime] !== undefined;
+        return thumbs[keyOf(entry, "large")] !== undefined;
     }
 
     // A `thumb` event: the core made the thumbnail of `message.path`, or
     // dropped the request (its queue was full): then nothing is settled,
     // and the bump lets a tile still showing that file ask again.
     function arrived(message) {
-        const queued = thumbQueue[message.path];
-        const key = queued ? queued.key : message.path;
-        delete thumbQueue[message.path];
-        if (!message.dropped)
-            thumbs[key] = message.thumb;
+        const slot = message.size + "|" + message.path;
+        const queued = thumbQueue[slot];
+        delete thumbQueue[slot];
+        if (queued && !message.dropped)
+            thumbs[queued.key] = message.thumb;
         thumbBump.restart();
     }
 
@@ -71,12 +78,12 @@ Scope {
         interval: 30
         onTriggered: {
             const bySize = {};
-            for (const path in thumbnails.thumbQueue) {
-                const queued = thumbnails.thumbQueue[path];
+            for (const slot in thumbnails.thumbQueue) {
+                const queued = thumbnails.thumbQueue[slot];
                 if (queued.sent)
                     continue;
                 queued.sent = true;
-                (bySize[queued.size] = bySize[queued.size] || []).push(path);
+                (bySize[queued.size] = bySize[queued.size] || []).push(queued.path);
             }
             for (const size in bySize)
                 thumbnails.core.request("thumbs", {

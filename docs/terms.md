@@ -97,6 +97,7 @@ not "Pin Expanded Pill"), except the product names.
 |The new generation is active, but these did not start: {units}.; The switch failed. Show log has the details.; The switch could not start.; Not authorized, or pkexec is not available. Nothing was switched.; The activation refused the new system. Nothing was switched.|the NixOS card's lines for the island's own switch|
 |Join, Snooze 1 min, Decline, Dismiss|meeting; Dismiss takes it off the island and sends no reply, Decline answers No|
 |Add to sidebar / Remove from sidebar|Isla Files: a folder's menu adds it to the sidebar's Folders (the GTK bookmarks, shared with other file managers); a bookmark's right-click menu removes it|
+|Larger previews, Smaller previews; Zoom|Isla Files' list, in a folder with pictures, videos or PDFs: the View options rows and the status line's hint that size the rows' previews (Ctrl+= / Ctrl+- / Ctrl+0, Ctrl+wheel); the size is kept|
 |Lyrics are unavailable|Spotify's lyrics view when Isla.Playback did not load: "Isla's playback module didn't load."|
 |Home, Playlists, Albums, Artists, Liked, Recent, Queue|Spotify's library tabs; their lists are headed "Your playlists", "Your albums", "Artists you follow"|
 |Recently added, Your order, A to Z|a Spotify list's sort control (Liked Songs and Your albums: Recently added or A to Z; Your playlists: Your order or A to Z; Artists you follow: A to Z only); "Sorting, 1,250 of 5,000" while A to Z loads the whole list|

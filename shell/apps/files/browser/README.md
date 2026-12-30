@@ -20,7 +20,7 @@ The folder on screen: its listing as a list or a grid, the path bar and the plac
 
 - `FileGrid.qml`: The Desk's grid view: thumbnail tiles with names, stretched to fill each row, folders taking drops.
 - `FileList.qml`: The Desk's list view: a sortable header (name, size, modified) over one row per entry.
-- `FileRow.qml`: One row of the Desk's list: glyph, name, backup badge, a dim note, size and date, a drop target for folders.
+- `FileRow.qml`: One row of the Desk's list: glyph or preview, name, backup badge, a dim note, size and date, a drop target for folders.
 - `FolderModel.qml`: One folder's listing from the core, in the core's sort order with folders first, reloaded in place on change.
 - `ItemMouse.qml`: Pointer handling for list rows and grid tiles: select, open, context menu and drag.
 - `PathBar.qml`: The Desk's breadcrumb path bar, which turns into a completing path field on Ctrl+L.

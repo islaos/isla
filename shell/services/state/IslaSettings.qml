@@ -72,6 +72,7 @@ JsonAdapter {
     property bool ytmusicRunning: false
     property real ytmusicZoom: 1
     property string filesView: "list"
+    property int filesRowHeight: 64
     property string filesSort: "name"
     property bool filesSortDesc: false
     property bool filesHidden: false

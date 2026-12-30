@@ -1,6 +1,7 @@
 // The Desk's data controllers: the folder, the selection, the history, renames and the file operations.
 import QtQuick
 import qs.apps.files.controllers
+import qs.apps.files.controllers.zoom
 import qs.apps.files.browser
 import qs.services.state
 
@@ -16,6 +17,10 @@ QtObject {
         sortDesc: IslaState.filesSortDesc
         filter: core.desk.pick.listFilter
         onLoaded: reload => core.history.folderLoaded(reload)
+    }
+    readonly property DeskZoom zoom: DeskZoom {
+        folder: core.folder
+        listing: IslaState.filesView !== "grid" && !core.desk.searching && !core.desk.scanning
     }
     readonly property DeskSelection selection: DeskSelection {
         folder: core.folder

@@ -16,6 +16,8 @@ Item {
     required property var desk
     required property int sizeWidth
     required property int dateWidth
+    // Where the names start, past the rows' glyph or preview.
+    required property int nameX
 
     function dateLabel() {
         if (header.desk.folder.isTrash)
@@ -74,7 +76,7 @@ Item {
             Row {
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.left: column.index === 0 ? parent.left : undefined
-                anchors.leftMargin: 44
+                anchors.leftMargin: header.nameX
                 anchors.right: column.index === 0 ? undefined : parent.right
                 spacing: 3
                 layoutDirection: column.index === 0 ? Qt.LeftToRight : Qt.RightToLeft

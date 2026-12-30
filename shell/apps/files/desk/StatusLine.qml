@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
 import qs.services.state
+import "status/view-hints.js" as ViewHints
 
 Item {
     id: status
@@ -66,14 +67,7 @@ Item {
     function hints() {
         const folder = desk.folder;
         const n = desk.selection.count;
-        const grid = IslaState.filesView === "grid";
-        const view = grid ? {
-            "keys": ["Ctrl", "2"],
-            "text": "List"
-        } : {
-            "keys": ["Ctrl", "1"],
-            "text": "Grid"
-        };
+        const view = ViewHints.viewHints(IslaState.filesView === "grid", desk.zoom.available);
         const search = {
             "keys": ["Ctrl", "F"],
             "text": "Search"
@@ -156,7 +150,7 @@ Item {
                 "keys": ["Ctrl", "Shift", "N"],
                 "text": "New folder"
             },
-            view] : [search, view];
+            ...view] : [search, ...view];
     }
 
     Row {

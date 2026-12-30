@@ -12,6 +12,9 @@ Singleton {
     // [value, label] pairs for the settings; empty without the module.
     readonly property var options: translator ? [["system", qsTr("System")]].concat(translator.available.map(code => [code, translator.nameOf(code)])) : []
 
+    // The language on screen: "pt_BR"; "en" without the module.
+    readonly property string code: translator?.active || "en" // i18n: not text
+
     // For month and day names: the loaded catalog's, else the system's.
     readonly property var locale: translator?.active && !translator.active.startsWith("en") ? Qt.locale(translator.active) : Qt.locale()
 

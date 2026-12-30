@@ -70,7 +70,8 @@ It is the only Isla module a plugin may import; `check` refuses other `qs.*`
 imports and imports that leave the folder.
 
 Every contribution has a `plugin` property: `pluginId`, `settings` (values by
-key, reassigned on a change), `helper`, `helperFailure` and `log(text)`. It is
+key, reassigned on a change), `tr(key, count)`, `helper`, `helperFailure` and
+`log(text)`. It is
 set after the object is created, so guard bindings with `plugin?.`.
 
 | type | root of | what to set |
@@ -162,6 +163,39 @@ Declare them; Isla draws them on Settings > Plugins.
 Types: `boolean`, `string`, `number` (`min`, `max`, `step`) and `choice`
 (`choices: [{value, label}]`). `description` is optional. From a shell:
 `isla-plugin set <id> <key> <value>`.
+
+## Languages
+
+A plugin's text lives in files, one per language, and follows the language picked
+in Settings while it runs. `i18n/en.json` is the source, `i18n/pt-BR.json` a
+translation (a folder `i18n/pt-BR/` of several files works too):
+
+```json
+{
+  "title": "Lamps",
+  "@title": "The card's head: a note for translators",
+  "at": "At %1%",
+  "lit": { "one": "%n lamp on", "other": "%n lamps on" },
+  "manifest.name": "Lamps",
+  "manifest.settings.loud.label": "Loud"
+}
+```
+
+```qml
+title: plugin?.tr("title") ?? ""
+sub: plugin?.tr("lit", count) ?? ""
+```
+
+- Call `tr` in a binding, never store what it returns: the binding follows a
+  change of language.
+- `manifest.*` keys translate what `plugin.json` says: `name`, `description`,
+  `permissions.<index>`, `settings.<key>.label`, `.description` and
+  `.choices.<value>`. Without one, the manifest's own text shows.
+- A language or a key a plugin lacks shows in English. Plurals use `one` and
+  `other`.
+- `isla-plugin check` fails when a language misses a key or has one too many,
+  when `%1` or a plural differs, and when the code asks for a key no file has.
+  Run it in your plugin's CI.
 
 ## Commands
 

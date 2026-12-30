@@ -1,0 +1,19 @@
+{
+  "from": "Do ajudante do plugin Olá",
+  "greetWorld": "Cumprimentar o mundo",
+  "manifest.description": "Um cumprimento na pílula e no lançador.",
+  "manifest.name": "Olá",
+  "manifest.permissions.0": "Roda um ajudante em python3",
+  "manifest.settings.greeting.description": "A palavra antes do nome",
+  "manifest.settings.greeting.label": "Cumprimento",
+  "manifest.settings.loud.description": "Em maiúsculas",
+  "manifest.settings.loud.label": "Alto",
+  "manifest.settings.misbehave.choices.crash": "Travar",
+  "manifest.settings.misbehave.choices.flood": "Inundar",
+  "manifest.settings.misbehave.choices.no": "Não",
+  "manifest.settings.misbehave.description": "Faz o ajudante falhar, para ver que o Isla não falha",
+  "manifest.settings.misbehave.label": "Mau comportamento",
+  "sayHello": "Diga olá",
+  "sayHelloTo": "Dizer olá para %1",
+  "source": "Plugin Olá"
+}

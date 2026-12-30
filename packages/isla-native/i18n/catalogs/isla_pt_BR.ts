@@ -3536,7 +3536,7 @@
     </message>
     <message>
         <source>Paste as plain text</source>
-        <translation>Colar como texto simples</translation>
+        <translation>Colar sem formatação</translation>
     </message>
     <message>
         <source>Select all</source>

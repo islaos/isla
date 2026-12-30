@@ -34,12 +34,6 @@ Item {
         return menu.open || quickLook.open || printSheet.open || properties.open || confirm.open || drive.open;
     }
 
-    // Names of the overlays that are up (for the dev harness).
-    function openNames() {
-        const up = [[quickLook.open, "quickLook"], [printSheet.open, "print"], [properties.open, "properties"], [confirm.open, "confirm"], [conflict.open, "conflict"], [menu.open, "menu"]];
-        return up.filter(u => u[0]).map(u => u[1]).concat(drive.openNames());
-    }
-
     QuickLook {
         id: quickLook
 

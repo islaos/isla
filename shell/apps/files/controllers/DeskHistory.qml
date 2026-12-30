@@ -147,7 +147,7 @@ QtObject {
     // Reloads the folder; a packed one once its mount is up again (it
     // stops 10 minutes after the Desk last showed it).
     function refresh() {
-        savedScroll = scroller ? scroller.contentY : 0;
+        savedScroll = scroller ? scroller.contentY - scroller.originY : 0;
         const path = folder.path;
         if (!folder.isPacked) {
             folder.reload();

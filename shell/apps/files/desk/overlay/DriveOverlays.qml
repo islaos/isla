@@ -18,12 +18,6 @@ Item {
     // `action` ({text, run}) adds a button to the toast.
     signal notify(string text, var action)
 
-    // Names of the sheets that are up (for the dev harness).
-    function openNames() {
-        const up = [[connectSheet.open, "driveConnect"], [setupSheet.open, "driveSetup"], [mirrorSheet.open, "driveMirror"], [folderPicker.open, "driveFolder"]];
-        return up.filter(u => u[0]).map(u => u[1]);
-    }
-
     function connect() {
         connectSheet.connect();
     }

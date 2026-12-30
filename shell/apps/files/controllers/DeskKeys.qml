@@ -8,7 +8,7 @@ QtObject {
 
     // The Desk (FilesView): its controllers and panels.
     required property var desk
-    // DeskContent (`columns`, `scanKey(event)`) and the PathBar (`edit()`).
+    // DeskContent (`columns`, `activeView`, `scanKey(event)`) and the PathBar (`edit()`).
     required property var content
     required property var pathBar
 
@@ -21,7 +21,7 @@ QtObject {
     }
 
     // Ctrl keys the save name field hands to the listing.
-    readonly property var nameMoveKeys: [Qt.Key_L, Qt.Key_H, Qt.Key_R, Qt.Key_F, Qt.Key_1, Qt.Key_2]
+    readonly property var nameMoveKeys: [Qt.Key_L, Qt.Key_H, Qt.Key_R, Qt.Key_F, Qt.Key_1, Qt.Key_2, Qt.Key_Equal, Qt.Key_Plus, Qt.Key_Minus, Qt.Key_0]
 
     // True when the key did something (the event is then accepted).
     function handleKey(event) {
@@ -72,8 +72,8 @@ QtObject {
     function plainActions(shift) {
         const grid = IslaState.filesView === "grid";
         const columns = grid ? content.columns : 1;
-        const count = desk.folder.entries.length;
         const selection = desk.selection;
+        const page = columns * desk.zoom.pageRows(content.activeView.height);
         const move = delta => () => selection.moveCursor(delta, shift);
         const actions = {};
         actions[Qt.Key_Escape] = () => root.escapeKey();
@@ -81,10 +81,10 @@ QtObject {
         actions[Qt.Key_Down] = move(columns);
         actions[Qt.Key_Left] = grid ? move(-1) : () => false;
         actions[Qt.Key_Right] = grid ? move(1) : () => false;
-        actions[Qt.Key_PageUp] = move(-columns * 8);
-        actions[Qt.Key_PageDown] = move(columns * 8);
-        actions[Qt.Key_Home] = move(-count);
-        actions[Qt.Key_End] = move(count);
+        actions[Qt.Key_PageUp] = move(-page);
+        actions[Qt.Key_PageDown] = move(page);
+        actions[Qt.Key_Home] = move(-desk.folder.entries.length);
+        actions[Qt.Key_End] = move(desk.folder.entries.length);
         actions[Qt.Key_Return] = () => root.desk.opener.openSelection();
         actions[Qt.Key_Enter] = actions[Qt.Key_Return];
         actions[Qt.Key_Backspace] = () => root.desk.history.goUp();

@@ -1,10 +1,9 @@
 pragma ComponentBehavior: Bound
 
-// One row of the Desk's list: glyph, name, backup badge, a dim note, size and date, a drop target for folders.
+// One row of the Desk's list: glyph or preview, name, backup badge, a dim note, size and date, a drop target for folders.
 import QtQuick
 import qs.apps.files.cloud
 import qs.apps.files.browser.list
-import qs.apps.files.widgets
 import qs.services.state
 import qs.ui.press
 
@@ -29,7 +28,7 @@ Item {
     readonly property var badge: folder.backupBadge(entry)
 
     width: ListView.view ? ListView.view.width : 0
-    height: 40
+    height: view.rowHeight
 
     Rectangle {
         anchors.fill: parent
@@ -47,16 +46,11 @@ Item {
             ring: row.current && row.desk.contentFocused && row.desk.keyed
         }
 
-        FileThumb {
+        RowPicture {
             id: icon
 
-            x: 12
-            anchors.verticalCenter: parent.verticalCenter
-            width: 20
-            height: 20
+            view: row.view
             entry: row.entry
-            glyphOnly: true
-            tile: false
         }
 
         RowName {

@@ -4,11 +4,12 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.ui.scroll
 import qs.apps.files.browser.list
+import "../controllers/zoom/row-size.js" as RowSize
 
 // The Desk's list: a header that sorts on click (Name, Size, Modified) over
-// one FileRow per entry. Rows carry the kind glyph only (no thumbnail
-// requests, so huge folders stay light). In Recent and Trash the date
-// column is when it was used or trashed.
+// one FileRow per entry. Rows show a preview of pictures, videos and PDFs,
+// asked for as they scroll into view, at a size Ctrl+wheel changes. In
+// Recent and Trash the date column is when it was used or trashed.
 Item {
     id: root
 
@@ -22,6 +23,8 @@ Item {
     readonly property alias view: list
     readonly property int sizeWidth: 96
     readonly property int dateWidth: 116
+    readonly property int rowHeight: desk.zoom.rowHeight
+    readonly property var previewBox: RowSize.box(rowHeight, width, desk.zoom.previews)
 
     FileListHeader {
         id: header
@@ -30,6 +33,7 @@ Item {
         desk: root.desk
         sizeWidth: root.sizeWidth
         dateWidth: root.dateWidth
+        nameX: root.previewBox.w + 24
     }
 
     ListView {
@@ -49,8 +53,9 @@ Item {
         keyNavigationEnabled: false
         cacheBuffer: 400
 
-        // Empty space and the rubber band, under the rows. A row's
-        // height is 40, so the band touches the rows its span crosses.
+        // Empty space and the rubber band, under the rows. The rows
+        // are all one height, so the band touches those its span
+        // crosses, counted from originY (a zoom can move it off 0).
         RubberBand {
             id: rubberBand
 
@@ -58,9 +63,10 @@ Item {
             desk: root.desk
             bandEnabled: root.bandEnabled
             indexesIn: (x, y, w, h) => {
+                const top = y - list.originY;
                 const last = root.desk.folder.entries.length - 1;
-                const from = Math.max(0, Math.floor(y / 40));
-                const to = Math.min(last, Math.floor((y + h) / 40));
+                const from = Math.max(0, Math.floor(top / root.rowHeight));
+                const to = Math.min(last, Math.floor((top + h) / root.rowHeight));
                 const hits = [];
                 for (let i = from; i <= to; i++)
                     hits.push(i);
@@ -74,6 +80,12 @@ Item {
         }
 
         EdgeScroll {}
+
+        ListZoom {
+            view: list
+            zoom: root.desk.zoom
+            current: root.desk.selection.current
+        }
     }
 
     Connections {

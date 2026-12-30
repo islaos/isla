@@ -7,7 +7,7 @@ QtObject {
     required property var desk
 
     // Ctrl shortcuts that stay on during a pick (they only look or move).
-    readonly property var passKeys: [Qt.Key_C, Qt.Key_L, Qt.Key_F, Qt.Key_H, Qt.Key_R, Qt.Key_1, Qt.Key_2]
+    readonly property var passKeys: [Qt.Key_C, Qt.Key_L, Qt.Key_F, Qt.Key_H, Qt.Key_R, Qt.Key_1, Qt.Key_2, Qt.Key_Equal, Qt.Key_Plus, Qt.Key_Minus, Qt.Key_0]
 
     function printable(event) {
         return event.text.length === 1 && event.text.charCodeAt(0) > 32 && !(event.modifiers & Qt.MetaModifier);

@@ -64,11 +64,6 @@ QtObject {
         desk.scanning = true;
     }
 
-    // Names of the overlays that are up (for the dev harness).
-    function openOverlays() {
-        return (desk.searching ? ["search"] : []).concat(desk.scanning ? ["scan"] : [], desk.overlays.openNames());
-    }
-
     function focusContent() {
         if (!desk.searching)
             desk.deskFrame.content.forceActiveFocus();

@@ -14,6 +14,7 @@ What the Desk does, with nothing drawn: navigation, selection, file operations, 
 - `pick/`: The answer of a pick, and the name to save as.
 - `selection/`: Keeping the selection right when the listing changes.
 - `wiring/`: Builds the controllers and connects them to each other and to the Desk.
+- `zoom/`: The size of the list's previews and the row heights it steps through.
 
 ## Files
 

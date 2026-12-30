@@ -4,7 +4,7 @@ import qs.apps.files
 import qs.services.demo
 import qs.services.state
 
-// A file's picture: its thumbnail (rounded, cropped to fill) when the core
+// A file's picture: its thumbnail (rounded, cropped to fill or `whole`) when the core
 // has one, else the kind's glyph on a faint tile. `size` asks the core for
 // `large` (256 px) or `x-large` (512 px) thumbnails. In demo mode a
 // thumbnail outside ~/Demo is blurred; the kind glyph tells nothing.
@@ -16,6 +16,10 @@ Item {
     property real radius: 8
     // Glyph only, for dense rows (no thumbnail request).
     property bool glyphOnly: false
+    // The whole picture inside the box instead of cropped to fill it.
+    property bool whole: false
+    // The kind glyph's size.
+    property real glyphSize: Math.min(width, height) * (tile ? 0.46 : 0.9)
     // Fills the tile behind the glyph; off for list rows.
     property bool tile: true
 
@@ -42,7 +46,7 @@ Item {
         text: FileIcons.kind(thumb.entry)
         color: FileIcons.tint(thumb.entry)
         font.family: Theme.iconFont
-        font.pixelSize: Math.round(Math.min(thumb.width, thumb.height) * (thumb.tile ? 0.46 : 0.9))
+        font.pixelSize: Math.round(thumb.glyphSize)
         renderType: Theme.textRendering
     }
 
@@ -51,7 +55,7 @@ Item {
 
         anchors.fill: parent
         source: thumb.source !== "" ? "file://" + thumb.source : ""
-        fillMode: Image.PreserveAspectCrop
+        fillMode: thumb.whole ? Image.PreserveAspectFit : Image.PreserveAspectCrop
         asynchronous: true
         cache: true
         smooth: true
@@ -85,7 +89,9 @@ Item {
         visible: false
 
         Rectangle {
-            anchors.fill: parent
+            anchors.centerIn: parent
+            width: thumb.whole ? image.paintedWidth : parent.width
+            height: thumb.whole ? image.paintedHeight : parent.height
             radius: thumb.radius
             antialiasing: true
         }

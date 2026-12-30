@@ -53,6 +53,7 @@ Activity {
     readonly property alias deskFrame: frame
 
     readonly property alias folder: core.folder
+    readonly property alias zoom: core.zoom
     readonly property alias selection: core.selection
     readonly property alias history: core.history
     readonly property alias rename: core.rename
@@ -135,10 +136,6 @@ Activity {
 
     function openScanner() {
         deskFocus.openScanner();
-    }
-
-    function openOverlays() {
-        return deskFocus.openOverlays();
     }
 
     function focusContent() {

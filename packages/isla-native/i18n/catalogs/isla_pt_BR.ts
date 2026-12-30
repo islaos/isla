@@ -465,6 +465,25 @@
     </message>
 </context>
 <context>
+    <name>BoxTransport</name>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próxima</translation>
+    </message>
+</context>
+<context>
     <name>BrightnessGroup</name>
     <message>
         <source>Brightness, per monitor over DDC/CI</source>
@@ -2743,20 +2762,31 @@
 <context>
     <name>MediaBox</name>
     <message>
-        <source>Previous</source>
-        <translation>Anterior</translation>
+        <source>Go to %1</source>
+        <translation>Ir para %1</translation>
+    </message>
+</context>
+<context>
+    <name>MediaFoot</name>
+    <message>
+        <source>Up next: %1</source>
+        <translation>A seguir: %1</translation>
     </message>
     <message>
-        <source>Pause</source>
-        <translation>Pausar</translation>
+        <source>Shuffle</source>
+        <translation>Aleatório</translation>
     </message>
     <message>
-        <source>Play</source>
-        <translation>Tocar</translation>
+        <source>Repeat</source>
+        <translation>Repetir</translation>
     </message>
     <message>
-        <source>Next</source>
-        <translation>Próxima</translation>
+        <source>Liked</source>
+        <translation>Curtida</translation>
+    </message>
+    <message>
+        <source>Like</source>
+        <translation>Curtir</translation>
     </message>
 </context>
 <context>
@@ -2786,6 +2816,10 @@
         <translation>Curtir</translation>
     </message>
     <message>
+        <source>Open player</source>
+        <translation>Abrir player</translation>
+    </message>
+    <message>
         <source>Show what is playing</source>
         <translation>Mostrar o que está tocando</translation>
     </message>
@@ -2810,6 +2844,13 @@
     <message>
         <source>Music</source>
         <translation>Música</translation>
+    </message>
+</context>
+<context>
+    <name>MediaSources</name>
+    <message>
+        <source>Now playing</source>
+        <translation>Tocando agora</translation>
     </message>
 </context>
 <context>
@@ -3436,26 +3477,6 @@
     <message>
         <source>Now playing</source>
         <translation>Tocando agora</translation>
-    </message>
-    <message>
-        <source>Up next: %1</source>
-        <translation>A seguir: %1</translation>
-    </message>
-    <message>
-        <source>Shuffle</source>
-        <translation>Aleatório</translation>
-    </message>
-    <message>
-        <source>Repeat</source>
-        <translation>Repetir</translation>
-    </message>
-    <message>
-        <source>Liked</source>
-        <translation>Curtida</translation>
-    </message>
-    <message>
-        <source>Like</source>
-        <translation>Curtir</translation>
     </message>
 </context>
 <context>
@@ -4708,6 +4729,10 @@
     <message>
         <source>Auto</source>
         <translation>Automática</translation>
+    </message>
+    <message>
+        <source>Playing now</source>
+        <translation>Tocando agora</translation>
     </message>
 </context>
 <context>

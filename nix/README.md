@@ -15,6 +15,10 @@ There are two nixpkgs pins. `nixpkgs-isla` is Isla's own Qt: `quickshell-webengi
 
 <!-- pages:start -->
 
+## Small folders
+
+- `checks/`: Checks grouped by subject, apart from `checks.nix`.
+
 ## Files
 
 - `apps.nix`: Isla's `nix run` apps for one system: sandbox, quality, i18n-update, ui-check, storybook-check.

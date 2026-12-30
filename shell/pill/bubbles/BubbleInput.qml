@@ -27,13 +27,19 @@ MouseArea {
         return mapToItem(bubble.host, mouse.x, mouse.y);
     }
 
+    function open() {
+        const b = bubble;
+        if (!b.def || !b.def.activateBubble(b.deck, b.entry))
+            b.deck.bubbles.openCard(b.key);
+    }
+
     // Enter or Space grows (or closes) it, Delete merges it, Menu or
     // Shift+F10 opens its quick actions with the first row focused.
     function keyPressed(event) {
         const b = bubble;
         const shiftF10 = event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier);
         if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space)
-            b.cardOn ? b.deck.bubbles.closeCard() : b.deck.bubbles.openCard(b.key);
+            b.cardOn ? b.deck.bubbles.closeCard() : open();
         else if ((event.key === Qt.Key_Delete || event.key === Qt.Key_Backspace) && b.mode === "park")
             b.deck.bubbles.merge(b.key);
         else if (event.key === Qt.Key_Menu || shiftF10)
@@ -100,6 +106,6 @@ MouseArea {
         if (mouse.button === Qt.RightButton)
             b.deck.menu.show(b.key, "bubble", "pointer");
         else if (!onCard && !dragged && b.mode === "park")
-            b.deck.bubbles.openCard(b.key);
+            open();
     }
 }

@@ -5,10 +5,16 @@ import qs.glances.kit
 import qs.services.state
 import qs.panel.home.widgets
 import qs.services.system
+import qs.services.system.media.sources
 
 // Shown while a player is active (Media: Spotify's own state when Spotify
-// plays, else MPRIS).
+// plays, else MPRIS). A click goes to where it plays; with several things
+// playing it opens the card, which lists them.
 GlanceDef {
+    // Bound, not read on the click: it starts BrowserTabs' socket with the
+    // shell, so the browser can connect before anything shows.
+    readonly property bool several: MediaSources.several
+
     name: "media" // i18n: not text
     label: qsTr("Media")
     glyph: String.fromCodePoint(0xF075A)
@@ -38,6 +44,17 @@ GlanceDef {
     function nextTitle() {
         const q = Media.fromSpotify ? Spotify.queuedByYou : [];
         return q && q.length > 0 ? q[0].title : "";
+    }
+
+    function activate(deck, entry) {
+        if (several || !MediaSources.openCurrent())
+            return false;
+        deck.close("app"); // i18n: not text
+        return true;
+    }
+
+    function activateBubble(deck, entry) {
+        return activate(deck, entry);
     }
 
     function menuHead(entry) {
@@ -73,13 +90,23 @@ GlanceDef {
                 keep: true,
                 run: () => Media.toggleLike()
             });
-        rows.push({
-            label: qsTr("Show what is playing"),
-            glyph: String.fromCodePoint(IslaState.showPlaying ? 0xF0208 : 0xF0209),
-            on: IslaState.showPlaying,
-            keep: true,
-            run: () => IslaState.setIslandPref("showPlaying", !IslaState.showPlaying)
-        });
-        return rows;
+        return rows.concat(viewActions());
+    }
+
+    function viewActions() {
+        return [
+            {
+                label: qsTr("Open player"),
+                glyph: glyph,
+                run: (deck, e) => e && e.side ? deck.bubbles.openCard(e.key) : deck.open(e)
+            },
+            {
+                label: qsTr("Show what is playing"),
+                glyph: String.fromCodePoint(IslaState.showPlaying ? 0xF0208 : 0xF0209),
+                on: IslaState.showPlaying,
+                keep: true,
+                run: () => IslaState.setIslandPref("showPlaying", !IslaState.showPlaying)
+            }
+        ];
     }
 }

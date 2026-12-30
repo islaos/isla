@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Isla Tabs",
+  "version": "1.0.0",
+  "description": "Shows Isla which tabs are playing, and brings one to the front when you click it in the island.",
+  "minimum_chrome_version": "116",
+  "permissions": ["nativeMessaging", "tabs"],
+  "background": { "service_worker": "background.js" }
+}

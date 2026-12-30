@@ -8,7 +8,10 @@ let
   cfg = config.modules.isla;
 in
 {
-  imports = [ ./focus/focus.nix ];
+  imports = [
+    ./browser-tabs.nix
+    ./focus/focus.nix
+  ];
 
   options.modules.isla = {
     enable = lib.mkEnableOption "the system side of Isla (Chrome link policy)";

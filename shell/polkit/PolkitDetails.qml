@@ -32,7 +32,7 @@ Column {
         height: 20
 
         Accessible.role: Accessible.Button
-        Accessible.name: "Details"
+        Accessible.name: qsTr("Details")
         Accessible.onPressAction: details.toggled()
 
         Row {
@@ -51,7 +51,7 @@ Column {
                 id: label
 
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Details"
+                text: qsTr("Details")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 font.weight: Font.Bold

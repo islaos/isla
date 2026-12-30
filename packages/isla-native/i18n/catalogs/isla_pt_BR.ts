@@ -1085,6 +1085,17 @@
     </message>
 </context>
 <context>
+    <name>CodeField</name>
+    <message>
+        <source>Code</source>
+        <translation>Código</translation>
+    </message>
+    <message>
+        <source>Pairing code</source>
+        <translation>Código de pareamento</translation>
+    </message>
+</context>
+<context>
     <name>ConnectedRow</name>
     <message>
         <source>Connected</source>
@@ -2214,6 +2225,13 @@
     <message>
         <source>System</source>
         <translation>Sistema</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityRow</name>
+    <message>
+        <source>Authenticate as</source>
+        <translation>Autenticar como</translation>
     </message>
 </context>
 <context>
@@ -3666,6 +3684,50 @@
     </message>
 </context>
 <context>
+    <name>PairingBody</name>
+    <message>
+        <source>6 digits</source>
+        <translation>6 dígitos</translation>
+    </message>
+    <message>
+        <source>PIN</source>
+        <translation>PIN</translation>
+    </message>
+</context>
+<context>
+    <name>PairingButtons</name>
+    <message>
+        <source>Accept</source>
+        <translation>Aceitar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Recusar</translation>
+    </message>
+</context>
+<context>
+    <name>PairingCode</name>
+    <message>
+        <source>Code %1</source>
+        <translation>Código %1</translation>
+    </message>
+</context>
+<context>
+    <name>PairingFoot</name>
+    <message>
+        <source>Declines by itself in %1 s.</source>
+        <translation>Recusa sozinho em %1 s.</translation>
+    </message>
+    <message>
+        <source>Click the card to answer with the keyboard.</source>
+        <translation>Clique no cartão para responder pelo teclado.</translation>
+    </message>
+</context>
+<context>
     <name>PanelHeader</name>
     <message>
         <source>%1 in %2</source>
@@ -4014,6 +4076,84 @@
     </message>
 </context>
 <context>
+    <name>Polkit</name>
+    <message>
+        <source>Action</source>
+        <translation>Ação</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconhecido</translation>
+    </message>
+    <message>
+        <source>Process</source>
+        <translation>Processo</translation>
+    </message>
+    <message>
+        <source>Identity</source>
+        <translation>Identidade</translation>
+    </message>
+</context>
+<context>
+    <name>PolkitAnswers</name>
+    <message>
+        <source>Type your password to allow it.</source>
+        <translation>Digite sua senha para permitir.</translation>
+    </message>
+    <message>
+        <source>Could not check the password. Try again.</source>
+        <translation>Não foi possível verificar a senha. Tente de novo.</translation>
+    </message>
+</context>
+<context>
+    <name>PolkitButtons</name>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Authenticate</source>
+        <translation>Autenticar</translation>
+    </message>
+    <message>
+        <source>Checking</source>
+        <translation>Verificando</translation>
+    </message>
+</context>
+<context>
+    <name>PolkitCard</name>
+    <message>
+        <source>Authentication</source>
+        <translation>Autenticação</translation>
+    </message>
+</context>
+<context>
+    <name>PolkitDetails</name>
+    <message>
+        <source>Details</source>
+        <translation>Detalhes</translation>
+    </message>
+</context>
+<context>
+    <name>PolkitInput</name>
+    <message>
+        <source>Hide password</source>
+        <translation>Ocultar senha</translation>
+    </message>
+    <message>
+        <source>Show password</source>
+        <translation>Mostrar senha</translation>
+    </message>
+</context>
+<context>
     <name>Power</name>
     <message>
         <source>an app</source>
@@ -4330,6 +4470,21 @@
     <message>
         <source>Stop recording</source>
         <translation>Parar gravação</translation>
+    </message>
+</context>
+<context>
+    <name>RegionSection</name>
+    <message>
+        <source>Region</source>
+        <translation>Região</translation>
+    </message>
+    <message>
+        <source>Select a region</source>
+        <translation>Selecionar uma região</translation>
+    </message>
+    <message>
+        <source>Drag over any screen</source>
+        <translation>Arraste sobre qualquer tela</translation>
     </message>
 </context>
 <context>
@@ -4734,6 +4889,47 @@
     <message>
         <source>Set in the Nix configuration</source>
         <translation>Definido na configuração do Nix</translation>
+    </message>
+</context>
+<context>
+    <name>ShareFoot</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <extracomment>Verb, on the button that starts sharing the screen.</extracomment>
+        <translation>Compartilhar</translation>
+    </message>
+</context>
+<context>
+    <name>ShareHeading</name>
+    <message>
+        <source>Share your screen</source>
+        <translation>Compartilhe sua tela</translation>
+    </message>
+</context>
+<context>
+    <name>SharePicker</name>
+    <message>
+        <source>Pick what the app may show: a screen, a window or a region.</source>
+        <translation>Escolha o que o app pode mostrar: uma tela, uma janela ou uma região.</translation>
+    </message>
+    <message>
+        <source>Slack wants to show it in the huddle in #%1.</source>
+        <translation>O Slack quer mostrar no huddle em #%1.</translation>
+    </message>
+</context>
+<context>
+    <name>SharePickerView</name>
+    <message>
+        <source>Screens</source>
+        <translation>Telas</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Janelas</translation>
     </message>
 </context>
 <context>
@@ -7442,6 +7638,69 @@
     </message>
 </context>
 <context>
+    <name>pairing</name>
+    <message>
+        <source>Pair with %1?</source>
+        <translation>Parear com %1?</translation>
+    </message>
+    <message>
+        <source>Pair with %1</source>
+        <translation>Parear com %1</translation>
+    </message>
+    <message>
+        <source>Check that it shows the same code. If you did not start this, decline.</source>
+        <translation>Confira se ele mostra o mesmo código. Se não foi você que iniciou, recuse.</translation>
+    </message>
+    <message>
+        <source>It asks to pair without a code.</source>
+        <translation>Ele pede para parear sem código.</translation>
+    </message>
+    <message>
+        <source>Allow %1 to connect?</source>
+        <translation>Permitir que %1 se conecte?</translation>
+    </message>
+    <message>
+        <source>It asks to use %2.</source>
+        <translation>Ele pede para usar %2.</translation>
+    </message>
+    <message>
+        <source>Type the PIN %1 shows.</source>
+        <translation>Digite o PIN que %1 mostrar.</translation>
+    </message>
+    <message>
+        <source>Type the 6 digit code %1 shows.</source>
+        <translation>Digite o código de 6 dígitos que %1 mostrar.</translation>
+    </message>
+    <message>
+        <source>Type this code on %1, then press Enter on it.</source>
+        <translation>Digite este código em %1 e pressione Enter nele.</translation>
+    </message>
+    <message>
+        <source>Type this PIN on %1, then press Enter on it.</source>
+        <translation>Digite este PIN em %1 e pressione Enter nele.</translation>
+    </message>
+    <message>
+        <source>It asks to pair.</source>
+        <translation>Ele pede para parear.</translation>
+    </message>
+    <message>
+        <source>Pair</source>
+        <translation>Parear</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Aceitar</translation>
+    </message>
+    <message>
+        <source>Declines by itself in %1 s.</source>
+        <translation>Recusa sozinho em %1 s.</translation>
+    </message>
+    <message>
+        <source>Cancels by itself in %1 s.</source>
+        <translation>Cancela sozinho em %1 s.</translation>
+    </message>
+</context>
+<context>
     <name>people</name>
     <message numerus="yes">
         <source>%n accepted</source>
@@ -7470,6 +7729,57 @@
             <numerusform>%n sem resposta</numerusform>
             <numerusform>%n sem resposta</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>polkit</name>
+    <message>
+        <source>%1 wants to %2</source>
+        <translation>%1 pede permissão: %2</translation>
+    </message>
+    <message>
+        <source>Authentication is required</source>
+        <translation>É necessário autenticar</translation>
+    </message>
+    <message>
+        <source>Type your password to allow it.</source>
+        <translation>Digite sua senha para permitir.</translation>
+    </message>
+    <message>
+        <source>Started from %1. Type your password to allow it.</source>
+        <translation>Iniciado por %1. Digite sua senha para permitir.</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Senha</translation>
+    </message>
+    <message>
+        <source>That password did not work.</source>
+        <translation>A senha não funcionou.</translation>
+    </message>
+    <message>
+        <source>The password check stopped answering.</source>
+        <translation>A verificação de senha parou de responder.</translation>
+    </message>
+    <message>
+        <source>The password check could not start.</source>
+        <translation>Não foi possível iniciar a verificação de senha.</translation>
+    </message>
+    <message>
+        <source>%1, you</source>
+        <translation>%1, você</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconhecido</translation>
+    </message>
+    <message>
+        <source>pid %1, from %2</source>
+        <translation>pid %1, de %2</translation>
+    </message>
+    <message>
+        <source>%1 (you)</source>
+        <translation>%1 (você)</translation>
     </message>
 </context>
 <context>

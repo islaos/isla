@@ -44,9 +44,11 @@
     "shell/launcher",
     "shell/lock",
     "shell/notifications",
+    "shell/pairing",
     "shell/panel/home",
     "shell/pill",
     "shell/plugin",
+    "shell/polkit",
     "shell/services/attention",
     "shell/services/audio/Cards.qml",
     "shell/services/audio/audio.js",
@@ -66,6 +68,7 @@
     "shell/services/network/Networks.qml",
     "shell/services/nixos",
     "shell/services/notes",
+    "shell/services/polkit",
     "shell/services/power",
     "shell/services/privacy/apps.js",
     "shell/services/recorder",
@@ -78,5 +81,6 @@
     "shell/services/vpn/Pritunl.qml",
     "shell/services/vpn/VpnAccount.qml",
     "shell/session",
-    "shell/settings"
+    "shell/settings",
+    "shell/share"
 ]

@@ -94,7 +94,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         visible: !Polkit.echo
         glyph: root.shown ? Theme.glyph.eyeOff : Theme.glyph.eye
-        label: root.shown ? "Hide password" : "Show password"
+        label: root.shown ? qsTr("Hide password") : qsTr("Show password")
         onClicked: root.toggled()
     }
 }

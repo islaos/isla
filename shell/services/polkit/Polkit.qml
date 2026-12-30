@@ -30,7 +30,7 @@ Singleton {
     id: root
 
     // modules.isla.polkit.enable: isla-system serves the agent only then.
-    readonly property bool enabled: Quickshell.env("ISLA_POLKIT") === "1"
+    readonly property bool enabled: Quickshell.env("ISLA_POLKIT") === "1" // i18n: not text
 
     // {request, title, message, action, program, pid, ancestry,
     // identities: [{uid, name, fullName, me}]}, or null.
@@ -77,7 +77,7 @@ Singleton {
     }
 
     // The Details block: [label, value, monospace].
-    readonly property var details: current ? [["Action", current.action, true], ["Program", current.program || "Unknown", true], ["Process", Words.process(current.pid, origin), true], ["Identity", Words.identity(user), false]] : []
+    readonly property var details: current ? [[qsTr("Action"), current.action, true], [qsTr("Program"), current.program || qsTr("Unknown"), true], [qsTr("Process"), Words.process(current.pid, origin), true], [qsTr("Identity"), Words.identity(user), false]] : []
 
     function mapDialog(on) {
         windows.mapDialog(on);

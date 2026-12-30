@@ -23,7 +23,7 @@ Rectangle {
     readonly property var stops: {
         const users = request && request.identities.length > 1 ? request.identities.map(u => "user:" + u.uid) : [];
         const buttons = Polkit.busy ? [] : Polkit.asked ? ["cancel", "authenticate"] : ["cancel"];
-        return ["field", "details"].concat(users, buttons);
+        return ["field", "details"].concat(users, buttons); // i18n: not text
     }
 
     function disarm() {
@@ -59,7 +59,7 @@ Rectangle {
     border.color: Theme.line
 
     Accessible.role: Accessible.Dialog
-    Accessible.name: "Authentication"
+    Accessible.name: qsTr("Authentication")
 
     onUpChanged: {
         if (!up)

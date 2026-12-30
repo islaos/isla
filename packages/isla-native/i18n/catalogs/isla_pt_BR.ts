@@ -5439,7 +5439,7 @@
     <name>SpotifyApi</name>
     <message>
         <source>Spotify is off in Island settings.</source>
-        <translation>O Spotify está desativado nos ajustes da Island.</translation>
+        <translation>O Spotify está desativado nos ajustes da ilha.</translation>
     </message>
     <message>
         <source>Not signed in to Spotify.</source>

@@ -8,6 +8,7 @@ import qs.apps.settings.parts
 import qs.services.focus
 import qs.services.state
 import qs.settings
+import qs.services.i18n
 
 // Inside the window a day that is on stays on, From only moves earlier and
 // To only later (FocusConfig refuses the rest; the chip or step simply
@@ -28,11 +29,11 @@ Group {
 
     // "Mon" for ISO day 1, from Qt's locale (Qt counts Monday as 1 too).
     function dayName(d) {
-        return Qt.locale().dayName(d % 7, Locale.ShortFormat);
+        return I18n.locale.dayName(d % 7, Locale.ShortFormat);
     }
 
     Caption {
-        text: "Schedule"
+        text: qsTr("Schedule")
     }
 
     Flow {
@@ -65,7 +66,7 @@ Group {
         TimeField {
             id: from
 
-            label: "From"
+            label: qsTr("From")
             value: FocusConfig.schedule.start
             focused: group.focusAt === 0
             onPicked: hm => FocusConfig.setTime("start", hm)
@@ -73,7 +74,7 @@ Group {
         TimeField {
             id: to
 
-            label: "To"
+            label: qsTr("To")
             value: FocusConfig.schedule.end
             focused: group.focusAt === 1
             onPicked: hm => FocusConfig.setTime("end", hm)
@@ -81,6 +82,6 @@ Group {
     }
 
     Hint {
-        text: FocusConfig.schedule.days.length === 0 ? "No day is on, so nothing is ever blocked." : "Sites and apps are blocked on these days between the two times."
+        text: FocusConfig.schedule.days.length === 0 ? qsTr("No day is on, so nothing is ever blocked.") : qsTr("Sites and apps are blocked on these days between the two times.")
     }
 }

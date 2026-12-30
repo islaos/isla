@@ -25,7 +25,7 @@ Singleton {
         id: read
 
         running: root.active
-        command: ["busctl", "--user", "call", ...root.portal, "ReadOne", "ss", "org.freedesktop.appearance", "color-scheme"]
+        command: ["busctl", "--user", "call", ...root.portal, "ReadOne", "ss", "org.freedesktop.appearance", "color-scheme"] // i18n: not text
         // "v u 1"
         stdout: SplitParser {
             onRead: line => {

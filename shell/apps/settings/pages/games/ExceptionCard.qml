@@ -3,6 +3,7 @@ import QtQuick
 import qs.control.parts
 import qs.services.state
 import "games.js" as Rules
+import "../../../../services/i18n/fill.js" as Fill
 
 // Mail's rule card (RuleCard) laid out the same way. Two keyboard stops
 // (`focusAt`, -1 for none): the limit (Left and Right move it, Enter
@@ -77,7 +78,7 @@ Column {
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
             small: true
-            text: "Remove"
+            text: qsTr("Remove")
             focused: card.focusAt === 1
             onClicked: card.removed()
         }
@@ -88,8 +89,8 @@ Column {
 
         x: 12
         width: parent.width - 24
-        none: "No limit"
-        label: card.modelData.name + " frame rate limit"
+        none: qsTr("No limit")
+        label: Fill.fill(qsTr("%1 frame rate limit"), [card.modelData.name])
         value: card.modelData.limit
         focused: card.focusAt === 0
         onPicked: l => card.limitPicked(l)

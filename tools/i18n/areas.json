@@ -1,4 +1,5 @@
 [
+    "shell/appearance",
     "shell/apps/files",
     "shell/apps/mail/MailStore.qml",
     "shell/apps/mail/MailView.qml",
@@ -19,8 +20,11 @@
     "shell/apps/settings/SettingsIpc.qml",
     "shell/apps/settings/host",
     "shell/apps/settings/pages/about",
+    "shell/apps/settings/pages/apps",
     "shell/apps/settings/pages/camera",
     "shell/apps/settings/pages/features",
+    "shell/apps/settings/pages/focus",
+    "shell/apps/settings/pages/games",
     "shell/apps/settings/pages/island",
     "shell/apps/settings/pages/keyboard",
     "shell/apps/settings/pages/location",
@@ -83,6 +87,7 @@
     "shell/services/network/Networks.qml",
     "shell/services/nixos",
     "shell/services/notes",
+    "shell/services/palette",
     "shell/services/power/Power.qml",
     "shell/services/power/power.js",
     "shell/services/privacy/apps.js",
@@ -93,9 +98,16 @@
     "shell/services/system/wmo-codes.js",
     "shell/services/tailscale",
     "shell/services/text/names.js",
+    "shell/services/theme",
     "shell/services/tools",
     "shell/services/vpn/NordVpn.qml",
     "shell/services/vpn/Pritunl.qml",
     "shell/services/vpn/VpnAccount.qml",
-    "shell/settings"
+    "shell/services/wallhaven",
+    "shell/services/wallpaper",
+    "shell/services/workshop",
+    "shell/settings",
+    "shell/wallhaven",
+    "shell/wallpaper",
+    "shell/workshop"
 ]

@@ -9,11 +9,11 @@ function readObject(fileName, text, errors) {
     try {
         raw = JSON.parse(text);
     } catch (e) {
-        errors.push(`${fileName}: not valid JSON (${e.message})`);
+        errors.push(`${fileName}: not valid JSON (${e.message})`); // i18n: not text
         return null;
     }
     if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
-        errors.push(`${fileName}: the file must hold one JSON object`);
+        errors.push(`${fileName}: the file must hold one JSON object`); // i18n: not text
         return null;
     }
     return raw;
@@ -50,13 +50,13 @@ function parseFile(fileName, text, errors) {
     if (!raw) return null;
     const entry = fields(fileName, raw);
     for (const key of Object.keys(raw).filter((k) => keys.indexOf(k) < 0))
-        errors.push(`${fileName}: unknown key "${key}" ignored`);
+        errors.push(`${fileName}: unknown key "${key}" ignored`); // i18n: not text
     if (raw.tokens !== undefined && !isObject(raw.tokens))
-        errors.push(`${fileName}: "tokens" must be an object, ignored`);
+        errors.push(`${fileName}: "tokens" must be an object, ignored`); // i18n: not text
     if (raw.variant !== undefined && entry.variant === undefined)
-        errors.push(`${fileName}: "variant" must be "dark" or "light"`);
+        errors.push(`${fileName}: "variant" must be "dark" or "light"`); // i18n: not text
     if (entry.variant === undefined && !entry.extends) {
-        errors.push(`${fileName}: needs "variant" ("dark" or "light") or "extends"`);
+        errors.push(`${fileName}: needs "variant" ("dark" or "light") or "extends"`); // i18n: not text
         return null;
     }
     return entry;

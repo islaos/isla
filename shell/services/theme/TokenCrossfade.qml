@@ -36,7 +36,7 @@ QtObject {
                 tokens: Qt.binding(() => crossfade.tokens)
             });
         if (!fade) {
-            console.warn("isla: theme switches without the crossfade (Isla.Fade did not load): " + (type ? type.errorString().trim() : "no component"));
+            console.warn("isla: theme switches without the crossfade (Isla.Fade did not load): " + (type ? type.errorString().trim() : "no component")); // i18n: not text
             swap();
         }
     }

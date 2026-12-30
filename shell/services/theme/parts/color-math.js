@@ -52,7 +52,7 @@ function qt(c) {
 // "#rrggbb" or "rgba(r, g, b, a)", the form CSS reads.
 function css(c) {
     if (c.a >= 0.999) return "#" + hex2(c.r) + hex2(c.g) + hex2(c.b);
-    return `rgba(${byte(c.r)}, ${byte(c.g)}, ${byte(c.b)}, ${Math.round(c.a * 1000) / 1000})`;
+    return `rgba(${byte(c.r)}, ${byte(c.g)}, ${byte(c.b)}, ${Math.round(c.a * 1000) / 1000})`; // i18n: not text
 }
 
 // "r, g, b" for CSS's rgba(var(--x-rgb), alpha).

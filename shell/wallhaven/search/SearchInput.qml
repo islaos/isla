@@ -30,7 +30,7 @@ TextInput {
     }
 
     Accessible.role: Accessible.EditableText
-    Accessible.name: "Search Wallhaven"
+    Accessible.name: qsTr("Search Wallhaven")
 
     Keys.onEscapePressed: input.leave(0)
     Keys.onTabPressed: input.leave(1)
@@ -43,7 +43,7 @@ TextInput {
     Text {
         anchors.verticalCenter: parent.verticalCenter
         visible: input.text === ""
-        text: "Search wallpapers"
+        text: qsTr("Search wallpapers")
         font: input.font
         color: Theme.inkFaint
         renderType: Theme.textRendering

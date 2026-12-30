@@ -60,9 +60,9 @@ PickerState {
 
                 anchors.verticalCenter: parent.verticalCenter
                 visible: picker.canShade || picker.canPlay
-                label: "Wallpapers"
+                label: qsTr("Wallpapers")
                 focused: picker.focusStop === "source"
-                options: [["images", "Images"]].concat(picker.canShade ? [["shaders", "Shaders"]] : [], picker.canPlay ? [["videos", "Videos"], ["workshop", "Workshop"]] : [])
+                options: [["images", qsTr("Images")]].concat(picker.canShade ? [["shaders", qsTr("Shaders")]] : [], picker.canPlay ? [["videos", qsTr("Videos")], ["workshop", qsTr("Workshop")]] : [])
                 current: picker.kind
                 onPicked: value => picker.kind = value
             }
@@ -71,10 +71,10 @@ PickerState {
                 id: targets
 
                 anchors.right: parent.right
-                label: "Monitors"
+                label: qsTr("Monitors")
                 available: picker.owner
                 focused: picker.focusStop === "target"
-                options: [["", Wallpaper.outputs.length === 2 ? "Both monitors" : "All monitors"]].concat(Wallpaper.outputs.map(n => [n, n]))
+                options: [["", Wallpaper.outputs.length === 2 ? qsTr("Both monitors") : qsTr("All monitors")]].concat(Wallpaper.outputs.map(n => [n, n]))
                 current: picker.target
                 onPicked: value => picker.target = value
             }

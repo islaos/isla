@@ -22,13 +22,13 @@ ControlPage {
     readonly property bool owner: Wallpaper.enabled
 
     cardWidth: 640
-    title: "Wallpaper and theme"
+    title: qsTr("Wallpaper and theme")
     // Super+Shift+W is bound to this page only with Isla's wallpaper on.
-    sub: owner ? IslaState.keyText("wallpaper") : "Isla's wallpaper is off"
+    sub: owner ? IslaState.keyText("wallpaper") : qsTr("Isla's wallpaper is off") // i18n: not text
     glyph: Theme.glyph.image
     trailing: Component {
         RoundButton {
-            label: "Open in Settings"
+            label: qsTr("Open in Settings")
             glyph: Theme.glyph.appCog
             onClicked: page.view.openSettings("appearance")
         }
@@ -51,16 +51,16 @@ ControlPage {
         focusStop: {
             const keys = page.view.keys;
             if (keys.indexIn("source") >= 0)
-                return "source";
+                return "source"; // i18n: not text
             if (keys.indexIn("target") >= 0)
-                return "target";
+                return "target"; // i18n: not text
             if (keys.indexIn("find") >= 0)
-                return "find";
+                return "find"; // i18n: not text
             if (keys.indexIn("tiles") >= 0)
-                return "tile:" + keys.indexIn("tiles");
+                return "tile:" + keys.indexIn("tiles"); // i18n: not text
             if (keys.indexIn("play") >= 0)
-                return "play:" + keys.indexIn("play");
-            return keys.indexIn("buttons") >= 0 ? "button:" + keys.indexIn("buttons") : "";
+                return "play:" + keys.indexIn("play"); // i18n: not text
+            return keys.indexIn("buttons") >= 0 ? "button:" + keys.indexIn("buttons") : ""; // i18n: not text
         }
         onFocusStopChanged: if (focusStop.startsWith("tile:"))
             reveal(Number(focusStop.slice(5)))

@@ -69,7 +69,7 @@ Singleton {
         }
         if (!IslaSystem.available && IslaSystem.failed) {
             loaded = true;
-            error = "helper";
+            error = "helper"; // i18n: not text
             return;
         }
         const gen = ++generation;

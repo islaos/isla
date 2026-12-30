@@ -6,6 +6,7 @@ import qs.apps.settings.parts
 import qs.control.parts
 import qs.services.focus
 import qs.services.state
+import "days.js" as Days
 
 // For holidays: nothing is blocked through the day picked, inside the
 // window too, and the block comes back on its own the day after (root
@@ -24,8 +25,7 @@ Group {
 
     // "Fri, 8 Jan 2027" for "2027-01-08", in Qt's locale.
     function label(iso) {
-        const d = FocusConfig.parseDate(iso);
-        return d === null ? iso : Qt.locale().toString(d, "ddd, d MMM yyyy");
+        return Days.label(FocusConfig.parseDate(iso), iso);
     }
 
     function press(i) {
@@ -52,7 +52,7 @@ Group {
     }
 
     Caption {
-        text: "Time off"
+        text: qsTr("Time off")
     }
 
     Row {
@@ -70,7 +70,7 @@ Group {
             border.color: Theme.accent
 
             Accessible.role: Accessible.EditableText
-            Accessible.name: "Last day off " + group.label(group.draft)
+            Accessible.name: qsTr("Last day off %1").arg(group.label(group.draft))
 
             TextInput {
                 id: day
@@ -115,13 +115,13 @@ Group {
 
         PillButton {
             small: true
-            text: group.off ? "End time off" : "Take time off"
+            text: group.off ? qsTr("End time off") : qsTr("Take time off")
             focused: group.focusAt === (group.off ? 0 : 1)
             onClicked: group.off ? FocusConfig.setOffUntil("") : FocusConfig.setOffUntil(group.draft)
         }
     }
 
     Hint {
-        text: group.off ? "Nothing is blocked through " + group.label(FocusConfig.offUntil) + ". The block comes back on its own the day after." : "Lifts the whole block through this day, even in working hours. For holidays."
+        text: group.off ? qsTr("Nothing is blocked through %1. The block comes back on its own the day after.").arg(group.label(FocusConfig.offUntil)) : qsTr("Lifts the whole block through this day, even in working hours. For holidays.")
     }
 }

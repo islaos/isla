@@ -25,14 +25,14 @@ function chain(entries, entry, errors) {
     let at = entry;
     while (at) {
         if (layers.indexOf(at) >= 0 || layers.length > 8) {
-            errors.push(`${entry.file || entry.id}: "extends" loops back on itself`);
+            errors.push(`${entry.file || entry.id}: "extends" loops back on itself`); // i18n: not text
             break;
         }
         layers.push(at);
         variant = variant || at.variant;
         if (!at.extends) break;
         const parent = find(entries, at.extends, variant);
-        if (!parent) errors.push(`${at.file || at.id}: extends "${at.extends}", which is no theme`);
+        if (!parent) errors.push(`${at.file || at.id}: extends "${at.extends}", which is no theme`); // i18n: not text
         at = parent;
     }
     return {
@@ -59,7 +59,7 @@ function pick(layers, name, palette, errors) {
         const c = value(layer.tokens[name], palette);
         if (c) return c;
         errors.push(
-            `${layer.file || layer.id}: token "${name}" is not a color (${JSON.stringify(layer.tokens[name])}), falls back`
+            `${layer.file || layer.id}: token "${name}" is not a color (${JSON.stringify(layer.tokens[name])}), falls back` // i18n: not text
         );
     }
     return null;
@@ -71,7 +71,7 @@ function resolve(entries, entry, palette, errors) {
     const given = {};
     for (const layer of merged.layers)
         for (const name of Object.keys(layer.tokens))
-            if (D.names.indexOf(name) < 0) errors.push(`${layer.file || layer.id}: unknown token "${name}" ignored`);
+            if (D.names.indexOf(name) < 0) errors.push(`${layer.file || layer.id}: unknown token "${name}" ignored`); // i18n: not text
     for (const name of D.names) {
         const c = pick(merged.layers, name, palette, errors);
         if (c) given[name] = c;
@@ -79,7 +79,7 @@ function resolve(entries, entry, palette, errors) {
     for (const seed of ["sheet", "ink"])
         if (!given[seed]) {
             errors.push(
-                `${entry.file || entry.id}: no usable "${seed}", falls back to the built-in ${merged.variant} theme's`
+                `${entry.file || entry.id}: no usable "${seed}", falls back to the built-in ${merged.variant} theme's` // i18n: not text
             );
             const fallback = merged.variant === "light" ? B.light(palette) : B.dark(palette);
             given[seed] =
@@ -99,7 +99,7 @@ function corrections(entry, palette, resolved) {
         const given = value(entry.tokens[name], palette);
         if (given && C.qt(given) !== C.qt(resolved.tokens[name]))
             out.push(
-                `${entry.file}: "${name}" ${C.css(given)} moved to ${C.css(resolved.tokens[name])} to hold its contrast`
+                `${entry.file}: "${name}" ${C.css(given)} moved to ${C.css(resolved.tokens[name])} to hold its contrast` // i18n: not text
             );
     }
     return out;

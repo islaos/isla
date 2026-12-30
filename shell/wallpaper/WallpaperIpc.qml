@@ -17,12 +17,12 @@ IpcHandler {
     target: "isla-wallpaper"
 
     function reply(): string {
-        return Wallpaper.enabled ? "ok" : "off: Isla's wallpaper is off (modules.isla.wallpaper.enable)";
+        return Wallpaper.enabled ? "ok" : "off: Isla's wallpaper is off (modules.isla.wallpaper.enable)"; // i18n: not text
     }
 
     // "" when `output` is every output or a connected one, else the error.
     function unknown(output: string): string {
-        return output === "" || Wallpaper.outputs.includes(output) ? "" : "no output " + output + " (connected: " + Wallpaper.outputs.join(", ") + ")";
+        return output === "" || Wallpaper.outputs.includes(output) ? "" : "no output " + output + " (connected: " + Wallpaper.outputs.join(", ") + ")"; // i18n: not text
     }
 
     // The Control center's Wallpaper page on the focused monitor.
@@ -80,9 +80,9 @@ IpcHandler {
         if (unknown(output) !== "")
             return unknown(output);
         if (Shaders.nameOf("shader:" + name) === "")
-            return "no shader " + name + " (built in: " + Shaders.list.map(s => s.name).join(", ") + ")";
+            return "no shader " + name + " (built in: " + Shaders.list.map(s => s.name).join(", ") + ")"; // i18n: not text
         if (!ShaderKit.ok)
-            return "off: Isla.Wallpaper did not load, so shaders are off";
+            return "off: Isla.Wallpaper did not load, so shaders are off"; // i18n: not text
         Wallpaper.setMotion("shader:" + name, output);
         return reply();
     }
@@ -91,9 +91,9 @@ IpcHandler {
         if (unknown(output) !== "")
             return unknown(output);
         if (!Videos.isVideo(path))
-            return "not a video: an absolute path to an mp4, webm or mkv file";
+            return "not a video: an absolute path to an mp4, webm or mkv file"; // i18n: not text
         if (!VideoKit.ok)
-            return "off: video wallpapers need Isla.Wallpaper and isla-wallpaper-player";
+            return "off: video wallpapers need Isla.Wallpaper and isla-wallpaper-player"; // i18n: not text
         Wallpaper.setMotion(path, output);
         return reply();
     }

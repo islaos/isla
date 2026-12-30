@@ -18,8 +18,8 @@ import "resolve.js" as Resolve
 Singleton {
     id: root
 
-    readonly property string configDir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/isla"
-    readonly property string colorsPath: Quickshell.env("ISLA_COLORS") || configDir + "/colors.json"
+    readonly property string configDir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/isla" // i18n: not text
+    readonly property string colorsPath: Quickshell.env("ISLA_COLORS") || configDir + "/colors.json" // i18n: not text
     readonly property string themesDir: configDir + "/themes"
 
     readonly property ThemeColors palette: ThemeColors {}
@@ -109,12 +109,12 @@ Singleton {
             return;
         reported[file] = key;
         for (const line of errors)
-            console.warn("isla theme:", line);
+            console.warn("isla theme:", line); // i18n: not text
     }
 
     // Opens the themes folder in the file manager, creating it first.
     function openFolder() {
-        AppLaunch.run(["sh", "-c", 'mkdir -p "$1" && exec xdg-open "$1"', "sh", themesDir]);
+        AppLaunch.run(["sh", "-c", 'mkdir -p "$1" && exec xdg-open "$1"', "sh", themesDir]); // i18n: not text
     }
 
     FileView {

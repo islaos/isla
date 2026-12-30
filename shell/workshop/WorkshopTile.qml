@@ -6,6 +6,7 @@ import qs.control.states
 import qs.services.state
 import qs.ui
 import qs.ui.motion
+import "../services/i18n/fill.js" as Fill
 
 // Wallhaven's tile (radius 14, 12 bold white over a soft dark fade, a 3
 // px `accent` ring when selected, a 2 px `fillHover` ring faded by opacity
@@ -29,7 +30,7 @@ Item {
     signal applied
 
     Accessible.role: Accessible.RadioButton
-    Accessible.name: title + (subscribed ? ", subscribed" : "")
+    Accessible.name: subscribed ? Fill.fill(qsTr("%1, subscribed"), [title]) : title
     Accessible.checkable: true
     Accessible.checked: selected
     Accessible.onPressAction: picked()

@@ -22,7 +22,7 @@ InfoRow {
         id: remove
 
         small: true
-        text: "Remove"
+        text: qsTr("Remove")
         available: row.removable
         focused: row.focused
         onClicked: row.removed()

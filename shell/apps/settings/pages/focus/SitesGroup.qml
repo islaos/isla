@@ -35,7 +35,7 @@ Group {
     }
 
     Caption {
-        text: "Sites"
+        text: qsTr("Sites")
     }
 
     Repeater {
@@ -49,7 +49,7 @@ Group {
 
             glyph: Theme.glyph.web
             title: modelData
-            sub: "And its www., m. and app subdomains"
+            sub: qsTr("And its www., m. and app subdomains")
             removable: FocusConfig.canNarrow
             focused: group.focusAt === index
             onRemoved: FocusConfig.removeSite(modelData)
@@ -67,8 +67,8 @@ Group {
             y: 8
             width: parent.width - 24
             glyph: Theme.glyph.plus
-            label: "Add a site"
-            placeholder: "Add a site, like youtube.com"
+            label: qsTr("Add a site")
+            placeholder: qsTr("Add a site, like youtube.com")
             failed: group.failed
             focused: group.focusAt === group.count
             onTyped: group.failed = false
@@ -78,6 +78,6 @@ Group {
     }
 
     Hint {
-        text: group.failed ? "That isn't a site's address. Type a name like youtube.com." : ""
+        text: group.failed ? qsTr("That isn't a site's address. Type a name like youtube.com.") : ""
     }
 }

@@ -17,36 +17,42 @@ ControlPage {
     readonly property var apps: [
         {
             id: "whatsapp",
+            // i18n: not text
             name: "WhatsApp",
             glyph: Theme.glyph.whatsapp,
             line: qsTr("Chats in the island")
         },
         {
             id: "slack",
+            // i18n: not text
             name: "Slack",
             glyph: Theme.glyph.slack,
             line: qsTr("Workspaces in the island")
         },
         {
             id: "discord",
+            // i18n: not text
             name: "Discord",
             glyph: Theme.glyph.discord,
             line: qsTr("Servers and friends in the island")
         },
         {
             id: "telegram",
+            // i18n: not text
             name: "Telegram",
             glyph: Theme.glyph.telegram,
             line: qsTr("Chats and channels in the island")
         },
         {
             id: "spotify",
+            // i18n: not text
             name: "Spotify",
             glyph: Theme.glyph.spotify,
             line: qsTr("Music in the island")
         },
         {
             id: "ytmusic",
+            // i18n: not text
             name: "YouTube Music",
             glyph: Theme.glyph.ytmusic,
             line: qsTr("Music in the island, without the videos")

@@ -1,6 +1,7 @@
 // The Wallhaven search's words and filters: categories, ratings, size, ratio, sort and order, as isla-system's search arguments and as the page's summary line.
 import QtQuick
 import Quickshell
+import "summary.js" as Summary
 
 // Kept for the session, never in state.json. Ratings start at safe for
 // work only; NSFW needs the API key, so without one it is never sent
@@ -61,17 +62,6 @@ QtObject {
 
     // The head's line: "wallhaven.cc, safe for work, 2560x1440 and up".
     function summary(keyed) {
-        const rated = [sfw ? "safe for work" : "", sketchy ? "sketchy" : "", nsfw && keyed ? "NSFW" : ""].filter(w => w);
-        const parts = ["wallhaven.cc", rated.length > 0 ? rated.join(" and ") : "safe for work"];
-        if (sizeMode === "atleast")
-            parts.push(size + " and up");
-        else if (sizeMode === "exact")
-            parts.push(size + " only");
-        const ratios = ratio === "" ? [] : ratio.split(",");
-        if (ratios.length === 1)
-            parts.push(ratio === "landscape" ? "wide" : ratio === "portrait" ? "portrait" : ratio.replace("x", ":"));
-        else if (ratios.length > 1)
-            parts.push(ratios.length + " ratios");
-        return parts.join(", ");
+        return Summary.line(filters, keyed);
     }
 }

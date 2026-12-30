@@ -60,12 +60,12 @@ Singleton {
             return "";
         const modes = shownWindows(m).map(ipc => Number(ipc.fullscreen ?? 0) >= 2 ? 2 : Number(ipc.fullscreen ?? 0) === 1 ? 1 : ipc.floating === false ? 0 : -1);
         if (modes.includes(2))
-            return "fullscreen";
+            return "fullscreen"; // i18n: not text
         if (modes.includes(1))
-            return "maximized";
+            return "maximized"; // i18n: not text
         if (m.activeWorkspace?.hasFullscreen)
-            return "fullscreen";
-        return modes.includes(0) ? "windows" : "";
+            return "fullscreen"; // i18n: not text
+        return modes.includes(0) ? "windows" : ""; // i18n: not text
     }
 
     // The `hyprctl clients` objects of the windows shown on monitor `m`:
@@ -88,9 +88,9 @@ Singleton {
         if (!watching || !Wallpaper.motionFor(output))
             return "";
         if (stopped)
-            return "game";
+            return "game"; // i18n: not text
         if (locked)
-            return "locked";
+            return "locked"; // i18n: not text
         if (monitorsOff)
             return "monitor-off";
         if (powerSaver)
@@ -98,7 +98,7 @@ Singleton {
         if (Theme.reducedMotion)
             return "reduced-motion";
         if (held[output])
-            return "paused";
+            return "paused"; // i18n: not text
         return covering(output);
     }
 

@@ -42,7 +42,7 @@ VideoWallpaper {
         onFailed: key => {
             if (key !== video.grabbing)
                 return;
-            console.warn("isla: no poster for " + video.source);
+            console.warn("isla: no poster for " + video.source); // i18n: not text
             video.grabbing = "";
         }
     }

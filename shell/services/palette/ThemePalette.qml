@@ -16,7 +16,7 @@ import "palettes.js" as Palettes
 Singleton {
     id: root
 
-    readonly property bool writer: Quickshell.env("ISLA_PALETTE_WRITER") === "1"
+    readonly property bool writer: Quickshell.env("ISLA_PALETTE_WRITER") === "1" // i18n: not text
     // The settings are read here, not through IslaState's properties: the
     // palette's keys are this service's own.
     readonly property var saved: IslaState.saved
@@ -67,9 +67,9 @@ Singleton {
         if (roles)
             return "";
         if (source === "custom")
-            return custom.problem || "palette.json misses colors: " + Palettes.problems(Palettes.fromCustom(custom.json ?? {}, mode)).join(", ");
+            return custom.problem || "palette.json misses colors: " + Palettes.problems(Palettes.fromCustom(custom.json ?? {}, mode)).join(", "); // i18n: not text
         if (source === "wallpaper")
-            return image === "" ? "No wallpaper yet: pick one and its colors follow" : matugen.problem;
+            return image === "" ? "No wallpaper yet: pick one and its colors follow" : matugen.problem; // i18n: not text
         return "";
     }
     readonly property bool loading: source === "wallpaper" && matugen.loading
@@ -85,7 +85,7 @@ Singleton {
     // Called once at start (shell.qml), so the writer runs from the first
     // frame, not from the first view that reads the palette.
     function start() {
-        console.info("isla palette: " + (writer ? "Isla writes the palette" : "off (modules.isla.palette.enable)"));
+        console.info("isla palette: " + (writer ? "Isla writes the palette" : "off (modules.isla.palette.enable)")); // i18n: not text
     }
 
     // The one setter of the system's mode ("light" or "dark"); a schedule
@@ -108,7 +108,7 @@ Singleton {
     // Appearance forces one.
     function toggle() {
         if (!writer) {
-            console.info("isla palette: off (modules.isla.palette.enable)");
+            console.info("isla palette: off (modules.isla.palette.enable)"); // i18n: not text
             return;
         }
         const next = mode === "light" ? "dark" : "light";
@@ -136,7 +136,7 @@ Singleton {
         set("paletteTargets", next);
     }
 
-    readonly property string configDir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/isla"
+    readonly property string configDir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/isla" // i18n: not text
 
     CustomPalette {
         id: custom

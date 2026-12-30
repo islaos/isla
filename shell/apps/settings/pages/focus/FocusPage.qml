@@ -9,6 +9,7 @@ import qs.control.parts
 import qs.control.states
 import qs.services.focus
 import qs.services.state
+import "../../../../services/i18n/fill.js" as Fill
 
 // config.json is the user's (FocusConfig); root applies it within a
 // second and reports in status.json (Focus). Without the system half
@@ -29,12 +30,12 @@ ControlPage {
 
     function stateLine() {
         if (Focus.offUntil !== "")
-            return "Time off through " + timeOff.label(Focus.offUntil);
+            return Fill.fill(qsTr("Time off through %1"), [timeOff.label(Focus.offUntil)]);
         if (Focus.active)
-            return "Blocking now, until " + Focus.windowEnd;
+            return Fill.fill(qsTr("Blocking now, until %1"), [Focus.windowEnd]);
         if (Focus.paused)
-            return "Paused until " + Qt.formatTime(new Date(Focus.pausedUntil * 1000), "HH:mm");
-        return "Not blocking now";
+            return Fill.fill(qsTr("Paused until %1"), [Qt.formatTime(new Date(Focus.pausedUntil * 1000), "HH:mm")]); // i18n: not text
+        return qsTr("Not blocking now");
     }
 
     Group {
@@ -47,7 +48,7 @@ ControlPage {
             topPadding: 12
             bottomPadding: 12
             visible: !Focus.installed
-            text: "Focus isn't set up on this computer. Turn on modules.isla.focus in its NixOS config, then switch."
+            text: qsTr("Focus isn't set up on this computer. Turn on modules.isla.focus in its NixOS config, then switch.")
         }
 
         InfoRow {
@@ -55,11 +56,11 @@ ControlPage {
             glyph: Theme.glyph.focus
             glyphColor: Focus.active ? Theme.accent : Theme.ink
             title: page.stateLine()
-            sub: Focus.locked ? "Until then you can add sites, apps and hours, not remove them" : "Edits apply within a second"
+            sub: Focus.locked ? qsTr("Until then you can add sites, apps and hours, not remove them") : qsTr("Edits apply within a second")
         }
 
         Hint {
-            text: Focus.locked ? "To get in now, use Unlock on the Focus glance: a 60 second wait, then 15 minutes open." : ""
+            text: Focus.locked ? qsTr("To get in now, use Unlock on the Focus glance: a 60 second wait, then 15 minutes open.") : ""
         }
     }
 

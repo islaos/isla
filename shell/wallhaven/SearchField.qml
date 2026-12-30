@@ -96,7 +96,7 @@ Rectangle {
         anchors.rightMargin: 4
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.filterVariant
-        label: field.filtersOpen ? "Hide filters" : "Filters"
+        label: field.filtersOpen ? qsTr("Hide filters") : qsTr("Filters")
         focused: field.focusIndex === 1
         onClicked: field.toggleFilters()
     }
@@ -107,9 +107,9 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: 2
         anchors.verticalCenter: parent.verticalCenter
-        label: "Sort"
+        label: qsTr("Sort")
         focused: field.focusIndex === 2
-        options: [["toplist", "Top"], ["date_added", "Latest"], ["random", "Random"]]
+        options: [["toplist", qsTr("Top")], ["date_added", qsTr("Latest")], ["random", qsTr("Random")]]
         current: Wallhaven.filters.sorting
         onPicked: value => Wallhaven.change("sorting", value)
     }

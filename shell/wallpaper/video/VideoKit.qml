@@ -15,7 +15,7 @@ import Quickshell
 Singleton {
     id: root
 
-    readonly property bool player: (Quickshell.env("ISLA_WALLPAPER_PLAYER") ?? "") !== ""
+    readonly property bool player: (Quickshell.env("ISLA_WALLPAPER_PLAYER") ?? "") !== "" // i18n: not text
     readonly property Component video: player ? Qt.createComponent(Qt.resolvedUrl("NativeVideo.qml"), Component.PreferSynchronous, root) : null
     readonly property Component tile: player ? Qt.createComponent(Qt.resolvedUrl("NativeTile.qml"), Component.PreferSynchronous, root) : null
     readonly property bool ok: video !== null && video.status === Component.Ready && tile !== null && tile.status === Component.Ready
@@ -59,8 +59,9 @@ Singleton {
 
     Component.onCompleted: {
         if (!player)
+            // i18n: not text
             console.warn("isla: video wallpapers are off (no ISLA_WALLPAPER_PLAYER)");
         else if (!ok)
-            console.warn("isla: video wallpapers are off (Isla.Wallpaper did not load): " + (video ? video.errorString().trim() : "no component"));
+            console.warn("isla: video wallpapers are off (Isla.Wallpaper did not load): " + (video ? video.errorString().trim() : "no component")); // i18n: not text
     }
 }

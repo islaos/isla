@@ -19,7 +19,7 @@ const ansi = {
 const builtins = [
     {
         id: "laguna",
-        name: "Laguna",
+        name: "Laguna", // i18n: not text
         dark: {
             mPrimary: "#49a2fe",
             mOnPrimary: "#031020",
@@ -47,7 +47,7 @@ const builtins = [
     },
     {
         id: "adw",
-        name: "ADW",
+        name: "ADW", // i18n: not text
         dark: {
             mPrimary: "#3584e4",
             mOnPrimary: "#ffffff",

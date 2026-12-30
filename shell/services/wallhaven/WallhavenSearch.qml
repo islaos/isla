@@ -17,12 +17,13 @@ QtObject {
         const gen = ++wh.generation;
         feed.discard();
         wh.searching = true;
-        wh.error = "";
+        wh.failure = "";
         if (next === 1)
             clear();
         if (!IslaSystem.available && IslaSystem.failed) {
             wh.searching = false;
-            wh.error = Words.searchError("helper");
+            wh.failedMore = false;
+            wh.failure = "helper";
             return;
         }
         IslaSystem.request("wallhavenSearch", wh.filters.args(next, wh.seed), (ok, result) => {
@@ -30,7 +31,8 @@ QtObject {
                 return;
             if (!ok) {
                 wh.searching = false;
-                wh.error = Words.searchError(result, next > 1);
+                wh.failedMore = next > 1;
+                wh.failure = String(result);
                 return;
             }
             // Tiles built while the card grows would stall its motion on

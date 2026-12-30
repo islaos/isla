@@ -17,7 +17,7 @@ function lightOf(palette) {
 function dark(palette) {
     return {
         id: "dark",
-        name: "Dark",
+        name: "Dark", // i18n: not text
         variant: "dark",
         tokens: {
             sheet: "#000000",
@@ -33,7 +33,7 @@ function dark(palette) {
 function light(palette) {
     return {
         id: "light",
-        name: "Light",
+        name: "Light", // i18n: not text
         variant: "light",
         tokens: {
             rest: "#f9fafc",
@@ -81,7 +81,7 @@ function ownPalette(palette, variant) {
         };
     return {
         id: "palette",
-        name: "Palette",
+        name: "Palette", // i18n: not text
         variant: variant,
         tokens: tokens,
     };
@@ -89,5 +89,5 @@ function ownPalette(palette, variant) {
 
 // Every built-in entry, the defaults first.
 function all(palette) {
-    return [dark(palette), light(palette), ownPalette(palette, "dark"), ownPalette(palette, "light")];
+    return [dark(palette), light(palette), ownPalette(palette, "dark"), ownPalette(palette, "light")]; // i18n: not text
 }

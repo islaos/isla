@@ -54,12 +54,12 @@ function borders(r) {
 function hyprland(r) {
     const b = borders(r);
     return [
-        "-- Rendered by Isla's palette writer on every palette or mode change.\n",
+        "-- Rendered by Isla's palette writer on every palette or mode change.\n", // i18n: not text
         "hl.config({\n",
-        "  general = {\n",
-        "    col = {\n",
-        '      active_border = "' + b.active + '",\n',
-        '      inactive_border = "' + b.inactive + '",\n',
+        "  general = {\n", // i18n: not text
+        "    col = {\n", // i18n: not text
+        '      active_border = "' + b.active + '",\n', // i18n: not text
+        '      inactive_border = "' + b.inactive + '",\n', // i18n: not text
         "    },\n",
         "  },\n",
         "})\n",
@@ -68,33 +68,33 @@ function hyprland(r) {
 
 function ghostty(r) {
     const t = r.terminal;
-    const lines = ["# Rendered by Isla's palette writer: `theme = isla` in the Ghostty config."];
-    t.normal.concat(t.bright).forEach((c, i) => lines.push(`palette = ${i}=${c}`));
+    const lines = ["# Rendered by Isla's palette writer: `theme = isla` in the Ghostty config."]; // i18n: not text
+    t.normal.concat(t.bright).forEach((c, i) => lines.push(`palette = ${i}=${c}`)); // i18n: not text
     lines.push(
-        `background = ${t.background}`,
-        `foreground = ${t.foreground}`,
-        `cursor-color = ${t.cursor}`,
-        `cursor-text = ${t.cursorText}`,
-        `selection-background = ${t.selectionBg}`,
-        `selection-foreground = ${t.selectionFg}`
+        `background = ${t.background}`, // i18n: not text
+        `foreground = ${t.foreground}`, // i18n: not text
+        `cursor-color = ${t.cursor}`, // i18n: not text
+        `cursor-text = ${t.cursorText}`, // i18n: not text
+        `selection-background = ${t.selectionBg}`, // i18n: not text
+        `selection-foreground = ${t.selectionFg}` // i18n: not text
     );
     return lines.join("\n") + "\n";
 }
 
 function kitty(r) {
     const t = r.terminal;
-    const lines = ["# Rendered by Isla's palette writer: `include isla-colors.conf` in kitty.conf."];
+    const lines = ["# Rendered by Isla's palette writer: `include isla-colors.conf` in kitty.conf."]; // i18n: not text
     lines.push(
-        `background ${t.background}`,
-        `foreground ${t.foreground}`,
-        `cursor ${t.cursor}`,
-        `cursor_text_color ${t.cursorText}`,
-        `selection_background ${t.selectionBg}`,
-        `selection_foreground ${t.selectionFg}`,
-        `active_border_color ${r.primary}`,
-        `url_color ${r.primary}`
+        `background ${t.background}`, // i18n: not text
+        `foreground ${t.foreground}`, // i18n: not text
+        `cursor ${t.cursor}`, // i18n: not text
+        `cursor_text_color ${t.cursorText}`, // i18n: not text
+        `selection_background ${t.selectionBg}`, // i18n: not text
+        `selection_foreground ${t.selectionFg}`, // i18n: not text
+        `active_border_color ${r.primary}`, // i18n: not text
+        `url_color ${r.primary}` // i18n: not text
     );
-    t.normal.concat(t.bright).forEach((c, i) => lines.push(`color${i} ${c}`));
+    t.normal.concat(t.bright).forEach((c, i) => lines.push(`color${i} ${c}`)); // i18n: not text
     return lines.join("\n") + "\n";
 }
 
@@ -188,7 +188,7 @@ function btop(r) {
         ["process_end", r.tertiary],
     ];
     return (
-        '# Rendered by Isla\'s palette writer: color_theme = "isla" in btop.conf.\n' +
+        '# Rendered by Isla\'s palette writer: color_theme = "isla" in btop.conf.\n' + // i18n: not text
         pairs.map(([k, v]) => `theme[${k}]="${v}"`).join("\n") +
         "\n"
     );
@@ -197,50 +197,50 @@ function btop(r) {
 function helix(r) {
     const t = r.terminal;
     const lines = [
-        "# Rendered by Isla's palette writer: theme = \"isla\" in Helix's config.toml.",
-        `"ui.background" = { bg = "surface" }`,
-        `"ui.text" = "ink"`,
-        `"ui.text.focus" = { fg = "ink", modifiers = ["bold"] }`,
-        `"ui.selection" = { bg = "raised" }`,
-        `"ui.cursor" = { fg = "surface", bg = "dim" }`,
-        `"ui.cursor.primary" = { fg = "on_accent", bg = "accent" }`,
-        `"ui.linenr" = "line"`,
-        `"ui.linenr.selected" = "ink"`,
-        `"ui.statusline" = { fg = "ink", bg = "raised" }`,
-        `"ui.statusline.inactive" = { fg = "dim", bg = "surface" }`,
-        `"ui.popup" = { bg = "raised" }`,
-        `"ui.menu" = { fg = "ink", bg = "raised" }`,
-        `"ui.menu.selected" = { fg = "on_accent", bg = "accent" }`,
-        `"ui.virtual" = "line"`,
-        `"comment" = { fg = "dim", modifiers = ["italic"] }`,
-        `"keyword" = "accent"`,
-        `"function" = "blue"`,
-        `"type" = "yellow"`,
-        `"string" = "green"`,
-        `"constant" = "tertiary"`,
-        `"variable.builtin" = "red"`,
-        `"error" = "error"`,
-        `"warning" = "yellow"`,
-        `"info" = "accent"`,
-        `"hint" = "dim"`,
-        `"diff.plus" = "green"`,
-        `"diff.minus" = "red"`,
-        `"diff.delta" = "yellow"`,
+        "# Rendered by Isla's palette writer: theme = \"isla\" in Helix's config.toml.", // i18n: not text
+        `"ui.background" = { bg = "surface" }`, // i18n: not text
+        `"ui.text" = "ink"`, // i18n: not text
+        `"ui.text.focus" = { fg = "ink", modifiers = ["bold"] }`, // i18n: not text
+        `"ui.selection" = { bg = "raised" }`, // i18n: not text
+        `"ui.cursor" = { fg = "surface", bg = "dim" }`, // i18n: not text
+        `"ui.cursor.primary" = { fg = "on_accent", bg = "accent" }`, // i18n: not text
+        `"ui.linenr" = "line"`, // i18n: not text
+        `"ui.linenr.selected" = "ink"`, // i18n: not text
+        `"ui.statusline" = { fg = "ink", bg = "raised" }`, // i18n: not text
+        `"ui.statusline.inactive" = { fg = "dim", bg = "surface" }`, // i18n: not text
+        `"ui.popup" = { bg = "raised" }`, // i18n: not text
+        `"ui.menu" = { fg = "ink", bg = "raised" }`, // i18n: not text
+        `"ui.menu.selected" = { fg = "on_accent", bg = "accent" }`, // i18n: not text
+        `"ui.virtual" = "line"`, // i18n: not text
+        `"comment" = { fg = "dim", modifiers = ["italic"] }`, // i18n: not text
+        `"keyword" = "accent"`, // i18n: not text
+        `"function" = "blue"`, // i18n: not text
+        `"type" = "yellow"`, // i18n: not text
+        `"string" = "green"`, // i18n: not text
+        `"constant" = "tertiary"`, // i18n: not text
+        `"variable.builtin" = "red"`, // i18n: not text
+        `"error" = "error"`, // i18n: not text
+        `"warning" = "yellow"`, // i18n: not text
+        `"info" = "accent"`, // i18n: not text
+        `"hint" = "dim"`, // i18n: not text
+        `"diff.plus" = "green"`, // i18n: not text
+        `"diff.minus" = "red"`, // i18n: not text
+        `"diff.delta" = "yellow"`, // i18n: not text
         "",
         "[palette]",
-        `surface = "${r.surface}"`,
-        `raised = "${r.surface_container_high}"`,
-        `ink = "${r.on_surface}"`,
-        `dim = "${r.on_surface_variant}"`,
-        `line = "${r.outline}"`,
-        `accent = "${r.primary}"`,
-        `on_accent = "${r.on_primary}"`,
-        `tertiary = "${r.tertiary}"`,
-        `error = "${r.error}"`,
-        `red = "${t.normal[1]}"`,
-        `green = "${t.normal[2]}"`,
-        `yellow = "${t.normal[3]}"`,
-        `blue = "${t.normal[4]}"`,
+        `surface = "${r.surface}"`, // i18n: not text
+        `raised = "${r.surface_container_high}"`, // i18n: not text
+        `ink = "${r.on_surface}"`, // i18n: not text
+        `dim = "${r.on_surface_variant}"`, // i18n: not text
+        `line = "${r.outline}"`, // i18n: not text
+        `accent = "${r.primary}"`, // i18n: not text
+        `on_accent = "${r.on_primary}"`, // i18n: not text
+        `tertiary = "${r.tertiary}"`, // i18n: not text
+        `error = "${r.error}"`, // i18n: not text
+        `red = "${t.normal[1]}"`, // i18n: not text
+        `green = "${t.normal[2]}"`, // i18n: not text
+        `yellow = "${t.normal[3]}"`, // i18n: not text
+        `blue = "${t.normal[4]}"`, // i18n: not text
     ];
     return lines.join("\n") + "\n";
 }

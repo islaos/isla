@@ -25,48 +25,54 @@ Group {
     readonly property var apps: [
         {
             id: "hyprland",
-            title: "Hyprland borders",
-            sub: "isla-colors.lua, applied live"
+            title: qsTr("Hyprland borders"),
+            sub: qsTr("isla-colors.lua, applied live")
         },
         {
             id: "isla",
+            // i18n: not text
             title: "Isla",
-            sub: "colors.json, the island itself"
+            sub: qsTr("colors.json, the island itself")
         },
         {
             id: "gtk",
-            title: "GTK and libadwaita",
-            sub: "adw-gtk3 and the GNOME color scheme"
+            title: qsTr("GTK and libadwaita"),
+            sub: qsTr("adw-gtk3 and the GNOME color scheme")
         },
         {
             id: "ghostty",
+            // i18n: not text
             title: "Ghostty",
-            sub: "terminal colors"
+            sub: qsTr("terminal colors")
         },
         {
             id: "qt",
+            // i18n: not text
             title: "Qt",
-            sub: "qt6ct palette"
+            sub: qsTr("qt6ct palette")
         },
         {
             id: "btop",
+            // i18n: not text
             title: "btop",
-            sub: "system monitor in the terminal"
+            sub: qsTr("system monitor in the terminal")
         },
         {
             id: "kitty",
+            // i18n: not text
             title: "kitty",
-            sub: "terminal colors"
+            sub: qsTr("terminal colors")
         },
         {
             id: "helix",
+            // i18n: not text
             title: "Helix",
-            sub: "editor theme"
+            sub: qsTr("editor theme")
         }
     ]
 
     Caption {
-        text: "Recolor apps with the palette"
+        text: qsTr("Recolor apps with the palette")
     }
 
     Grid {
@@ -105,7 +111,7 @@ Group {
         width: parent.width - 24
         height: implicitHeight + 12
         wrapMode: Text.WordWrap
-        text: "Chrome is the browser here, so the Firefox theme is not offered."
+        text: qsTr("Chrome is the browser here, so the Firefox theme is not offered.")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkDim

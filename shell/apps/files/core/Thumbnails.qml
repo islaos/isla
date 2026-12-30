@@ -52,7 +52,7 @@ Scope {
     // Whether `entry`'s `large` thumbnail is known: made, or failed for good
     // (thumbFor then answers "" for ever).
     function settled(entry) {
-        return thumbs[keyOf(entry, "large")] !== undefined;
+        return thumbs[keyOf(entry, "large")] !== undefined; // i18n: not text
     }
 
     // A `thumb` event: the core made the thumbnail of `message.path`, or

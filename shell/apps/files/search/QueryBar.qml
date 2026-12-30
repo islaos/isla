@@ -56,7 +56,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: field.text === ""
-            text: "Find files and folders in " + bar.finder.scopeName
+            text: qsTr("Find files and folders in %1").arg(bar.finder.scopeName)
             font: field.font
             color: Theme.inkFaint
             renderType: Theme.textRendering
@@ -78,13 +78,13 @@ Item {
             model: [
                 {
                     "id": "scope",
-                    "text": bar.finder.scope === "home" || bar.finder.root === Files.home ? "Home" : "In " + bar.finder.scopeName,
+                    "text": bar.finder.scope === "home" || bar.finder.root === Files.home ? qsTr("Home") : qsTr("In %1").arg(bar.finder.scopeName),
                     "glyph": bar.finder.scope === "home" || bar.finder.root === Files.home ? FileIcons.places.home : FileIcons.kinds.folder,
                     "on": false
                 },
                 {
                     "id": "content",
-                    "text": "Inside files",
+                    "text": qsTr("Inside files"),
                     "glyph": FileIcons.kinds.text,
                     "on": bar.finder.content
                 }

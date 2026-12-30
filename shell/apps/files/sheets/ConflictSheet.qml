@@ -32,13 +32,24 @@ Sheet {
         all = false;
     }
 
+    function question() {
+        const kind = job ? job.kind : "";
+        if (kind === "move")
+            return qsTr("in %1. Replace it with the one you are moving?");
+        if (kind === "extract")
+            return qsTr("in %1. Replace it with the one you are extracting?");
+        if (kind === "compress")
+            return qsTr("in %1. Replace it with the one you are creating?");
+        return qsTr("in %1. Replace it with the one you are copying?");
+    }
+
     cardWidth: 460
     onDismissed: answer("skip")
     onAccepted: answer("replace")
 
     Text {
         width: parent.width
-        text: sheet.target ? "\u201c" + sheet.target.name + "\u201d already exists" : ""
+        text: sheet.target ? qsTr("\u201c%1\u201d already exists").arg(sheet.target.name) : ""
         wrapMode: Text.Wrap
         font.family: Theme.font
         font.pixelSize: Theme.fs(16)
@@ -50,11 +61,7 @@ Sheet {
     }
     Text {
         width: parent.width
-        text: sheet.target ? "in " + Files.tilde(sheet.target.parent) + ". Replace it with the one you are " + (({
-                    "move": "moving",
-                    "extract": "extracting",
-                    "compress": "creating"
-                })[sheet.job ? sheet.job.kind : ""] || "copying") + "?" : ""
+        text: sheet.target ? sheet.question().arg(Files.tilde(sheet.target.parent)) : ""
         wrapMode: Text.Wrap
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
@@ -67,11 +74,11 @@ Sheet {
     Repeater {
         model: [
             {
-                "title": "Existing",
+                "title": qsTr("Existing"),
                 "entry": sheet.target
             },
             {
-                "title": "Replace with",
+                "title": qsTr("Replace with"),
                 "entry": sheet.source
             }
         ]

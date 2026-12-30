@@ -1,6 +1,8 @@
 // Properties sheet for one file or folder: kind, size, location, dates, permissions, owner.
 import QtQuick
 import qs.apps.files
+import "../quicklook/preview-labels.js" as Labels
+import "../core/format.js" as Format
 import qs.apps.files.widgets
 import qs.services.demo
 import qs.services.state
@@ -39,40 +41,36 @@ Sheet {
             });
     }
 
-    function stamp(seconds) {
-        return seconds ? Qt.formatDateTime(new Date(seconds * 1000), "MMM d yyyy, hh:mm") : "";
-    }
-
     readonly property var rows: {
         const i = info;
         if (!i)
             return [];
         const list = [];
         // In demo mode the places and the owner blur outside ~/Demo.
-        const add = (label, value) => {
+        const add = (label, value, personal) => {
             if (value !== undefined && value !== null && value !== "")
                 list.push({
                     "label": label,
                     "value": String(value),
-                    "veiled": veiled && ["Location", "Deleted from", "Link to", "Owner"].includes(label)
+                    "veiled": veiled && !!personal
                 });
         };
-        add("Kind", i.dir ? "Folder" : (i.kind.charAt(0).toUpperCase() + i.kind.slice(1)) + (i.mime ? ", " + i.mime : ""));
+        add(qsTr("Kind"), i.dir ? qsTr("Folder") : Labels.kindName(i.kind) + (i.mime ? ", " + i.mime : ""));
         if (i.dir)
-            add("Size", usage ? Files.formatSize(usage.size) + " (" + usage.files + (usage.files === 1 ? " file, " : " files, ") + usage.dirs + (usage.dirs === 1 ? " folder)" : " folders)") : "Counting\u2026");
+            add(qsTr("Size"), usage ? Files.formatSize(usage.size) + " (" + qsTr("%n file(s)", "", usage.files) + ", " + qsTr("%n folder(s)", "", usage.dirs) + ")" : qsTr("Counting\u2026"));
         else
-            add("Size", Files.formatSize(i.size) + (i.size >= 1000 ? " (" + i.size.toLocaleString(Qt.locale("C"), "f", 0) + " bytes)" : ""));
-        add("Location", Files.tilde(i.parent));
+            add(qsTr("Size"), Files.formatSize(i.size) + (i.size >= 1000 ? " (" + qsTr("%1 bytes").arg(i.size.toLocaleString(Qt.locale(qsTr("C", "locale code for byte counts")), "f", 0)) + ")" : ""));
+        add(qsTr("Location"), Files.tilde(i.parent), true);
         if (i.origin)
-            add("Deleted from", Files.tilde(Files.parentOf(i.origin)));
+            add(qsTr("Deleted from"), Files.tilde(Files.parentOf(i.origin)), true);
         if (i.link)
-            add("Link to", i.target);
-        add("Modified", stamp(i.mtime));
-        add("Accessed", stamp(i.atime));
-        add("Created", stamp(i.btime));
-        add("Permissions", i.mode);
+            add(qsTr("Link to"), i.target, true);
+        add(qsTr("Modified"), Format.stamp(i.mtime));
+        add(qsTr("Accessed"), Format.stamp(i.atime));
+        add(qsTr("Created"), Format.stamp(i.btime));
+        add(qsTr("Permissions"), i.mode);
         if (i.owner)
-            add("Owner", i.owner + (i.group ? ", group " + i.group : ""));
+            add(qsTr("Owner"), i.group ? qsTr("%1, group %2").arg(i.owner).arg(i.group) : i.owner, true);
         return list;
     }
 
@@ -112,7 +110,7 @@ Sheet {
         DeskButton {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            text: "Done"
+            text: qsTr("Done")
             onClicked: sheet.open = false
         }
     }

@@ -28,17 +28,39 @@ function matches(types, entry) {
     return false;
 }
 
+// The accepted types as one of the filter's groups.
+function typesGroup(types) {
+    const set = new Set(types);
+    if (types.length === 0) return "all"; // i18n: not text
+    if (set.size === 2 && set.has("image/*") && set.has("video/*")) return "media"; // i18n: not text
+    const single = { "image/*": "photos", "video/*": "videos", "audio/*": "audio" };
+    return (set.size === 1 && single[types[0]]) || "supported"; // i18n: not text
+}
+
 // What the filter chip calls the accepted types.
 function typesLabel(types) {
-    const set = new Set(types);
-    const images = set.has("image/*");
-    const videos = set.has("video/*");
-    if (types.length === 0) return "All files";
-    if (images && videos && set.size === 2) return "Photos and videos";
-    if (images && set.size === 1) return "Photos";
-    if (videos && set.size === 1) return "Videos";
-    if (set.has("audio/*") && set.size === 1) return "Audio";
-    return "Supported files";
+    const labels = {
+        all: qsTr("All files"),
+        media: qsTr("Photos and videos"),
+        photos: qsTr("Photos"),
+        videos: qsTr("Videos"),
+        audio: qsTr("Audio"),
+        supported: qsTr("Supported files"),
+    };
+    return labels[typesGroup(types)];
+}
+
+// The empty listing's line while the filter hides every file.
+function noneLabel(types) {
+    const lines = {
+        all: "",
+        media: qsTr("No photos and videos here. F shows every file."),
+        photos: qsTr("No photos here. F shows every file."),
+        videos: qsTr("No videos here. F shows every file."),
+        audio: qsTr("No audio here. F shows every file."),
+        supported: qsTr("No supported files here. F shows every file."),
+    };
+    return lines[typesGroup(types)];
 }
 
 // The place chips: the shelf when it holds something the page takes,
@@ -49,11 +71,11 @@ function chips(shelfMatches, places) {
     if (shelfMatches)
         list.push({
             key: "shelf",
-            label: "Shelf",
+            label: qsTr("Shelf"),
         });
     list.push({
         key: "recent:",
-        label: "Recent",
+        label: qsTr("Recent"),
     });
     const usual = ["pictures", "screenshots", "videos", "downloads", "documents"].map((icon) =>
         places.find((p) => p.icon === icon && p.path !== "")
@@ -66,7 +88,7 @@ function chips(shelfMatches, places) {
         if (found)
             list.push({
                 key: found.path,
-                label: found.kind === "home" ? "Home" : found.name,
+                label: found.kind === "home" ? qsTr("Home") : found.name,
                 bookmark: found.kind === "bookmark",
             });
     }

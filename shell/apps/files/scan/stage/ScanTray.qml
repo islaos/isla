@@ -65,7 +65,7 @@ Item {
 
         PickButton {
             size: 38
-            text: "Discard"
+            text: qsTr("Discard")
             visible: tray.controller.pages.length > 0
             available: !tray.controller.busy
             onClicked: tray.controller.discard()
@@ -73,7 +73,7 @@ Item {
         PickButton {
             size: 38
             accent: true
-            text: tray.controller.pages.length > 1 && tray.controller.format === "pdf" ? "Save " + tray.controller.pages.length + " pages" : "Save"
+            text: tray.controller.pages.length > 1 && tray.controller.format === "pdf" ? qsTr("Save %n page(s)", "", tray.controller.pages.length) : qsTr("Save")
             visible: tray.controller.pages.length > 0
             available: !tray.controller.busy
             onClicked: tray.controller.save()

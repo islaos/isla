@@ -25,6 +25,25 @@
     </message>
 </context>
 <context>
+    <name>AccountCard</name>
+    <message>
+        <source>%1 free</source>
+        <translation>%1 livres</translation>
+    </message>
+    <message>
+        <source>Signed out</source>
+        <translation>Desconectado</translation>
+    </message>
+    <message>
+        <source>Not enough space for this folder</source>
+        <translation>Não há espaço para esta pasta</translation>
+    </message>
+    <message>
+        <source>Drive uses %1</source>
+        <translation>O Drive usa %1</translation>
+    </message>
+</context>
+<context>
     <name>AccountMark</name>
     <message>
         <source>Account %1</source>
@@ -1078,6 +1097,160 @@
     </message>
 </context>
 <context>
+    <name>ConfirmSheet</name>
+    <message>
+        <source>Delete</source>
+        <translation>Excluir</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>ConflictActions</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Ignorar</translation>
+    </message>
+    <message>
+        <source>Keep both</source>
+        <translation>Manter ambos</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Substituir</translation>
+    </message>
+</context>
+<context>
+    <name>ConflictApplyAll</name>
+    <message>
+        <source>Do this for every conflict in this job</source>
+        <translation>Repetir para todos os conflitos desta operação</translation>
+    </message>
+</context>
+<context>
+    <name>ConflictCard</name>
+    <message>
+        <source>%1, modified %2</source>
+        <translation>%1, modificado: %2</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Pasta</translation>
+    </message>
+</context>
+<context>
+    <name>ConflictSheet</name>
+    <message>
+        <source>in %1. Replace it with the one you are moving?</source>
+        <translation>em %1. Substituir pelo item que você está movendo?</translation>
+    </message>
+    <message>
+        <source>in %1. Replace it with the one you are extracting?</source>
+        <translation>em %1. Substituir pelo item que você está extraindo?</translation>
+    </message>
+    <message>
+        <source>in %1. Replace it with the one you are creating?</source>
+        <translation>em %1. Substituir pelo item que você está criando?</translation>
+    </message>
+    <message>
+        <source>in %1. Replace it with the one you are copying?</source>
+        <translation>em %1. Substituir pelo item que você está copiando?</translation>
+    </message>
+    <message>
+        <source>“%1” already exists</source>
+        <translation>“%1” já existe</translation>
+    </message>
+    <message>
+        <source>Existing</source>
+        <translation>Atual</translation>
+    </message>
+    <message>
+        <source>Replace with</source>
+        <translation>Substituir por</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectBody</name>
+    <message>
+        <source>Your browser opens Google&apos;s sign in page. The account then shows up in the sidebar as a place, and you can back up any folder from its right click menu.</source>
+        <translation>O navegador abre a página de login do Google. Depois a conta aparece na barra lateral como um local, e você pode fazer backup de qualquer pasta pelo menu do botão direito.</translation>
+    </message>
+    <message>
+        <source>Your browser opened Google&apos;s sign in page. Choose the account and allow Isla to see and add files in your Drive. Isla never sees your password.</source>
+        <translation>O navegador abriu a página de login do Google. Escolha a conta e permita que o Isla veja e adicione arquivos no seu Drive. O Isla nunca vê a sua senha.</translation>
+    </message>
+    <message>
+        <source>It is in the sidebar under Google Drive. Back up a folder from its right click menu.</source>
+        <translation>Ela está na barra lateral, em Google Drive. Faça backup de uma pasta pelo menu do botão direito.</translation>
+    </message>
+    <message>
+        <source>Google did not answer.</source>
+        <translation>O Google não respondeu.</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectButtons</name>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+    <message>
+        <source>Open browser again</source>
+        <translation>Abrir o navegador de novo</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Continue in your browser</source>
+        <translation>Continue no navegador</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectEvents</name>
+    <message>
+        <source>The sign in was cancelled.</source>
+        <translation>O login foi cancelado.</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectSheet</name>
+    <message>
+        <source>Name in Files</source>
+        <translation>Nome no Arquivos</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectSteps</name>
+    <message>
+        <source>Browser opened</source>
+        <translation>Navegador aberto</translation>
+    </message>
+    <message>
+        <source>Waiting for you to allow access</source>
+        <translation>Aguardando você permitir o acesso</translation>
+    </message>
+    <message>
+        <source>Read how much space the account has</source>
+        <translation>Ler o espaço disponível na conta</translation>
+    </message>
+</context>
+<context>
     <name>ConnectedRow</name>
     <message>
         <source>Connected</source>
@@ -1089,6 +1262,21 @@
     <message>
         <source>Back</source>
         <translation>Voltar</translation>
+    </message>
+</context>
+<context>
+    <name>CopiesOption</name>
+    <message>
+        <source>Copies</source>
+        <translation>Cópias</translation>
+    </message>
+    <message>
+        <source>Fewer copies</source>
+        <translation>Menos cópias</translation>
+    </message>
+    <message>
+        <source>More copies</source>
+        <translation>Mais cópias</translation>
     </message>
 </context>
 <context>
@@ -1222,6 +1410,242 @@
     <message>
         <source>New message</source>
         <translation>Nova mensagem</translation>
+    </message>
+</context>
+<context>
+    <name>DeskContent</name>
+    <message>
+        <source>Files could not start</source>
+        <translation>Não foi possível iniciar o Arquivos</translation>
+    </message>
+    <message>
+        <source>Could not open this folder</source>
+        <translation>Não foi possível abrir esta pasta</translation>
+    </message>
+    <message>
+        <source>The Trash is empty</source>
+        <translation>A Lixeira está vazia</translation>
+    </message>
+    <message>
+        <source>Nothing opened recently</source>
+        <translation>Nada aberto recentemente</translation>
+    </message>
+    <message>
+        <source>This folder is empty</source>
+        <translation>Esta pasta está vazia</translation>
+    </message>
+    <message>
+        <source>Its helper (isla-files) is not running.</source>
+        <translation>O processo auxiliar (isla-files) não está em execução.</translation>
+    </message>
+    <message>
+        <source>What you delete waits here until you empty it, so it can come back.</source>
+        <translation>O que você apaga fica aqui até esvaziar a Lixeira, para poder ser restaurado.</translation>
+    </message>
+    <message>
+        <source>Drop files here from anywhere, or make a folder to start.</source>
+        <translation>Solte arquivos de qualquer lugar aqui ou crie uma pasta para começar.</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nova pasta</translation>
+    </message>
+</context>
+<context>
+    <name>DeskHistory</name>
+    <message>
+        <source>Opening the packed backups…</source>
+        <translation>Abrindo os backups compactados…</translation>
+    </message>
+    <message>
+        <source>Could not open the packed backups: %1</source>
+        <translation>Não foi possível abrir os backups compactados: %1</translation>
+    </message>
+</context>
+<context>
+    <name>DeskMenus</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Remove from sidebar</source>
+        <translation>Remover da barra lateral</translation>
+    </message>
+    <message>
+        <source>Add to sidebar</source>
+        <translation>Adicionar à barra lateral</translation>
+    </message>
+</context>
+<context>
+    <name>DeskOpener</name>
+    <message>
+        <source>Could not open: %1</source>
+        <translation>Não foi possível abrir: %1</translation>
+    </message>
+</context>
+<context>
+    <name>DeskOps</name>
+    <message numerus="yes">
+        <source>Added %n item(s) to the shelf</source>
+        <translation>
+            <numerusform>%n item adicionado à prateleira</numerusform>
+            <numerusform>%n itens adicionados à prateleira</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not add to the sidebar: %1</source>
+        <translation>Não foi possível adicionar à barra lateral: %1</translation>
+    </message>
+    <message>
+        <source>Could not remove from the sidebar: %1</source>
+        <translation>Não foi possível remover da barra lateral: %1</translation>
+    </message>
+    <message>
+        <source>%1 can be removed</source>
+        <translation>%1 já pode ser removido</translation>
+    </message>
+    <message>
+        <source>Could not eject %1: %2</source>
+        <translation>Não foi possível ejetar %1: %2</translation>
+    </message>
+</context>
+<context>
+    <name>DeskOpsFiles</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n itens</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete %1 forever?</source>
+        <translation>Excluir %1 permanentemente?</translation>
+    </message>
+    <message>
+        <source>This cannot be undone.</source>
+        <translation>Não é possível desfazer.</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Excluir</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) will be deleted forever. This cannot be undone.</source>
+        <translation>
+            <numerusform>%n item será excluído permanentemente. Não é possível desfazer.</numerusform>
+            <numerusform>%n itens serão excluídos permanentemente. Não é possível desfazer.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Everything in the Trash will be deleted forever. This cannot be undone.</source>
+        <translation>Tudo na Lixeira será excluído permanentemente. Não é possível desfazer.</translation>
+    </message>
+    <message>
+        <source>Empty the Trash?</source>
+        <translation>Esvaziar a Lixeira?</translation>
+    </message>
+    <message>
+        <source>Empty Trash</source>
+        <translation>Esvaziar Lixeira</translation>
+    </message>
+    <message numerus="yes">
+        <source>Cut %n item(s)</source>
+        <translation>
+            <numerusform>%n item recortado</numerusform>
+            <numerusform>%n itens recortados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Copied %n item(s)</source>
+        <translation>
+            <numerusform>%n item copiado</numerusform>
+            <numerusform>%n itens copiados</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Copied the path</source>
+        <translation>Caminho copiado</translation>
+    </message>
+    <message numerus="yes">
+        <source>Copied %n path(s)</source>
+        <translation>
+            <numerusform>%n caminho copiado</numerusform>
+            <numerusform>%n caminhos copiados</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>DeskPickAnswer</name>
+    <message>
+        <source>Restore it from the Trash first</source>
+        <translation>Restaure-o da Lixeira primeiro</translation>
+    </message>
+</context>
+<context>
+    <name>DeskPickSave</name>
+    <message>
+        <source>Type a name</source>
+        <translation>Digite um nome</translation>
+    </message>
+    <message>
+        <source>A name cannot contain “/”</source>
+        <translation>Um nome não pode conter “/”</translation>
+    </message>
+    <message>
+        <source>Not a valid name</source>
+        <translation>Nome inválido</translation>
+    </message>
+    <message>
+        <source>Choose a folder to save in</source>
+        <translation>Escolha uma pasta para salvar</translation>
+    </message>
+    <message>
+        <source>Replace “%1”?</source>
+        <translation>Substituir “%1”?</translation>
+    </message>
+    <message>
+        <source>A file with this name already exists in “%1”. Replacing it overwrites what it holds.</source>
+        <translation>Já existe um arquivo com este nome em “%1”. Substituir apaga o conteúdo atual.</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Substituir</translation>
+    </message>
+</context>
+<context>
+    <name>DeskToolbar</name>
+    <message>
+        <source>Back</source>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>Forward</source>
+        <translation>Avançar</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nova pasta</translation>
+    </message>
+    <message>
+        <source>Empty Trash</source>
+        <translation>Esvaziar Lixeira</translation>
+    </message>
+    <message>
+        <source>Shelf</source>
+        <translation>Prateleira</translation>
+    </message>
+</context>
+<context>
+    <name>DestBox</name>
+    <message>
+        <source>Change</source>
+        <translation>Alterar</translation>
     </message>
 </context>
 <context>
@@ -1410,6 +1834,149 @@
     <message>
         <source>Notifications</source>
         <translation>Notificações</translation>
+    </message>
+</context>
+<context>
+    <name>DriveMenu</name>
+    <message>
+        <source>Connect Google account</source>
+        <translation>Conectar conta Google</translation>
+    </message>
+    <message>
+        <source>Back up to Google Drive</source>
+        <translation>Fazer backup no Drive</translation>
+    </message>
+    <message>
+        <source>Back up now</source>
+        <translation>Fazer backup agora</translation>
+    </message>
+    <message>
+        <source>Backup settings</source>
+        <translation>Ajustes do backup</translation>
+    </message>
+    <message>
+        <source>Browse versions</source>
+        <translation>Ver versões</translation>
+    </message>
+    <message>
+        <source>Show in Drive</source>
+        <translation>Mostrar no Drive</translation>
+    </message>
+    <message>
+        <source>Stop backing up</source>
+        <translation>Parar o backup</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n itens</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Copy to Google Drive</source>
+        <translation>Copiar para o Drive</translation>
+    </message>
+    <message>
+        <source>Copy %1, once to</source>
+        <translation>Copiar %1 uma vez para</translation>
+    </message>
+    <message>
+        <source>%1 free</source>
+        <translation>%1 livres</translation>
+    </message>
+    <message>
+        <source>Choose a folder in Drive</source>
+        <translation>Escolher uma pasta no Drive</translation>
+    </message>
+</context>
+<context>
+    <name>DriveOverlays</name>
+    <message>
+        <source>Nothing in Drive changes: its versions stay in %1&apos;s packed backups.</source>
+        <translation>Nada muda no Drive: as versões continuam nos backups compactados de %1.</translation>
+    </message>
+    <message>
+        <source>Nothing in Drive changes: %1 stays in %2.</source>
+        <translation>Nada muda no Drive: %1 continua em %2.</translation>
+    </message>
+    <message>
+        <source>Stop backing up %1?</source>
+        <translation>Parar o backup de %1?</translation>
+    </message>
+    <message>
+        <source>Stop backing up</source>
+        <translation>Parar o backup</translation>
+    </message>
+    <message>
+        <source>Copy here</source>
+        <translation>Copiar aqui</translation>
+    </message>
+    <message>
+        <source>Could not copy to %1: %2</source>
+        <translation>Não foi possível copiar para %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 backed up to %2</source>
+        <translation>Backup de %1 feito em %2</translation>
+    </message>
+    <message>
+        <source>Browse versions</source>
+        <translation>Ver versões</translation>
+    </message>
+    <message>
+        <source>Show in Drive</source>
+        <translation>Mostrar no Drive</translation>
+    </message>
+    <message>
+        <source>Copied %1 to %2</source>
+        <translation>Cópia de %1 para %2 concluída</translation>
+    </message>
+</context>
+<context>
+    <name>DrivePanel</name>
+    <message>
+        <source>Opens Google&apos;s sign in page, then backs up %1.</source>
+        <translation>Abre a página de login do Google e depois faz o backup de %1.</translation>
+    </message>
+    <message>
+        <source>Opens Google&apos;s sign in page, then backs up both folders.</source>
+        <translation>Abre a página de login do Google e depois faz o backup das duas pastas.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Opens Google&apos;s sign in page, then backs up all %n folders.</source>
+        <translation>
+            <numerusform>Abre a página de login do Google e depois faz o backup de %n pasta.</numerusform>
+            <numerusform>Abre a página de login do Google e depois faz o backup das %n pastas.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Opens Google&apos;s sign in page.</source>
+        <translation>Abre a página de login do Google.</translation>
+    </message>
+    <message>
+        <source>%1 is signed out</source>
+        <translation>%1 está desconectado</translation>
+    </message>
+    <message>
+        <source>You are offline</source>
+        <translation>Você está offline</translation>
+    </message>
+    <message>
+        <source>Google ended Isla&apos;s access, after a password change or when access is removed in your Google account. Your files in Drive are safe.</source>
+        <translation>O Google encerrou o acesso do Isla, após uma troca de senha ou quando o acesso é removido na sua Conta do Google. Seus arquivos no Drive estão seguros.</translation>
+    </message>
+    <message>
+        <source>%1 lists again when the internet is back.</source>
+        <translation>%1 volta a ser listado quando a internet voltar.</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Reconectar</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
     </message>
 </context>
 <context>
@@ -1625,6 +2192,37 @@
     </message>
 </context>
 <context>
+    <name>FileListHeader</name>
+    <message>
+        <source>Deleted</source>
+        <translation>Excluído</translation>
+    </message>
+    <message>
+        <source>Used</source>
+        <extracomment>Column header: when a recent file was last used.</extracomment>
+        <translation>Usado</translation>
+    </message>
+    <message>
+        <source>Modified</source>
+        <translation>Modificado</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+</context>
+<context>
+    <name>FilterChip</name>
+    <message>
+        <source>Filter: %1</source>
+        <translation>Filtro: %1</translation>
+    </message>
+</context>
+<context>
     <name>FlashForm</name>
     <message>
         <source>asks for attention</source>
@@ -1757,6 +2355,104 @@
     <message>
         <source>Scrolls below here</source>
         <translation>Rola a partir daqui</translation>
+    </message>
+</context>
+<context>
+    <name>FolderFooter</name>
+    <message>
+        <source>New folder name</source>
+        <translation>Nome da nova pasta</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Criar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>FolderItems</name>
+    <message>
+        <source>Show hidden files</source>
+        <translation>Mostrar arquivos ocultos</translation>
+    </message>
+    <message>
+        <source>Select all</source>
+        <translation>Selecionar tudo</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nova pasta</translation>
+    </message>
+    <message>
+        <source>Copy folder path</source>
+        <translation>Copiar caminho da pasta</translation>
+    </message>
+    <message>
+        <source>Properties</source>
+        <translation>Propriedades</translation>
+    </message>
+    <message>
+        <source>Empty Trash</source>
+        <translation>Esvaziar Lixeira</translation>
+    </message>
+    <message>
+        <source>New empty file</source>
+        <translation>Novo arquivo vazio</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>Colar</translation>
+    </message>
+    <message>
+        <source>Drop the shelf here</source>
+        <translation>Soltar prateleira</translation>
+    </message>
+</context>
+<context>
+    <name>FolderList</name>
+    <message>
+        <source>Loading…</source>
+        <translation>Carregando…</translation>
+    </message>
+    <message>
+        <source>No folders here</source>
+        <translation>Nenhuma pasta aqui</translation>
+    </message>
+</context>
+<context>
+    <name>FolderModel</name>
+    <message>
+        <source>Packed backups</source>
+        <translation>Backups compactados</translation>
+    </message>
+</context>
+<context>
+    <name>FolderPath</name>
+    <message>
+        <source>Up</source>
+        <translation>Acima</translation>
+    </message>
+</context>
+<context>
+    <name>FolderPicker</name>
+    <message>
+        <source>Choose</source>
+        <translation>Escolher</translation>
+    </message>
+    <message>
+        <source>No internet connection</source>
+        <translation>Sem conexão com a internet</translation>
+    </message>
+    <message>
+        <source>%1 is signed out</source>
+        <translation>%1 está desconectado</translation>
+    </message>
+    <message>
+        <source>Choose a folder in Drive</source>
+        <translation>Escolher uma pasta no Drive</translation>
     </message>
 </context>
 <context>
@@ -2166,6 +2862,13 @@
     </message>
 </context>
 <context>
+    <name>ImageBody</name>
+    <message>
+        <source>This image can&apos;t be shown</source>
+        <translation>Não é possível mostrar esta imagem</translation>
+    </message>
+</context>
+<context>
     <name>InUseGroup</name>
     <message>
         <source>Microphone muted for every app</source>
@@ -2329,6 +3032,155 @@
     <message>
         <source>Appearance, light and dark themes moved to their own page under Look.</source>
         <translation>A aparência e os temas claro e escuro agora têm uma página própria em Visual.</translation>
+    </message>
+</context>
+<context>
+    <name>ItemMenu</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Open with</source>
+        <translation>Abrir com</translation>
+    </message>
+    <message>
+        <source>Looking for apps…</source>
+        <translation>Procurando apps…</translation>
+    </message>
+    <message>
+        <source>No app opens %1</source>
+        <translation>Nenhum app abre %1</translation>
+    </message>
+</context>
+<context>
+    <name>ItemMenuBasics</name>
+    <message>
+        <source>Quick Look</source>
+        <translation>Visualização rápida</translation>
+    </message>
+    <message>
+        <source>Copy path</source>
+        <translation>Copiar caminho</translation>
+    </message>
+    <message>
+        <source>Copy paths</source>
+        <translation>Copiar caminhos</translation>
+    </message>
+    <message>
+        <source>Properties</source>
+        <translation>Propriedades</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>Restaurar</translation>
+    </message>
+    <message>
+        <source>Delete forever</source>
+        <translation>Excluir permanentemente</translation>
+    </message>
+</context>
+<context>
+    <name>ItemMenuEdit</name>
+    <message>
+        <source>Extract here</source>
+        <translation>Extrair aqui</translation>
+    </message>
+    <message>
+        <source>Extract to folder</source>
+        <translation>Extrair para uma pasta</translation>
+    </message>
+    <message>
+        <source>Compress</source>
+        <translation>Compactar</translation>
+    </message>
+    <message>
+        <source>Zip archive</source>
+        <translation>Arquivo Zip</translation>
+    </message>
+    <message>
+        <source>Tar archive</source>
+        <translation>Arquivo Tar</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Cut</source>
+        <translation>Recortar</translation>
+    </message>
+    <message>
+        <source>Paste into folder</source>
+        <translation>Colar na pasta</translation>
+    </message>
+    <message>
+        <source>Add to shelf</source>
+        <translation>Adicionar à prateleira</translation>
+    </message>
+    <message>
+        <source>Print</source>
+        <translation>Imprimir</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Renomear</translation>
+    </message>
+    <message>
+        <source>Move to Trash</source>
+        <translation>Mover para a Lixeira</translation>
+    </message>
+</context>
+<context>
+    <name>JobLine</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>JobRow</name>
+    <message>
+        <source>Cancel job</source>
+        <translation>Cancelar impressão</translation>
+    </message>
+</context>
+<context>
+    <name>JobStrip</name>
+    <message numerus="yes">
+        <source>%1 %2 of %n file(s)</source>
+        <translation>
+            <numerusform>%1 %2 de %n arquivo</numerusform>
+            <numerusform>%1 %2 de %n arquivos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 to %2</source>
+        <translation>%1 para %2</translation>
+    </message>
+    <message>
+        <source>%1 failed: %2</source>
+        <translation>%1: falhou (%2)</translation>
+    </message>
+    <message>
+        <source>Job</source>
+        <translation>Operação</translation>
+    </message>
+    <message>
+        <source>%1 cancelled</source>
+        <translation>%1: cancelado</translation>
+    </message>
+    <message>
+        <source>%1: waiting for an answer</source>
+        <translation>%1: aguardando uma resposta</translation>
+    </message>
+    <message>
+        <source>Working</source>
+        <translation>Processando</translation>
     </message>
 </context>
 <context>
@@ -2760,6 +3612,17 @@
     </message>
 </context>
 <context>
+    <name>MediaBody</name>
+    <message>
+        <source>Audio can&apos;t be previewed yet</source>
+        <translation>Ainda não é possível pré-visualizar áudio</translation>
+    </message>
+    <message>
+        <source>Video preview needs Isla Viewer&apos;s player</source>
+        <translation>A prévia de vídeo precisa do player do Isla Viewer</translation>
+    </message>
+</context>
+<context>
     <name>MediaBox</name>
     <message>
         <source>Go to %1</source>
@@ -2890,6 +3753,86 @@
     </message>
 </context>
 <context>
+    <name>MirrorKept</name>
+    <message>
+        <source>Removed files go to %1</source>
+        <translation>Os arquivos removidos vão para %1</translation>
+    </message>
+    <message>
+        <source>Changed files are kept there too.</source>
+        <translation>Os arquivos alterados também ficam lá.</translation>
+    </message>
+</context>
+<context>
+    <name>MirrorRemovals</name>
+    <message numerus="yes">
+        <source>and %n more</source>
+        <translation>
+            <numerusform>e mais %n</numerusform>
+            <numerusform>e mais %n</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>MirrorSheet</name>
+    <message>
+        <source>the folder in Drive</source>
+        <translation>a pasta no Drive</translation>
+    </message>
+    <message>
+        <source>Could not check %1: %2</source>
+        <translation>Não foi possível verificar %1: %2</translation>
+    </message>
+    <message>
+        <source>Checking %1…</source>
+        <translation>Verificando %1…</translation>
+    </message>
+    <message>
+        <source>Remove %1 from %2?</source>
+        <translation>Remover %1 de %2?</translation>
+    </message>
+    <message>
+        <source>Make Drive match %1?</source>
+        <translation>Deixar o Drive igual a %1?</translation>
+    </message>
+    <message>
+        <source>A dry run, nothing changes yet</source>
+        <translation>Só uma simulação, nada muda ainda</translation>
+    </message>
+    <message>
+        <source>%1 has them, %2 does not</source>
+        <translation>%1 tem esses itens, %2 não</translation>
+    </message>
+    <message>
+        <source>Nothing in Drive would be removed now</source>
+        <translation>Nada seria removido do Drive agora</translation>
+    </message>
+    <message>
+        <source>to upload, %1</source>
+        <translation>para enviar, %1</translation>
+    </message>
+    <message>
+        <source>to remove from Drive</source>
+        <translation>para remover do Drive</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>sem alterações</translation>
+    </message>
+    <message>
+        <source>Each night after this, if a backup would remove more than 50 files, it stops and asks you in the %1 folder.</source>
+        <translation>Nas próximas noites, se um backup for remover mais de 50 arquivos, ele para e pergunta a você na pasta %1.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Make it match</source>
+        <translation>Deixar igual</translation>
+    </message>
+</context>
+<context>
     <name>ModeGroup</name>
     <message>
         <source>Power mode</source>
@@ -2901,6 +3844,44 @@
     <message>
         <source>This monitor reports only %1. Its connection lost its details: turn the monitor off and on, or reconnect its cable.</source>
         <translation>Este monitor só informa %1. A conexão perdeu os detalhes: desligue e ligue o monitor ou reconecte o cabo.</translation>
+    </message>
+</context>
+<context>
+    <name>ModeRow</name>
+    <message>
+        <source>Copy</source>
+        <comment>backup mode</comment>
+        <translation>Cópia</translation>
+    </message>
+    <message>
+        <source>Adds new and changed files. Nothing in Drive is ever removed, even after you delete it here.</source>
+        <translation>Envia arquivos novos e alterados. Nada é removido do Drive, mesmo que você apague aqui.</translation>
+    </message>
+    <message>
+        <source>Mirror</source>
+        <comment>backup mode</comment>
+        <translation>Espelho</translation>
+    </message>
+    <message>
+        <source>Drive keeps exactly what is in %1. Files you delete here are removed from Drive too.</source>
+        <translation>O Drive fica igual a %1. Arquivos apagados aqui também são removidos do Drive.</translation>
+    </message>
+    <message>
+        <source>Packed</source>
+        <comment>backup mode</comment>
+        <translation>Compactado</translation>
+    </message>
+    <message>
+        <source>Best for folders with many small files. Fast to back up; in Drive it is one encrypted archive, so browse and restore it here in Isla.</source>
+        <translation>Ideal para pastas com muitos arquivos pequenos. O backup é rápido; no Drive vira um único arquivo criptografado, então navegue e restaure por aqui, no Isla.</translation>
+    </message>
+    <message>
+        <source>Needs a repository password (modules.isla.drive.resticPasswordFile)</source>
+        <translation>Exige uma senha de repositório (modules.isla.drive.resticPasswordFile)</translation>
+    </message>
+    <message>
+        <source>Kept: last 7 days, 4 weeks, 12 months</source>
+        <translation>Mantém: últimos 7 dias, 4 semanas, 12 meses</translation>
     </message>
 </context>
 <context>
@@ -3537,6 +4518,25 @@
     </message>
 </context>
 <context>
+    <name>PagesOption</name>
+    <message>
+        <source>Pages</source>
+        <translation>Páginas</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Todas</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation>Intervalo</translation>
+    </message>
+    <message>
+        <source>Use page numbers like 1-3, 5</source>
+        <translation>Use números de página como 1-3, 5</translation>
+    </message>
+</context>
+<context>
     <name>PanelHeader</name>
     <message>
         <source>%1 in %2</source>
@@ -3553,6 +4553,21 @@
     <message>
         <source>Edit Home</source>
         <translation>Editar o Início</translation>
+    </message>
+</context>
+<context>
+    <name>PaperOption</name>
+    <message>
+        <source>Paper</source>
+        <translation>Papel</translation>
+    </message>
+    <message>
+        <source>Fewer</source>
+        <translation>Menos</translation>
+    </message>
+    <message>
+        <source>More sizes</source>
+        <translation>Mais tamanhos</translation>
     </message>
 </context>
 <context>
@@ -3583,6 +4598,28 @@
     <message>
         <source>Connect</source>
         <translation>Conectar</translation>
+    </message>
+</context>
+<context>
+    <name>PathBar</name>
+    <message>
+        <source>Recent</source>
+        <translation>Recentes</translation>
+    </message>
+    <message>
+        <source>Trash</source>
+        <translation>Lixeira</translation>
+    </message>
+    <message>
+        <source>Type an absolute path or one starting with ~</source>
+        <translation>Digite um caminho absoluto ou que comece com ~</translation>
+    </message>
+</context>
+<context>
+    <name>PdfBody</name>
+    <message>
+        <source>This PDF can&apos;t be opened</source>
+        <translation>Não é possível abrir este PDF</translation>
     </message>
 </context>
 <context>
@@ -3707,6 +4744,17 @@
     </message>
 </context>
 <context>
+    <name>PickBar</name>
+    <message>
+        <source>New folder</source>
+        <translation>Nova pasta</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
     <name>PictureGroup</name>
     <message>
         <source>Picture</source>
@@ -3813,6 +4861,36 @@
     </message>
 </context>
 <context>
+    <name>PlaceName</name>
+    <message>
+        <source>%1 free of %2</source>
+        <translation>%1 livres de %2</translation>
+    </message>
+</context>
+<context>
+    <name>PlaceTips</name>
+    <message numerus="yes">
+        <source>Copy %n file(s) once to %1</source>
+        <translation>
+            <numerusform>Copiar %n arquivo uma vez para %1</numerusform>
+            <numerusform>Copiar %n arquivos uma vez para %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Connect Google account
+Opens Google&apos;s sign in page in your browser. The account then shows up here as a place, and you can back up any folder from its right click menu.</source>
+        <translation>Conectar conta Google
+Abre a página de login do Google no navegador. Depois a conta aparece aqui como um local, e você pode fazer backup de qualquer pasta pelo menu do botão direito.</translation>
+    </message>
+</context>
+<context>
+    <name>PlaceTrailing</name>
+    <message>
+        <source>Eject %1</source>
+        <translation>Ejetar %1</translation>
+    </message>
+</context>
+<context>
     <name>Places</name>
     <message>
         <source>Could not reach the place search. Check the connection and try again.</source>
@@ -3912,6 +4990,137 @@
     <message>
         <source>Control center</source>
         <translation>Central de controle</translation>
+    </message>
+</context>
+<context>
+    <name>PreviewCard</name>
+    <message>
+        <source>%1, in %2</source>
+        <translation>%1, em %2</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Pasta</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Abrir pasta</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Mostrar na pasta</translation>
+    </message>
+    <message>
+        <source>Copy path</source>
+        <translation>Copiar caminho</translation>
+    </message>
+    <message>
+        <source>Quick Look</source>
+        <translation>Visualização rápida</translation>
+    </message>
+</context>
+<context>
+    <name>PrintBody</name>
+    <message>
+        <source>Printer</source>
+        <translation>Impressora</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Arquivo</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo</numerusform>
+            <numerusform>%n arquivos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Jobs</source>
+        <translation>Impressões</translation>
+    </message>
+</context>
+<context>
+    <name>PrintFooter</name>
+    <message>
+        <source>Jobs are held in the queue</source>
+        <translation>As impressões estão retidas na fila</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Print %1</source>
+        <translation>Imprimir %1</translation>
+    </message>
+    <message>
+        <source>Print</source>
+        <translation>Imprimir</translation>
+    </message>
+</context>
+<context>
+    <name>PrintHeader</name>
+    <message>
+        <source>Print</source>
+        <translation>Imprimir</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo</numerusform>
+            <numerusform>%n arquivos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>PrintOptions</name>
+    <message>
+        <source>Options</source>
+        <translation>Opções</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>Cor</translation>
+    </message>
+    <message>
+        <source>Sides</source>
+        <translation>Lados</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>Qualidade</translation>
+    </message>
+</context>
+<context>
+    <name>PrinterList</name>
+    <message>
+        <source>Looking for printers</source>
+        <translation>Procurando impressoras</translation>
+    </message>
+    <message>
+        <source>No printers. Add one in the printer settings.</source>
+        <translation>Nenhuma impressora. Adicione uma nos ajustes de impressora.</translation>
+    </message>
+</context>
+<context>
+    <name>PrinterRow</name>
+    <message>
+        <source>(default)</source>
+        <translation>(padrão)</translation>
+    </message>
+    <message>
+        <source>Not accepting jobs</source>
+        <translation>Não aceita impressões</translation>
     </message>
 </context>
 <context>
@@ -4022,6 +5231,117 @@
     </message>
 </context>
 <context>
+    <name>PropertiesHeader</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n itens</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PropertiesSheet</name>
+    <message>
+        <source>Kind</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Pasta</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo</numerusform>
+            <numerusform>%n arquivos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n folder(s)</source>
+        <translation>
+            <numerusform>%n pasta</numerusform>
+            <numerusform>%n pastas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Counting…</source>
+        <translation>Contando…</translation>
+    </message>
+    <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <comment>locale code for byte counts</comment>
+        <translation>pt_BR</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Localização</translation>
+    </message>
+    <message>
+        <source>Deleted from</source>
+        <translation>Excluído de</translation>
+    </message>
+    <message>
+        <source>Link to</source>
+        <translation>Link para</translation>
+    </message>
+    <message>
+        <source>Modified</source>
+        <translation>Modificado</translation>
+    </message>
+    <message>
+        <source>Accessed</source>
+        <translation>Acessado</translation>
+    </message>
+    <message>
+        <source>Created</source>
+        <translation>Criado</translation>
+    </message>
+    <message>
+        <source>Permissions</source>
+        <translation>Permissões</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Proprietário</translation>
+    </message>
+    <message>
+        <source>%1, group %2</source>
+        <translation>%1, grupo %2</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+</context>
+<context>
+    <name>QueryBar</name>
+    <message>
+        <source>Find files and folders in %1</source>
+        <translation>Buscar arquivos e pastas em %1</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>Pasta pessoal</translation>
+    </message>
+    <message>
+        <source>In %1</source>
+        <translation>Em %1</translation>
+    </message>
+    <message>
+        <source>Inside files</source>
+        <translation>Dentro dos arquivos</translation>
+    </message>
+</context>
+<context>
     <name>QuickActions</name>
     <message numerus="yes">
         <source>%1 actions, %n item(s)</source>
@@ -4029,6 +5349,62 @@
             <numerusform>Ações de %1, %n item</numerusform>
             <numerusform>Ações de %1, %n itens</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>QuickLookController</name>
+    <message>
+        <source>No preview for this kind of file</source>
+        <translation>Sem prévia para este tipo de arquivo</translation>
+    </message>
+</context>
+<context>
+    <name>QuickLookControls</name>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Reproduzir</translation>
+    </message>
+</context>
+<context>
+    <name>QuickLookFooter</name>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Previous, next</source>
+        <translation>Anterior, próximo</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>Rolar</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+</context>
+<context>
+    <name>QuickLookHeader</name>
+    <message>
+        <source>Open in %1</source>
+        <translation>Abrir no %1</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
     </message>
 </context>
 <context>
@@ -4238,6 +5614,25 @@
     </message>
 </context>
 <context>
+    <name>ResultList</name>
+    <message>
+        <source>No folder matches this path</source>
+        <translation>Nenhuma pasta corresponde a este caminho</translation>
+    </message>
+    <message>
+        <source>Nothing opened recently</source>
+        <translation>Nada aberto recentemente</translation>
+    </message>
+    <message>
+        <source>No files match “%1”</source>
+        <translation>Nenhum arquivo corresponde a “%1”</translation>
+    </message>
+    <message>
+        <source>Searching…</source>
+        <translation>Buscando…</translation>
+    </message>
+</context>
+<context>
     <name>ResultMenu</name>
     <message>
         <source>Open</source>
@@ -4255,6 +5650,24 @@
     <message>
         <source>Pin to the hub</source>
         <translation>Fixar no painel</translation>
+    </message>
+</context>
+<context>
+    <name>ResultRow</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n itens</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1, edited %2</source>
+        <translation>%1, editado: %2</translation>
+    </message>
+    <message>
+        <source>Open ↵</source>
+        <translation>Abrir ↵</translation>
     </message>
 </context>
 <context>
@@ -4359,6 +5772,16 @@
     </message>
 </context>
 <context>
+    <name>RowCells</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n itens</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>RowMeta</name>
     <message>
         <source>invite</source>
@@ -4367,6 +5790,34 @@
     <message>
         <source>overlap</source>
         <translation>conflito</translation>
+    </message>
+</context>
+<context>
+    <name>RowNote</name>
+    <message>
+        <source>copy</source>
+        <extracomment>Backup modes, inside &quot;Backup of &lt;folder&gt;, &lt;mode&gt; every night&quot;.</extracomment>
+        <translation>cópia</translation>
+    </message>
+    <message>
+        <source>mirror</source>
+        <translation>espelho</translation>
+    </message>
+    <message>
+        <source>packed</source>
+        <translation>compactado</translation>
+    </message>
+    <message>
+        <source>Removed and replaced files, by date</source>
+        <translation>Arquivos removidos e substituídos, por data</translation>
+    </message>
+    <message>
+        <source>Backup of %1, %2 every night</source>
+        <translation>Backup de %1, %2 toda noite</translation>
+    </message>
+    <message>
+        <source>Backup of %1, %2 when asked</source>
+        <translation>Backup de %1, %2 quando pedido</translation>
     </message>
 </context>
 <context>
@@ -4425,6 +5876,134 @@
     <message>
         <source>Gmail search, optional (has:attachment, subject:invoice)</source>
         <translation>Busca do Gmail, opcional (has:attachment, subject:invoice)</translation>
+    </message>
+</context>
+<context>
+    <name>ScanGlass</name>
+    <message>
+        <source>Pick a scanner</source>
+        <translation>Escolha um scanner</translation>
+    </message>
+    <message>
+        <source>Put the page on the glass, then Preview to see it or Scan to keep it</source>
+        <translation>Coloque a página no vidro e use Prévia para vê-la ou Digitalizar para guardá-la</translation>
+    </message>
+    <message>
+        <source>Saving</source>
+        <translation>Salvando</translation>
+    </message>
+    <message>
+        <source>Previewing</source>
+        <translation>Gerando prévia</translation>
+    </message>
+    <message>
+        <source>Scanning page %1</source>
+        <translation>Digitalizando a página %1</translation>
+    </message>
+    <message>
+        <source>Page %1</source>
+        <translation>Página %1</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Prévia</translation>
+    </message>
+</context>
+<context>
+    <name>ScanOptions</name>
+    <message>
+        <source>Resolution (dpi)</source>
+        <translation>Resolução (dpi)</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>Cor</translation>
+    </message>
+    <message>
+        <source>Save as</source>
+        <translation>Salvar como</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Into</source>
+        <translation>Destino</translation>
+    </message>
+</context>
+<context>
+    <name>ScanResult</name>
+    <message>
+        <source>Saved %1</source>
+        <translation>%1 salvo</translation>
+    </message>
+    <message numerus="yes">
+        <source>Saved %n page(s) into %1</source>
+        <translation>
+            <numerusform>%n página salva em %1</numerusform>
+            <numerusform>%n páginas salvas em %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Abrir pasta</translation>
+    </message>
+</context>
+<context>
+    <name>ScanSettings</name>
+    <message>
+        <source>Scan</source>
+        <translation>Digitalizar</translation>
+    </message>
+    <message>
+        <source>Look for scanners again</source>
+        <translation>Procurar scanners de novo</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Scanner</source>
+        <translation>Scanner</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Prévia</translation>
+    </message>
+    <message>
+        <source>Scan page %1</source>
+        <translation>Digitalizar página %1</translation>
+    </message>
+</context>
+<context>
+    <name>ScanTray</name>
+    <message>
+        <source>Discard</source>
+        <translation>Descartar</translation>
+    </message>
+    <message numerus="yes">
+        <source>Save %n page(s)</source>
+        <translation>
+            <numerusform>Salvar %n página</numerusform>
+            <numerusform>Salvar %n páginas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvar</translation>
+    </message>
+</context>
+<context>
+    <name>ScannerList</name>
+    <message>
+        <source>Looking for scanners</source>
+        <translation>Procurando scanners</translation>
+    </message>
+    <message>
+        <source>No scanner found on the network</source>
+        <translation>Nenhum scanner encontrado na rede</translation>
     </message>
 </context>
 <context>
@@ -4536,6 +6115,51 @@
     </message>
 </context>
 <context>
+    <name>SearchHints</name>
+    <message>
+        <source>Move</source>
+        <translation>Mover</translation>
+    </message>
+    <message>
+        <source>Quick Look</source>
+        <translation>Visualização rápida</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Mostrar na pasta</translation>
+    </message>
+    <message>
+        <source>Type a path like ~/Doc</source>
+        <translation>Digite um caminho como ~/Doc</translation>
+    </message>
+</context>
+<context>
+    <name>SearchModel</name>
+    <message>
+        <source>Home</source>
+        <translation>Pasta pessoal</translation>
+    </message>
+    <message>
+        <source>In %1</source>
+        <translation>Em %1</translation>
+    </message>
+    <message>
+        <source>Recent</source>
+        <translation>Recentes</translation>
+    </message>
+    <message>
+        <source>Copied the path</source>
+        <translation>Caminho copiado</translation>
+    </message>
+</context>
+<context>
+    <name>SearchPill</name>
+    <message>
+        <source>Search</source>
+        <translation>Buscar</translation>
+    </message>
+</context>
+<context>
     <name>SectionLine</name>
     <message>
         <source>Today</source>
@@ -4590,6 +6214,145 @@
     <message>
         <source>Set in the Nix configuration</source>
         <translation>Definido na configuração do Nix</translation>
+    </message>
+</context>
+<context>
+    <name>SetupActions</name>
+    <message>
+        <source>Put %1 here</source>
+        <translation>Colocar %1 aqui</translation>
+    </message>
+    <message>
+        <source>Could not save the backup: %1</source>
+        <translation>Não foi possível salvar o backup: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SetupButtons</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvar</translation>
+    </message>
+    <message>
+        <source>Back up %1</source>
+        <translation>Fazer backup de %1</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSheet</name>
+    <message>
+        <source>Back up %1</source>
+        <translation>Fazer backup de %1</translation>
+    </message>
+    <message>
+        <source>Measuring…</source>
+        <translation>Calculando…</translation>
+    </message>
+    <message>
+        <source>Google account</source>
+        <translation>Conta Google</translation>
+    </message>
+    <message>
+        <source>Folder in Drive</source>
+        <translation>Pasta no Drive</translation>
+    </message>
+    <message>
+        <source>Already in %1</source>
+        <translation>Já está em %1</translation>
+    </message>
+    <message>
+        <source>New in %1</source>
+        <translation>Nova em %1</translation>
+    </message>
+    <message>
+        <source>Keep</source>
+        <translation>Manter</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Quando</translation>
+    </message>
+</context>
+<context>
+    <name>ShelfActions</name>
+    <message>
+        <source>Move %1 here</source>
+        <translation>Mover %1 para cá</translation>
+    </message>
+    <message>
+        <source>Move %1 to %2</source>
+        <translation>Mover %1 para %2</translation>
+    </message>
+    <message>
+        <source>Copy here</source>
+        <translation>Copiar aqui</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Enviar</translation>
+    </message>
+    <message numerus="yes">
+        <source>Copied %n file(s), paste in any app</source>
+        <translation>
+            <numerusform>%n arquivo copiado, cole em qualquer app</numerusform>
+            <numerusform>%n arquivos copiados, cole em qualquer app</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Print</source>
+        <translation>Imprimir</translation>
+    </message>
+    <message>
+        <source>Clear shelf</source>
+        <translation>Esvaziar prateleira</translation>
+    </message>
+</context>
+<context>
+    <name>ShelfPanel</name>
+    <message>
+        <source>Home</source>
+        <translation>Pasta pessoal</translation>
+    </message>
+    <message>
+        <source>Shelf</source>
+        <translation>Prateleira</translation>
+    </message>
+    <message>
+        <source>Drop files here or press Ctrl+D to collect them from any folder.</source>
+        <translation>Solte arquivos aqui ou pressione Ctrl+D para juntá-los de qualquer pasta.</translation>
+    </message>
+    <message>
+        <source>%1 from %2, kept until you clear them</source>
+        <translation>%1 de %2, mantidos até você esvaziar</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n itens</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n place(s)</source>
+        <translation>
+            <numerusform>%n local</numerusform>
+            <numerusform>%n locais</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ShelfRow</name>
+    <message>
+        <source>from %1</source>
+        <translation>de %1</translation>
+    </message>
+    <message>
+        <source>Remove from shelf</source>
+        <translation>Remover da prateleira</translation>
     </message>
 </context>
 <context>
@@ -4736,6 +6499,101 @@
     </message>
 </context>
 <context>
+    <name>StatusLine</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n itens</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n selected</source>
+        <translation>
+            <numerusform>%n selecionado</numerusform>
+            <numerusform>%n selecionados</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Signed out</source>
+        <translation>Desconectado</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Sem conexão</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n folder(s) in %1</source>
+        <translation>
+            <numerusform>%n pasta em %1</numerusform>
+            <numerusform>%n pastas em %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) in %1</source>
+        <translation>
+            <numerusform>%n item em %1</numerusform>
+            <numerusform>%n itens em %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Buscar</translation>
+    </message>
+    <message>
+        <source>Keep</source>
+        <translation>Manter</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Quick Look</source>
+        <translation>Visualização rápida</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Prévia</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>Restaurar</translation>
+    </message>
+    <message>
+        <source>Delete forever</source>
+        <translation>Excluir permanentemente</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Trash</source>
+        <translation>Lixeira</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <source>Look</source>
+        <translation>Visualizar</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Renomear</translation>
+    </message>
+    <message>
+        <source>New folder</source>
+        <translation>Nova pasta</translation>
+    </message>
+</context>
+<context>
     <name>StatusStrip</name>
     <message>
         <source>showing data from %1</source>
@@ -4795,6 +6653,63 @@
     <message>
         <source>Reset</source>
         <translation>Zerar</translation>
+    </message>
+</context>
+<context>
+    <name>StripActions</name>
+    <message>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Reconectar</translation>
+    </message>
+    <message>
+        <source>Review</source>
+        <translation>Revisar</translation>
+    </message>
+    <message>
+        <source>Back up now</source>
+        <translation>Fazer backup agora</translation>
+    </message>
+    <message>
+        <source>Browse versions</source>
+        <translation>Ver versões</translation>
+    </message>
+    <message>
+        <source>Show in Drive</source>
+        <translation>Mostrar no Drive</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>Abrir %1</translation>
+    </message>
+    <message>
+        <source>Backup options</source>
+        <translation>Opções de backup</translation>
+    </message>
+</context>
+<context>
+    <name>StripRun</name>
+    <message>
+        <source>less than a minute left</source>
+        <translation>menos de 1 min restante</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n min left</source>
+        <translation>
+            <numerusform>%n min restante</numerusform>
+            <numerusform>%n min restantes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 h %2 min left</source>
+        <translation>%1 h %2 min restantes</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
     </message>
 </context>
 <context>
@@ -4967,6 +6882,21 @@
     <message>
         <source>Gone</source>
         <translation>Removido</translation>
+    </message>
+</context>
+<context>
+    <name>TextBody</name>
+    <message>
+        <source>Showing the first %1.</source>
+        <translation>Mostrando os primeiros %1.</translation>
+    </message>
+    <message>
+        <source>Showing the first %1. Open the file to see the rest.</source>
+        <translation>Mostrando os primeiros %1. Abra o arquivo para ver o restante.</translation>
+    </message>
+    <message>
+        <source>This file is not text</source>
+        <translation>Este arquivo não é de texto</translation>
     </message>
 </context>
 <context>
@@ -5228,6 +7158,140 @@
     </message>
 </context>
 <context>
+    <name>TrayFooter</name>
+    <message>
+        <source>Move</source>
+        <translation>Mover</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Selecionar</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Prévia</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>Places</source>
+        <translation>Locais</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Attach %1</source>
+        <translation>Anexar %1</translation>
+    </message>
+    <message>
+        <source>Attach</source>
+        <translation>Anexar</translation>
+    </message>
+</context>
+<context>
+    <name>TrayHeader</name>
+    <message>
+        <source>Attach</source>
+        <translation>Anexar</translation>
+    </message>
+    <message>
+        <source>All files</source>
+        <translation>Todos os arquivos</translation>
+    </message>
+</context>
+<context>
+    <name>TrayStatus</name>
+    <message>
+        <source>Nothing here</source>
+        <translation>Nada aqui</translation>
+    </message>
+</context>
+<context>
+    <name>UsageFoot</name>
+    <message>
+        <source>%1 free of %2</source>
+        <translation>%1 livres de %2</translation>
+    </message>
+    <message>
+        <source>, Drive %1, Mail and photos %2</source>
+        <translation>, Drive %1, e-mails e fotos %2</translation>
+    </message>
+    <message>
+        <source>Mail and photos</source>
+        <translation>E-mails e fotos</translation>
+    </message>
+</context>
+<context>
+    <name>ViewControls</name>
+    <message>
+        <source>Grid</source>
+        <translation>Grade</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>View options</source>
+        <translation>Opções de visualização</translation>
+    </message>
+</context>
+<context>
+    <name>ViewMenus</name>
+    <message>
+        <source>Sort by</source>
+        <translation>Ordenar por</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Modified</source>
+        <translation>Modificado</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>Crescente</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>Decrescente</translation>
+    </message>
+    <message>
+        <source>Larger previews</source>
+        <translation>Prévias maiores</translation>
+    </message>
+    <message>
+        <source>Smaller previews</source>
+        <translation>Prévias menores</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostrar</translation>
+    </message>
+    <message>
+        <source>Filter %1</source>
+        <translation>Filtro %1</translation>
+    </message>
+    <message>
+        <source>All files</source>
+        <translation>Todos os arquivos</translation>
+    </message>
+</context>
+<context>
     <name>ViewerHead</name>
     <message>
         <source>Show in folder</source>
@@ -5277,6 +7341,17 @@
     <message>
         <source>VPN card</source>
         <translation>Cartão da VPN</translation>
+    </message>
+</context>
+<context>
+    <name>WaitingBackups</name>
+    <message>
+        <source>Last backup %1</source>
+        <translation>Último backup: %1</translation>
+    </message>
+    <message>
+        <source>Not backed up yet</source>
+        <translation>Ainda sem backup</translation>
     </message>
 </context>
 <context>
@@ -5387,6 +7462,17 @@
     <message>
         <source>Weather</source>
         <translation>Clima</translation>
+    </message>
+</context>
+<context>
+    <name>WhenRow</name>
+    <message>
+        <source>Every day at %1</source>
+        <translation>Todo dia às %1</translation>
+    </message>
+    <message>
+        <source>Only when I ask</source>
+        <translation>Só quando eu pedir</translation>
     </message>
 </context>
 <context>
@@ -5828,10 +7914,339 @@
     </message>
 </context>
 <context>
+    <name>connect-words</name>
+    <message>
+        <source>Connect Google account</source>
+        <translation>Conectar conta Google</translation>
+    </message>
+    <message>
+        <source>Continue in your browser</source>
+        <translation>Continue no navegador</translation>
+    </message>
+    <message>
+        <source>%1 is connected</source>
+        <translation>%1 foi conectada</translation>
+    </message>
+    <message>
+        <source>Could not connect %1</source>
+        <translation>Não foi possível conectar %1</translation>
+    </message>
+    <message>
+        <source>Google Drive in Isla Files</source>
+        <translation>Google Drive no Isla Files</translation>
+    </message>
+    <message>
+        <source>Reconnecting %1</source>
+        <translation>Reconectando %1</translation>
+    </message>
+    <message>
+        <source>Connecting %1</source>
+        <translation>Conectando %1</translation>
+    </message>
+</context>
+<context>
     <name>country-rank</name>
     <message>
         <source>Fastest server</source>
         <translation>Servidor mais rápido</translation>
+    </message>
+</context>
+<context>
+    <name>crumbs</name>
+    <message>
+        <source>Home</source>
+        <translation>Pasta pessoal</translation>
+    </message>
+</context>
+<context>
+    <name>drive-paths</name>
+    <message>
+        <source>My Drive</source>
+        <translation>Meu Drive</translation>
+    </message>
+</context>
+<context>
+    <name>drive-time</name>
+    <message>
+        <source>today at %1</source>
+        <translation>hoje às %1</translation>
+    </message>
+    <message>
+        <source>tomorrow at %1</source>
+        <translation>amanhã às %1</translation>
+    </message>
+    <message>
+        <source>on %1 at %2</source>
+        <translation>em %1 às %2</translation>
+    </message>
+    <message>
+        <source>MMM d</source>
+        <comment>date format</comment>
+        <translation>d MMM</translation>
+    </message>
+    <message>
+        <source>today</source>
+        <translation>hoje</translation>
+    </message>
+    <message>
+        <source>yesterday</source>
+        <translation>ontem</translation>
+    </message>
+    <message>
+        <source>MMM d yyyy</source>
+        <comment>date format</comment>
+        <translation>d MMM yyyy</translation>
+    </message>
+    <message>
+        <source>just now</source>
+        <translation>agora mesmo</translation>
+    </message>
+    <message>
+        <source>at %1</source>
+        <translation>às %1</translation>
+    </message>
+</context>
+<context>
+    <name>drive-tips</name>
+    <message>
+        <source>%1 of %2 so far.</source>
+        <translation>%1 de %2 até agora.</translation>
+    </message>
+    <message>
+        <source>Google accepts up to 750 GB of uploads a day per account. %1 of %2 went up; the rest continues %3, by itself.</source>
+        <translation>O Google aceita até 750 GB de envios por dia por conta. %1 de %2 foram enviados; o restante continua %3, automaticamente.</translation>
+    </message>
+    <message>
+        <source>%1: backing up to %2</source>
+        <translation>%1: fazendo backup em %2</translation>
+    </message>
+    <message>
+        <source>%1: waiting to run
+The backup to %2 starts in a moment, by itself.</source>
+        <translation>%1: aguardando para começar
+O backup em %2 começa em instantes, automaticamente.</translation>
+    </message>
+    <message>
+        <source>%1: waiting for the internet
+The backup to %2 continues by itself when you are back online.</source>
+        <translation>%1: aguardando a internet
+O backup em %2 continua automaticamente quando a conexão voltar.</translation>
+    </message>
+    <message>
+        <source>%1: waiting for another backup to finish
+The backup to %2 starts by itself once the other one is done.</source>
+        <translation>%1: aguardando outro backup terminar
+O backup em %2 começa automaticamente quando o outro terminar.</translation>
+    </message>
+    <message>
+        <source>%1: daily upload limit reached</source>
+        <translation>%1: limite diário de envio atingido</translation>
+    </message>
+    <message>
+        <source>%1: %2 is signed out
+Open the folder and Reconnect. Your files in Drive are safe.</source>
+        <translation>%1: %2 está desconectado
+Abra a pasta e reconecte. Seus arquivos no Drive estão seguros.</translation>
+    </message>
+    <message>
+        <source>%1: would remove %2
+Open the folder to review them before it runs.</source>
+        <translation>%1: removeria %2
+Abra a pasta para revisar antes de executar.</translation>
+    </message>
+    <message>
+        <source>%1: backup failed</source>
+        <translation>%1: o backup falhou</translation>
+    </message>
+    <message>
+        <source>%1: backed up to %2
+%3. Last backup %4.</source>
+        <translation>%1: backup em %2
+%3. Último backup: %4.</translation>
+    </message>
+</context>
+<context>
+    <name>drive-words</name>
+    <message>
+        <source>%1 is signed out</source>
+        <translation>%1 está desconectado</translation>
+    </message>
+    <message>
+        <source>no internet connection</source>
+        <translation>sem conexão com a internet</translation>
+    </message>
+    <message>
+        <source>Google&apos;s daily upload limit is reached</source>
+        <translation>o limite diário de envio do Google foi atingido</translation>
+    </message>
+    <message>
+        <source>en_US</source>
+        <comment>locale code for thousands separators</comment>
+        <translation>pt_BR</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 file(s)</source>
+        <translation>
+            <numerusform>%1 arquivo</numerusform>
+            <numerusform>%1 arquivos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Mirror</source>
+        <comment>backup mode</comment>
+        <extracomment>Names of the backup modes.</extracomment>
+        <translation>Espelho</translation>
+    </message>
+    <message>
+        <source>Packed</source>
+        <comment>backup mode</comment>
+        <translation>Compactado</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <comment>backup mode</comment>
+        <translation>Cópia</translation>
+    </message>
+    <message>
+        <source>%1, every day at %2</source>
+        <translation>%1, todo dia às %2</translation>
+    </message>
+    <message>
+        <source>%1, only when you ask</source>
+        <translation>%1, só quando você pedir</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new or changed</source>
+        <translation>
+            <numerusform>%n novo ou alterado</numerusform>
+            <numerusform>%n novos ou alterados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n uploaded</source>
+        <translation>
+            <numerusform>%n enviado</numerusform>
+            <numerusform>%n enviados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n kept in Older versions</source>
+        <translation>
+            <numerusform>%n mantido em Older versions</numerusform>
+            <numerusform>%n mantidos em Older versions</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 stopped with an error.</source>
+        <translation>O %1 parou com um erro.</translation>
+    </message>
+    <message>
+        <source>Waiting to back up to %1</source>
+        <translation>Aguardando para fazer backup em %1</translation>
+    </message>
+    <message>
+        <source>It starts in a moment, by itself.</source>
+        <translation>Começa em instantes, automaticamente.</translation>
+    </message>
+    <message>
+        <source>Waiting for the internet to back up to %1</source>
+        <translation>Aguardando a internet para o backup em %1</translation>
+    </message>
+    <message>
+        <source>It continues by itself when you are back online.</source>
+        <translation>Continua automaticamente quando a conexão voltar.</translation>
+    </message>
+    <message>
+        <source>Waiting for another backup to finish</source>
+        <translation>Aguardando outro backup terminar</translation>
+    </message>
+    <message>
+        <source>The backup to %1 starts by itself once the other one is done.</source>
+        <translation>O backup em %1 começa automaticamente quando o outro terminar.</translation>
+    </message>
+    <message>
+        <source>packed</source>
+        <translation>compactado</translation>
+    </message>
+    <message>
+        <source>Not backed up since %1</source>
+        <translation>Sem backup desde %1</translation>
+    </message>
+    <message>
+        <source>Not backed up yet</source>
+        <translation>Ainda sem backup</translation>
+    </message>
+    <message>
+        <source>Backing up to %1</source>
+        <translation>Fazendo backup em %1</translation>
+    </message>
+    <message>
+        <source>%1. Started at %2 because you asked.</source>
+        <translation>%1. Começou às %2, a seu pedido.</translation>
+    </message>
+    <message>
+        <source>%1. Started at %2 on schedule.</source>
+        <translation>%1. Começou às %2, no horário agendado.</translation>
+    </message>
+    <message>
+        <source>Backed up to %1</source>
+        <translation>Backup feito em %1</translation>
+    </message>
+    <message>
+        <source>%1. Just now: %2.</source>
+        <translation>%1. Agora há pouco: %2.</translation>
+    </message>
+    <message>
+        <source>Daily upload limit reached on %1</source>
+        <translation>Limite diário de envio atingido em %1</translation>
+    </message>
+    <message>
+        <source>%1 went up today. The rest continues %2, by itself.</source>
+        <translation>%1 enviados hoje. O restante continua %2, automaticamente.</translation>
+    </message>
+    <message>
+        <source>%1: %2 is signed out</source>
+        <translation>%1: %2 está desconectado</translation>
+    </message>
+    <message>
+        <source>Google ended Isla&apos;s access, after a password change or when access is removed. Your files in Drive are safe.</source>
+        <translation>O Google encerrou o acesso do Isla, após uma troca de senha ou quando o acesso é removido. Seus arquivos no Drive estão seguros.</translation>
+    </message>
+    <message>
+        <source>%1: it would remove %2 from %3</source>
+        <translation>%1: removeria %2 de %3</translation>
+    </message>
+    <message>
+        <source>Scheduled backups stop when more than 50 files would go. Review them, then it runs.</source>
+        <translation>Backups agendados param quando mais de 50 arquivos seriam removidos. Revise-os para executar.</translation>
+    </message>
+    <message>
+        <source>%1: the backup to %2 failed</source>
+        <translation>%1: o backup em %2 falhou</translation>
+    </message>
+    <message>
+        <source>Mirror, made to match it every night at %1.</source>
+        <translation>Espelho, igualado a ela toda noite às %1.</translation>
+    </message>
+    <message>
+        <source>Copy, new and changed files added every night at %1.</source>
+        <translation>Cópia, arquivos novos e alterados enviados toda noite às %1.</translation>
+    </message>
+    <message>
+        <source>Mirror, made to match it when you ask.</source>
+        <translation>Espelho, igualado a ela quando você pedir.</translation>
+    </message>
+    <message>
+        <source>Copy, new and changed files added when you ask.</source>
+        <translation>Cópia, arquivos novos e alterados enviados quando você pedir.</translation>
+    </message>
+    <message>
+        <source>Backup of %1 on this computer</source>
+        <translation>Backup de %1 neste computador</translation>
+    </message>
+    <message>
+        <source>Last run %1.</source>
+        <translation>Última execução: %1.</translation>
     </message>
 </context>
 <context>
@@ -6944,6 +9359,25 @@
         <source>of %1, swap %2</source>
         <translation>de %1, swap %2</translation>
     </message>
+    <message>
+        <source>Yesterday</source>
+        <translation>Ontem</translation>
+    </message>
+    <message>
+        <source>MMM d</source>
+        <comment>date format</comment>
+        <translation>d MMM</translation>
+    </message>
+    <message>
+        <source>MMM d yyyy</source>
+        <comment>date format</comment>
+        <translation>d MMM yyyy</translation>
+    </message>
+    <message>
+        <source>MMM d yyyy, hh:mm</source>
+        <comment>date format</comment>
+        <translation>d MMM yyyy, HH:mm</translation>
+    </message>
 </context>
 <context>
     <name>glance</name>
@@ -7016,6 +9450,133 @@
     <message>
         <source>ends %1</source>
         <translation>termina %1</translation>
+    </message>
+</context>
+<context>
+    <name>job-words</name>
+    <message>
+        <source>Copying</source>
+        <translation>Copiando</translation>
+    </message>
+    <message>
+        <source>Moving</source>
+        <translation>Movendo</translation>
+    </message>
+    <message>
+        <source>Moving to Trash</source>
+        <translation>Movendo para a Lixeira</translation>
+    </message>
+    <message>
+        <source>Deleting</source>
+        <translation>Excluindo</translation>
+    </message>
+    <message>
+        <source>Restoring</source>
+        <translation>Restaurando</translation>
+    </message>
+    <message>
+        <source>Emptying Trash</source>
+        <translation>Esvaziando a Lixeira</translation>
+    </message>
+    <message>
+        <source>Extracting</source>
+        <translation>Extraindo</translation>
+    </message>
+    <message>
+        <source>Compressing</source>
+        <translation>Compactando</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <source>Moved</source>
+        <translation>Movido</translation>
+    </message>
+    <message>
+        <source>Moved to Trash</source>
+        <translation>Movido para a Lixeira</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>Excluído</translation>
+    </message>
+    <message>
+        <source>Restored</source>
+        <translation>Restaurado</translation>
+    </message>
+    <message>
+        <source>Emptied Trash</source>
+        <translation>Lixeira esvaziada</translation>
+    </message>
+    <message>
+        <source>Extracted</source>
+        <translation>Extraído</translation>
+    </message>
+    <message>
+        <source>Compressed</source>
+        <translation>Compactado</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+    <message numerus="yes">
+        <source>Copied %n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo copiado</numerusform>
+            <numerusform>%n arquivos copiados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Moved %n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo movido</numerusform>
+            <numerusform>%n arquivos movidos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Moved to Trash %n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo movido para a Lixeira</numerusform>
+            <numerusform>%n arquivos movidos para a Lixeira</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Deleted %n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo excluído</numerusform>
+            <numerusform>%n arquivos excluídos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Restored %n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo restaurado</numerusform>
+            <numerusform>%n arquivos restaurados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Extracted %n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo extraído</numerusform>
+            <numerusform>%n arquivos extraídos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Compressed %n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo compactado</numerusform>
+            <numerusform>%n arquivos compactados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Done %n file(s)</source>
+        <translation>
+            <numerusform>Concluído: %n arquivo</numerusform>
+            <numerusform>Concluído: %n arquivos</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -7220,6 +9781,22 @@
     </message>
 </context>
 <context>
+    <name>packed-paths</name>
+    <message>
+        <source>Latest</source>
+        <translation>Mais recente</translation>
+    </message>
+    <message>
+        <source>MMM d yyyy, hh:mm</source>
+        <comment>date format</comment>
+        <translation>d MMM yyyy, HH:mm</translation>
+    </message>
+    <message>
+        <source>Packed</source>
+        <translation>Compactado</translation>
+    </message>
+</context>
+<context>
     <name>people</name>
     <message numerus="yes">
         <source>%n accepted</source>
@@ -7248,6 +9825,96 @@
             <numerusform>%n sem resposta</numerusform>
             <numerusform>%n sem resposta</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>pick-spec</name>
+    <message>
+        <source>Save File</source>
+        <translation>Salvar arquivo</translation>
+    </message>
+    <message>
+        <source>Save Files</source>
+        <translation>Salvar arquivos</translation>
+    </message>
+    <message>
+        <source>Choose Folders</source>
+        <translation>Escolher pastas</translation>
+    </message>
+    <message>
+        <source>Choose Folder</source>
+        <translation>Escolher pasta</translation>
+    </message>
+    <message>
+        <source>Open Files</source>
+        <translation>Abrir arquivos</translation>
+    </message>
+    <message>
+        <source>Open File</source>
+        <translation>Abrir arquivo</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvar</translation>
+    </message>
+    <message>
+        <source>Save Here</source>
+        <translation>Salvar aqui</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Selecionar</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>All files</source>
+        <translation>Todos os arquivos</translation>
+    </message>
+    <message>
+        <source>Filter %1</source>
+        <translation>Filtro %1</translation>
+    </message>
+</context>
+<context>
+    <name>places</name>
+    <message>
+        <source>Home</source>
+        <translation>Pasta pessoal</translation>
+    </message>
+    <message>
+        <source>Recent</source>
+        <translation>Recentes</translation>
+    </message>
+    <message>
+        <source>Trash</source>
+        <translation>Lixeira</translation>
+    </message>
+    <message>
+        <source>Could not mount %1: %2</source>
+        <translation>Não foi possível montar %1: %2</translation>
+    </message>
+    <message>
+        <source>Connect account</source>
+        <translation>Conectar conta</translation>
+    </message>
+    <message>
+        <source>Folders</source>
+        <translation>Pastas</translation>
+    </message>
+    <message>
+        <source>Drives</source>
+        <translation>Unidades</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation>Dispositivos</translation>
+    </message>
+    <message>
+        <source>Scanner</source>
+        <translation>Scanner</translation>
     </message>
 </context>
 <context>
@@ -7330,6 +9997,262 @@
     <message>
         <source>For %1</source>
         <translation>Por %1</translation>
+    </message>
+</context>
+<context>
+    <name>preview-labels</name>
+    <message>
+        <source>%1 image</source>
+        <translation>Imagem %1</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>Imagem</translation>
+    </message>
+    <message>
+        <source>%1 video</source>
+        <translation>Vídeo %1</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Vídeo</translation>
+    </message>
+    <message>
+        <source>%1 audio</source>
+        <translation>Áudio %1</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Áudio</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>%1 text</source>
+        <translation>Texto %1</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Texto</translation>
+    </message>
+    <message>
+        <source>%1 source</source>
+        <translation>Código-fonte %1</translation>
+    </message>
+    <message>
+        <source>Source code</source>
+        <translation>Código-fonte</translation>
+    </message>
+    <message>
+        <source>%1 archive</source>
+        <translation>Arquivo compactado %1</translation>
+    </message>
+    <message>
+        <source>Archive</source>
+        <translation>Arquivo compactado</translation>
+    </message>
+    <message>
+        <source>Document</source>
+        <translation>Documento</translation>
+    </message>
+    <message>
+        <source>Spreadsheet</source>
+        <translation>Planilha</translation>
+    </message>
+    <message>
+        <source>Presentation</source>
+        <translation>Apresentação</translation>
+    </message>
+    <message>
+        <source>Font</source>
+        <translation>Fonte</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>%1 file</source>
+        <translation>Arquivo %1</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Arquivo</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Pasta</translation>
+    </message>
+    <message>
+        <source>Pdf</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Código</translation>
+    </message>
+    <message>
+        <source>Executable</source>
+        <translation>Executável</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Outro</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n itens</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n página</numerusform>
+            <numerusform>%n páginas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 is signed out</source>
+        <translation>%1 está desconectado</translation>
+    </message>
+    <message>
+        <source>You are offline</source>
+        <translation>Você está offline</translation>
+    </message>
+    <message>
+        <source>Too big to preview from Drive (over 64 MB)</source>
+        <translation>Grande demais para pré-visualizar do Drive (mais de 64 MB)</translation>
+    </message>
+</context>
+<context>
+    <name>print-names</name>
+    <message>
+        <source>Letter</source>
+        <translation>Carta</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Ofício</translation>
+    </message>
+    <message>
+        <source>Executive</source>
+        <translation>Executivo</translation>
+    </message>
+    <message>
+        <source>Photo 4x6 in</source>
+        <translation>Foto 4x6 pol</translation>
+    </message>
+    <message>
+        <source>Photo 5x7 in</source>
+        <translation>Foto 5x7 pol</translation>
+    </message>
+    <message>
+        <source>Photo 8x10 in</source>
+        <translation>Foto 8x10 pol</translation>
+    </message>
+    <message>
+        <source>Photo 10x15 cm</source>
+        <translation>Foto 10x15 cm</translation>
+    </message>
+    <message>
+        <source>Envelope C5</source>
+        <translation>Envelope C5</translation>
+    </message>
+    <message>
+        <source>Envelope DL</source>
+        <translation>Envelope DL</translation>
+    </message>
+    <message>
+        <source>Envelope #10</source>
+        <translation>Envelope nº 10</translation>
+    </message>
+    <message>
+        <source>Photo L</source>
+        <translation>Foto L</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>Colorido</translation>
+    </message>
+    <message>
+        <source>Black and white</source>
+        <translation>Preto e branco</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Black and white (bi-level)</source>
+        <translation>Preto e branco (dois níveis)</translation>
+    </message>
+    <message>
+        <source>Grayscale</source>
+        <translation>Escala de cinza</translation>
+    </message>
+    <message>
+        <source>One-sided</source>
+        <translation>Um lado</translation>
+    </message>
+    <message>
+        <source>Two-sided, long edge</source>
+        <translation>Frente e verso, borda longa</translation>
+    </message>
+    <message>
+        <source>Two-sided, short edge</source>
+        <translation>Frente e verso, borda curta</translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <translation>Rascunho</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Alta</translation>
+    </message>
+    <message>
+        <source>Waiting</source>
+        <translation>Aguardando</translation>
+    </message>
+    <message>
+        <source>Held</source>
+        <translation>Retida</translation>
+    </message>
+    <message>
+        <source>Printing</source>
+        <translation>Imprimindo</translation>
+    </message>
+    <message>
+        <source>Stopped</source>
+        <translation>Parada</translation>
+    </message>
+    <message>
+        <source>Canceled</source>
+        <translation>Cancelada</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Falhou</translation>
+    </message>
+    <message>
+        <source>Printed</source>
+        <translation>Impressa</translation>
+    </message>
+    <message>
+        <source>Sending</source>
+        <translation>Enviando</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Pronta</translation>
     </message>
 </context>
 <context>
@@ -7479,6 +10402,54 @@
     <message>
         <source>Not working</source>
         <translation>Com problema</translation>
+    </message>
+</context>
+<context>
+    <name>scan-choices</name>
+    <message>
+        <source>Color</source>
+        <translation>Colorido</translation>
+    </message>
+    <message>
+        <source>Gray</source>
+        <translation>Tons de cinza</translation>
+    </message>
+    <message>
+        <source>Black and white</source>
+        <translation>Preto e branco</translation>
+    </message>
+</context>
+<context>
+    <name>scan-run</name>
+    <message>
+        <source>The scan failed</source>
+        <translation>A digitalização falhou</translation>
+    </message>
+</context>
+<context>
+    <name>search-rows</name>
+    <message>
+        <source>Best match</source>
+        <translation>Melhor resultado</translation>
+    </message>
+    <message>
+        <source>Inside files</source>
+        <translation>Dentro dos arquivos</translation>
+    </message>
+    <message>
+        <source>Folders</source>
+        <translation>Pastas</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <translation>Arquivos</translation>
+    </message>
+</context>
+<context>
+    <name>search-text</name>
+    <message>
+        <source>Home</source>
+        <translation>Pasta pessoal</translation>
     </message>
 </context>
 <context>
@@ -7682,6 +10653,80 @@
     <message>
         <source>The switch could not start.</source>
         <translation>Não foi possível iniciar o switch.</translation>
+    </message>
+</context>
+<context>
+    <name>tray-logic</name>
+    <message>
+        <source>All files</source>
+        <translation>Todos os arquivos</translation>
+    </message>
+    <message>
+        <source>Photos and videos</source>
+        <translation>Fotos e vídeos</translation>
+    </message>
+    <message>
+        <source>Photos</source>
+        <translation>Fotos</translation>
+    </message>
+    <message>
+        <source>Videos</source>
+        <translation>Vídeos</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Áudio</translation>
+    </message>
+    <message>
+        <source>Supported files</source>
+        <translation>Arquivos compatíveis</translation>
+    </message>
+    <message>
+        <source>No photos and videos here. F shows every file.</source>
+        <translation>Nenhuma foto ou vídeo aqui. F mostra todos os arquivos.</translation>
+    </message>
+    <message>
+        <source>No photos here. F shows every file.</source>
+        <translation>Nenhuma foto aqui. F mostra todos os arquivos.</translation>
+    </message>
+    <message>
+        <source>No videos here. F shows every file.</source>
+        <translation>Nenhum vídeo aqui. F mostra todos os arquivos.</translation>
+    </message>
+    <message>
+        <source>No audio here. F shows every file.</source>
+        <translation>Nenhum áudio aqui. F mostra todos os arquivos.</translation>
+    </message>
+    <message>
+        <source>No supported files here. F shows every file.</source>
+        <translation>Nenhum arquivo compatível aqui. F mostra todos os arquivos.</translation>
+    </message>
+    <message>
+        <source>Shelf</source>
+        <translation>Prateleira</translation>
+    </message>
+    <message>
+        <source>Recent</source>
+        <translation>Recentes</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>Pasta pessoal</translation>
+    </message>
+</context>
+<context>
+    <name>view-hints</name>
+    <message>
+        <source>List</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Grade</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Zoom</translation>
     </message>
 </context>
 <context>

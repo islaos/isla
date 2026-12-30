@@ -24,7 +24,7 @@ Item {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "Scan"
+            text: qsTr("Scan")
             font.family: Theme.font
             font.pixelSize: Theme.fs(19)
             font.weight: Font.Bold
@@ -40,13 +40,13 @@ Item {
             CircleButton {
                 diameter: 32
                 glyph: FileIcons.refresh
-                label: "Look for scanners again"
+                label: qsTr("Look for scanners again")
                 onClicked: settings.controller.refresh()
             }
             CircleButton {
                 diameter: 32
                 glyph: FileIcons.close
-                label: "Close"
+                label: qsTr("Close")
                 onClicked: settings.closeRequested()
             }
         }
@@ -67,7 +67,7 @@ Item {
             spacing: 14
 
             ScanLabel {
-                text: "Scanner"
+                text: qsTr("Scanner")
             }
 
             ScannerList {
@@ -91,7 +91,7 @@ Item {
 
         PickButton {
             size: 38
-            text: "Preview"
+            text: qsTr("Preview")
             available: settings.controller.caps !== null && !settings.controller.busy
             onClicked: settings.controller.start(true)
         }
@@ -99,7 +99,7 @@ Item {
             size: 38
             accent: true
             glyph: FileIcons.scan
-            text: settings.controller.pages.length > 0 ? "Scan page " + (settings.controller.pages.length + 1) : "Scan"
+            text: settings.controller.pages.length > 0 ? qsTr("Scan page %1").arg(settings.controller.pages.length + 1) : qsTr("Scan")
             available: settings.controller.caps !== null && !settings.controller.busy
             onClicked: settings.controller.start(false)
         }

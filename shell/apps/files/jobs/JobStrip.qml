@@ -8,6 +8,8 @@ import qs.services.demo
 import qs.services.state
 import qs.ui
 import "../core/drive-words.js" as Words
+import "job-words.js" as JobWords
+import "../../../services/i18n/fill.js" as Fill
 
 // Copy, move, trash, delete, extract and compress jobs from `Files.jobs`:
 // one line each with what is happening, a progress bar and a cancel
@@ -25,17 +27,12 @@ Column {
     }
 
     // "3 files", "1 file", or "" when the job has no file count.
-    function fileCount(job) {
-        return job.totalFiles > 0 ? job.totalFiles + (job.totalFiles === 1 ? " file" : " files") : "";
+    function position(job, verb) {
+        if (job.totalFiles > 1)
+            return Fill.fill(qsTr("%1 %2 of %n file(s)", "", job.totalFiles), [verb, Math.min(job.files + 1, job.totalFiles)]);
+        return job.current ? verb + " " + Files.baseName(job.current) : verb;
     }
 
-    // Where a running job is: "2 of 5 files", the current file's name, or "".
-    function position(job, files) {
-        return job.totalFiles > 1 ? " " + Math.min(job.files + 1, job.totalFiles) + " of " + files : (job.current ? " " + Files.baseName(job.current) : "");
-    }
-
-    // The path `verb` names for `job` (an error may name one too), or
-    // null when it names none.
     function named(job) {
         if (job.state === "failed")
             return job.current || "";
@@ -45,50 +42,27 @@ Column {
     }
 
     // " to Pessoal" for a copy to Google Drive, else "".
-    function destination(job) {
-        return job.kind === "driveCopy" ? " to " + (Files.drive.copyLabel(job.job) || "Google Drive") : "";
+    function destination(job, words) {
+        return job.kind === "driveCopy" ? Fill.fill(qsTr("%1 to %2"), [words, Files.drive.copyLabel(job.job) || "Google Drive"]) : words; // i18n: not text
     }
 
     function failure(job) {
-        return job.kind === "driveCopy" ? Words.error(job.error, Files.drive.copyLabel(job.job) || "Google Drive") : job.error;
+        return job.kind === "driveCopy" ? Words.error(job.error, Files.drive.copyLabel(job.job) || "Google Drive") : job.error; // i18n: not text
     }
 
     function verb(job) {
-        const running = {
-            "copy": "Copying",
-            "move": "Moving",
-            "trash": "Moving to Trash",
-            "delete": "Deleting",
-            "restore": "Restoring",
-            "emptyTrash": "Emptying Trash",
-            "extract": "Extracting",
-            "compress": "Compressing",
-            "driveCopy": "Copying"
-        };
-        const finished = {
-            "copy": "Copied",
-            "move": "Moved",
-            "trash": "Moved to Trash",
-            "delete": "Deleted",
-            "restore": "Restored",
-            "emptyTrash": "Emptied Trash",
-            "extract": "Extracted",
-            "compress": "Compressed",
-            "driveCopy": "Copied"
-        };
-        const files = strip.fileCount(job);
-        const to = strip.destination(job);
+        const kind = job.kind;
         switch (job.state) {
         case "done":
-            return (finished[job.kind] || "Done") + (files && job.kind !== "emptyTrash" ? " " + files : "") + to;
+            return strip.destination(job, JobWords.finished(kind, job.totalFiles));
         case "failed":
-            return (running[job.kind] || "Job") + to + " failed: " + strip.failure(job);
+            return Fill.fill(qsTr("%1 failed: %2"), [strip.destination(job, JobWords.running(kind, qsTr("Job"))), strip.failure(job)]);
         case "cancelled":
-            return (running[job.kind] || "Job") + to + " cancelled";
+            return qsTr("%1 cancelled").arg(strip.destination(job, JobWords.running(kind, qsTr("Job"))));
         case "conflict":
-            return (running[job.kind] || "Working") + ": waiting for an answer";
+            return qsTr("%1: waiting for an answer").arg(JobWords.running(kind, qsTr("Working")));
         default:
-            return (running[job.kind] || "Working") + strip.position(job, files) + to;
+            return strip.destination(job, strip.position(job, JobWords.running(kind, qsTr("Working"))));
         }
     }
 

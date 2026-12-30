@@ -7,18 +7,18 @@ const paperNames = {
     iso_a5_148x210mm: "A5",
     iso_a6_105x148mm: "A6",
     iso_b5_176x250mm: "B5",
-    jis_b5_182x257mm: "JIS B5",
-    "na_letter_8.5x11in": "Letter",
-    "na_legal_8.5x14in": "Legal",
-    "na_executive_7.25x10.5in": "Executive",
-    "na_index-4x6_4x6in": "Photo 4x6 in",
-    na_5x7_5x7in: "Photo 5x7 in",
-    "na_govt-letter_8x10in": "Photo 8x10 in",
-    "om_small-photo_100x150mm": "Photo 10x15 cm",
-    iso_c5_162x229mm: "Envelope C5",
-    iso_dl_110x220mm: "Envelope DL",
-    "na_number-10_4.125x9.5in": "Envelope #10",
-    "oe_photo-l_3.5x5in": "Photo L",
+    jis_b5_182x257mm: "JIS B5", // i18n: not text
+    "na_letter_8.5x11in": QT_TR_NOOP("Letter"),
+    "na_legal_8.5x14in": QT_TR_NOOP("Legal"),
+    "na_executive_7.25x10.5in": QT_TR_NOOP("Executive"),
+    "na_index-4x6_4x6in": QT_TR_NOOP("Photo 4x6 in"),
+    na_5x7_5x7in: QT_TR_NOOP("Photo 5x7 in"),
+    "na_govt-letter_8x10in": QT_TR_NOOP("Photo 8x10 in"),
+    "om_small-photo_100x150mm": QT_TR_NOOP("Photo 10x15 cm"),
+    iso_c5_162x229mm: QT_TR_NOOP("Envelope C5"),
+    iso_dl_110x220mm: QT_TR_NOOP("Envelope DL"),
+    "na_number-10_4.125x9.5in": QT_TR_NOOP("Envelope #10"),
+    "oe_photo-l_3.5x5in": QT_TR_NOOP("Photo L"),
 };
 
 // "1-3, 5": page numbers from 1, each range ascending.
@@ -42,7 +42,7 @@ function printerName(printer) {
 }
 
 function paperName(keyword) {
-    if (paperNames[keyword]) return paperNames[keyword];
+    if (paperNames[keyword]) return qsTr(paperNames[keyword]);
     // "iso_b4_250x353mm" reads as "250 x 353 mm".
     const m = /_([\d.]+)x([\d.]+)(mm|in)$/.exec(keyword);
     return m ? m[1] + " x " + m[2] + " " + m[3] : keyword;
@@ -51,11 +51,11 @@ function paperName(keyword) {
 function colorName(keyword) {
     return (
         {
-            color: "Color",
-            monochrome: "Black and white",
-            auto: "Automatic",
-            "bi-level": "Black and white (bi-level)",
-            "process-monochrome": "Grayscale",
+            color: qsTr("Color"),
+            monochrome: qsTr("Black and white"),
+            auto: qsTr("Automatic"),
+            "bi-level": qsTr("Black and white (bi-level)"),
+            "process-monochrome": qsTr("Grayscale"),
         }[keyword] || keyword
     );
 }
@@ -63,9 +63,9 @@ function colorName(keyword) {
 function sidesName(keyword) {
     return (
         {
-            "one-sided": "One-sided",
-            "two-sided-long-edge": "Two-sided, long edge",
-            "two-sided-short-edge": "Two-sided, short edge",
+            "one-sided": qsTr("One-sided"),
+            "two-sided-long-edge": qsTr("Two-sided, long edge"),
+            "two-sided-short-edge": qsTr("Two-sided, short edge"),
         }[keyword] || keyword
     );
 }
@@ -74,12 +74,12 @@ function sidesName(keyword) {
 function qualityName(value) {
     return (
         {
-            "3": "Draft",
-            "4": "Normal",
-            "5": "High",
-            draft: "Draft",
-            normal: "Normal",
-            high: "High",
+            "3": qsTr("Draft"),
+            "4": qsTr("Normal"),
+            "5": qsTr("High"),
+            draft: qsTr("Draft"),
+            normal: qsTr("Normal"),
+            high: qsTr("High"),
         }[String(value)] || String(value)
     );
 }
@@ -87,14 +87,14 @@ function qualityName(value) {
 function stateName(state) {
     return (
         {
-            pending: "Waiting",
-            held: "Held",
-            processing: "Printing",
-            stopped: "Stopped",
-            canceled: "Canceled",
-            aborted: "Failed",
-            completed: "Printed",
-            sending: "Sending",
+            pending: qsTr("Waiting"),
+            held: qsTr("Held"),
+            processing: qsTr("Printing"),
+            stopped: qsTr("Stopped"),
+            canceled: qsTr("Canceled"),
+            aborted: qsTr("Failed"),
+            completed: qsTr("Printed"),
+            sending: qsTr("Sending"),
         }[state] || state
     );
 }
@@ -102,9 +102,9 @@ function stateName(state) {
 function printerStateName(state) {
     return (
         {
-            idle: "Ready",
-            processing: "Printing",
-            stopped: "Stopped",
+            idle: qsTr("Ready"),
+            processing: qsTr("Printing"),
+            stopped: qsTr("Stopped"),
         }[state] || state
     );
 }

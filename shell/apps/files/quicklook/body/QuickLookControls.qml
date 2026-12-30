@@ -20,7 +20,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         diameter: 32
         glyph: controls.owner.playing ? FileIcons.pause : FileIcons.play
-        label: controls.owner.playing ? "Pause" : "Play"
+        label: controls.owner.playing ? qsTr("Pause") : qsTr("Play")
         onClicked: controls.owner.toggle()
     }
 

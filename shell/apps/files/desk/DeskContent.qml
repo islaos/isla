@@ -104,9 +104,9 @@ Item {
         visible: content.listing && folder.entries.length === 0 && (!folder.loading || Files.failed) && folder.driveError !== "signedOut" && folder.driveError !== "offline"
         danger: broken
         glyphCode: broken ? 0xF0A4C : (folder.isTrash ? 0xF0A7A : (folder.isRecent ? 0xF0150 : 0xF0256))
-        title: Files.failed ? "Files could not start" : (folder.error !== "" ? "Could not open this folder" : (folder.isTrash ? "The Trash is empty" : (folder.isRecent ? "Nothing opened recently" : "This folder is empty")))
-        body: Files.failed ? "Its helper (isla-files) is not running." : (folder.error !== "" ? folder.error : (folder.isTrash ? "What you delete waits here until you empty it, so it can come back." : (folder.isRecent ? "" : "Drop files here from anywhere, or make a folder to start.")))
-        action: folder.error !== "" && !Files.failed ? "Try again" : (!broken && !folder.isTrash && !folder.isRecent && content.desk.ops.canWrite() ? "New folder" : "")
+        title: Files.failed ? qsTr("Files could not start") : (folder.error !== "" ? qsTr("Could not open this folder") : (folder.isTrash ? qsTr("The Trash is empty") : (folder.isRecent ? qsTr("Nothing opened recently") : qsTr("This folder is empty"))))
+        body: Files.failed ? qsTr("Its helper (isla-files) is not running.") : (folder.error !== "" ? folder.error : (folder.isTrash ? qsTr("What you delete waits here until you empty it, so it can come back.") : (folder.isRecent ? "" : qsTr("Drop files here from anywhere, or make a folder to start."))))
+        action: folder.error !== "" && !Files.failed ? qsTr("Try again") : (!broken && !folder.isTrash && !folder.isRecent && content.desk.ops.canWrite() ? qsTr("New folder") : "")
         actionGlyph: folder.error !== "" ? FileIcons.refresh : FileIcons.newFolder
         onActivated: folder.error !== "" ? folder.reload() : content.desk.ops.newFolder()
     }

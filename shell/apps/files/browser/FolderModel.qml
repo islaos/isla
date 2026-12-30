@@ -60,7 +60,7 @@ QtObject {
     // in Drive, Isla's backups and their versions under the mount.
     function displayName(entry) {
         if (entry.packed && isDrive)
-            return "Packed backups";
+            return qsTr("Packed backups");
         return isPacked ? Files.drive.packed.entryName(path, entry.name) : entry.name;
     }
 
@@ -138,7 +138,7 @@ QtObject {
     }
 
     function sortName() {
-        return sortKey + (sortDesc ? " desc" : "");
+        return sortKey + (sortDesc ? " desc" : ""); // i18n: not text
     }
 
     // The time the date column shows: deletion in the trash, last use in

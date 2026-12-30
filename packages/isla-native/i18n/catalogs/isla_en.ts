@@ -62,12 +62,80 @@
     </message>
 </context>
 <context>
+    <name>DeskOps</name>
+    <message numerus="yes">
+        <source>Added %n item(s) to the shelf</source>
+        <translation>
+            <numerusform>Added %n item to the shelf</numerusform>
+            <numerusform>Added %n items to the shelf</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>DeskOpsFiles</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) will be deleted forever. This cannot be undone.</source>
+        <translation>
+            <numerusform>%n item will be deleted forever. This cannot be undone.</numerusform>
+            <numerusform>%n items will be deleted forever. This cannot be undone.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Cut %n item(s)</source>
+        <translation>
+            <numerusform>Cut %n item</numerusform>
+            <numerusform>Cut %n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Copied %n item(s)</source>
+        <translation>
+            <numerusform>Copied %n item</numerusform>
+            <numerusform>Copied %n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Copied %n path(s)</source>
+        <translation>
+            <numerusform>Copied %n path</numerusform>
+            <numerusform>Copied %n paths</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>DisplayPage</name>
     <message numerus="yes">
         <source>%n monitor(s)</source>
         <translation>
             <numerusform>%n monitor</numerusform>
             <numerusform>%n monitors</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>DriveMenu</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>DrivePanel</name>
+    <message numerus="yes">
+        <source>Opens Google&apos;s sign in page, then backs up all %n folders.</source>
+        <translation>
+            <numerusform>Opens Google&apos;s sign in page, then backs up all %n folders.</numerusform>
+            <numerusform>Opens Google&apos;s sign in page, then backs up all %n folders.</numerusform>
         </translation>
     </message>
 </context>
@@ -123,12 +191,32 @@
     </message>
 </context>
 <context>
+    <name>JobStrip</name>
+    <message numerus="yes">
+        <source>%1 %2 of %n file(s)</source>
+        <translation>
+            <numerusform>%1 %2 of %n file</numerusform>
+            <numerusform>%1 %2 of %n files</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>MarkAllRead</name>
     <message numerus="yes">
         <source>Mark all as read (%n more)</source>
         <translation>
             <numerusform>Mark all as read (%n more)</numerusform>
             <numerusform>Mark all as read (%n more)</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>MirrorRemovals</name>
+    <message numerus="yes">
+        <source>and %n more</source>
+        <translation>
+            <numerusform>and %n more</numerusform>
+            <numerusform>and %n more</numerusform>
         </translation>
     </message>
 </context>
@@ -242,12 +330,109 @@
     </message>
 </context>
 <context>
+    <name>PlaceTips</name>
+    <message numerus="yes">
+        <source>Copy %n file(s) once to %1</source>
+        <translation>
+            <numerusform>Copy %n file once to %1</numerusform>
+            <numerusform>Copy %n files once to %1</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PrintBody</name>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n file</numerusform>
+            <numerusform>%n files</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PrintHeader</name>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n file</numerusform>
+            <numerusform>%n files</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PropertiesHeader</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PropertiesSheet</name>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n file</numerusform>
+            <numerusform>%n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n folder(s)</source>
+        <translation>
+            <numerusform>%n folder</numerusform>
+            <numerusform>%n folders</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>QuickActions</name>
     <message numerus="yes">
         <source>%1 actions, %n item(s)</source>
         <translation>
             <numerusform>%1 actions, %n item</numerusform>
             <numerusform>%1 actions, %n items</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ResultRow</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>RowCells</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ScanResult</name>
+    <message numerus="yes">
+        <source>Saved %n page(s) into %1</source>
+        <translation>
+            <numerusform>Saved %n page into %1</numerusform>
+            <numerusform>Saved %n pages into %1</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ScanTray</name>
+    <message numerus="yes">
+        <source>Save %n page(s)</source>
+        <translation>
+            <numerusform>Save %n page</numerusform>
+            <numerusform>Save %n pages</numerusform>
         </translation>
     </message>
 </context>
@@ -268,6 +453,74 @@
         <translation>
             <numerusform>%n event</numerusform>
             <numerusform>%n events</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ShelfActions</name>
+    <message numerus="yes">
+        <source>Copied %n file(s), paste in any app</source>
+        <translation>
+            <numerusform>Copied %n file, paste in any app</numerusform>
+            <numerusform>Copied %n files, paste in any app</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ShelfPanel</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n place(s)</source>
+        <translation>
+            <numerusform>%n place</numerusform>
+            <numerusform>%n places</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>StatusLine</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n selected</source>
+        <translation>
+            <numerusform>%n selected</numerusform>
+            <numerusform>%n selected</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n folder(s) in %1</source>
+        <translation>
+            <numerusform>%n folder in %1</numerusform>
+            <numerusform>%n folders in %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) in %1</source>
+        <translation>
+            <numerusform>%n item in %1</numerusform>
+            <numerusform>%n items in %1</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>StripRun</name>
+    <message numerus="yes">
+        <source>%n min left</source>
+        <translation>
+            <numerusform>%n min left</numerusform>
+            <numerusform>%n min left</numerusform>
         </translation>
     </message>
 </context>
@@ -322,6 +575,37 @@
     </message>
 </context>
 <context>
+    <name>drive-words</name>
+    <message numerus="yes">
+        <source>%1 file(s)</source>
+        <translation>
+            <numerusform>%1 file</numerusform>
+            <numerusform>%1 files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new or changed</source>
+        <translation>
+            <numerusform>%n new or changed</numerusform>
+            <numerusform>%n new or changed</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n uploaded</source>
+        <translation>
+            <numerusform>%n uploaded</numerusform>
+            <numerusform>%n uploaded</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n kept in Older versions</source>
+        <translation>
+            <numerusform>%n kept in Older versions</numerusform>
+            <numerusform>%n kept in Older versions</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>format</name>
     <message numerus="yes">
         <source>Up %n day(s), %1 h</source>
@@ -345,6 +629,65 @@
         <translation>
             <numerusform>+%n · no times</numerusform>
             <numerusform>+%n · no times</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>job-words</name>
+    <message numerus="yes">
+        <source>Copied %n file(s)</source>
+        <translation>
+            <numerusform>Copied %n file</numerusform>
+            <numerusform>Copied %n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Moved %n file(s)</source>
+        <translation>
+            <numerusform>Moved %n file</numerusform>
+            <numerusform>Moved %n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Moved to Trash %n file(s)</source>
+        <translation>
+            <numerusform>Moved to Trash %n file</numerusform>
+            <numerusform>Moved to Trash %n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Deleted %n file(s)</source>
+        <translation>
+            <numerusform>Deleted %n file</numerusform>
+            <numerusform>Deleted %n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Restored %n file(s)</source>
+        <translation>
+            <numerusform>Restored %n file</numerusform>
+            <numerusform>Restored %n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Extracted %n file(s)</source>
+        <translation>
+            <numerusform>Extracted %n file</numerusform>
+            <numerusform>Extracted %n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Compressed %n file(s)</source>
+        <translation>
+            <numerusform>Compressed %n file</numerusform>
+            <numerusform>Compressed %n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Done %n file(s)</source>
+        <translation>
+            <numerusform>Done %n file</numerusform>
+            <numerusform>Done %n files</numerusform>
         </translation>
     </message>
 </context>
@@ -396,6 +739,23 @@
         <translation>
             <numerusform>No lock and no monitors off for %n more minute</numerusform>
             <numerusform>No lock and no monitors off for %n more minutes</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>preview-labels</name>
+    <message numerus="yes">
+        <source>%n item(s)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n page(s)</source>
+        <translation>
+            <numerusform>%n page</numerusform>
+            <numerusform>%n pages</numerusform>
         </translation>
     </message>
 </context>

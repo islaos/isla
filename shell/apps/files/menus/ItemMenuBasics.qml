@@ -17,8 +17,9 @@ QtObject {
 
     function quickLookItem() {
         return {
-            "text": "Quick Look",
+            "text": qsTr("Quick Look"),
             "glyph": FileIcons.eye,
+            // i18n: not text
             "shortcut": "Space",
             "action": () => root.desk.opener.previewSelection()
         };
@@ -26,8 +27,9 @@ QtObject {
 
     function copyPathItem(paths) {
         return {
-            "text": paths.length === 1 ? "Copy path" : "Copy paths",
+            "text": paths.length === 1 ? qsTr("Copy path") : qsTr("Copy paths"),
             "glyph": FileIcons.link,
+            // i18n: not text
             "shortcut": "Ctrl Shift C",
             "action": () => root.desk.ops.copyPaths(paths)
         };
@@ -35,7 +37,7 @@ QtObject {
 
     function propertiesItem(one, shortcut) {
         return {
-            "text": "Properties",
+            "text": qsTr("Properties"),
             "glyph": FileIcons.info,
             "enabled": one !== null,
             "shortcut": shortcut,
@@ -47,15 +49,16 @@ QtObject {
         const one = entries.length === 1 ? entries[0] : null;
         const items = [
             {
-                "text": one && one.dir ? "Open" : desk.pick.acceptLabel,
+                "text": one && one.dir ? qsTr("Open") : desk.pick.acceptLabel,
                 "glyph": one && one.dir ? FileIcons.open : FileIcons.check,
+                // i18n: not text
                 "shortcut": "Enter",
                 "action": () => root.desk.opener.openSelection()
             }
         ];
         if (entries.some(e => !e.dir))
             items.push(quickLookItem());
-        items.push(separator(), copyPathItem(entries.map(e => e.path)), propertiesItem(one, "Alt Enter"));
+        items.push(separator(), copyPathItem(entries.map(e => e.path)), propertiesItem(one, "Alt Enter")); // i18n: not text
         return items;
     }
 
@@ -63,13 +66,14 @@ QtObject {
         const paths = entries.map(e => e.path);
         return [
             {
-                "text": "Restore",
+                "text": qsTr("Restore"),
                 "glyph": FileIcons.restore,
                 "action": () => root.desk.ops.restore(paths)
             },
             {
-                "text": "Delete forever",
+                "text": qsTr("Delete forever"),
                 "glyph": FileIcons.deleteForever,
+                // i18n: not text
                 "shortcut": "Del",
                 "danger": true,
                 "action": () => root.desk.ops.deleteForever(paths)

@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
 import qs.services.state
+import "../../../services/i18n/fill.js" as Fill
 
 // Acts on everything on the shelf through `desk` (ops, toast, printPaths).
 // `canDrop` says whether the folder on screen takes files; `folderVeiled`
@@ -24,7 +25,7 @@ Column {
         height: 40
         primary: true
         glyph: FileIcons.move
-        text: "Move " + actions.count + (actions.folderVeiled ? " here" : " to " + actions.folderName)
+        text: actions.folderVeiled ? qsTr("Move %1 here").arg(actions.count) : Fill.fill(qsTr("Move %1 to %2"), [actions.count, actions.folderName])
         available: actions.canDrop
         onClicked: actions.desk.ops.dropShelf(false)
     }
@@ -35,17 +36,17 @@ Column {
         DeskButton {
             width: (parent.width - 8) / 2
             glyph: FileIcons.copy
-            text: "Copy here"
+            text: qsTr("Copy here")
             available: actions.canDrop
             onClicked: actions.desk.ops.dropShelf(true)
         }
         DeskButton {
             width: (parent.width - 8) / 2
             glyph: FileIcons.share
-            text: "Send"
+            text: qsTr("Send")
             onClicked: {
                 Files.setClip(Files.shelf.map(item => item.path), false);
-                actions.desk.toast("Copied " + actions.count + (actions.count === 1 ? " file" : " files") + ", paste in any app");
+                actions.desk.toast(qsTr("Copied %n file(s), paste in any app", "", actions.count));
             }
         }
     }
@@ -57,7 +58,7 @@ Column {
             width: (parent.width - 8) / 2
             quiet: true
             glyph: FileIcons.printer
-            text: "Print"
+            text: qsTr("Print")
             fontSize: 12
             available: Files.shelf.some(item => !item.dir)
             onClicked: actions.desk.printPaths(Files.shelf.filter(item => !item.dir).map(item => item.path))
@@ -65,7 +66,7 @@ Column {
         DeskButton {
             width: (parent.width - 8) / 2
             quiet: true
-            text: "Clear shelf"
+            text: qsTr("Clear shelf")
             fontSize: 12
             onClicked: Files.shelfClear()
         }

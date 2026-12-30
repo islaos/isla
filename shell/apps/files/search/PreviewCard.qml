@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 // Preview of Find's selected hit (v2-2): a large thumbnail, its name and kind, and the actions with their keys.
 import QtQuick
 import qs.apps.files
+import "../quicklook/preview-labels.js" as Labels
 import qs.apps.files.widgets
 import qs.apps.files.search.parts
 import qs.services.demo
@@ -52,10 +53,8 @@ Rectangle {
             layer.effect: DemoBlur {}
         }
         Text {
-            readonly property var current: card.finder.current
-
             width: parent.width
-            text: current ? (current.dir ? "Folder" : current.kind.charAt(0).toUpperCase() + current.kind.slice(1) + ", " + Files.formatSize(current.size)) + ", in " + card.finder.place(current) : ""
+            text: card.finder.current ? qsTr("%1, in %2").arg(card.finder.current.dir ? qsTr("Folder") : Labels.kindName(card.finder.current.kind) + ", " + Files.formatSize(card.finder.current.size)).arg(card.finder.place(card.finder.current)) : ""
             wrapMode: Text.Wrap
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -74,25 +73,29 @@ Rectangle {
             model: [
                 {
                     "glyph": FileIcons.open,
-                    "text": card.finder.current && card.finder.current.dir ? "Open folder" : "Open",
+                    "text": card.finder.current && card.finder.current.dir ? qsTr("Open folder") : qsTr("Open"),
+                    // i18n: not text
                     "keys": ["Enter"],
                     "run": () => card.finder.activate(card.finder.current, false)
                 },
                 {
                     "glyph": FileIcons.folderOpen,
-                    "text": "Show in folder",
+                    "text": qsTr("Show in folder"),
+                    // i18n: not text
                     "keys": ["Ctrl", "Enter"],
                     "run": () => card.finder.activate(card.finder.current, true)
                 },
                 {
                     "glyph": FileIcons.link,
-                    "text": "Copy path",
+                    "text": qsTr("Copy path"),
+                    // i18n: not text
                     "keys": ["Ctrl", "C"],
                     "run": () => card.finder.copyPath()
                 },
                 {
                     "glyph": FileIcons.eye,
-                    "text": "Quick Look",
+                    "text": qsTr("Quick Look"),
+                    // i18n: not text
                     "keys": ["Space"],
                     "run": () => card.finder.desk.quickLookEntries([card.finder.current], 0)
                 }
@@ -107,7 +110,7 @@ Rectangle {
                 glyph: modelData.glyph
                 label: modelData.text
                 keys: modelData.keys
-                visible: !(modelData.text === "Quick Look" && card.finder.current && card.finder.current.dir)
+                visible: !(modelData.glyph === FileIcons.eye && card.finder.current && card.finder.current.dir)
                 onTriggered: modelData.run()
             }
         }

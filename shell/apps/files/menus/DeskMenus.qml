@@ -41,8 +41,9 @@ QtObject {
         if (entries.length === 1 && entries[0].dir)
             menu.popup(x, y, [
                 {
-                    "text": "Open",
+                    "text": qsTr("Open"),
                     "glyph": FileIcons.open,
+                    // i18n: not text
                     "shortcut": "Enter",
                     "action": () => root.desk.opener.openSelection()
                 }
@@ -60,7 +61,7 @@ QtObject {
     function openBookmarkMenu(x, y, place) {
         menu.popup(x, y, [
             {
-                "text": "Remove from sidebar",
+                "text": qsTr("Remove from sidebar"),
                 "glyph": FileIcons.bookmarkRemove,
                 "action": () => root.desk.ops.setBookmark(place.path, false)
             }
@@ -78,7 +79,7 @@ QtObject {
         if (Files.places.some(p => p.path === path))
             return null;
         return {
-            "text": "Add to sidebar",
+            "text": qsTr("Add to sidebar"),
             "glyph": FileIcons.bookmarkAdd,
             "action": () => root.desk.ops.setBookmark(path, true)
         };

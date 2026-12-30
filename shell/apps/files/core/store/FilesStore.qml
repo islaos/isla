@@ -10,7 +10,7 @@ Singleton {
 
     // The core process (CoreProcess): `request(cmd, args, callback)`.
     property var core: null
-    property string home: Quickshell.env("HOME")
+    property string home: Quickshell.env("HOME") // i18n: not text
 
     property var places: []
     property int trashCount: 0

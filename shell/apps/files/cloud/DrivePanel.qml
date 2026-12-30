@@ -20,6 +20,18 @@ Column {
     readonly property bool signedOut: folder.driveError === "signedOut"
     readonly property var waiting: signedOut ? Files.drive.backups.filter(b => b.remote === folder.driveRemote) : []
 
+    // What Reconnect also does, naming the waiting backups.
+    function signInNote() {
+        const count = waiting.length;
+        if (count === 1)
+            return qsTr("Opens Google's sign in page, then backs up %1.").arg(Files.tilde(waiting[0].source));
+        if (count === 2)
+            return qsTr("Opens Google's sign in page, then backs up both folders.");
+        if (count > 2)
+            return qsTr("Opens Google's sign in page, then backs up all %n folders.", "", count);
+        return qsTr("Opens Google's sign in page.");
+    }
+
     width: Math.min(parent.width - 40, 420)
     spacing: 12
 
@@ -41,7 +53,7 @@ Column {
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
-        text: panel.signedOut ? panel.folder.driveLabel + " is signed out" : "You are offline"
+        text: panel.signedOut ? qsTr("%1 is signed out").arg(panel.folder.driveLabel) : qsTr("You are offline")
         font.family: Theme.font
         font.pixelSize: Theme.fs(20)
         font.weight: Font.Bold
@@ -53,7 +65,7 @@ Column {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
         lineHeight: 1.3
-        text: panel.signedOut ? "Google ended Isla's access, after a password change or when access is removed in your Google account. Your files in Drive are safe." : panel.folder.driveLabel + " lists again when the internet is back."
+        text: panel.signedOut ? qsTr("Google ended Isla's access, after a password change or when access is removed in your Google account. Your files in Drive are safe.") : qsTr("%1 lists again when the internet is back.").arg(panel.folder.driveLabel)
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -71,7 +83,7 @@ Column {
         primary: true
         fontSize: 14
         glyph: panel.signedOut ? FileIcons.login : FileIcons.refresh
-        text: panel.signedOut ? "Reconnect" : "Try again"
+        text: panel.signedOut ? qsTr("Reconnect") : qsTr("Try again")
         onClicked: {
             if (panel.signedOut)
                 panel.desk.overlays.drive.reconnect(panel.folder.driveRemote);
@@ -84,7 +96,7 @@ Column {
         visible: panel.signedOut
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
-        text: "Opens Google's sign in page" + (panel.waiting.length === 1 ? ", then backs up " + Files.tilde(panel.waiting[0].source) : (panel.waiting.length === 2 ? ", then backs up both folders" : (panel.waiting.length > 2 ? ", then backs up all " + panel.waiting.length + " folders" : ""))) + "."
+        text: panel.signInNote()
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkFaint

@@ -43,7 +43,7 @@ Rectangle {
         Text {
             width: parent.width
             elide: Text.ElideRight
-            text: PrintNames.printerName(printerRow.modelData) + (printerRow.modelData.default ? "  (default)" : "")
+            text: PrintNames.printerName(printerRow.modelData) + (printerRow.modelData.default ? "  " + qsTr("(default)") : "")
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
@@ -77,7 +77,7 @@ Rectangle {
             id: stateLabel
 
             anchors.centerIn: parent
-            text: printerRow.modelData.accepting === false ? "Not accepting jobs" : PrintNames.printerStateName(printerRow.modelData.state)
+            text: printerRow.modelData.accepting === false ? qsTr("Not accepting jobs") : PrintNames.printerStateName(printerRow.modelData.state)
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: printerRow.modelData.state === "stopped" || printerRow.modelData.accepting === false ? Theme.danger : Theme.inkDim

@@ -61,7 +61,7 @@ Scope {
     }
 
     function defaultDest(localPath) {
-        return "Backup/" + (hostname || "desktop") + "/" + Format.baseName(localPath);
+        return "Backup/" + (hostname || "desktop") + "/" + Format.baseName(localPath); // i18n: not text
     }
 
     FileView {

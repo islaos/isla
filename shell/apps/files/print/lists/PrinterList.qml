@@ -35,7 +35,7 @@ Column {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: list.controller.loadingPrinters ? "Looking for printers" : "No printers. Add one in the printer settings."
+            text: list.controller.loadingPrinters ? qsTr("Looking for printers") : qsTr("No printers. Add one in the printer settings.")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim

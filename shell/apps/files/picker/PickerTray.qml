@@ -99,7 +99,7 @@ Item {
         id: quickLook
 
         parent: tray.previewHost || tray
-        navKeys: ["Left", "Right"]
+        navKeys: ["Left", "Right"] // i18n: not text
         onMoved: at => ctrl.moveTo(at)
         onClosed: tray.forceActiveFocus()
     }

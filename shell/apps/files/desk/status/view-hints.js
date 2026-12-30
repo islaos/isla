@@ -2,7 +2,8 @@
 .pragma library
 
 function viewHints(grid, zoomable) {
-    const hints = [grid ? { keys: ["Ctrl", "2"], text: "List" } : { keys: ["Ctrl", "1"], text: "Grid" }];
-    if (zoomable) hints.push({ keys: ["Ctrl", "+"], text: "Zoom" });
+    const ctrl = "Ctrl"; // i18n: not text
+    const hints = [grid ? { keys: [ctrl, "2"], text: qsTr("List") } : { keys: [ctrl, "1"], text: qsTr("Grid") }];
+    if (zoomable) hints.push({ keys: [ctrl, "+"], text: qsTr("Zoom") });
     return hints;
 }

@@ -19,31 +19,31 @@ Row {
 
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
-        keys: ["Space"]
-        label: "Close"
+        keys: ["Space"] // i18n: not text
+        label: qsTr("Close")
     }
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
         visible: footer.count > 1
         keys: footer.navKeys
-        label: "Previous, next"
+        label: qsTr("Previous, next")
     }
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
         visible: footer.bodyItem !== null && footer.bodyItem.scrollable === true
-        keys: ["Page Down"]
-        label: "Scroll"
+        keys: ["Page Down"] // i18n: not text
+        label: qsTr("Scroll")
     }
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
         visible: footer.bodyItem !== null && footer.bodyItem.toggle !== undefined && footer.bodyItem.ready === true
         keys: ["K"]
-        label: "Pause"
+        label: qsTr("Pause")
     }
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
         visible: footer.opens
-        keys: ["Enter"]
-        label: "Open"
+        keys: ["Enter"] // i18n: not text
+        label: qsTr("Open")
     }
 }

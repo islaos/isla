@@ -4,6 +4,7 @@ import qs.apps.files
 import qs.apps.files.drive
 import qs.apps.files.drive.setup
 import "../../core/drive-words.js" as Words
+import "../../../../services/i18n/fill.js" as Fill
 
 // Fills the Desk, so the sheets cover the content pane like the others.
 Item {
@@ -47,8 +48,8 @@ Item {
     function stopBackingUp(backup) {
         const name = Files.baseName(backup.source);
         const label = Files.drive.labelOf(backup.remote);
-        const kept = backup.mode === "packed" ? "its versions stay in " + label + "'s packed backups." : backup.dest + " stays in " + label + ".";
-        confirm.ask("Stop backing up " + name + "?", "Nothing in Drive changes: " + kept, "Stop backing up", () => Files.drive.remove(backup.id), backup.source);
+        const kept = backup.mode === "packed" ? qsTr("Nothing in Drive changes: its versions stay in %1's packed backups.").arg(label) : Fill.fill(qsTr("Nothing in Drive changes: %1 stays in %2."), [backup.dest, label]);
+        confirm.ask(qsTr("Stop backing up %1?").arg(name), kept, qsTr("Stop backing up"), () => Files.drive.remove(backup.id), backup.source);
     }
 
     // Copies `paths` once to the Drive folder `dest`, or to one picked
@@ -56,13 +57,13 @@ Item {
     function copyTo(paths, dest) {
         if (dest === "") {
             const first = Files.drive.accounts[0];
-            folderPicker.pick(first ? first.device : "", "", "Copy here", (remote, dir) => drive.copyTo(paths, Words.drivePath(remote, dir)));
+            folderPicker.pick(first ? first.device : "", "", qsTr("Copy here"), (remote, dir) => drive.copyTo(paths, Words.drivePath(remote, dir)));
             return;
         }
         const label = Files.drive.labelOf(Words.remoteOf(dest));
         Files.drive.copy(paths, dest, job => {
             if (job.state === "failed")
-                drive.notify("Could not copy to " + label + ": " + Words.error(job.error, label), null);
+                drive.notify(Fill.fill(qsTr("Could not copy to %1: %2"), [label, Words.error(job.error, label)]), null);
         });
     }
 
@@ -74,15 +75,15 @@ Item {
                 return;
             const label = Files.drive.labelOf(backup.remote);
             const packed = backup.mode === "packed";
-            drive.notify(Files.baseName(backup.source) + " backed up to " + label, {
-                "text": packed ? "Browse versions" : "Show in Drive",
+            drive.notify(Fill.fill(qsTr("%1 backed up to %2"), [Files.baseName(backup.source), label]), {
+                "text": packed ? qsTr("Browse versions") : qsTr("Show in Drive"),
                 "run": () => packed ? drive.desk.menus.driveMenu.browse(backup) : drive.desk.navigate(Words.drivePath(backup.remote, backup.dest))
             });
         }
 
         function onCopied(job, label) {
             if (drive.desk.shown)
-                drive.notify("Copied " + Words.count(job.totalFiles || job.files, "file", "files") + " to " + label, null);
+                drive.notify(Fill.fill(qsTr("Copied %1 to %2"), [Words.files(job.totalFiles || job.files), label]), null);
         }
     }
 

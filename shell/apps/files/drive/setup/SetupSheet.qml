@@ -34,7 +34,7 @@ Sheet {
     property string mode: "copy"
     property string daily: "03:00"
     property string wasMode: ""
-    readonly property string packedDest: "Backup/Packed"
+    readonly property string packedDest: "Backup/Packed" // i18n: not text
     property string error: ""
     property bool saving: false
     readonly property string name: Files.baseName(source)
@@ -93,13 +93,13 @@ Sheet {
 
     SheetHead {
         glyph: FileIcons.backup
-        title: "Back up " + sheet.name
-        sub: probe.size ? Words.count(probe.size.files, "file", "files") + ", " + Files.formatSize(probe.size.size) : "Measuring\u2026"
+        title: qsTr("Back up %1").arg(sheet.name)
+        sub: probe.size ? Words.files(probe.size.files) + ", " + Files.formatSize(probe.size.size) : qsTr("Measuring\u2026")
         about: sheet.source
     }
 
     FieldLabel {
-        text: "Google account"
+        text: qsTr("Google account")
     }
     AccountFlow {
         width: parent.width
@@ -110,19 +110,19 @@ Sheet {
 
     FieldLabel {
         visible: sheet.mode !== "packed"
-        text: "Folder in Drive"
+        text: qsTr("Folder in Drive")
     }
     DestBox {
         width: parent.width
         visible: sheet.mode !== "packed"
         dest: sheet.dest
-        note: probe.exists === null ? "" : (probe.exists ? "Already in " : "New in ") + sheet.label
+        note: probe.exists === null ? "" : (probe.exists ? qsTr("Already in %1") : qsTr("New in %1")).arg(sheet.label)
         changeable: sheet.remote !== ""
         onChange: actions.change()
     }
 
     FieldLabel {
-        text: "Keep"
+        text: qsTr("Keep")
     }
     ModeRow {
         width: parent.width
@@ -132,7 +132,7 @@ Sheet {
     }
 
     FieldLabel {
-        text: "When"
+        text: qsTr("When")
     }
     WhenRow {
         daily: sheet.daily

@@ -52,7 +52,7 @@ Rectangle {
                 if (ok)
                     bar.desk.navigate(result.path);
                 else
-                    bar.desk.toast("Could not mount " + place.name + ": " + result);
+                    bar.desk.toast(Places.mountError(place.name, result));
             });
         } else {
             desk.navigate(pathOf(place));

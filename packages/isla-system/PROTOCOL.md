@@ -1230,7 +1230,8 @@ A control `C` is one of
 
 - Only these codes are ever written: never the input, power or a reset.
 - A control the monitor does not answer is left out, so a screen without
-  DDC/CI gives `[]`. So is a choice whose current value has no word here.
+  DDC/CI gives `[]`. A choice whose current value has no word here has
+  `"value": null`.
 - `max` and the number of choices come from the monitor's own maximum.
 - AOC is read from the EDID's manufacturer id.
 - `bus` must be a connected screen's (`notFound` otherwise, and no device is

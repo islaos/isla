@@ -20,8 +20,12 @@ impl Fail {
     }
 }
 
-/// Every control the monitor answers; the others are left out.
+/// Every control the monitor answers; the others are left out. Brightness is
+/// asked first: a monitor that never answers it has no DDC/CI.
 pub fn read_all(link: &mut dyn Link, aoc: bool) -> Vec<Value> {
+    if table::find("brightness").and_then(|control| ddc::get(link, control.code)).is_none() {
+        return Vec::new();
+    }
     table::offered(aoc).filter_map(|control| describe(control, ddc::get(link, control.code)?)).collect()
 }
 
@@ -45,7 +49,7 @@ fn within(choices: Choices, max: u16) -> impl Iterator<Item = &'static (u16, &'s
     choices.iter().filter(move |(raw, _)| *raw <= max)
 }
 
-/// None for a control with nothing to choose, or a value without a word.
+/// None for a control with nothing to choose; a value without a word is null.
 fn describe(control: &Control, Reading { value, max }: Reading) -> Option<Value> {
     if max == 0 {
         return None;
@@ -57,7 +61,7 @@ fn describe(control: &Control, Reading { value, max }: Reading) -> Option<Value>
         }
         Kind::Toggle => json!({ "id": id, "kind": "toggle", "value": value != 0 }),
         Kind::Choice(choices) => {
-            let word = within(choices, max).find(|(raw, _)| *raw == value)?.1;
+            let word = within(choices, max).find(|(raw, _)| *raw == value).map(|(_, word)| *word);
             let words: Vec<&str> = within(choices, max).map(|(_, word)| *word).collect();
             json!({ "id": id, "kind": "choice", "value": word, "choices": words })
         }

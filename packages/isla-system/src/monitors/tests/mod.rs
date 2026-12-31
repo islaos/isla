@@ -2,6 +2,7 @@
 
 mod controls;
 mod ddc;
+mod session;
 mod sysfs;
 
 use std::io;

@@ -1,10 +1,11 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
 
-// Brightness over DDC/CI through ddcutil: one detect, run in the background on first need and cached on disk, then a DdcMonitor per output.
+// Monitors over DDC/CI: one ddcutil detect for the bus map, run in the background on first need and cached on disk, then a DdcMonitor per output talking through isla-system.
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services.core
 import qs.services.vpn
 import qs.services.display.ddc
 import "ddc.js" as Parse
@@ -18,7 +19,8 @@ import "ddc.js" as Parse
 // detect before i2c access), when the screens change, and once per set of
 // screens when a command on a cached bus fails. One detect at a time, never in a
 // loop; while one is due, every monitor's queue waits (`paused`), since
-// detect probes every bus. ISLA_DDCUTIL points the sandbox at
+// detect probes every bus and isla-system must never talk on one at the
+// same time. ISLA_DDCUTIL points the sandbox at
 // tools/display/fake-ddcutil.sh.
 Singleton {
     id: root
@@ -28,8 +30,13 @@ Singleton {
 
     // Connector -> { bus, ok } (ddc.js detect).
     property var displays: ({})
-    // ddcutil missing or its detect failed: brightness stays out.
-    property bool missing: false
+    // ddcutil missing or its detect failed, or no isla-system: brightness
+    // stays out.
+    readonly property bool missing: noDetect || helperLost
+    readonly property bool helperLost: IslaSystem.failed
+    property bool noDetect: false
+    // The Displays page's tab, kept for the session.
+    property string tab: "picture"
     property bool detecting: false
     property bool ready: false
     readonly property var monitors: list.instances
@@ -66,11 +73,9 @@ Singleton {
     // (once the bus map is in, if it is not yet).
     function refresh() {
         ensure();
-        if (ready) {
-            refreshDue = false;
+        refreshDue = !ready;
+        if (ready)
             monitors.forEach(m => m.read());
-        } else
-            refreshDue = true;
     }
 
     // Every monitor at one level (the Control center's row).
@@ -98,7 +103,7 @@ Singleton {
     }
 
     function tryDetect() {
-        if (!wanted || probing || monitors.some(m => m.proc.running))
+        if (!wanted || probing || monitors.some(m => m.busy))
             return;
         probing = true;
         wanted = false;
@@ -130,22 +135,19 @@ Singleton {
     function detectDone(out, code) {
         detecting = false;
         probing = false;
-        if (code !== 0) {
-            // A cache stays in use; without one, brightness stays out.
-            missing = Object.keys(displays).length === 0;
-            ready = true;
-        } else {
+        if (code === 0)
             displays = Parse.detect(out);
-            missing = false;
-            ready = true;
+        // A cache stays in use; without one, brightness stays out.
+        noDetect = code !== 0 && Object.keys(displays).length === 0;
+        ready = true;
+        if (code === 0)
             cache.save(displays);
-        }
         // A monitor this detect found answering is no longer broken; what
         // waited goes out; one it found reads its level.
         monitors.forEach(m => {
             if (displays[m.name]?.ok)
                 m.broken = false;
-            m.resume();
+            m.wire.pump();
         });
         refreshDue = false;
         monitors.filter(m => !m.known).forEach(m => m.read());

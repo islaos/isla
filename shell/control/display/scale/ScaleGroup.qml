@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Displays section's monitors group: per monitor its resolution, scale (100%, 125%, 150%) and refresh rate, then "Changes apply for this session" with Keep and the seconds left before they go back.
+// The Displays page's Screen group: the picked monitor's resolution, scale (100%, 125%, 150%) and refresh rate, then "Changes apply for this session" with Keep and the seconds left before they go back.
 import QtQuick
 import qs.control.parts
 import qs.services.display
@@ -23,13 +23,15 @@ Group {
 
     property int focusIndex: -1
     property string openName: ""
+    // The monitor the picker chose.
+    property string only
 
     // A keyboard pick closed a list: the keys go back to its row (the
     // group's stop `i`) rather than land on whatever now sits at their
     // index (the next monitor's).
     signal refocus(int i)
 
-    readonly property var monitors: Screens.list.filter(s => MonitorConfig.find(s.name) !== null)
+    readonly property var monitors: Screens.list.filter(s => s.name === only && MonitorConfig.find(s.name) !== null)
     readonly property var stopList: monitors.reduce((all, s) => all.concat(resStops(s), [
             {
                 kind: "scale",
@@ -111,9 +113,7 @@ Group {
 
     // The scales this monitor's mode takes nearest to 100, 125 and 150%
     // (2560x1440 has no 150%: 160%).
-    function scaleOptions(name) {
-        return MonitorConfig.scales(name);
-    }
+    readonly property var scaleOptions: name => MonitorConfig.scales(name)
 
     function rateOptions(name) {
         return MonitorConfig.rates(name).map(r => [Math.round(r), Math.round(r) + " Hz", r]); // i18n: not text

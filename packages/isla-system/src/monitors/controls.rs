@@ -29,7 +29,16 @@ pub fn read_all(link: &mut dyn Link, aoc: bool) -> Vec<Value> {
     table::offered(aoc).filter_map(|control| describe(control, ddc::get(link, control.code)?)).collect()
 }
 
-pub fn set(link: &mut dyn Link, aoc: bool, control: &Control, value: &Value) -> Result<(), Fail> {
+/// One control, or nothing when the monitor does not answer it.
+pub fn read_one(link: &mut dyn Link, aoc: bool, control: &Control) -> Vec<Value> {
+    if control.aoc && !aoc {
+        return Vec::new();
+    }
+    ddc::get(link, control.code).and_then(|reading| describe(control, reading)).into_iter().collect()
+}
+
+/// Writes the control and returns it as it read back.
+pub fn set(link: &mut dyn Link, aoc: bool, control: &Control, value: &Value) -> Result<Vec<Value>, Fail> {
     if control.aoc && !aoc {
         return Err(Fail::new("invalid", "control: not on this monitor"));
     }
@@ -37,11 +46,9 @@ pub fn set(link: &mut dyn Link, aoc: bool, control: &Control, value: &Value) -> 
         .ok_or_else(|| Fail::new("failed", "the monitor does not answer this control"))?;
     let raw = raw(&control.kind, reading.max, value)
         .ok_or_else(|| Fail::new("invalid", "value: not one this monitor takes"))?;
-    if ddc::set(link, control.code, raw) {
-        Ok(())
-    } else {
-        Err(Fail::new("failed", "the monitor did not take the value"))
-    }
+    let written = ddc::set(link, control.code, raw)
+        .ok_or_else(|| Fail::new("failed", "the monitor did not take the value"))?;
+    Ok(describe(control, written).into_iter().collect())
 }
 
 /// The choices within the maximum the monitor answered.

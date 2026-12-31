@@ -25,7 +25,7 @@ in
     # ddcutil, which needs the i2c devices: the kernel module and the
     # group that may open them.
     ddc = {
-      enable = lib.mkEnableOption "monitor brightness over DDC/CI (i2c access for ddcutil)";
+      enable = lib.mkEnableOption "monitor brightness over DDC/CI (i2c access for ddcutil and isla-system)";
       users = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         default = [ ];

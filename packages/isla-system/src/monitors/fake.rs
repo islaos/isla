@@ -27,6 +27,10 @@ const START: [(&[u8], u16, u16); 14] = [
 
 pub struct FakeMonitor {
     pub codes: HashMap<Vec<u8>, Reading>,
+    /// Codes whose writes it drops, and whether it answers only brightness
+    /// and contrast.
+    pub refused: Vec<Vec<u8>>,
+    pub basic: bool,
     /// The last reply, replayed for a code it lacks.
     reply: Vec<u8>,
 }
@@ -35,11 +39,14 @@ impl FakeMonitor {
     pub fn new() -> FakeMonitor {
         let codes =
             START.iter().map(|(code, value, max)| (code.to_vec(), Reading { value: *value, max: *max }));
-        FakeMonitor { codes: codes.collect(), reply: vec![0; 11] }
+        FakeMonitor { codes: codes.collect(), refused: Vec::new(), basic: false, reply: vec![0; 11] }
     }
 
     fn answer(&mut self, code: &[u8]) {
         let Some(reading) = self.codes.get(code) else { return };
+        if self.basic && !matches!(code, [0x10 | 0x12]) {
+            return;
+        }
         let item = if code.len() == 1 { 0 } else { code[code.len() - 1] };
         let mut reply = vec![0x6e, 0x88, 0x02, 0, code[0], item];
         reply.extend_from_slice(&reading.max.to_be_bytes());
@@ -49,6 +56,9 @@ impl FakeMonitor {
     }
 
     fn write(&mut self, code: &[u8], value: u16) {
+        if self.refused.iter().any(|refused| refused == code) {
+            return;
+        }
         let Some(reading) = self.codes.get_mut(code) else { return };
         reading.value = value;
         // Writing a gain moves the preset to user.

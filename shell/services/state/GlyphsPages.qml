@@ -50,6 +50,7 @@ GlyphsBase {
     readonly property string laptop: String.fromCodePoint(0xF0322)
     // The Display page (control/display), night light and brightness.
     readonly property string brightness: String.fromCodePoint(0xF00DF)
+    readonly property string contrast: String.fromCodePoint(0xF0197)
     readonly property string sunThermometer: String.fromCodePoint(0xF18D7)
     readonly property string thermometer: String.fromCodePoint(0xF050F)
     readonly property string weatherSunset: String.fromCodePoint(0xF059A)

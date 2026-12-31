@@ -26,7 +26,11 @@ Item {
     // Puts the control on a line of its own when it would cut the title
     // (a longer language).
     property bool wraps: false
-    readonly property bool wrapped: wraps && heading.implicitWidth > row.width - trail.width - 20 - text.x
+    // Lets the line take a second one rather than be cut; with `wraps`, a
+    // control that would leave it under 190 goes below.
+    property bool wrapsSub: false
+    readonly property real beside: width - trail.width - 20 - text.x
+    readonly property bool wrapped: wraps && (heading.implicitWidth > beside || (wrapsSub && beside < 190))
 
     width: parent ? parent.width : 0
     implicitHeight: wrapped ? text.height + trail.height + 24 : Math.max(52, text.height + 16)
@@ -75,11 +79,12 @@ Item {
             visible: text !== ""
             text: row.line
             textFormat: Text.PlainText
-            maximumLineCount: 1
+            maximumLineCount: row.wrapsSub ? 2 : 1
+            wrapMode: row.wrapsSub ? Text.WordWrap : Text.NoWrap
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: row.subColor
-            height: Theme.fs(16)
+            height: row.wrapsSub ? implicitHeight : Theme.fs(16)
             verticalAlignment: Text.AlignVCenter
             renderType: Theme.textRendering
         }
@@ -90,8 +95,8 @@ Item {
 
         enabled: !row.byNix
         opacity: row.byNix ? 0.45 : 1
-        anchors.right: parent.right
-        anchors.rightMargin: 12
+        // A control below a wrapping line starts where the text does.
+        x: row.wrapped && row.wrapsSub ? text.x : row.width - width - 12
         y: row.wrapped ? text.y + text.height + 8 : (row.height - height) / 2
         width: childrenRect.width
         height: childrenRect.height

@@ -177,6 +177,7 @@ not "Pin Expanded Pill"), except the product names.
 |Lock screen, Preview the lock screen|Lock and idle's second group: "A fixed design: the clock, weather, media controls and the count of hidden notifications. Their content never shows while locked."; Preview locks for real|
 |Display, Brightness, Night light, Warmth, Schedule, Manual, Sunset to sunrise, Custom, From, To|the Display page and its groups; its head says "Night light on" or "{n} monitors"|
 |Brightness, per monitor over DDC/CI; Main monitor, Second monitor; This monitor does not answer DDC/CI; Brightness needs ddcutil, which did not answer.|the brightness group: a monitor's name and line ("DP-2, 2560x1440, 155 Hz"), a monitor without DDC/CI, no ddcutil|
+|Picture, Gaming, Screen; Brightness, Contrast; Color preset, Red, Green, Blue, Gamma, Low blue light; Game mode, Overdrive, Shadow control, Game color, Crosshair, Frame counter; All monitors|the Settings app's Displays: the picked monitor's tabs and its own controls, each shown only when the monitor answers it; night light and the rest sit under All monitors|
 |Both monitors|the Control center's brightness row, into the Display page|
 |On until {time}, On, Turns on at sunset, {time}; Turns on at {time}; Off|night light's line on the Display page|
 |Until {time}, At sunset, At {time}, On, Off|the Night light tile's state|

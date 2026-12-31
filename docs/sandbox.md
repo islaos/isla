@@ -111,21 +111,23 @@ Limits:
   Meshnet), and `$S run $ISLA_NORDVPN drop` loses the tunnel behind the
   CLI's back. The real daemon's socket is not in the namespace, so the
   real CLI fails there.
-- Brightness drives `ISLA_DDCUTIL`, which the sandbox points at the fake
-  `ddcutil` (`tools/display/fake-ddcutil.sh`, packaged likewise; the
-  monitors' `/dev/i2c-*` are not in the namespace):
-  DP-2 on bus 4 (72%) and DP-4 on bus 6 (64%), state and a call log
-  (`calls.log`, one line per call start and end, `OVERLAP` when two runs,
-  detect included, shared a bus) under `$XDG_RUNTIME_DIR/isla-fake-ddcutil`
-  (`ISLA_FAKE_DDCUTIL_DIR`). Its knobs are files there, read on every call,
-  so a running sandbox can change them (or `ISLA_FAKE_DDCUTIL_*` at start):
-  `displays` ("DP-2:4 DP-4:6"), `dead` (connectors that do not answer
-  DDC/CI), `max` ("DP-4:255"), `garble` (a getvcp that exits 0 with output
-  that does not parse), `delay` and `detect` (seconds), `fail` (1: every
-  command fails), `failonce` (a command name, setvcp or getvcp: its next
-  call fails, once). Isla caches the detect in `$XDG_CACHE_HOME/isla/ddc.json`
-  (the sandbox's own) and detects again when the cache lacks a screen or
-  the screens change.
+- Brightness and the monitors' controls are two fakes over one directory,
+  `$XDG_RUNTIME_DIR/isla-fake-ddcutil` (`ISLA_FAKE_DDCUTIL_DIR`); the
+  monitors' `/dev/i2c-*` are not in the namespace. `ISLA_DDCUTIL` is the
+  fake `ddcutil` (`tools/display/fake-ddcutil.sh`), which only detects:
+  DP-2 on bus 4, DP-4 on bus 6. Reads and writes are `isla-system`'s fake
+  AOC monitor, one per bus with every control (brightness 72% and 64%), so
+  a checkout's helper must be running (`nix run .#isla-sandbox` builds no
+  helper: pass `--env ISLA_SYSTEM_BIN=...`, see "System fakes"). The knobs
+  are files there, read on every call, so a running sandbox can change them
+  (or `ISLA_FAKE_DDCUTIL_*` at start): `displays` ("DP-2:4 DP-4:6"), `dead`
+  (connectors that do not answer DDC/CI), `detect` and `delay` (seconds),
+  `fail` (1: detect fails), `basic` (buses that answer only brightness and
+  contrast) and `refuse` (control ids whose writes are dropped, so they
+  fail). `calls.log` has one line per call start and end, and `OVERLAP`
+  when a detect and a request shared a bus. Isla caches the detect in
+  `$XDG_CACHE_HOME/isla/ddc.json` (the sandbox's own) and detects again
+  when the cache lacks a screen or the screens change.
 - Mail's helper runs in its fake mode (`ISLA_MAIL_FAKE=1`, `docs/mail/README.md`)
   unless the sandbox starts with `--with-real-mail`, so no test archives,
   marks or sends anything in a real mailbox.

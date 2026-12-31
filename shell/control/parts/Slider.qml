@@ -1,5 +1,8 @@
+pragma ComponentBehavior: Bound
+
 // A Control center slider: a 6 px track, the ink progress and a 16 px thumb; drag, click, wheel or the arrows (through its row) move it.
 import QtQuick
+import qs.control.parts.slider
 import qs.services.state
 
 // HANDOFF "Slider": track 6, radius 3, `fillHover`; progress and thumb in
@@ -12,13 +15,20 @@ Item {
     property real value: 0
     property bool focused: false
     property string label
+    // False on a long page: the wheel scrolls it instead of moving this.
+    property bool wheels: true
+
+    // A stepped slider: `steps` equal stops, marked by dots under the track.
+    property int steps: 0
 
     signal moved(real value)
 
     readonly property real shown: drag.pressed ? drag.at : Math.max(0, Math.min(1, value))
+    readonly property bool pressed: drag.pressed
+    readonly property real stride: steps > 0 ? 1 / steps : 0.05
 
     function step(dir) {
-        moved(Math.max(0, Math.min(1, Math.round((Math.min(1, value) + 0.05 * dir) * 20) / 20)));
+        moved(Math.max(0, Math.min(1, Math.round(Math.min(1, value) / stride + dir) * stride)));
     }
 
     implicitHeight: 24
@@ -45,6 +55,13 @@ Item {
             visible: slider.shown > 0
             color: Theme.ink
         }
+    }
+
+    SliderStops {
+        steps: slider.steps
+        from: track.x
+        length: track.width
+        level: slider.height - 4
     }
 
     Rectangle {
@@ -78,7 +95,8 @@ Item {
         property real at: 0
 
         function follow() {
-            at = Math.max(0, Math.min(1, (mouseX - track.x) / track.width));
+            const to = Math.max(0, Math.min(1, (mouseX - track.x) / track.width));
+            at = slider.steps > 0 ? Math.round(to / slider.stride) * slider.stride : to;
             slider.moved(at);
         }
 
@@ -95,6 +113,7 @@ Item {
     WheelHandler {
         property real pending: 0
 
+        enabled: slider.wheels
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         onWheel: event => {
             if (pending * event.angleDelta.y < 0)

@@ -1,4 +1,4 @@
-// Reads ddcutil's answers: `detect --brief` into the displays by connector, and `getvcp 10 --brief` into a brightness and its maximum.
+// Reads `ddcutil detect --brief` into the displays by connector, and turns a brightness to and from percent.
 .pragma library
 
 // "Display 1" blocks answer DDC/CI; "Invalid display" and "Phantom
@@ -27,8 +27,10 @@ function detect(text) {
     return out;
 }
 
-// "VCP 10 C 72 100" -> { value: 72, max: 100 }; null for anything else.
-function vcp(text) {
-    const m = /VCP\s+10\s+C\s+(\d+)\s+(\d+)/.exec(String(text));
-    return m && +m[2] > 0 ? { value: +m[1], max: +m[2] } : null;
+function percent(value, max) {
+    return Math.round((value * 100) / max);
+}
+
+function raw(pct, max) {
+    return Math.round((pct * max) / 100);
 }

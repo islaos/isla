@@ -12,7 +12,7 @@ fn named(controls: &[Value], id: &str) -> Value {
 }
 
 fn change(link: &mut Flaky, id: &str, value: Value) -> Result<(), &'static str> {
-    set(link, true, find(id).unwrap(), &value).map_err(|fail| fail.code)
+    set(link, true, find(id).unwrap(), &value).map(|_| ()).map_err(|fail| fail.code)
 }
 
 #[test]
@@ -69,6 +69,6 @@ fn another_brand_gets_only_the_standard_codes() {
     let ids: Vec<&str> = all.iter().map(|control| control["id"].as_str().unwrap()).collect();
     assert_eq!(ids, ["brightness", "contrast", "colorPreset", "redGain", "greenGain", "blueGain"]);
     let refused = set(&mut link, false, find("overdrive").unwrap(), &json!("weak"));
-    assert_eq!(refused.map_err(|fail| fail.code), Err("invalid"));
+    assert_eq!(refused.map(|_| ()).map_err(|fail| fail.code), Err("invalid"));
     assert!(link.sent.iter().all(|frame| frame[3] != 0xf8 && frame[3] != 0xdc), "never even asked");
 }

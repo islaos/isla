@@ -5,18 +5,18 @@ use std::collections::HashMap;
 use std::sync::Mutex;
 use std::sync::mpsc::{Receiver, Sender, channel};
 
-use serde_json::{Value, json};
+use serde_json::json;
 
-use super::controls::{self, Fail};
-use super::fake::FakeMonitor;
-use super::link::{self, Link};
-use super::table::Control;
+use super::controls::Fail;
+use super::desk::Desk;
+use super::link;
+use super::session::{Action, Session};
 use crate::proto::Req;
 
-/// A `monitorRead`, or a `monitorSet` when `change` is there.
+/// A `monitorRead` or a `monitorSet`.
 pub struct Job {
     pub req: Req,
-    pub change: Option<(&'static Control, Value)>,
+    pub action: Action,
 }
 
 pub struct Queues {
@@ -34,7 +34,7 @@ impl Queues {
         let mut workers = self.workers.lock().unwrap_or_else(|e| e.into_inner());
         let worker = workers.entry(bus).or_insert_with(|| {
             let (sender, jobs) = channel();
-            let fake = self.fake.then(FakeMonitor::new);
+            let fake = self.fake.then(|| Desk::new(bus));
             std::thread::spawn(move || work(bus, fake, jobs));
             sender
         });
@@ -43,12 +43,13 @@ impl Queues {
     }
 }
 
-fn work(bus: u64, mut fake: Option<FakeMonitor>, jobs: Receiver<Job>) {
-    for Job { req, change } in jobs {
+fn work(bus: u64, mut fake: Option<Desk>, jobs: Receiver<Job>) {
+    let mut session = Session::default();
+    for Job { req, action } in jobs {
         let done = match &mut fake {
-            Some(fake) => run(fake, true, change),
+            Some(desk) => desk.run(&mut session, &action),
             // Opened and checked again each time: screens come and go.
-            None => link::open(bus).and_then(|(mut link, aoc)| run(&mut link, aoc, change)),
+            None => link::open(bus).and_then(|(mut link, aoc)| session.run(&mut link, aoc, &action)),
         };
         match done {
             Ok(controls) => req.ok(json!({ "controls": controls })),
@@ -60,13 +61,4 @@ fn work(bus: u64, mut fake: Option<FakeMonitor>, jobs: Receiver<Job>) {
             }
         }
     }
-}
-
-/// Applies the change, if any, then reads every control again: one write can
-/// move others.
-fn run(link: &mut dyn Link, aoc: bool, change: Option<(&Control, Value)>) -> Result<Vec<Value>, Fail> {
-    if let Some((control, value)) = change {
-        controls::set(link, aoc, control, &value)?;
-    }
-    Ok(controls::read_all(link, aoc))
 }

@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import qs.apps.files
 import "../media.js" as Media
+import "../../../services/i18n/fill.js" as Fill
 
 // The base of the Viewer singleton (ViewerActions adds the actions on it,
 // Viewer.qml the opening). Only state and what moves it lives here.
@@ -44,8 +45,8 @@ Singleton {
     readonly property bool video: entry !== null && Media.isVideo(entry)
     readonly property string folder: Files.parentOf(path)
     // "Pictures/Screenshots" under the home, else the folder's path.
-    readonly property string folderLabel: folder === Files.home ? "Home" : folder.startsWith(Files.home + "/") ? folder.slice(Files.home.length + 1) : folder
-    readonly property string position: entries.length > 0 ? (index + 1) + " of " + entries.length + " in " + folderLabel : folderLabel
+    readonly property string folderLabel: folder === Files.home ? qsTr("Home") : folder.startsWith(Files.home + "/") ? folder.slice(Files.home.length + 1) : folder
+    readonly property string position: entries.length > 0 ? Fill.fill(qsTr("%1 of %2 in %3"), [index + 1, entries.length, folderLabel]) : folderLabel
 
     // The monitor the viewer leaves keeps its island's canvas whole until
     // the pill has shrunk back (IslaWindow's size reads holds()).

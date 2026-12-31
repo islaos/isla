@@ -8,7 +8,7 @@ import qs.services.state
 Column {
     id: foot
 
-    property string verb: "Declines"
+    property string timeout: qsTr("Declines by itself in %1 s.")
     property bool keyboard: true
     property real remaining
 
@@ -21,7 +21,7 @@ Column {
     Text {
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
-        text: foot.verb + " by itself in " + Math.max(0, Math.ceil(foot.remaining * 30)) + " s."
+        text: foot.timeout.arg(Math.max(0, Math.ceil(foot.remaining * 30)))
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkFaint
@@ -49,7 +49,7 @@ Column {
         width: parent.width
         visible: !foot.keyboard
         horizontalAlignment: Text.AlignHCenter
-        text: "Click the card to answer with the keyboard."
+        text: qsTr("Click the card to answer with the keyboard.")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkFaint

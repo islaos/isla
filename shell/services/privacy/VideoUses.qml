@@ -43,7 +43,7 @@ Singleton {
     function appOf(node, share) {
         const own = Number(Words.prop(node, "application.process.id")) === Quickshell.processId;
         if (own && share)
-            return SharePicker.shared && SharePicker.shared.app ? SharePicker.shared.app : "Isla";
+            return SharePicker.shared && SharePicker.shared.app ? SharePicker.shared.app : "Isla"; // i18n: not text
         if (own)
             return WebCamera.app;
         return Apps.safe(Words.appName(node));

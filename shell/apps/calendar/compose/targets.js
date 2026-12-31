@@ -1,6 +1,7 @@
 // Where a new event can go: the default calendar, the account and calendar picker's rows, and the conflict line's text.
 .pragma library
 .import "../core/dates.js" as Dates
+.import "../../../services/i18n/fill.js" as Fill
 
 function accountOk(a) {
     return !!a && a.connected && a.state === "ok";
@@ -28,9 +29,9 @@ function defaultCalendarId(store) {
 
 // Why an account cannot take new events, as the picker's hint.
 function blockedHint(a) {
-    if (a.state === "reauth") return "reconnect";
-    if (a.state === "blocked") return "blocked";
-    return "read only";
+    if (a.state === "reauth") return qsTr("reconnect");
+    if (a.state === "blocked") return qsTr("blocked");
+    return qsTr("read only");
 }
 
 // PickMenu rows grouped by connected account: header, its writable
@@ -54,7 +55,7 @@ function pickerRows(store, currentId, pick) {
             rows.push({
                 text: c.name,
                 dot: c.color,
-                tag: def && c.id === def.id ? "Default" : "",
+                tag: def && c.id === def.id ? qsTr("Default") : "",
                 checked: c.id === currentId,
                 enabled: ok,
                 hint: ok ? "" : blockedHint(a),
@@ -65,10 +66,10 @@ function pickerRows(store, currentId, pick) {
     const ro = store.calendars
         .filter((c) => connectedIds.includes(c.accountId) && c.accessRole !== "owner" && c.accessRole !== "writer")
         .map((c) => c.name);
+    const only = ro.length === 1 ? qsTr("%1 is read only.") : qsTr("%1 are read only.");
+    const tail = ro.length ? " " + only.arg(ro.join(qsTr(" and "))) : "";
     rows.push({
-        foot:
-            "New events go to the default account." +
-            (ro.length ? " " + ro.join(" and ") + (ro.length === 1 ? " is read only." : " are read only.") : ""),
+        foot: qsTr("New events go to the default account.") + tail,
     });
     return rows;
 }
@@ -97,18 +98,13 @@ function conflict(store, start, end, skip) {
     if (!list.length)
         return {
             hit: false,
-            text: "Free at this time",
+            text: qsTr("Free at this time"),
         };
     const first = list[0];
+    const parts = [Dates.short(first.title), first.accountLabel, list.length - 1];
     return {
         hit: true,
-        text:
-            "Overlaps " +
-            Dates.short(first.title) +
-            " (" +
-            first.accountLabel +
-            ")" +
-            (list.length > 1 ? " and " + (list.length - 1) + " more" : ""),
+        text: Fill.fill(list.length > 1 ? qsTr("Overlaps %1 (%2) and %3 more") : qsTr("Overlaps %1 (%2)"), parts),
     };
 }
 

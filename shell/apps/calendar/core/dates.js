@@ -1,5 +1,6 @@
 // Date and time words for the calendar in the system locale (Qt.locale()): times, "in 8 min", "1h 30m", "Thursday, October 8", day math.
 .pragma library
+.import "../../../services/i18n/locale.js" as Lang
 
 const MIN = 60000;
 const DAY = 86400000;
@@ -8,33 +9,25 @@ const LONG = 0;
 const SHORT = 1;
 const NARROW = 2;
 
+// The chosen language's, else the system's.
 function loc() {
-    return Qt.locale();
+    return Lang.chosen();
 }
 
-// Weekday names from Sunday (index 0) and month names from January, in the
-// system locale; WD_LETTER is the narrow form ("S", "M", ...).
-const WD = [0, 1, 2, 3, 4, 5, 6].map((i) => loc().dayName(i, LONG));
-const WD_SHORT = [0, 1, 2, 3, 4, 5, 6].map((i) => loc().dayName(i, SHORT));
-const WD_LETTER = [0, 1, 2, 3, 4, 5, 6].map((i) => loc().dayName(i, NARROW));
-const MONTHS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => loc().monthName(i, LONG));
-const MONTHS_SHORT = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => loc().monthName(i, SHORT));
 // The first day of the week (0 Sunday ... 6 Saturday), from the locale.
-const FIRST_DAY = loc().firstDayOfWeek % 7;
-const RSVP_LABEL = {
-    accepted: "Yes",
-    tentative: "Maybe",
-    declined: "No",
-    needsAction: "No response",
-};
-
-// Locale weekday names, index 0 = Sunday (for parsers).
-function dayNames() {
-    return WD.slice();
+const FIRST_DAY = Qt.locale().firstDayOfWeek % 7;
+function rsvpLabel(response) {
+    const labels = { accepted: qsTr("Yes"), tentative: qsTr("Maybe"), declined: qsTr("No") };
+    return response === "needsAction" ? qsTr("No response") : labels[response];
 }
 
-function dayShortNames() {
-    return WD_SHORT.slice();
+// 0 is Sunday.
+function weekdayName(day) {
+    return loc().dayName(day, LONG);
+}
+
+function dayLetter(day) {
+    return loc().dayName(day, NARROW);
 }
 
 function cap(s) {
@@ -58,23 +51,27 @@ function hmShort(date) {
 // A duration in minutes: "45 min", "1h", "1h 30m".
 function dur(minutes) {
     const m = Math.round(minutes);
-    if (m < 60) return m + " min";
+    if (m < 60) return qsTr("%1 min").arg(m);
     const h = Math.floor(m / 60);
-    return m % 60 ? h + "h " + (m % 60) + "m" : h + "h";
+    return m % 60
+        ? qsTr("%1h %2m")
+              .arg(h)
+              .arg(m % 60)
+        : qsTr("%1h").arg(h);
 }
 
 // "All day" or "09:00 to 10:00".
 function span(e) {
-    return e.allDay ? "All day" : hm(e.start) + " to " + hm(e.end);
+    return e.allDay ? qsTr("All day") : qsTr("%1 to %2").arg(hm(e.start)).arg(hm(e.end));
 }
 
 // A lead in ms as words: "in 8 min", "in 1h 30m", "now", "3 min ago".
 function rel(ms) {
     const min = Math.round(ms / MIN);
-    if (Math.abs(min) < 1) return "now";
+    if (Math.abs(min) < 1) return qsTr("now");
     const a = Math.abs(min);
-    const t = a < 60 ? a + " min" : dur(a);
-    return min > 0 ? "in " + t : t + " ago";
+    const t = dur(a);
+    return min > 0 ? qsTr("in %1").arg(t) : qsTr("%1 ago").arg(t);
 }
 
 // "m:ss" (or "h:mm:ss") of a span in ms.
@@ -87,25 +84,25 @@ function clock(ms) {
 
 // "Thursday, October 8".
 function dateLong(date) {
-    return loc().toString(new Date(date), "dddd, MMMM d");
+    return cap(loc().toString(new Date(date), qsTr("dddd, MMMM d")));
 }
 
 // "Wed, Oct 7".
 function dateShort(date) {
-    return loc().toString(new Date(date), "ddd, MMM d");
+    return cap(loc().toString(new Date(date), qsTr("ddd, MMM d")));
 }
 
 // "October 2026".
 function monthTitle(date) {
-    return loc().toString(new Date(date), "MMMM yyyy");
+    return cap(loc().toString(new Date(date), qsTr("MMMM yyyy")));
 }
 
 // "Today", "Tomorrow", "Yesterday", or "Thursday, October 8".
 function dayLabel(date, today) {
     const diff = Math.round((dayStart(date) - dayStart(today)) / DAY);
-    if (diff === 0) return "Today";
-    if (diff === 1) return "Tomorrow";
-    if (diff === -1) return "Yesterday";
+    if (diff === 0) return qsTr("Today");
+    if (diff === 1) return qsTr("Tomorrow");
+    if (diff === -1) return qsTr("Yesterday");
     return dateLong(date);
 }
 
@@ -163,7 +160,7 @@ function sameDay(a, b) {
 // Lowercase without accents, for search.
 function fold(text) {
     return String(text || "")
-        .normalize("NFD")
+        .normalize("NFD") // i18n: not text
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase();
 }

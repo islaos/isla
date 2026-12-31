@@ -111,7 +111,7 @@ QtObject {
     function openAt(path) {
         const target = absolute(path);
         if (target === "") {
-            console.warn("isla-files: openFilesAt wants an absolute path:", path);
+            console.warn("isla-files: openFilesAt wants an absolute path:", path); // i18n: not text
             IslaState.openFiles();
             return;
         }

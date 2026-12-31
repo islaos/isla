@@ -54,7 +54,7 @@ QtObject {
             return;
         const id = row[idField];
         asked[id] = "waiting";
-        IslaSystem.request(prefix + "Thumb", {
+        IslaSystem.request(prefix + "Thumb", { // i18n: not text
             [idField]: id
         }, (ok, result) => root.answered(id, ok, result));
     }
@@ -84,7 +84,7 @@ QtObject {
     function drop(id) {
         live[id] = Math.max(0, (live[id] ?? 1) - 1);
         if (asked[id] === "waiting" && live[id] === 0)
-            IslaSystem.request(prefix + "Cancel", {
+            IslaSystem.request(prefix + "Cancel", { // i18n: not text
                 [idField]: id
             }, null);
     }

@@ -30,7 +30,7 @@ Singleton {
     }
 
     FileView {
-        path: Quickshell.env("XDG_RUNTIME_DIR") + "/isla-lock.json"
+        path: Quickshell.env("XDG_RUNTIME_DIR") + "/isla-lock.json" // i18n: not text
         watchChanges: true
         printErrors: false
         onFileChanged: reload()

@@ -67,8 +67,8 @@ function depth(x, y, width, height, r) {
 function grip(x, y, width, height, r) {
     const d = depth(x, y, width, height, r);
     if (d < 0) return "";
-    if (d > GRIP) return "move";
-    return (y < height / 2 ? "top" : "bottom") + (x < width / 2 ? "-left" : "-right");
+    if (d > GRIP) return "move"; // i18n: not text
+    return (y < height / 2 ? "top" : "bottom") + (x < width / 2 ? "-left" : "-right"); // i18n: not text
 }
 
 // The picture (`source` wide by high) covering the frame at `zoom`, with

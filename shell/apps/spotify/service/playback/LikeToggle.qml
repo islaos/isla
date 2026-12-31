@@ -17,7 +17,7 @@ Scope {
         const want = !playback.liked;
         const episode = track.kind === "episode";
         playback.liked = want;
-        api.request(want ? "PUT" : "DELETE", "/me/library", {
+        api.request(want ? "PUT" : "DELETE", "/me/library", { // i18n: not text
             query: {
                 uris: track.uri
             }
@@ -27,9 +27,10 @@ Scope {
                 commands.say(err, true);
                 return;
             }
-            const place = episode ? "Your Episodes" : "Liked Songs";
+            const saved = episode ? qsTr("Saved to Your Episodes") : qsTr("Saved to Liked Songs");
+            const removed = episode ? qsTr("Removed from Your Episodes") : qsTr("Removed from Liked Songs");
             const glyph = episode ? (want ? "bookmark" : "bookmarkOutline") : (want ? "heart" : "heartOutline");
-            commands.say((want ? "Saved to " : "Removed from ") + place, want ? "ok" : "info", glyph, 2400);
+            commands.say(want ? saved : removed, want ? "ok" : "info", glyph, 2400);
         });
     }
 }

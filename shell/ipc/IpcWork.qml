@@ -56,7 +56,7 @@ IpcApps {
     // Prints "shown".
     function pickShare(fifo: string, windows: string): string {
         SharePicker.open(fifo, windows);
-        return "shown";
+        return "shown"; // i18n: not text
     }
 
     // Closes the picker if it still shows the request answering to
@@ -74,14 +74,14 @@ IpcApps {
         else if (action === "on" || action === "off")
             Demo.set(action === "on");
         else if (action !== "status")
-            return "demo is on, off, toggle or status";
-        return Demo.active ? "on" : "off";
+            return "demo is on, off, toggle or status"; // i18n: not text
+        return Demo.active ? "on" : "off"; // i18n: not text
     }
 
     // A fake notification for a demo recording: `kind` is slack,
     // whatsapp, discord, telegram, calendar or generic. It shows even in Do Not
     // Disturb and demo mode; its Reply never sends anything.
     function demoNotify(kind: string): string {
-        return DemoNotices.send(kind) ? "sent" : "kind is slack, whatsapp, discord, telegram, calendar or generic";
+        return DemoNotices.send(kind) ? "sent" : "kind is slack, whatsapp, discord, telegram, calendar or generic"; // i18n: not text
     }
 }

@@ -57,7 +57,7 @@ QtObject {
                 owner.draft = null;
                 owner.keysRequested();
             } else {
-                owner.sendError = error || "The message was not sent.";
+                owner.sendError = error || qsTr("The message was not sent.");
             }
         });
     }

@@ -1,6 +1,7 @@
 // The live activity's replies: decline, "N min late" and the overlap choice, as RSVPs and toasts on `store` (CalendarStore).
 .pragma library
 .import "../core/dates.js" as Dates
+.import "../../../services/i18n/fill.js" as Fill
 
 // No to the invitation `e`, and the activity forgets it.
 function decline(store, e, id, note) {
@@ -13,21 +14,21 @@ function decline(store, e, id, note) {
         note || "",
         "",
         null,
-        e ? "Reply sent: No (" + e.accountLabel + ")" + (note ? ' · "' + note + '"' : "") : ""
+        e ? qsTr("Reply sent: No (%1)").arg(e.accountLabel) + (note ? ' · "' + note + '"' : "") : ""
     );
 }
 
 // The note to the organizer of `e` (response kept).
 function late(store, e, id, minutes) {
     const org = e.organizer;
-    const who = org && !org.self ? Dates.first(org.name) : "the organizer";
+    const who = org && !org.self ? Dates.first(org.name) : qsTr("the organizer");
     store.rsvp(
         id,
         e.response,
-        "Running " + minutes + " min late",
+        qsTr("Running %1 min late").arg(minutes),
         "",
         null,
-        "Told " + who + ": running " + minutes + " min late"
+        Fill.fill(qsTr("Told %1: running %2 min late"), [who, minutes])
     );
 }
 
@@ -36,8 +37,8 @@ function resolveOne(store, keep, drop, note) {
     if (keep.invite) store.rsvp(keep.id, "accepted", "", "", null, false);
     const text =
         keep.start <= drop.start
-            ? "Reply sent: No to " + Dates.nick(drop.title) + " (" + drop.accountLabel + ")"
-            : "Staying in " + Dates.nick(keep.title) + " · No to " + Dates.nick(drop.title);
+            ? Fill.fill(qsTr("Reply sent: No to %1 (%2)"), [Dates.nick(drop.title), drop.accountLabel])
+            : Fill.fill(qsTr("Staying in %1 · No to %2"), [Dates.nick(keep.title), Dates.nick(drop.title)]);
     store.rsvp(drop.id, "declined", note || "", "", null, text);
 }
 
@@ -49,6 +50,6 @@ function choose(store, m, id, note) {
         b: b.id,
         pick: id,
     });
-    if (id === "both") store.saved("Switch set: " + Dates.nick(b.title) + " at " + Dates.hm(b.start));
+    if (id === "both") store.saved(Fill.fill(qsTr("Switch set: %1 at %2"), [Dates.nick(b.title), Dates.hm(b.start)]));
     else if (id !== "later") resolveOne(store, id === b.id ? b : a, id === b.id ? a : b, note);
 }

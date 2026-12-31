@@ -12,7 +12,13 @@ import qs.ui
 Row {
     id: row
 
-    readonly property string what: Capture.mode === "record" ? "Recording" : Capture.target === "text" ? "Text" : "Screenshot"
+    readonly property bool recording: Capture.mode === "record"
+    readonly property bool text: Capture.target === "text"
+
+    function line(seconds) {
+        const sentence = recording ? qsTr("Recording in %1") : text ? qsTr("Text in %1") : qsTr("Screenshot in %1");
+        return sentence.arg(seconds);
+    }
 
     height: 52
     leftPadding: 16
@@ -20,7 +26,7 @@ Row {
     spacing: 8
 
     Accessible.role: Accessible.StatusBar
-    Accessible.name: row.what + " in " + Capture.left + " seconds"
+    Accessible.name: qsTr("%1 seconds").arg(row.line(Capture.left))
 
     Glyph {
         anchors.verticalCenter: parent.verticalCenter
@@ -32,7 +38,7 @@ Row {
     Text {
         anchors.verticalCenter: parent.verticalCenter
         width: Math.ceil(widest.advanceWidth)
-        text: row.what + " in " + Capture.left
+        text: row.line(Capture.left)
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         font.weight: Font.Bold
@@ -48,14 +54,14 @@ Row {
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold
-            text: row.what + " in 10"
+            text: row.line(10)
         }
     }
 
     ToolButton {
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.close
-        label: "Cancel"
+        label: qsTr("Cancel")
         onClicked: Annotate.cancel()
     }
 }

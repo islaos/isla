@@ -48,7 +48,7 @@ Item {
     function failed(key) {
         if (key !== poster.key)
             return;
-        console.warn("isla: no poster for " + source + " on " + output);
+        console.warn("isla: no poster for " + source + " on " + output); // i18n: not text
         done = key;
     }
 

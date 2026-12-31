@@ -23,11 +23,11 @@ Item {
 
     readonly property bool active: device.isActive
     readonly property bool lit: selected && byKeyboard
-    readonly property string sub: device.isRestricted ? "Can\u2019t be controlled" : active ? (here ? "Playing here" : "Playing now") : busy ? "Connecting\u2026" : here ? "This computer" : ({
-            Smartphone: "Phone",
-            Speaker: "Speaker",
-            TV: "TV",
-            Computer: "Computer"
+    readonly property string sub: device.isRestricted ? qsTr("Can\u2019t be controlled") : active ? (here ? qsTr("Playing here") : qsTr("Playing now")) : busy ? qsTr("Connecting\u2026") : here ? qsTr("This computer") : ({
+            Smartphone: qsTr("Phone"),
+            Speaker: qsTr("Speaker"),
+            TV: qsTr("TV"),
+            Computer: qsTr("Computer")
         })[device.type] || device.type
 
     signal picked
@@ -102,7 +102,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.active && !row.busy
-            text: row.device.supportsVolume ? row.device.volume + "%" : "Fixed volume"
+            text: row.device.supportsVolume ? row.device.volume + "%" : qsTr("Fixed volume")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.features: {

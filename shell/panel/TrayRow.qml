@@ -85,7 +85,7 @@ Item {
         anchors.leftMargin: 16
         anchors.verticalCenter: parent.verticalCenter
         visible: tray.count === 0
-        text: "No tray apps running"
+        text: qsTr("No tray apps running")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkFaint

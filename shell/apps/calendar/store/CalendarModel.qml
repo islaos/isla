@@ -65,12 +65,12 @@ QtObject {
         // Fake mode connects every account on a first run (CalendarAccounts):
         // no signedOut blip before that.
         if (!helperReady || !accountsKnown || (fake && !prefs.setUp))
-            return "loading";
+            return "loading"; // i18n: not text
         if (connected.length === 0)
             return "signedOut";
         if (offline)
-            return "offline";
-        return firstSync ? "loading" : "ok";
+            return "offline"; // i18n: not text
+        return firstSync ? "loading" : "ok"; // i18n: not text
     }
 
     // The first account problem, else offline with the time of the data.
@@ -80,8 +80,9 @@ QtObject {
     readonly property bool demo: Demo.active
     onDemoChanged: changed()
     // Calendar colours are made legible for the active theme: a theme
-    // change re-derives them once its crossfade has settled.
-    readonly property string themeKey: String(Theme.sheet) + String(Theme.ink)
+    // change re-derives them once its crossfade has settled. A language change
+    // does too: account names and untitled events are words.
+    readonly property string themeKey: String(Theme.sheet) + String(Theme.ink) + qsTr("en", "locale code for day and month names")
     onThemeKeyChanged: themeSettled.restart()
     readonly property Timer themeSettled: Timer {
         interval: 400

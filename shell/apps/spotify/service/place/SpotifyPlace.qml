@@ -26,8 +26,8 @@ import Quickshell.Io
 Singleton {
     id: store
 
-    readonly property bool mock: Quickshell.env("ISLA_SPOTIFY_MOCK") === "1"
-    readonly property string path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + (mock ? "/isla/spotify-place-mock.json" : "/isla/spotify-place.json")
+    readonly property bool mock: Quickshell.env("ISLA_SPOTIFY_MOCK") === "1" // i18n: not text
+    readonly property string path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + (mock ? "/isla/spotify-place-mock.json" : "/isla/spotify-place.json") // i18n: not text
 
     // { presentation, browse: Browser.place() } or null before the first save.
     property var place: null

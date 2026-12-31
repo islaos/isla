@@ -32,6 +32,6 @@ Rectangle {
         anchors.centerIn: parent
         size: 17
         color: disc.active ? Theme.inkOnAccent : Theme.ink
-        text: disc.type === "TV" ? Icons.television : Icons.forDevice(disc.type)
+        text: disc.type === "TV" ? Icons.television : Icons.forDevice(disc.type) // i18n: not text
     }
 }

@@ -17,7 +17,7 @@ import "words.js" as Words
 Singleton {
     id: root
 
-    readonly property var sorts: [["trend", "Trending"], ["popular", "Most popular"], ["recent", "Most recent"]]
+    readonly property var sorts: [["trend", qsTr("Trending")], ["popular", qsTr("Most popular")], ["recent", qsTr("Most recent")]]
     property string query: ""
     property string sort: "trend"
     // {item, title, thumb, broken}
@@ -34,7 +34,7 @@ Singleton {
     // so the page's line never flashes "Needs your key" while it asks).
     property bool keyed: true
     property bool keyring: true
-    readonly property string keyringError: keyring ? "" : Words.noKeyring
+    readonly property string keyringError: keyring ? "" : Words.noKeyring()
     property bool stale: true
     property int generation: 0
     // id -> row; the ids whose preview was asked for ("waiting", "done").
@@ -46,7 +46,7 @@ Singleton {
     property int emptyPages: 0
     property alias open: thumbs.open
     readonly property bool hasMore: page > 0 && page < lastPage
-    readonly property string opener: Quickshell.env("ISLA_XDG_OPEN") || "xdg-open"
+    readonly property string opener: Quickshell.env("ISLA_XDG_OPEN") || "xdg-open" // i18n: not text
 
     signal notice(string text)
     // A search found no key: the page opens the key form.
@@ -113,7 +113,7 @@ Singleton {
         if (!/^[0-9]{1,20}$/.test(id))
             return;
         openUrl("steam://url/CommunityFilePage/" + id);
-        notice("Opened in Steam. Subscribe there, and it shows under Workshop");
+        notice(qsTr("Opened in Steam. Subscribe there, and it shows under Workshop"));
     }
 
     readonly property var setKey: keys.setKey

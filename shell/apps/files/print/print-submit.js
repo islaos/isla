@@ -22,7 +22,7 @@ function submit(ctrl, files) {
             job: 0,
             name: file.name,
             path: file.path,
-            state: "sending",
+            state: "sending", // i18n: not text
             reasons: [],
             error: "",
         });
@@ -40,12 +40,12 @@ function submit(ctrl, files) {
                         job: result.job,
                         state:
                             ctrl.jobs.find((j) => j.key === key).state === "sending"
-                                ? "pending"
+                                ? "pending" // i18n: not text
                                 : ctrl.jobs.find((j) => j.key === key).state,
                     });
                 else
                     ctrl.updateJob(key, {
-                        state: "aborted",
+                        state: "aborted", // i18n: not text
                         error: String(result),
                     });
             }

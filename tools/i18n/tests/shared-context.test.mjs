@@ -6,7 +6,22 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
 // Sources that mean the same thing, gender included, in every file that shares them.
-const same = ["actions|Turn off|", "actions|Turn on|", "words|Turning off|"];
+const same = [
+  "PasswordField|Password|",
+  "RowMeta|invite|",
+  "RowMeta|overlap|",
+  "actions|Turn off|",
+  "actions|Turn on|",
+  "words|Can't be played|",
+  "words|No keyring is running, so the key can't be saved.|",
+  "words|Not a video|",
+  "words|Over 1 GB|",
+  "words|Playing|",
+  "words|The next page failed to load. Wait a moment, then try again.|",
+  "words|The search failed. Wait a moment, then search again.|",
+  "words|Too large to play|",
+  "words|Turning off|",
+];
 const call = /\b(?:qsTr|QT_TR_NOOP)\(\s*"((?:[^"\\]|\\.)*)"(?:\s*,\s*"([^"]*)")?/g;
 
 // Directory entries do not follow symlinks, so the dev trees that link back are walked once.

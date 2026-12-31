@@ -13,7 +13,7 @@ Sheet {
 
     property string title
     property string body
-    property string label: "Delete"
+    property string label: qsTr("Delete")
     property var action: null
     property string about: ""
     readonly property bool veiled: about !== "" && !Demo.reveals(about)
@@ -72,7 +72,7 @@ Sheet {
             spacing: 8
 
             DeskButton {
-                text: "Cancel"
+                text: qsTr("Cancel")
                 onClicked: sheet.open = false
             }
             DeskButton {

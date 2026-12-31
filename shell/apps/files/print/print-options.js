@@ -6,9 +6,9 @@ function preferred(list, wanted) {
     return list.includes(wanted) ? wanted : list[0] || "";
 }
 
-// The "Normal" quality if the printer has it, else its first, else none.
+// The normal quality if the printer has it, else its first, else none.
 function defaultQuality(qualities) {
-    const normal = qualities.find((q) => PrintNames.qualityName(q) === "Normal");
+    const normal = qualities.find((q) => String(q) === "4" || q === "normal");
     if (normal !== undefined) return normal;
     return qualities.length > 0 ? qualities[0] : null;
 }

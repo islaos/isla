@@ -20,19 +20,19 @@ Row {
         const out = [];
         if (now >= ev.start && now < ev.end)
             out.push({
-                text: "now",
+                text: qsTr("now"),
                 tone: "accent",
                 bold: true
             });
         if (ev.invite)
             out.push({
-                text: "invite",
+                text: qsTr("invite"),
                 tone: "accent"
             });
         if (ev.meetUrl)
             out.push({
                 glyph: G.videoOutline,
-                text: "Meet"
+                text: "Meet" // i18n: not text
             });
         else if (ev.location)
             out.push({
@@ -42,7 +42,7 @@ Row {
         else if (ev.focus)
             out.push({
                 glyph: G.target,
-                text: "Focus"
+                text: qsTr("Focus")
             });
         if (ev.room)
             out.push({
@@ -56,7 +56,7 @@ Row {
                 text: "·",
                 tone: "faint"
             }, {
-                text: "overlap",
+                text: qsTr("overlap"),
                 tone: "warn"
             });
         if (!out.length)

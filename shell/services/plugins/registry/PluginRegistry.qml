@@ -66,7 +66,7 @@ Singleton {
     function command(name, argument) {
         const found = commands.find(c => c.plugin + ":" + c.id === name);
         if (!found)
-            return "no command " + name;
-        return String(guard(found.plugin, () => found.object.run(argument), "failed"));
+            return "no command " + name; // i18n: not text
+        return String(guard(found.plugin, () => found.object.run(argument), "failed")); // i18n: not text
     }
 }

@@ -70,7 +70,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: "Search events"
+            text: qsTr("Search events")
             font: input.font
             color: Theme.inkDim
             renderType: Theme.textRendering
@@ -88,7 +88,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: field.view.searching && field.view.search.trim() !== ""
-            text: field.count + (field.count === 1 ? " result" : " results")
+            text: qsTr("%n result(s)", "", field.count)
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
@@ -106,7 +106,7 @@ Rectangle {
             quiet: true
             glyph: G.close
             glyphSize: 15
-            label: "Close search (Esc)"
+            label: qsTr("Close search (Esc)")
             onClicked: field.view.closeSearch(false)
         }
     }

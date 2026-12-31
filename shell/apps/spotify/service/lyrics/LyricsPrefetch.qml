@@ -15,7 +15,7 @@ Scope {
     function run(playingId) {
         if (!active)
             return;
-        api.request("GET", "/me/player/queue", {}, (status, body) => {
+        api.request("GET", "/me/player/queue", {}, (status, body) => { // i18n: not text
             const item = status === 200 && body && body.queue ? body.queue[0] : null;
             const next = item ? Format.normalizeItem(item) : null;
             const id = Rec.idOf(next);

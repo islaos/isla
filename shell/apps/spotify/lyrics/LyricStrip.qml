@@ -31,7 +31,7 @@ Item {
     visible: placed
     activeFocusOnTab: placed
     Accessible.role: Accessible.Button
-    Accessible.name: "Open the lyrics"
+    Accessible.name: qsTr("Open the lyrics")
 
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
@@ -67,7 +67,7 @@ Item {
         width: 556 - 27 - 27
         anchors.verticalCenter: parent.verticalCenter
         visible: strip.missing
-        text: "No lyrics for this song"
+        text: qsTr("No lyrics for this song")
         elide: Text.ElideRight
         font.family: Theme.font
         font.pixelSize: Theme.fs(15)

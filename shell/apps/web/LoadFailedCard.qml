@@ -27,7 +27,7 @@ Rectangle {
         Text {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
-            text: card.appName + " didn\u2019t load"
+            text: qsTr("%1 didn\u2019t load").arg(card.appName)
             font.family: Theme.font
             font.pixelSize: Theme.fs(card.px(17))
             font.weight: Font.Bold
@@ -38,7 +38,7 @@ Rectangle {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
-            text: "Check the internet connection, then try again."
+            text: qsTr("Check the internet connection, then try again.")
             font.family: Theme.font
             font.pixelSize: Theme.fs(card.px(13))
             color: Theme.inkDim
@@ -65,7 +65,7 @@ Rectangle {
                     id: retryLabel
 
                     anchors.centerIn: parent
-                    text: "Try again"
+                    text: qsTr("Try again")
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(card.px(14))
                     font.weight: Font.Bold

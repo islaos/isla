@@ -15,7 +15,7 @@ Scope {
     property bool working: false
 
     // "off", "connecting", "on" or "disconnecting".
-    property string state: "off"
+    property string state: "off" // i18n: not text
     property string country: ""
     property string city: ""
     property string server: ""

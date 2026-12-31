@@ -135,7 +135,7 @@ CoreState {
         interval: 3000
         onTriggered: {
             if (!core.available) {
-                console.warn(core.name + " did not start");
+                console.warn(core.name + " did not start"); // i18n: not text
                 core.failed = true;
             }
         }

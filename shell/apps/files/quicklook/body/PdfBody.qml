@@ -20,7 +20,7 @@ Item {
     readonly property int columns: pageSize.width < pageSize.height && width >= 520 ? 2 : 1
 
     // The page count for the header's meta, as text.
-    signal detailLearned(string detail)
+    signal detailLearned(var detail)
 
     function scroll(direction) {
         const max = Math.max(0, pages.contentHeight - pages.height);
@@ -31,7 +31,7 @@ Item {
         id: doc
 
         source: pdfBody.source
-        onPageCountChanged: pdfBody.detailLearned(doc.pageCount === 1 ? "1 page" : doc.pageCount + " pages")
+        onPageCountChanged: pdfBody.detailLearned(doc.pageCount)
     }
 
     GridView {
@@ -90,7 +90,7 @@ Item {
         sourceComponent: GlyphCard {
             file: pdfBody.file
             meta: pdfBody.meta
-            note: "This PDF can't be opened"
+            note: qsTr("This PDF can't be opened")
         }
     }
 }

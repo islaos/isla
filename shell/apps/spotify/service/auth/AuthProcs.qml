@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "helper-text.js" as Helper
 
 Scope {
     id: root
@@ -16,14 +17,14 @@ Scope {
     // ISLA_SPOTIFY_NO_REFRESH=1 (the sandbox with a copied token) never
     // refreshes: Spotify rotates the refresh token on use and revokes the old
     // one, which would sign the copy's source out. Expiry signs out instead.
-    readonly property bool noRefresh: Quickshell.env("ISLA_SPOTIFY_NO_REFRESH") === "1"
+    readonly property bool noRefresh: Quickshell.env("ISLA_SPOTIFY_NO_REFRESH") === "1" // i18n: not text
 
     function refreshToken(ok, fail) {
         if (noRefresh) {
             // Later, like the helper's answer: callers run inside bindings.
             Qt.callLater(() => {
-                root.owner.expire("access token expired and ISLA_SPOTIFY_NO_REFRESH=1");
-                fail("Spotify sign-in ended.");
+                root.owner.expire("access token expired and ISLA_SPOTIFY_NO_REFRESH=1"); // i18n: not text
+                fail(qsTr("Spotify sign-in ended."));
             });
             return;
         }
@@ -46,7 +47,7 @@ Scope {
             waiters.forEach(w => w.ok());
             return;
         }
-        const message = refreshP.lastMessage || "Couldn't refresh the Spotify sign-in.";
+        const message = refreshP.lastMessage || qsTr("Couldn't refresh the Spotify sign-in.");
         // A revoked or unknown grant can't recover: sign out cleanly.
         if (code === 2)
             root.owner.expire(message);
@@ -69,7 +70,7 @@ Scope {
                     root.owner.authUrl = msg.url;
                     Qt.openUrlExternally(msg.url);
                 } else if (msg.event === "error") {
-                    root.owner.authError = msg.message;
+                    root.owner.authError = Helper.shown(msg.message);
                 }
             }
         }
@@ -77,7 +78,7 @@ Scope {
             root.owner.reloadToken();
             root.owner.authorizing = false;
             if (code !== 0 && root.owner.authError === "" && root.owner.token === null)
-                root.owner.authError = "Sign-in stopped before Spotify answered.";
+                root.owner.authError = qsTr("Sign-in stopped before Spotify answered.");
         }
     }
 

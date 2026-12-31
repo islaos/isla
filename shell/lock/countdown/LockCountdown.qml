@@ -93,7 +93,7 @@ Column {
             spacing: 2
 
             CountdownLine {
-                action: view.words.title
+                sentence: view.words.countdown
                 seconds: view.secondsLeft
             }
 
@@ -110,7 +110,7 @@ Column {
     }
 
     ErrorLine {
-        text: LockPower.error !== "" ? "Could not " + view.words.title.toLowerCase() + ": " + LockPower.error : ""
+        text: LockPower.error !== "" ? view.words.failed.arg(LockPower.error) : ""
     }
 
     Row {
@@ -119,13 +119,13 @@ Column {
 
         PillButton {
             width: (parent.width - 8) / 2
-            text: "Cancel"
+            text: qsTr("Cancel")
             available: !LockPower.running
             onClicked: LockPower.cancel()
         }
         PillButton {
             width: (parent.width - 8) / 2
-            text: view.words.title + " now"
+            text: view.words.now
             danger: true
             available: !LockPower.running
             onClicked: LockPower.now()

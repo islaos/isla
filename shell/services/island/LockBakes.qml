@@ -16,7 +16,7 @@ import qs.services.lock
 Scope {
     id: root
 
-    readonly property var baker: (Quickshell.env("ISLA_LOCK_BAKE") ?? "").trim().split(/\s+/).filter(w => w !== "")
+    readonly property var baker: (Quickshell.env("ISLA_LOCK_BAKE") ?? "").trim().split(/\s+/).filter(w => w !== "") // i18n: not text
 
     Variants {
         model: Quickshell.screens
@@ -53,7 +53,7 @@ Scope {
 
                 onExited: code => {
                     if (code !== 0)
-                        console.warn("isla: no lock backdrop for", one.name);
+                        console.warn("isla: no lock backdrop for", one.name); // i18n: not text
                     if (one.again) {
                         one.again = false;
                         one.bake();

@@ -71,12 +71,12 @@ Item {
             visible: bar.desk.pick.save || bar.desk.pick.folders
             available: bar.desk.ops.canWrite()
             glyph: FileIcons.newFolder
-            label: "New folder"
+            label: qsTr("New folder")
             onClicked: bar.desk.ops.newFolder()
         }
         DeskButton {
             anchors.verticalCenter: parent.verticalCenter
-            text: "Cancel"
+            text: qsTr("Cancel")
             onClicked: bar.desk.pick.cancel()
         }
         DeskButton {

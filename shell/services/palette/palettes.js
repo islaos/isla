@@ -130,7 +130,7 @@ const required = [
 
 // The roles that fail, [] when the palette is whole.
 function problems(roles) {
-    if (!roles) return ["no palette"];
+    if (!roles) return ["no palette"]; // i18n: not text
     return required.filter((k) => !Pc.valid(roles[k]));
 }
 

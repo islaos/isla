@@ -14,7 +14,7 @@ Activity {
 
     required property string screenName
 
-    name: "demo"
+    name: "demo" // i18n: not text
     priority: 40
     wanted: Osd.kind === "demo" && Osd.screen === screenName
     radius: implicitHeight / 2
@@ -42,7 +42,7 @@ Activity {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Demo mode"
+                text: qsTr("Demo mode")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold
@@ -51,7 +51,7 @@ Activity {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: Demo.active ? "On" : "Off"
+                text: Demo.active ? qsTr("On") : qsTr("Off")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold

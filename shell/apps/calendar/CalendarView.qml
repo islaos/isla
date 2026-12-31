@@ -45,7 +45,7 @@ Activity {
         return !!item && item.cursorPosition !== undefined && item.readOnly !== true;
     }
 
-    name: "calendar"
+    name: "calendar" // i18n: not text
     priority: 95
     keyboard: true
     canKeepOpen: true
@@ -142,7 +142,7 @@ Activity {
 
     // Dev only (ISLA_DEV=1): the scene runner's handle on this view.
     Loader {
-        active: Quickshell.env("ISLA_DEV") === "1"
+        active: Quickshell.env("ISLA_DEV") === "1" // i18n: not text
         source: Quickshell.shellPath("dev/calendar/ViewHook.qml")
         onLoaded: {
             item.view = activity.view;

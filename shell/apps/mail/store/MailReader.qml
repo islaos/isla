@@ -66,7 +66,7 @@ QtObject {
             loading = false;
             if (!ok) {
                 if (!quiet)
-                    store.toast("Couldn't open the conversation: " + Texts.error(r, message), null);
+                    store.toast(qsTr("Couldn't open the conversation: %1").arg(Texts.error(r, message)), null);
                 return;
             }
             thread = quiet ? merge(thread, r) : r;

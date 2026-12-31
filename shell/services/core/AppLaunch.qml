@@ -18,7 +18,7 @@ Singleton {
     // Dropped from the app's environment (a null value unsets a variable).
     readonly property var unset: ({
             "__EGL_VENDOR_LIBRARY_FILENAMES": null,
-            "VK_DRIVER_FILES": null
+            "VK_DRIVER_FILES": null // i18n: not text
         })
 
     Process {

@@ -22,7 +22,7 @@ Item {
 
         Action {
             glyph: G.back
-            label: "Back to the list (U)"
+            label: qsTr("Back to the list (U)")
             available: true
             onClicked: bar.mail.closeReader()
         }
@@ -34,28 +34,28 @@ Item {
         }
         Action {
             glyph: G.archive
-            label: "Archive (E)"
+            label: qsTr("Archive (E)")
             onClicked: bar.mail.triage.remove("archive")
         }
         Action {
             glyph: G.trash
-            label: "Delete (#)"
+            label: qsTr("Delete (#)")
             onClicked: bar.mail.triage.remove("trash")
         }
         Action {
             glyph: G.spam
-            label: "Report spam (!)"
+            label: qsTr("Report spam (!)")
             onClicked: bar.mail.triage.remove("spam")
         }
         Action {
             glyph: G.markUnread
-            label: "Mark as unread (Shift+U)"
+            label: qsTr("Mark as unread (Shift+U)")
             onClicked: bar.mail.triage.markUnread()
         }
         Action {
             glyph: bar.starred ? G.star : G.starOutline
             lit: bar.starred
-            label: bar.starred ? "Remove star (S)" : "Add star (S)"
+            label: bar.starred ? qsTr("Remove star (S)") : qsTr("Add star (S)")
             onClicked: bar.mail.triage.toggleStar()
         }
     }
@@ -67,17 +67,17 @@ Item {
 
         Action {
             glyph: G.reply
-            label: "Reply (R)"
+            label: qsTr("Reply (R)")
             onClicked: bar.mail.replies.reply("reply")
         }
         Action {
             glyph: G.replyAll
-            label: "Reply all (A)"
+            label: qsTr("Reply all (A)")
             onClicked: bar.mail.replies.reply("replyAll")
         }
         Action {
             glyph: G.forward
-            label: "Forward (F)"
+            label: qsTr("Forward (F)")
             onClicked: bar.mail.replies.reply("forward")
         }
     }

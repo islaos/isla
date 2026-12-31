@@ -24,7 +24,7 @@ Item {
     visible: opacity > 0.01
     enabled: shown
     Accessible.role: Accessible.Button
-    Accessible.name: "Back to the current line"
+    Accessible.name: qsTr("Back to the current line")
 
     Behavior on y {
         NumberAnimation {
@@ -74,7 +74,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "Back to the current line"
+            text: qsTr("Back to the current line")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.ink

@@ -32,7 +32,7 @@ function defaultStart(day, now) {
 function fromEvent(ev, copy) {
     return {
         id: copy ? "" : ev.id,
-        title: copy ? ev.title + " (copy)" : ev.title,
+        title: copy ? ev.title + " (copy)" : ev.title, // i18n: not text
         day: Dates.dayStart(ev.start),
         start: hmOfDate(ev.start),
         end: hmOfDate(ev.end),

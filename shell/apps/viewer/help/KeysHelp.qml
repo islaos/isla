@@ -16,9 +16,9 @@ Rectangle {
 
     property bool video: false
 
-    readonly property var common: [[["Left", "Right"], "Previous, next file"], [["Home", "End"], "First, last file"], [["Ctrl+C"], "Copy"], [["F"], Files.appOff ? qsTr("Show in folder") : "Show in Isla Files"], [["Delete"], "Move to Trash"], [["Ctrl+Z"], "Undo Move to Trash"], [["I"], "Info"], [["S"], "Pin the folder strip"], [["Esc"], "Close"]]
-    readonly property var pictures: [[["+", "-"], "Zoom in, out"], [["0", "1"], "Fit, 100%"], [["Page Up", "Page Down"], "Previous, next file while zoomed"], [["Arrows"], "Move around while zoomed"], [["E"], "Edit in Annotate"]]
-    readonly property var videos: [[["Space", "K"], "Play or pause"], [["J", "L"], "Back, forward 5 s"], [["Up", "Down"], "Volume"], [["M"], "Mute"], [["R"], "Loop"], [["[", "]"], "Slower, faster"]]
+    readonly property var common: [[["Left", "Right"], qsTr("Previous, next file")], [["Home", "End"], qsTr("First, last file")], [["Ctrl+C"], qsTr("Copy")], [["F"], Files.appOff ? qsTr("Show in folder") : qsTr("Show in Isla Files")], [["Delete"], qsTr("Move to Trash")], [["Ctrl+Z"], qsTr("Undo Move to Trash")], [["I"], qsTr("Info")], [["S"], qsTr("Pin the folder strip")], [["Esc"], qsTr("Close")]] // i18n: not text
+    readonly property var pictures: [[["+", "-"], qsTr("Zoom in, out")], [["0", "1"], qsTr("Fit, 100%")], [["Page Up", "Page Down"], qsTr("Previous, next file while zoomed")], [[qsTr("Arrows")], qsTr("Move around while zoomed")], [["E"], qsTr("Edit in Annotate")]] // i18n: not text
+    readonly property var videos: [[["Space", "K"], qsTr("Play or pause")], [["J", "L"], qsTr("Back, forward 5 s")], [["Up", "Down"], qsTr("Volume")], [["M"], qsTr("Mute")], [["R"], qsTr("Loop")], [["[", "]"], qsTr("Slower, faster")]] // i18n: not text
 
     width: columns.implicitWidth + 32
     height: columns.implicitHeight + 32
@@ -26,7 +26,7 @@ Rectangle {
     color: Theme.overlay
 
     Accessible.role: Accessible.Dialog
-    Accessible.name: "Keyboard shortcuts"
+    Accessible.name: qsTr("Keyboard shortcuts")
 
     RectangularShadow {
         anchors.fill: parent
@@ -101,11 +101,11 @@ Rectangle {
         spacing: 24
 
         Group {
-            title: "All files"
+            title: qsTr("All files")
             rows: help.common
         }
         Group {
-            title: help.video ? "Videos" : "Pictures"
+            title: help.video ? qsTr("Videos") : qsTr("Pictures")
             rows: help.video ? help.videos : help.pictures
         }
     }

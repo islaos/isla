@@ -12,7 +12,8 @@ Translated so far, in Brazilian Portuguese: the Control center
 (`shell/control/`), the Settings app (except the Games, Focus, Appearance and
 Wallpaper pages), Island settings, the Plugins page, the plugin views' own
 chrome, the Features registry and map, the launcher, the notifications and the
-glances, with the rows of their menus and the pill's edit mode. Text a plugin
+glances, the lock screen, the greeter, the panel, capture and annotate, the
+dialogs, OSDs and pickers, with the rows of their menus and the pill's edit mode. Text a plugin
 supplies stays the plugin's, and so does what an external tool prints (a
 recorder's log, a Tailscale message).
 
@@ -108,12 +109,14 @@ A `qsTr` result is only re-translated if a binding asked for it.
 
 - Error messages and toasts stored when they happen keep their language until
   they are raised again.
-- The lock screen and greeter are separate processes and do not start the
-  layer yet.
-- The wallpaper, Wallhaven and Workshop pages opened inside the Control center,
-  the system status labels (`SystemStatus.qml`) and the
-  session countdown (`services/power/parts/countdown.js`) belong to areas not
-  converted yet.
+- The lock screen and greeter are separate processes that start the layer
+  themselves. The lock follows the saved choice; the greeter runs as its own
+  user, so it follows the system's locale. Without the module, or with a broken
+  one, both show English and work as before.
+- The wallpaper, Wallhaven and Workshop pages opened inside the Control center
+  belong to areas not converted yet.
+- What polkit and PAM say (their prompts and errors, the action after "%1 wants
+  to") stays in their own language.
 - `isla-night status` is for scripts and stays in English whatever the language.
 - Times in the Control center are numeric (`HH:mm`). An area that shows month or
   day names must format them with the chosen language, not `Qt.locale()`:

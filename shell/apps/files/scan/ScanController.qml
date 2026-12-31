@@ -50,7 +50,7 @@ QtObject {
     }
 
     function defaultName() {
-        return "Scan " + Qt.formatDateTime(new Date(), "yyyy-MM-dd HH.mm");
+        return "Scan " + Qt.formatDateTime(new Date(), "yyyy-MM-dd HH.mm"); // i18n: not text
     }
 
     function refresh() {

@@ -3,6 +3,7 @@
 .import "../../rows/base.js" as Base
 .import "../../rows/items.js" as Items
 .import "../../rows/layout.js" as Layout
+.import "../../rows/words.js" as Words
 .import "../join.js" as Join
 .import "../lists.js" as Lists
 .import "uri.js" as Uri
@@ -12,9 +13,12 @@ function playlistHero(p, me, saved) {
     const n = Items.playlistTotal(p);
     const own = !!(me && p.owner && p.owner.id === me.id);
     return Layout.hero({
-        kindLabel: p.collaborative ? "Collaborative playlist" : "Playlist",
+        kindLabel: Words.phrase(p.collaborative ? Words.COLLABORATIVE : Words.PLAYLIST),
         title: p.name,
-        facts: [Items.ownerName(p), n === null ? "" : Base.count(n, "song")].filter((x) => x).join(" \u00b7 "),
+        facts: Words.join(
+            " \u00b7 ",
+            [Items.ownerName(p), n === null ? "" : Words.count("song", n)].filter((x) => x)
+        ),
         image: p.images && p.images.length > 0 ? p.images[0].url || "" : "",
         glyph: "playlist",
         uri: p.uri,

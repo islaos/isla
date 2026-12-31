@@ -20,8 +20,8 @@ Scope {
     // The hint was false at some point since this suspend asked to lock.
     property bool sawUnlocked: false
     // isla-lock's path, empty while the host's own locker locks.
-    readonly property string islaLocker: Quickshell.env("ISLA_LOCKER") ?? ""
-    readonly property var defaultLock: islaLocker !== "" ? [islaLocker] : ["busctl", "--system", "call", "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", "LockSession", "s", "auto"]
+    readonly property string islaLocker: Quickshell.env("ISLA_LOCKER") ?? "" // i18n: not text
+    readonly property var defaultLock: islaLocker !== "" ? [islaLocker] : ["busctl", "--system", "call", "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", "LockSession", "s", "auto"] // i18n: not text
     // The command lock() runs (shell/dev swaps it for a test locker).
     property var lockCommand: defaultLock
 
@@ -64,7 +64,7 @@ Scope {
     function sleepNow() {
         session.call("suspend", (ok, message) => {
             if (!ok)
-                console.warn("session: suspend failed:", message);
+                console.warn("session: suspend failed:", message); // i18n: not text
         });
     }
 
@@ -88,7 +88,7 @@ Scope {
     Process {
         id: probe
 
-        command: ["flock", "-n", "-s", (Quickshell.env("XDG_RUNTIME_DIR") ?? "/tmp") + "/isla-lock.lock", "true"]
+        command: ["flock", "-n", "-s", (Quickshell.env("XDG_RUNTIME_DIR") ?? "/tmp") + "/isla-lock.lock", "true"] // i18n: not text
         onExited: code => {
             if (!root.suspending)
                 return;
@@ -104,7 +104,7 @@ Scope {
 
         interval: root.lockWait
         onTriggered: if (root.suspending) {
-            console.warn("session: the lock was not up after", root.lockWait, "ms, not suspending");
+            console.warn("session: the lock was not up after", root.lockWait, "ms, not suspending"); // i18n: not text
             root.suspending = false;
         }
     }
@@ -118,7 +118,7 @@ Scope {
         onExited: code => {
             const go = root.suspending && code === 0;
             if (root.suspending && !go)
-                console.warn("session: the locker failed (exit " + code + "), not suspending");
+                console.warn("session: the locker failed (exit " + code + "), not suspending"); // i18n: not text
             root.suspending = false;
             if (go)
                 root.sleepNow();
@@ -133,7 +133,7 @@ Scope {
 
         interval: 200
         onTriggered: if (root.suspending && !locker.running) {
-            console.warn("session: the locker did not start, not suspending");
+            console.warn("session: the locker did not start, not suspending"); // i18n: not text
             root.suspending = false;
         }
     }

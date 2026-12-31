@@ -144,8 +144,9 @@ system: pkgs: {
         cp -r ${../shell} shell
         mkdir tools
         cp -r ${../tools/i18n} tools/i18n
+        cp -r ${../tools/calendar} tools/calendar
         cp -r ${../packages/isla-native/i18n} packages/isla-native/i18n
-        node --test tools/i18n/tests/*.test.mjs >$out
+        node --test tools/i18n/tests/*.test.mjs tools/calendar/*.test.mjs >$out
         node tools/i18n/text-check.mjs . >>$out
         node tools/i18n/placeholder-check.mjs >>$out
         bash tools/i18n/catalog-check.sh >>$out

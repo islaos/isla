@@ -15,7 +15,7 @@ Singleton {
 
     property var granted: []
 
-    readonly property string app: granted.length === 1 ? granted[0] : "Isla"
+    readonly property string app: granted.length === 1 ? granted[0] : "Isla" // i18n: not text
 
     function grant(appName) {
         if (!granted.includes(appName))

@@ -50,7 +50,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: "Go to…"
+            text: qsTr("Go to…")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering

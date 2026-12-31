@@ -1,5 +1,6 @@
 // Packed backups' restic mounts (<root>/<remote>/tags/isla-<id>/<version><source>): the account, crumbs, the way up, names.
 .pragma library
+.import "../../../services/i18n/locale.js" as Lang
 
 // A path under the mounts' `root`: {remote, mount, rest} (the folders below
 // the mount), or null.
@@ -29,9 +30,9 @@ function baseName(path) {
 // "Latest", or a version folder's time ("2026-11-03T14:05:22+01:00") as
 // "Nov 3 2026, 14:05"; a name that is no time stays as it is.
 function versionName(name) {
-    if (name === "latest") return "Latest";
+    if (name === "latest") return qsTr("Latest");
     const date = new Date(name);
-    return isNaN(date.getTime()) ? name : Qt.formatDateTime(date, "MMM d yyyy, hh:mm");
+    return isNaN(date.getTime()) ? name : Lang.chosen().toString(date, qsTr("MMM d yyyy, hh:mm", "date format"));
 }
 
 // The version folder `path` is in, with the source's absolute folders
@@ -42,10 +43,7 @@ function version(path, p, sourceOf) {
     const top = p.mount + "/tags/" + p.rest[1] + "/" + p.rest[2];
     const source = sourceOf(p.rest[1]);
     const skips = source !== "" && (path === top + source || path.startsWith(top + source + "/"));
-    return {
-        top: top,
-        start: skips ? top + source : top,
-    };
+    return { top: top, start: skips ? top + source : top };
 }
 
 // Where entering `path` goes: the mount itself opens at its tags, and a
@@ -81,7 +79,7 @@ function crumbs(path, root, label, glyph, sourceOf) {
             glyph: glyph,
         },
         {
-            name: "Packed",
+            name: qsTr("Packed"),
             path: p.mount + "/tags",
         },
     ];

@@ -15,7 +15,7 @@ Scope {
     property string image: ""
     readonly property color color: image === "" || quantizer.colors.length === 0 ? "#000000" : pick(quantizer.colors)
 
-    readonly property string cacheDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/spotify/covers"
+    readonly property string cacheDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/spotify/covers" // i18n: not text
     property string localSource: ""
 
     // The bucket with the most chroma, nudged away from near black and near white.
@@ -36,7 +36,7 @@ Scope {
 
     function cachePathOf(url) {
         const name = url.split("/").pop().replace(/[^A-Za-z0-9_.-]/g, "");
-        return cacheDir + "/" + (name || "cover");
+        return cacheDir + "/" + (name || "cover"); // i18n: not text
     }
 
     onImageChanged: {
@@ -47,7 +47,7 @@ Scope {
         }
         const path = cachePathOf(image);
         fetch.target = path;
-        fetch.command = ["sh", "-c", "mkdir -p \"$1\" && { [ -s \"$2\" ] || python3 -c 'import sys, urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])' \"$3\" \"$2\"; }", "sh", cacheDir, path, image];
+        fetch.command = ["sh", "-c", "mkdir -p \"$1\" && { [ -s \"$2\" ] || python3 -c 'import sys, urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])' \"$3\" \"$2\"; }", "sh", cacheDir, path, image]; // i18n: not text
         fetch.running = true;
     }
 

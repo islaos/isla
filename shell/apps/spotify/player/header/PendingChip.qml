@@ -24,7 +24,7 @@ Row {
         id: label
 
         anchors.verticalCenter: parent.verticalCenter
-        text: parent.count === 1 ? "1 change waiting" : parent.count + " changes waiting"
+        text: qsTr("%n change(s) waiting", "", parent.count)
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.features: {

@@ -79,7 +79,7 @@ Singleton {
     readonly property string undo: String.fromCodePoint(0xF054C)
 
     function forDevice(type) {
-        return type === "Smartphone" || type === "Tablet" ? phone : type === "Computer" ? computer : speaker;
+        return type === "Smartphone" || type === "Tablet" ? phone : type === "Computer" ? computer : speaker; // i18n: not text
     }
 
     function forKind(kind) {

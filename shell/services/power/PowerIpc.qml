@@ -14,7 +14,7 @@ IpcHandler {
     }
 
     function set(mode: string): string {
-        return Power.set(mode) ? (mode === "saver" ? "power-saver" : mode) : "mode is power-saver, balanced or performance";
+        return Power.set(mode) ? (mode === "saver" ? "power-saver" : mode) : "mode is power-saver, balanced or performance"; // i18n: not text
     }
 
     function get(): string {

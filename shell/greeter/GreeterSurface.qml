@@ -27,7 +27,7 @@ PanelWindow {
     Backdrop {
         anchors.fill: parent
         screenName: surface.screen?.name ?? ""
-        baked: Quickshell.env("ISLA_GREETER_BACKDROP") ?? ""
+        baked: Quickshell.env("ISLA_GREETER_BACKDROP") ?? "" // i18n: not text
     }
 
     Item {

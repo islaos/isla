@@ -1,7 +1,18 @@
 // The places column's groups: home and recent, folders, drives with Trash, Google accounts and the scanner.
 .pragma library
+.import "../../../../services/i18n/fill.js" as Fill
 
 // `places` is Files.places; `picking` hides the Google Drive group.
+// The core names Home, Recent and Trash in English; other places carry their folder's or device's name.
+function named(place) {
+    const names = { home: qsTr("Home"), recent: qsTr("Recent"), trash: qsTr("Trash") };
+    return Object.assign({}, place, { name: names[place.kind] });
+}
+
+function mountError(name, result) {
+    return Fill.fill(qsTr("Could not mount %1: %2"), [name, result]);
+}
+
 function groups(places, picking) {
     const top = [],
         folders = [],
@@ -9,16 +20,16 @@ function groups(places, picking) {
         accounts = [];
     let trash = null;
     for (const place of places) {
-        if (place.kind === "home" || place.kind === "recent") top.push(place);
+        if (place.kind === "home" || place.kind === "recent") top.push(named(place));
         else if (place.kind === "user" || place.kind === "bookmark") folders.push(place);
-        else if (place.kind === "trash") trash = place;
+        else if (place.kind === "trash") trash = named(place);
         else if (place.kind === "cloud") accounts.push(place);
         else drives.push(place);
     }
     if (trash) drives.push(trash);
     if (!accounts.length)
         accounts.push({
-            name: "Connect account",
+            name: qsTr("Connect account"),
             path: "",
             icon: "plus",
             kind: "connect",
@@ -32,24 +43,24 @@ function groups(places, picking) {
     ];
     if (folders.length)
         list.push({
-            title: "Folders",
+            title: qsTr("Folders"),
             places: folders,
         });
     if (drives.length)
         list.push({
-            title: "Drives",
+            title: qsTr("Drives"),
             places: drives,
         });
     if (!picking)
         list.push({
-            title: "Google Drive",
+            title: "Google Drive", // i18n: not text
             places: accounts,
         });
     list.push({
-        title: "Devices",
+        title: qsTr("Devices"),
         places: [
             {
-                name: "Scanner",
+                name: qsTr("Scanner"),
                 path: "",
                 icon: "scanner",
                 kind: "scanner",

@@ -15,7 +15,7 @@ Item {
     Text {
         x: 28
         anchors.verticalCenter: parent.verticalCenter
-        text: "Waiting for Spotify"
+        text: qsTr("Waiting for Spotify")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -24,7 +24,7 @@ Item {
     Text {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        text: "listening on 127.0.0.1:" + Spotify.redirectPort
+        text: qsTr("listening on %1").arg("127.0.0.1:" + Spotify.redirectPort)
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.features: {

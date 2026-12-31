@@ -61,11 +61,11 @@ QtObject {
             if (p.run !== run || p.sort !== "name")
                 return;
             if (pages.stack.indexOf(p) < 0)
-                return stop(p, "left");
+                return stop(p, "left"); // i18n: not text
             if (Spotify.rateLimited)
-                return stop(p, "wait");
+                return stop(p, "wait"); // i18n: not text
             if (!ok)
-                return stop(p, "failed");
+                return stop(p, "failed"); // i18n: not text
             p.progress = Paging.fetchedCount(p);
             const off = Paging.nextOffset(p, 0);
             if (off >= 0)
@@ -74,7 +74,7 @@ QtObject {
                 finish(p);
         };
         if (Spotify.rateLimited)
-            return stop(p, "wait");
+            return stop(p, "wait"); // i18n: not text
         for (let i = 0; i < 2; i++) {
             const off = Paging.nextOffset(p, 0);
             if (off >= 0)
@@ -104,7 +104,7 @@ QtObject {
             p.progress = -1;
             p.sort = pages.choices[p.kind][0];
             pages.setSort(p.kind, p.sort);
-            Spotify.say("Couldn\u2019t load the whole list to sort it", "error", "alert", 4000);
+            Spotify.say(qsTr("Couldn\u2019t load the whole list to sort it"), "error", "alert", 4000);
         }
         pages.touch(p);
     }

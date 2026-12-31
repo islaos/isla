@@ -23,12 +23,12 @@ Row {
     spacing: 4
 
     Accessible.role: Accessible.ToolBar
-    Accessible.name: "Crop"
+    Accessible.name: qsTr("Crop")
 
     ToolButton {
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.crop
-        label: "Crop"
+        label: qsTr("Crop")
         on: true
     }
 
@@ -38,8 +38,8 @@ Row {
 
     Segmented {
         anchors.verticalCenter: parent.verticalCenter
-        label: "Ratio"
-        options: [[0, "Free"], [16 / 9, "16:9"], [4 / 3, "4:3"], [1, "1:1"]]
+        label: qsTr("Ratio")
+        options: [[0, qsTr("Free")], [16 / 9, "16:9"], [4 / 3, "4:3"], [1, "1:1"]]
         current: Annotate.cropRatio
         onPicked: value => bar.use(() => Annotate.cropRatio = value)
     }
@@ -77,7 +77,7 @@ Row {
     PillButton {
         anchors.verticalCenter: parent.verticalCenter
         small: true
-        text: "Cancel"
+        text: qsTr("Cancel")
         onClicked: bar.use(Annotate.cancelCrop)
     }
 
@@ -93,7 +93,7 @@ Row {
             small: true
             primary: true
             glyph: Theme.glyph.check
-            text: "Apply"
+            text: qsTr("Apply")
             onClicked: bar.use(Annotate.applyCrop)
         }
     }

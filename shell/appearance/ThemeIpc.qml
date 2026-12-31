@@ -12,36 +12,36 @@ IpcHandler {
     // The other mode, GTK and the recolored apps with it.
     function toggle(): string {
         ThemePalette.toggle();
-        return ThemePalette.writer ? ThemePalette.mode : "off: the palette writer is off";
+        return ThemePalette.writer ? ThemePalette.mode : "off: the palette writer is off"; // i18n: not text
     }
 
     // GTK, color-scheme and the borders again from the current state
     // (after a switch reset gtk-theme).
     function reapply(): string {
         if (!ThemePalette.writer)
-            return "off: the palette writer is off";
-        return ThemePalette.reapply() ? "ok" : "no palette yet";
+            return "off: the palette writer is off"; // i18n: not text
+        return ThemePalette.reapply() ? "ok" : "no palette yet"; // i18n: not text
     }
 
     function mode(value: string): string {
         if (value !== "light" && value !== "dark")
-            return "mode is light or dark";
+            return "mode is light or dark"; // i18n: not text
         ThemePalette.setMode(value);
-        return ThemePalette.writer ? "ok" : "off: the palette writer is off";
+        return ThemePalette.writer ? "ok" : "off: the palette writer is off"; // i18n: not text
     }
 
     // "wallpaper", "builtin" or "custom".
     function source(value: string): string {
         if (!["wallpaper", "builtin", "custom"].includes(value))
-            return "source is wallpaper, builtin or custom";
+            return "source is wallpaper, builtin or custom"; // i18n: not text
         ThemePalette.set("paletteSource", value);
-        return ThemePalette.writer ? "ok" : "off: the palette writer is off";
+        return ThemePalette.writer ? "ok" : "off: the palette writer is off"; // i18n: not text
     }
 
     // The image the "wallpaper" source generates from.
     function image(path: string): string {
         ThemePalette.set("paletteImage", path);
-        return ThemePalette.writer ? "ok" : "off: the palette writer is off";
+        return ThemePalette.writer ? "ok" : "off: the palette writer is off"; // i18n: not text
     }
 
     // The Settings app's Appearance on the focused monitor.

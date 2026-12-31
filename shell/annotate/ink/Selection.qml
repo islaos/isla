@@ -21,12 +21,12 @@ Item {
         if (!Annotate.idle)
             return "";
         if (Annotate.stage === "crop")
-            return "adjust";
+            return "adjust"; // i18n: not text
         if (Annotate.stage !== "capture" || Capture.phase === "countdown")
             return "";
         if (Capture.phase === "region")
-            return "adjust";
-        return Capture.target === "monitor" ? "" : Capture.target === "window" ? "window" : "pick";
+            return "adjust"; // i18n: not text
+        return Capture.target === "monitor" ? "" : Capture.target === "window" ? "window" : "pick"; // i18n: not text
     }
     readonly property bool sized: sel.mode === "adjust" || sel.dragging
     // A drag has started since the layer came: the hint has done its job.
@@ -55,7 +55,7 @@ Item {
 
     SelectHint {
         visible: !selection.dragged && (sel.mode === "pick" || sel.mode === "window") && Capture.menu === ""
-        text: sel.mode === "window" ? "Click a window" : "Drag a region or click for the whole screen"
+        text: sel.mode === "window" ? qsTr("Click a window") : qsTr("Drag a region or click for the whole screen")
     }
 
     Connections {

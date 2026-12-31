@@ -67,7 +67,7 @@ CardFrame {
     }
 
     function cancel() {
-        return accountId !== "" ? done() : go("intro");
+        return accountId !== "" ? done() : go("intro"); // i18n: not text
     }
 
     function accountsMoved() {
@@ -118,7 +118,7 @@ CardFrame {
         visible: card.step === "scan"
         glyph: Icons.loading
         spin: true
-        title: "Looking for Google accounts…"
+        title: qsTr("Looking for Google accounts…")
     }
     WaitingStep {
         width: parent.width

@@ -49,7 +49,7 @@ Singleton {
         const mute = !allMuted;
         for (const s of sources)
             s.audio.muted = mute;
-        return mute ? "muted" : "unmuted";
+        return mute ? "muted" : "unmuted"; // i18n: not text
     }
 
     // The links into `stream`, by the node feeding each.
@@ -71,7 +71,7 @@ Singleton {
     // monitor). A stream reading any source, a duplex interface included,
     // is a microphone use.
     function isMonitor(node) {
-        if (Words.prop(node, "stream.monitor") === "true" || Words.prop(node, "stream.capture.sink") === "true" || Words.prop(node, "media.category") === "Monitor")
+        if (Words.prop(node, "stream.monitor") === "true" || Words.prop(node, "stream.capture.sink") === "true" || Words.prop(node, "media.category") === "Monitor") // i18n: not text
             return true;
         const from = feeds(node);
         return from.some(n => n.type === PwNodeType.AudioSink) && !from.some(n => n.type === PwNodeType.AudioSource || n.type === PwNodeType.AudioDuplex);
@@ -108,7 +108,7 @@ Singleton {
 
     function sinceOf(stream) {
         const at = since[stream.id];
-        return at ? Qt.formatTime(new Date(at), "HH:mm") : "";
+        return at ? Qt.formatTime(new Date(at), "HH:mm") : ""; // i18n: not text
     }
 
     Component.onCompleted: schedule()

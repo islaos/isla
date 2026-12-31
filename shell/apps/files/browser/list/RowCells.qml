@@ -24,7 +24,7 @@ Item {
         width: cells.sizeWidth
         dropHot: cells.dropHot
         selected: cells.selected
-        text: cells.entry.dir ? (cells.entry.items >= 0 ? cells.entry.items + (cells.entry.items === 1 ? " item" : " items") : "") : Files.formatSize(cells.entry.size)
+        text: cells.entry.dir ? (cells.entry.items >= 0 ? qsTr("%n item(s)", "", cells.entry.items) : "") : Files.formatSize(cells.entry.size)
     }
 
     RowCell {

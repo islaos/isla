@@ -3,16 +3,17 @@
 .import "../rows/base.js" as Base
 .import "../rows/items.js" as Items
 .import "../rows/layout.js" as Layout
+.import "../rows/words.js" as Words
 .import "join.js" as Join
 
 const TYPES = ["track", "artist", "album", "playlist", "show"];
 // The "all" sections: [answer key, header, most rows].
 const SECTIONS = [
-    ["tracks", "Songs", 4],
-    ["artists", "Artists", 3],
-    ["albums", "Albums", 3],
-    ["playlists", "Playlists", 3],
-    ["shows", "Podcasts", 3],
+    ["tracks", Words.SONGS, 4],
+    ["artists", Words.ARTISTS, 3],
+    ["albums", Words.ALBUMS, 3],
+    ["playlists", Words.PLAYLISTS, 3],
+    ["shows", Words.PODCASTS, 3],
 ];
 
 // The rows of one answer key, at most `n`; songs play on as a list.
@@ -37,7 +38,7 @@ function allRows(body, me) {
     const rows = [];
     for (const [key, title, n] of SECTIONS) {
         const list = rowsOf(key, body, n, me);
-        if (list.length > 0) rows.push(Layout.header(title), ...list);
+        if (list.length > 0) rows.push(Layout.header(Words.phrase(title)), ...list);
     }
     return rows;
 }

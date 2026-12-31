@@ -47,7 +47,7 @@ Activity {
         return !!item && item.cursorPosition !== undefined && item.readOnly !== true;
     }
 
-    name: "mail"
+    name: "mail" // i18n: not text
     priority: 95
     keyboard: true
     canKeepOpen: true
@@ -99,10 +99,10 @@ Activity {
         target: MailStore
 
         function onToast(text, undo) {
-            toast.show(text, undo ? "Undo" : "", undo);
+            toast.show(text, undo ? qsTr("Undo") : "", undo);
         }
         function onSent() {
-            toast.show("Message sent", "", null);
+            toast.show(qsTr("Message sent"), "", null);
         }
         function onThreadChanged() {
             activity.mail.replies.threadLoaded();

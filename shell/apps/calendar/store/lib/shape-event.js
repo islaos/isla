@@ -38,6 +38,11 @@ function meetFields(meet) {
     };
 }
 
+// The helper names an untitled event itself, in English (view/item.rs).
+function untitled(title) {
+    return !title || title === "(No title)"; // i18n: not text
+}
+
 // One event in the provider's shape (overlaps filled from the helper's
 // view, CalendarDerived). `long`: timed and 8 h or more, shown with the
 // all-day events.
@@ -47,7 +52,7 @@ function event(e, cal, account) {
     return Object.assign(
         {
             id: e.id,
-            title: e.title || "(No title)",
+            title: untitled(e.title) ? qsTr("(No title)") : e.title,
             start: new Date(e.start),
             end: new Date(e.end),
             allDay: !!e.allDay,

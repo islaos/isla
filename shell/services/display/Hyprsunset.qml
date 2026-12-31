@@ -52,7 +52,7 @@ SunsetState {
     }
 
     function start(k) {
-        proc.command = ["setpriv", "--pdeathsig", "TERM", bin].concat(k >= neutral ? ["-i"] : ["-t", String(k)]);
+        proc.command = ["setpriv", "--pdeathsig", "TERM", bin].concat(k >= neutral ? ["-i"] : ["-t", String(k)]); // i18n: not text
         proc.running = true;
         kelvin = k;
     }
@@ -128,7 +128,7 @@ SunsetState {
     Process {
         id: others
 
-        command: ["sh", "-c", "for p in $(pgrep -u \"$(id -u)\" -x hyprsunset); do tr '\\0' '\\n' <\"/proc/$p/environ\" 2>/dev/null | grep -qxF \"HYPRLAND_INSTANCE_SIGNATURE=$1\" && echo \"$p\"; done; true", "sh", root.instance]
+        command: ["sh", "-c", "for p in $(pgrep -u \"$(id -u)\" -x hyprsunset); do tr '\\0' '\\n' <\"/proc/$p/environ\" 2>/dev/null | grep -qxF \"HYPRLAND_INSTANCE_SIGNATURE=$1\" && echo \"$p\"; done; true", "sh", root.instance] // i18n: not text
         stdout: StdioCollector {
             onStreamFinished: root.judge(text.trim() !== "")
         }

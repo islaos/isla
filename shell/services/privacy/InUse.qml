@@ -33,7 +33,7 @@ Singleton {
 
     // "13:52", as the microphone rows say it.
     function sinceText(ms) {
-        return Qt.formatTime(new Date(ms), "HH:mm");
+        return Qt.formatTime(new Date(ms), "HH:mm"); // i18n: not text
     }
 
     // One row per app, since its earliest use.

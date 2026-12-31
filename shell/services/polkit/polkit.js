@@ -1,5 +1,6 @@
 // The polkit dialog's words: the title, the app a request came from (the program of its process's nearest ancestor that owns a window), the text, the field's placeholder, the errors and the Details values; every name a program or user chose made safe (services/text/names.js).
 .pragma library
+.import "../i18n/fill.js" as Sentence
 .import "../text/names.js" as Clean
 
 // The nearest of `ancestry` ([{pid, name, exe}], the subject first; the
@@ -30,13 +31,15 @@ function origin(ancestry, windows) {
 // reorder the words around it; polkit's own message when it has another
 // shape or no program is known.
 function title(request) {
-    if (request.name && request.wants) return Clean.isolate(request.name, "") + " wants to " + request.wants;
+    if (request.name && request.wants)
+        return Sentence.fill(qsTr("%1 wants to %2"), [Clean.isolate(request.name, ""), request.wants]);
     const message = String(request.message ?? "").trim();
-    return message !== "" ? message : "Authentication is required";
+    return message !== "" ? message : qsTr("Authentication is required");
 }
 
 function text(app) {
-    return (app ? "Started from " + Clean.isolate(app, "") + ". " : "") + "Type your password to allow it.";
+    if (!app) return qsTr("Type your password to allow it.");
+    return Sentence.fill(qsTr("Started from %1. Type your password to allow it."), [Clean.isolate(app, "")]);
 }
 
 // PAM's prompt as the field's placeholder: "Password" for a password
@@ -46,19 +49,19 @@ function placeholder(prompt) {
         .trim()
         .replace(/:$/, "")
         .trim();
-    return p === "" || /^password$/i.test(p) ? "Password" : p;
+    return p === "" || /^password$/i.test(p) ? qsTr("Password") : p;
 }
 
 // A wrong response, with PAM's own explanation when it gave one (a count of
 // tries left comes only from there).
 function failed(pam) {
-    return "That password did not work." + (pam ? " " + pam : "");
+    return qsTr("That password did not work.") + (pam ? " " + pam : "");
 }
 
 // A request that ended before any password, by isla-system's reason.
 function failure(reason) {
-    if (reason === "timeout") return "The password check stopped answering.";
-    return "The password check could not start.";
+    if (reason === "timeout") return qsTr("The password check stopped answering.");
+    return qsTr("The password check could not start.");
 }
 
 // A user's names come from the password database, which a user may edit
@@ -68,16 +71,17 @@ function identity(user) {
     const login = Clean.safe(user.name, String(user.uid));
     const full = user.fullName ? Clean.safe(user.fullName, "") : "";
     const name = full !== "" && full !== login ? Clean.isolate(full, "") + " (" + login + ")" : login;
-    return user.me ? name + ", you" : name;
+    return user.me ? Sentence.fill(qsTr("%1, you"), [name]) : name;
 }
 
 function process(pid, from) {
-    if (pid === null || pid === undefined) return "Unknown";
-    return "pid " + pid + (from ? ", from " + Clean.isolate(from.name, "") : "");
+    if (pid === null || pid === undefined) return qsTr("Unknown");
+    if (!from) return "pid " + pid; // i18n: not text
+    return Sentence.fill(qsTr("pid %1, from %2"), [pid, Clean.isolate(from.name, "")]);
 }
 
 // "{login} (you)" for the user choice.
 function login(user) {
     const name = Clean.safe(user.name, String(user.uid));
-    return user.me ? name + " (you)" : name;
+    return user.me ? Sentence.fill(qsTr("%1 (you)"), [name]) : name;
 }

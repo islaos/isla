@@ -17,7 +17,7 @@ OptionRow {
     readonly property var common: all.filter(m => everyday.includes(m) || m === controller.media)
     property bool showAll: false
 
-    label: "Paper"
+    label: qsTr("Paper")
     visible: all.length > 0
 
     Flow {
@@ -39,7 +39,7 @@ OptionRow {
         PickChip {
             visible: paperOption.common.length > 0 && paperOption.common.length < paperOption.all.length
             outline: true
-            text: paperOption.showAll ? "Fewer" : "More sizes"
+            text: paperOption.showAll ? qsTr("Fewer") : qsTr("More sizes")
             onClicked: paperOption.showAll = !paperOption.showAll
         }
     }

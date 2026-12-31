@@ -21,8 +21,8 @@ function isGmail(email) {
 
 // The default name of an account of a kind: "Work", "Personal" or none.
 function baseName(a) {
-    if (a.kind === "workspace") return "Work";
-    return isGmail(a.email) ? "Personal" : "";
+    if (a.kind === "workspace") return qsTr("Work");
+    return isGmail(a.email) ? qsTr("Personal") : "";
 }
 
 // The label and glyph of an account: Isla's own choice, else the default for its kind.
@@ -31,8 +31,9 @@ function identity(a, own, used) {
     const fresh = base && !used[base];
     const label = own.label || (fresh ? base : a.email.split("@")[0]);
     used[label] = true;
+    const generic = !own.label && !!fresh;
     const fallback = a.kind === "workspace" ? "briefcase_outline" : "account_outline";
-    return { label: label, glyphName: own.glyph || fallback };
+    return { label: label, glyphName: own.glyph || fallback, generic: generic };
 }
 
 // One account in the island's shape.
@@ -43,12 +44,13 @@ function account(a, prefs, used) {
         email: a.email,
         kind: a.kind,
         label: who.label,
+        generic: who.generic,
         glyph: glyph(who.glyphName),
         glyphName: who.glyphName,
         connected: prefs.connected.includes(a.id),
         hidden: prefs.hidden.includes(a.id),
         isDefault: false,
-        state: a.state || "ok",
+        state: a.state || "ok", // i18n: not text
         reason: a.reason || "",
         syncedAt: a.syncedAt ? new Date(a.syncedAt) : null,
         ics: !!a.ics,
@@ -70,7 +72,7 @@ function accounts(raw, prefs) {
 
 function calendarGlyph(c, account) {
     if (c.primary) return account.glyphName;
-    if (/#contacts@|birthday/i.test(c.id) || /^(anivers|birthdays)/i.test(c.name)) return "cake";
+    if (/#contacts@|birthday/i.test(c.id) || /^(anivers|birthdays)/i.test(c.name)) return "cake"; // i18n: not text
     if (/#holiday@/i.test(c.id) || /^(feriados|holidays)/i.test(c.name)) return "star_outline";
     return "cal_blank";
 }

@@ -53,7 +53,7 @@ Singleton {
         message = "";
         messageIsError = false;
         if (!pam.start()) {
-            console.warn("isla-lock: PAM did not start");
+            console.warn("isla-lock: PAM did not start"); // i18n: not text
             failure = "error";
             later();
         }
@@ -112,7 +112,7 @@ Singleton {
         id: pam
 
         config: "isla-lock"
-        configDirectory: Quickshell.env("ISLA_LOCK_PAM_DIR") || "/etc/pam.d"
+        configDirectory: Quickshell.env("ISLA_LOCK_PAM_DIR") || "/etc/pam.d" // i18n: not text
 
         onPamMessage: {
             if (pam.responseRequired) {
@@ -127,6 +127,7 @@ Singleton {
             root.messageIsError = !own && pam.messageIsError;
         }
         onCompleted: result => root.completed(result)
+        // i18n: not text
         onError: error => console.warn("isla-lock: PAM error", error)
     }
 

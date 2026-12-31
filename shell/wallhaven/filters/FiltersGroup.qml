@@ -29,7 +29,7 @@ Group {
         const ratios = [];
         for (let i = 0; i < ratio.stops; i++)
             ratios.push("ratio:" + i);
-        return ["cat:0", "cat:1", "cat:2", "rate:0", "rate:1", "rate:2"].concat(sized ? ["sizeField"] : [], ["size"], ratios, ["sort", "order"]);
+        return ["cat:0", "cat:1", "cat:2", "rate:0", "rate:1", "rate:2"].concat(sized ? ["sizeField"] : [], ["size"], ratios, ["sort", "order"]); // i18n: not text
     }
     readonly property int stops: stopKeys.length
     readonly property string focusKey: stopKeys[focusIndex] ?? ""
@@ -78,8 +78,8 @@ Group {
     }
 
     ChoiceRow {
-        title: "Size"
-        sub: group.f.sizeMode === "any" ? "Any size" : group.f.sizeMode === "atleast" ? "At least " + group.f.size : "Exactly " + group.f.size
+        title: qsTr("Size")
+        sub: group.f.sizeMode === "any" ? qsTr("Any size") : group.f.sizeMode === "atleast" ? qsTr("At least %1").arg(group.f.size) : qsTr("Exactly %1").arg(group.f.size)
 
         Row {
             spacing: 8
@@ -96,9 +96,9 @@ Group {
             Segmented {
                 id: size
 
-                label: "Size"
+                label: qsTr("Size")
                 focused: group.focusKey === "size"
-                options: [["any", "Any"], ["atleast", "At least"], ["exact", "Exactly"]]
+                options: [["any", qsTr("Any")], ["atleast", qsTr("At least")], ["exact", qsTr("Exactly")]]
                 current: group.f.sizeMode
                 onPicked: value => Wallhaven.change("sizeMode", value)
             }
@@ -112,30 +112,30 @@ Group {
     }
 
     ChoiceRow {
-        title: "Sort"
+        title: qsTr("Sort")
 
         Segmented {
             id: sort
 
-            label: "Sort"
+            label: qsTr("Sort")
             focused: group.focusKey === "sort"
-            options: [["toplist", "Top"], ["date_added", "Latest"], ["random", "Random"], ["relevance", "Relevance"], ["views", "Views"], ["favorites", "Favorites"], ["hot", "Hot"]]
+            options: [["toplist", qsTr("Top")], ["date_added", qsTr("Latest")], ["random", qsTr("Random")], ["relevance", qsTr("Relevance")], ["views", qsTr("Views")], ["favorites", qsTr("Favorites")], ["hot", qsTr("Hot")]]
             current: group.f.sorting
             onPicked: value => Wallhaven.change("sorting", value)
         }
     }
 
     ChoiceRow {
-        title: "Order"
-        sub: group.f.sorting === "random" ? "Random has no order" : ""
+        title: qsTr("Order")
+        sub: group.f.sorting === "random" ? qsTr("Random has no order") : ""
 
         Segmented {
             id: order
 
-            label: "Order"
+            label: qsTr("Order")
             focused: group.focusKey === "order"
             available: group.f.sorting !== "random"
-            options: [["desc", "Descending"], ["asc", "Ascending"]]
+            options: [["desc", qsTr("Descending")], ["asc", qsTr("Ascending")]]
             current: group.f.order
             onPicked: value => Wallhaven.change("order", value)
         }

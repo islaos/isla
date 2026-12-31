@@ -13,9 +13,9 @@ Item {
     // Cc and Bcc are already shown.
     property bool copies: false
     readonly property var titles: ({
-            reply: "Reply",
-            replyAll: "Reply all",
-            forward: "Forward"
+            reply: qsTr("Reply"),
+            replyAll: qsTr("Reply all"),
+            forward: qsTr("Forward")
         })
 
     signal copiesRequested
@@ -34,7 +34,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: root.titles[root.mode] || "Reply"
+            text: root.titles[root.mode] || qsTr("Reply")
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
@@ -49,7 +49,7 @@ Item {
         visible: !root.copies
         small: true
         ghost: true
-        text: "Cc and Bcc"
+        text: qsTr("Cc and Bcc")
         onClicked: root.copiesRequested()
     }
 }

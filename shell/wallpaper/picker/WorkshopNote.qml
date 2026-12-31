@@ -3,6 +3,7 @@ import QtQuick
 import qs.services.state
 import qs.services.workshop
 import qs.ui
+import "../../services/i18n/fill.js" as Fill
 
 // review/animated-wallpaper/ui-2: an empty state is the `raised` box,
 // radius 22, the glyph 28 dim at its left, a 14 bold title and a 13 dim
@@ -20,16 +21,16 @@ Item {
         if (!source.loaded || source.items.length > 0)
             return null;
         if (source.error === "helper")
-            return ["steam", "Steam's libraries can't be listed", "Isla's system helper is not running."];
+            return ["steam", qsTr("Steam's libraries can't be listed"), qsTr("Isla's system helper is not running.")]; // i18n: not text
         if (source.error !== "")
-            return ["steam", "Steam's libraries can't be read", "Isla could not read libraryfolders.vdf. Open this page again to retry."];
+            return ["steam", qsTr("Steam's libraries can't be read"), qsTr("Isla could not read libraryfolders.vdf. Open this page again to retry.")]; // i18n: not text
         if (!source.steam)
-            return ["steam", "Steam isn't installed", "Isla finds Wallpaper Engine's Workshop items in Steam's libraries. Browsing works already."];
+            return ["steam", qsTr("Steam isn't installed"), qsTr("Isla finds Wallpaper Engine's Workshop items in Steam's libraries. Browsing works already.")]; // i18n: not text
         if (!source.installed)
-            return ["steam", "Wallpaper Engine isn't installed", "Install it in Steam and never press Play: Isla plays its Workshop videos itself. Browsing works already."];
+            return ["steam", qsTr("Wallpaper Engine isn't installed"), qsTr("Install it in Steam and never press Play: Isla plays its Workshop videos itself. Browsing works already.")]; // i18n: not text
         if (lost !== "")
-            return ["harddisk", "The Workshop's library is unavailable", "Wallpaper Engine is installed on " + lost + ", which is not mounted. Mount it and its items show here."];
-        return ["steam", "No Workshop items yet", "Find a video with Browse Workshop and press Get in Steam, then Subscribe there. It shows here once Steam has downloaded it."];
+            return ["harddisk", qsTr("The Workshop's library is unavailable"), Fill.fill(qsTr("Wallpaper Engine is installed on %1, which is not mounted. Mount it and its items show here."), [lost])]; // i18n: not text
+        return ["steam", qsTr("No Workshop items yet"), qsTr("Find a video with Browse Workshop and press Get in Steam, then Subscribe there. It shows here once Steam has downloaded it.")]; // i18n: not text
     }
     readonly property bool notice: empty === null && lost !== ""
 
@@ -109,7 +110,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             elide: Text.ElideMiddle
             textFormat: Text.PlainText
-            text: note.lost + " is not mounted, so its Workshop items are missing"
+            text: Fill.fill(qsTr("%1 is not mounted, so its Workshop items are missing"), [note.lost])
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim

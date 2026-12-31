@@ -62,7 +62,7 @@ Activity {
         keys.forceActiveFocus();
     }
 
-    name: "expanded"
+    name: "expanded" // i18n: not text
     priority: 50
     // A keyboard activity like the launcher: Esc and a click outside the
     // island close it (an open tray menu first).

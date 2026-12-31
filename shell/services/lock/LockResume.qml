@@ -29,15 +29,16 @@ Singleton {
     Process {
         id: monitor
 
-        command: ["setpriv", "--pdeathsig", "TERM", "gdbus", "monitor", "--system", "--dest", "org.freedesktop.login1", "--object-path", "/org/freedesktop/login1"]
+        command: ["setpriv", "--pdeathsig", "TERM", "gdbus", "monitor", "--system", "--dest", "org.freedesktop.login1", "--object-path", "/org/freedesktop/login1"] // i18n: not text
         stdout: SplitParser {
             onRead: line => {
-                if (line.indexOf("PrepareForSleep") < 0)
+                if (line.indexOf("PrepareForSleep") < 0) // i18n: not text
                     return;
                 root.wakes++;
                 Clock.tick();
             }
         }
+        // i18n: not text
         onExited: code => console.warn("isla-lock: gdbus monitor ended (" + code + "), the clock turns on its own after a resume")
     }
 }

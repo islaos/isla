@@ -14,16 +14,16 @@ function resolutionOptions(caps, resolution) {
 }
 
 const colorLabels = {
-    color: "Color",
-    gray: "Gray",
-    bw: "Black and white",
+    color: QT_TR_NOOP("Color"),
+    gray: QT_TR_NOOP("Gray"),
+    bw: QT_TR_NOOP("Black and white"),
 };
 
 function colorOptions(caps) {
     if (!caps) return [];
     return (caps.colors || []).map((c) => ({
         value: c,
-        label: colorLabels[c] || c,
+        label: colorLabels[c] ? qsTr(colorLabels[c]) : c,
     }));
 }
 
@@ -31,15 +31,15 @@ function formatOptions() {
     return [
         {
             value: "pdf",
-            label: "PDF",
+            label: "PDF", // i18n: not text
         },
         {
             value: "jpeg",
-            label: "JPEG",
+            label: "JPEG", // i18n: not text
         },
         {
             value: "png",
-            label: "PNG",
+            label: "PNG", // i18n: not text
         },
     ];
 }

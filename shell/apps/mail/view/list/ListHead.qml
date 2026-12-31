@@ -4,6 +4,7 @@ import qs.apps.mail
 import qs.services.state
 import qs.ui
 import "../kit/glyphs.js" as G
+import "../../store/texts.js" as Texts
 
 Item {
     id: head
@@ -11,13 +12,13 @@ Item {
     readonly property var current: MailStore.view || {}
     readonly property var box: (MailStore.boxes || []).find(b => b.id === current.box) || null
     readonly property var categoryNames: ({
-            primary: "Primary",
-            promotions: "Promotions",
-            social: "Social",
-            updates: "Updates",
-            forums: "Forums"
+            primary: qsTr("Primary"),
+            promotions: qsTr("Promotions"),
+            social: qsTr("Social"),
+            updates: qsTr("Updates"),
+            forums: qsTr("Forums")
         })
-    readonly property string title: current.query ? "Search results" : current.category ? categoryNames[current.category] || current.category : box ? box.name : ""
+    readonly property string title: current.query ? qsTr("Search results") : current.category ? categoryNames[current.category] || current.category : box ? Texts.title(box) : ""
     readonly property int unread: current.query ? 0 : current.category ? (MailStore.categories || {})[current.category] || 0 : box && ["inbox", "spam", "label"].includes(box.role) ? box.unread || 0 : 0
     readonly property bool updating: MailStore.cached || (MailStore.loading && (MailStore.threads || []).length > 0)
 
@@ -41,7 +42,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: head.unread > 0
-            text: head.unread + " unread"
+            text: qsTr("%n unread", "", head.unread)
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -77,7 +78,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: head.updating
             rightPadding: 4
-            text: "Updating"
+            text: qsTr("Updating")
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -90,7 +91,7 @@ Item {
             quiet: true
             glyph: G.refresh
             glyphSize: 15
-            label: "Refresh"
+            label: qsTr("Refresh")
             onClicked: MailStore.refresh()
         }
     }

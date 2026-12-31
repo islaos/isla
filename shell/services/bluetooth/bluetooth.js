@@ -5,7 +5,7 @@
 // earbuds, speakers the wireless speaker; anything else the Bluetooth rune.
 function glyphKey(icon) {
     const name = String(icon || "");
-    if (/^audio-head(set|phones)/.test(name)) return "earbuds";
+    if (/^audio-head(set|phones)/.test(name)) return "earbuds"; // i18n: not text
     if (/^audio-(card|speakers)/.test(name)) return "speakerWireless";
     const kinds = {
         "input-keyboard": "keyboard",
@@ -15,7 +15,7 @@ function glyphKey(icon) {
         phone: "cellphone",
         computer: "laptop",
     };
-    return kinds[name] ?? "bluetooth";
+    return kinds[name] ?? "bluetooth"; // i18n: not text
 }
 
 function isMine(d) {

@@ -14,7 +14,7 @@ Row {
     spacing: 8
 
     Accessible.role: Accessible.StaticText
-    Accessible.name: "Palette colors"
+    Accessible.name: qsTr("Palette colors")
 
     Repeater {
         model: 5

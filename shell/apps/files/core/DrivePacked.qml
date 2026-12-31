@@ -17,7 +17,7 @@ Scope {
     required property CoreProcess core
     required property var backups
 
-    property string root: Quickshell.env("XDG_RUNTIME_DIR") + "/isla/packed"
+    property string root: Quickshell.env("XDG_RUNTIME_DIR") + "/isla/packed" // i18n: not text
     // What each Desk on screen shows under a mount: [{owner, path}].
     property var visits: []
     // The remotes whose mount answered this session: remote -> true.

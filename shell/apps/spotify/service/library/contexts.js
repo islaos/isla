@@ -2,14 +2,15 @@
 .pragma library
 .import "../rows/base.js" as Base
 .import "../rows/items.js" as Items
+.import "../rows/layout.js" as Layout
+.import "../rows/words.js" as Words
 .import "join.js" as Join
 
 const PATHS = { album: "/albums/", playlist: "/playlists/", artist: "/artists/", show: "/shows/" };
-const GLYPHS = { album: "album", playlist: "playlist", artist: "artist", show: "show", liked: "liked" };
 
 // album | playlist | artist | show | liked, or "" for a context Isla does not show.
 function kindOf(uri) {
-    if (/:collection(:|$)/.test(uri || "")) return "liked";
+    if (/:collection(:|$)/.test(uri || "")) return "liked"; // i18n: not text
     const m = /^spotify:(album|playlist|artist|show):[^:]+$/.exec(uri || "");
     return m ? m[1] : "";
 }
@@ -49,7 +50,8 @@ function resolve(env, uri, track, cb) {
             kind: kind,
             uri: uri,
             id: "",
-            title: "Liked Songs",
+            title: Words.LIKED_SONGS,
+            said: Words.phrase(Words.LIKED_SONGS),
             image: "",
             artists: "",
             publisher: "",
@@ -70,7 +72,7 @@ function resolve(env, uri, track, cb) {
 
 // The context's name for "Next from <name>"; "Spotify" when unknown.
 function nameOf(env, uri, cb) {
-    resolve(env, uri || "", null, (info) => cb(info && info.title ? info.title : "Spotify"));
+    resolve(env, uri || "", null, (info) => cb((info && (info.said || info.title)) || "Spotify")); // i18n: not text
 }
 
 // Up to `n` distinct contexts of a recently-played page, newest first,
@@ -91,11 +93,6 @@ function recent(env, answer, n, cb) {
     );
 }
 
-function subtitleOf(info, likedTotal) {
-    if (info.kind === "liked") return likedTotal === null ? "Playlist" : Base.count(likedTotal, "song");
-    return { album: info.artists, playlist: "Playlist", artist: "Artist", show: "Podcast" }[info.kind];
-}
-
 function openOf(info, me) {
     if (info.kind === "liked") return null;
     const open = { kind: info.kind, id: info.id, uri: info.uri, title: info.title, image: info.image };
@@ -108,18 +105,7 @@ function openOf(info, me) {
 
 // A "Jump back in" card; `likedTotal` is the liked song count or null.
 function card(info, likedTotal, me) {
-    return {
-        key: info.uri,
-        title: info.title,
-        subtitle: subtitleOf(info, likedTotal),
-        image: info.image,
-        mosaic: [],
-        round: info.kind === "artist",
-        glyph: GLYPHS[info.kind],
-        uri: info.uri,
-        play: { context_uri: info.uri },
-        open: openOf(info, me),
-    };
+    return Layout.contextCard(info, likedTotal, openOf(info, me));
 }
 
 // A resume entry: the card plus its context kind.

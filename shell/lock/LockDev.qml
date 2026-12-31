@@ -63,26 +63,26 @@ Scope {
                 artist: artist,
                 playing: playing
             };
-            return LockMedia.present ? "ok" : "cleared";
+            return LockMedia.present ? "ok" : "cleared"; // i18n: not text
         }
 
         function leave(): string {
             dev.session.leaving = true;
-            return "ok";
+            return "ok"; // i18n: not text
         }
 
         function come(): string {
             if (!dev.session.unlocking)
                 dev.session.leaving = false;
-            return "ok";
+            return "ok"; // i18n: not text
         }
 
         function framesStart(screen: string): string {
             if (!dev.session.surfaceOn(screen))
-                return "no surface";
+                return "no surface"; // i18n: not text
             dev.times = [];
             dev.recorded = screen;
-            return "ok";
+            return "ok"; // i18n: not text
         }
 
         function framesStop(): string {

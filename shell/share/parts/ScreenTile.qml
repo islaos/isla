@@ -114,7 +114,7 @@ Item {
         }
         Text {
             anchors.baseline: name.baseline
-            text: tile.pixelWidth + " x " + tile.pixelHeight
+            text: tile.pixelWidth + " x " + tile.pixelHeight // i18n: not text
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.features: {

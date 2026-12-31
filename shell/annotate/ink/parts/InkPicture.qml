@@ -28,7 +28,7 @@ Image {
         if (status === Image.Ready) {
             opened();
         } else if (status === Image.Error) {
-            console.warn("isla: annotate could not open " + Annotate.file);
+            console.warn("isla: annotate could not open " + Annotate.file); // i18n: not text
             Qt.callLater(Annotate.cancel);
         }
     }

@@ -150,7 +150,7 @@ FocusScope {
     }
 
     Loader {
-        active: Quickshell.env("ISLA_DEV") === "1"
+        active: Quickshell.env("ISLA_DEV") === "1" // i18n: not text
         source: Quickshell.shellPath("dev/calendar/ViewHook.qml")
         onLoaded: {
             item.name = "accounts";

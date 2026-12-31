@@ -13,7 +13,7 @@ Row {
     spacing: 8
 
     Repeater {
-        model: [["Previous", Theme.glyph.back], ["Next", Theme.glyph.forward], ["Random", Theme.glyph.shuffle], row.picker.workshop ? ["Browse Workshop", Theme.glyph.steam] : ["Browse Wallhaven", Theme.glyph.imageSearch]]
+        model: [[qsTr("Previous"), Theme.glyph.back], [qsTr("Next"), Theme.glyph.forward], [qsTr("Random"), Theme.glyph.shuffle], row.picker.workshop ? [qsTr("Browse Workshop"), Theme.glyph.steam] : [qsTr("Browse Wallhaven"), Theme.glyph.imageSearch]]
 
         delegate: PillButton {
             required property var modelData

@@ -31,7 +31,7 @@ Rectangle {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: badge.workshop ? "Workshop" : "Video"
+            text: badge.workshop ? qsTr("Workshop") : qsTr("Video")
             font.family: Theme.font
             font.pixelSize: Theme.fs(11)
             font.weight: Font.Bold

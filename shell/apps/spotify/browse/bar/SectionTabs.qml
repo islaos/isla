@@ -31,57 +31,57 @@ Item {
     readonly property var tabs: [
         {
             id: "home",
-            label: "Home"
+            label: qsTr("Home")
         },
         {
             id: "playlists",
-            label: "Playlists"
+            label: qsTr("Playlists")
         },
         {
             id: "albums",
-            label: "Albums"
+            label: qsTr("Albums")
         },
         {
             id: "artists",
-            label: "Artists"
+            label: qsTr("Artists")
         },
         {
             id: "liked",
-            label: "Liked"
+            label: qsTr("Liked")
         },
         {
             id: "recent",
-            label: "Recent"
+            label: qsTr("Recent")
         },
         {
             id: "queue",
-            label: "Queue"
+            label: qsTr("Queue")
         }
     ]
     readonly property var filters: [
         {
             id: "all",
-            label: "All"
+            label: qsTr("All")
         },
         {
             id: "track",
-            label: "Songs"
+            label: qsTr("Songs")
         },
         {
             id: "artist",
-            label: "Artists"
+            label: qsTr("Artists")
         },
         {
             id: "album",
-            label: "Albums"
+            label: qsTr("Albums")
         },
         {
             id: "playlist",
-            label: "Playlists"
+            label: qsTr("Playlists")
         },
         {
             id: "show",
-            label: "Podcasts"
+            label: qsTr("Podcasts")
         }
     ]
 

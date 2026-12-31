@@ -7,8 +7,8 @@ Scope {
     id: root
 
     required property bool mock
-    readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/isla"
-    readonly property string configPath: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/isla/spotify.json"
+    readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/isla" // i18n: not text
+    readonly property string configPath: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/isla/spotify.json" // i18n: not text
     readonly property string tokenPath: stateDir + "/spotify-token.json"
     readonly property string settingsPath: stateDir + "/spotify-settings.json"
 
@@ -26,7 +26,7 @@ Scope {
 
         property string client_id: ""
         property int redirect_port: 8974
-        property string device_name: "Isla"
+        property string device_name: "Isla" // i18n: not text
     }
 
     JsonAdapter {

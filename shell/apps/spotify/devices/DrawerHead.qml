@@ -9,7 +9,7 @@ Item {
     Text {
         x: 8
         anchors.verticalCenter: parent.verticalCenter
-        text: "Play on"
+        text: qsTr("Play on")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold
@@ -20,7 +20,7 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 8
         anchors.verticalCenter: parent.verticalCenter
-        text: "Spotify Connect"
+        text: "Spotify Connect" // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(11)
         color: Theme.inkFaint

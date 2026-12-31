@@ -33,15 +33,18 @@ Singleton {
 
     // Where qalc's settings, definitions and exchange rates are, bound read
     // only into its sandbox (the isla sandbox's own XDG dirs there).
-    readonly property string home: Quickshell.env("HOME") || "/"
+    readonly property string home: Quickshell.env("HOME") || "/" // i18n: not text
     readonly property var dirs: ({
+            // i18n: not text
             config: Quickshell.env("XDG_CONFIG_HOME") || home + "/.config",
+            // i18n: not text
             data: Quickshell.env("XDG_DATA_HOME") || home + "/.local/share",
+            // i18n: not text
             cache: Quickshell.env("XDG_CACHE_HOME") || home + "/.cache"
         })
     // qalc is found through the service's PATH; inside the sandbox only
     // its Nix store entries exist.
-    readonly property string path: Quickshell.env("PATH") || ""
+    readonly property string path: Quickshell.env("PATH") || "" // i18n: not text
 
     // A plain query that reads as a sum or a conversion (calc.js).
     function looksLikeMath(query) {

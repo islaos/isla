@@ -18,7 +18,7 @@ FormRow {
         id: allDayLabel
 
         anchors.verticalCenter: parent.verticalCenter
-        text: "All day"
+        text: qsTr("All day")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -40,7 +40,7 @@ FormRow {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         checked: row.f.allDay
-        label: "All day"
+        label: qsTr("All day")
         onToggled: value => row.form.set("allDay", value)
     }
 }

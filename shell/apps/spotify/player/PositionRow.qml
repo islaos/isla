@@ -7,6 +7,7 @@ import qs.apps.spotify.kit
 import qs.apps.spotify.view.hints
 import qs.services.state
 import qs.apps.spotify.player.scrub
+import "../../../services/i18n/fill.js" as Fill
 
 // 540 x 20: elapsed (40), the scrubber (452), the time left (40), 4 apart.
 // While dragging, the labels show the release point in ink and
@@ -54,14 +55,14 @@ Shifted {
         x: 44
         width: 452
         anchors.verticalCenter: parent.verticalCenter
-        label: "Playback position"
+        label: qsTr("Playback position")
         enabledInput: position.track !== null
         clock: Spotify.clock
         // Whole seconds: the clock moves the bar itself.
         value: position.duration > 0 ? Spotify.elapsedSec * 1000 / position.duration : 0
         keyStep: position.duration > 0 ? 5000 / position.duration : 0.05
         tipText: f => Spotify.formatTime(f * position.duration)
-        spokenValue: Spotify.formatTime(Spotify.elapsedSec * 1000) + " of " + Spotify.formatTime(position.duration)
+        spokenValue: Fill.fill(qsTr("%1 of %2"), [Spotify.formatTime(Spotify.elapsedSec * 1000), Spotify.formatTime(position.duration)])
         onMoved: v => Spotify.seek(v * position.duration)
 
         KeyTip {

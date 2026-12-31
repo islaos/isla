@@ -9,18 +9,18 @@ PanePopover {
 
     property var bar: null
 
-    name: "rsvpMenu"
+    name: "rsvpMenu" // i18n: not text
     align: "right"
 
     PickMenu {
         rows: popover.bar ? [
             {
-                "text": popover.bar.sentNote !== "" ? "Edit note" : "Add note",
+                "text": popover.bar.sentNote !== "" ? qsTr("Edit note") : qsTr("Add note"),
                 "glyph": G.text,
                 "action": () => popover.bar.openNote()
             },
             {
-                "text": "Propose another time",
+                "text": qsTr("Propose another time"),
                 "glyph": G.calClock,
                 "hint": "browser",
                 "action": () => CalendarStore.openInBrowser(popover.bar.event.id)

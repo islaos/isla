@@ -10,9 +10,9 @@ EmptyState {
 
     big: true
     glyph: G.calBlank
-    title: "Nothing coming up"
-    text: "Your next 7 days are free. Press N to add an event."
-    action: "New event"
+    title: qsTr("Nothing coming up")
+    text: qsTr("Your next 7 days are free. Press N to add an event.")
+    action: qsTr("New event")
     actionGlyph: G.plus
     onActivated: empty.view.compose("quick")
 }

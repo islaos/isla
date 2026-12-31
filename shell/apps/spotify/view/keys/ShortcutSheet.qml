@@ -49,7 +49,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Keyboard shortcuts"
+                text: qsTr("Keyboard shortcuts")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(18)
                 font.weight: Font.Bold
@@ -66,7 +66,7 @@ Item {
             glyphSize: 16
             dim: true
             glyph: Shortcuts.closeGlyph
-            label: "Close the shortcuts"
+            label: qsTr("Close the shortcuts")
             onClicked: sheet.close()
         }
     }
@@ -110,12 +110,12 @@ Item {
 
             KeyHint {
                 anchors.verticalCenter: parent.verticalCenter
-                keys: ["Esc"]
+                keys: ["Esc"] // i18n: not text
             }
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "to close"
+                text: qsTr("to close")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.inkFaint

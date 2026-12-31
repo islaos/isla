@@ -8,7 +8,7 @@ const maxExceptions = 64;
 
 // The choices of a limit control: `none` names 0 ("Off" or "No limit").
 function limitOptions(none) {
-    return [[0, none]].concat(presets.map((p) => [p, String(p)])).concat([["custom", "Custom"]]);
+    return [[0, none]].concat(presets.map((p) => [p, String(p)])).concat([["custom", qsTr("Custom")]]); // i18n: not text
 }
 
 function isPreset(limit) {
@@ -16,7 +16,7 @@ function isPreset(limit) {
 }
 
 function limitWord(limit) {
-    return limit > 0 ? limit + " fps" : "No limit";
+    return limit > 0 ? limit + " fps" : qsTr("No limit"); // i18n: not text
 }
 
 // A typed limit as fps, or -1 when it is not a whole number 1 to 1000.
@@ -72,7 +72,7 @@ function withoutException(s, index) {
 
 // "Cities2.exe, through Proton" or "hl2_linux, native".
 function programLine(exe, wine) {
-    return wine ? exe + ".exe, through Proton" : exe + ", native";
+    return (wine ? qsTr("%1.exe, through Proton") : qsTr("%1, native")).arg(exe);
 }
 
 // What a running game gets: its exception's limit, else the global one.
@@ -85,13 +85,9 @@ function effective(s, game) {
 // when neither sets one.
 function runningLine(s, game) {
     const e = effective(s, game);
-    const limit =
-        e.index >= 0
-            ? limitWord(e.limit) + ", from its exception"
-            : e.limit > 0
-              ? limitWord(e.limit) + ", from the frame rate limit"
-              : "No limit";
-    return limit + ". " + (game.mangohud ? "Overlay active" : "Restart the game to apply");
+    const from = e.index >= 0 ? qsTr("%1, from its exception") : qsTr("%1, from the frame rate limit");
+    const limit = e.index >= 0 || e.limit > 0 ? from.arg(limitWord(e.limit)) : qsTr("No limit");
+    return limit + ". " + (game.mangohud ? qsTr("Overlay active") : qsTr("Restart the game to apply"));
 }
 
 // Library games whose name holds every typed word, case folded.
@@ -104,10 +100,14 @@ function matching(games, query) {
 }
 
 function errorLine(code, message) {
-    if (code === "invalid") return "Isla's system helper refused the change: " + message;
-    if (code === "unknown") return "Isla's system helper is too old for Games. Update Isla, then open this page again.";
-    if (String(code).endsWith("stopped")) return "Isla's system helper is not running, so the change was not saved.";
-    return "The change could not be saved" + (message !== "" ? ": " + message : ".");
+    if (code === "invalid") return qsTr("Isla's system helper refused the change: %1").arg(message);
+    if (code === "unknown")
+        return qsTr("Isla's system helper is too old for Games. Update Isla, then open this page again.");
+    if (String(code).endsWith("stopped"))
+        return qsTr("Isla's system helper is not running, so the change was not saved.");
+    return message !== ""
+        ? qsTr("The change could not be saved: %1").arg(message)
+        : qsTr("The change could not be saved.");
 }
 
 // The Add game picker's rows: each matched game (at most 8), with its programs under the opened one when it has several.
@@ -126,12 +126,12 @@ function libraryLine(state, library, matches, query) {
     if (state !== "ready") return "";
     const empty = emptyLine(library, matches.length, query);
     if (empty !== "") return empty;
-    if (matches.length > 8) return "Showing 8 of " + matches.length + " games. Type to narrow them down.";
-    return library.truncated ? "Only the first 2000 games are listed." : "";
+    if (matches.length > 8) return qsTr("Showing 8 of %n game(s). Type to narrow them down.", "", matches.length);
+    return library.truncated ? qsTr("Only the first 2000 games are listed.") : "";
 }
 
 function emptyLine(library, shown, query) {
-    if (library.steam === false) return "Steam isn't installed";
-    if ((library.games ?? []).length === 0) return "No games installed in Steam yet";
-    return shown === 0 ? "No game matches " + query.trim() : "";
+    if (library.steam === false) return qsTr("Steam isn't installed");
+    if ((library.games ?? []).length === 0) return qsTr("No games installed in Steam yet");
+    return shown === 0 ? qsTr("No game matches %1").arg(query.trim()) : "";
 }

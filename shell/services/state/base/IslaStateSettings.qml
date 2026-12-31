@@ -104,7 +104,7 @@ Singleton {
 
     // `step` is "in", "out" or "reset" (back to the app's default).
     function zoomApp(appId, step) {
-        saved[appId + "Zoom"] = Steps.zoomed(saved[appId + "Zoom"], step, appId);
+        saved[appId + "Zoom"] = Steps.zoomed(saved[appId + "Zoom"], step, appId); // i18n: not text
     }
     // Files: "list" or "grid", the sort key ("name", "modified", "size",
     // "kind"), its direction, and whether hidden files show.
@@ -119,7 +119,7 @@ Singleton {
     readonly property var vpnRecent: saved.vpnRecent
     readonly property string vpnPritunlProfile: saved.vpnPritunlProfile
 
-    readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla"
+    readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla" // i18n: not text
 
     function toggleReserve() {
         saved.reserve = !saved.reserve;

@@ -63,7 +63,7 @@ Rectangle {
                     anchors.right: parent.right
                     anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
-                    text: line.last > 0 ? "Last backup " + Files.formatDate(line.last) : "Not backed up yet"
+                    text: line.last > 0 ? qsTr("Last backup %1").arg(Files.formatDate(line.last)) : qsTr("Not backed up yet")
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(12)
                     color: Theme.inkFaint

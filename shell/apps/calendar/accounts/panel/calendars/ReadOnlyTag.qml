@@ -13,7 +13,7 @@ Rectangle {
         id: tagText
 
         anchors.centerIn: parent
-        text: "read only"
+        text: qsTr("read only")
         font.family: Theme.font
         font.pointSize: Theme.pt(10.5)
         color: Theme.inkFaint

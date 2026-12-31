@@ -5,6 +5,7 @@ import qs.control.parts
 import qs.services.palette
 import qs.services.state
 import qs.settings
+import "lines.js" as Lines
 
 // HANDOFF slice 8, "Appearance". While Isla writes the palette (ThemePalette.writer)
 // every control writes through ThemePalette; with the writer off,
@@ -25,24 +26,19 @@ Group {
         [appearance, source, ThemePalette.source === "wallpaper" ? scheme : builtins][i]?.move(dir);
         return true;
     }
-    readonly property var sourceSubs: ({
-            wallpaper: "Generated from the wallpaper with matugen",
-            builtin: "Isla, " + (ThemePalette.builtinOptions.find(o => o[0] === ThemePalette.builtin)?.[1] ?? "Laguna"),
-            custom: "Your file, ~/.config/isla/palette.json"
-        })
 
     ChoiceRow {
         glyph: Theme.glyph.themeLightDark
-        title: "Appearance"
+        title: qsTr("Appearance")
         nixKey: "appearance" // i18n: not text
-        sub: group.owner ? (IslaState.keyText("dark") ? IslaState.keyText("dark") + " switches; " : "") + "GTK and apps follow" : "The island's own mode"
+        sub: group.owner ? (IslaState.keyText("dark") ? qsTr("%1 switches; GTK and apps follow").arg(IslaState.keyText("dark")) : qsTr("GTK and apps follow")) : qsTr("The island's own mode") // i18n: not text
 
         Segmented {
             id: appearance
 
             focused: group.focusIndex === 0
-            label: "Appearance"
-            options: [["auto", "Automatic"], ["light", "Light"], ["dark", "Dark"]]
+            label: qsTr("Appearance")
+            options: [["auto", qsTr("Automatic")], ["light", qsTr("Light")], ["dark", qsTr("Dark")]]
             current: IslaState.appearance
             onPicked: value => group.owner ? ThemePalette.pickAppearance(value) : IslaState.setIslandPref("appearance", value)
         }
@@ -50,17 +46,18 @@ Group {
 
     ChoiceRow {
         glyph: Theme.glyph.palette
-        title: "Colors from"
+        title: qsTr("Colors from")
         nixKey: "paletteSource" // i18n: not text
-        sub: group.owner ? group.sourceSubs[ThemePalette.source] : "colors.json, as it is"
+        // i18n: not text
+        sub: group.owner ? Lines.source(ThemePalette.source, ThemePalette.builtinOptions.find(o => o[0] === ThemePalette.builtin)?.[1] ?? "Laguna") : qsTr("colors.json, as it is")
 
         Segmented {
             id: source
 
             focused: group.focusIndex === 1
-            label: "Colors from"
+            label: qsTr("Colors from")
             available: group.owner
-            options: [["wallpaper", "Wallpaper"], ["builtin", "Built-in"], ["custom", "Custom"]]
+            options: [["wallpaper", qsTr("Wallpaper")], ["builtin", qsTr("Built-in")], ["custom", qsTr("Custom")]]
             current: group.owner ? ThemePalette.source : ""
             onPicked: value => ThemePalette.set("paletteSource", value)
         }
@@ -77,14 +74,14 @@ Group {
                 visible: ThemePalette.loading
             }
             ErrorLine {
-                text: group.owner ? ThemePalette.problem : ""
+                text: group.owner ? Lines.problem(ThemePalette.problem) : ""
             }
             Text {
                 width: parent.width
                 visible: !group.owner
                 wrapMode: Text.WordWrap
                 lineHeight: 1.5
-                text: "Isla's palette writer is off (modules.isla.palette.enable): nothing writes colors.json, so the island reads it as it is."
+                text: qsTr("Isla's palette writer is off (modules.isla.palette.enable): nothing writes colors.json, so the island reads it as it is.")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 color: Theme.inkDim
@@ -95,16 +92,16 @@ Group {
 
     ChoiceRow {
         visible: group.owner && ThemePalette.source === "wallpaper"
-        title: "Scheme"
+        title: qsTr("Scheme")
         nixKey: "paletteScheme" // i18n: not text
-        sub: "How matugen reads the wallpaper"
+        sub: qsTr("How matugen reads the wallpaper")
 
         Segmented {
             id: scheme
 
             focused: group.focusIndex === 2
-            label: "Scheme"
-            options: [["tonal-spot", "Tonal spot"], ["vibrant", "Vibrant"], ["monochrome", "Monochrome"]]
+            label: qsTr("Scheme")
+            options: [["tonal-spot", qsTr("Tonal spot")], ["vibrant", qsTr("Vibrant")], ["monochrome", qsTr("Monochrome")]]
             current: ThemePalette.scheme
             onPicked: value => ThemePalette.set("paletteScheme", value)
         }
@@ -112,15 +109,15 @@ Group {
 
     ChoiceRow {
         visible: group.owner && ThemePalette.source === "builtin"
-        title: "Palette"
+        title: qsTr("Palette")
         nixKey: "paletteBuiltin" // i18n: not text
-        sub: "Isla's own palettes"
+        sub: qsTr("Isla's own palettes")
 
         Segmented {
             id: builtins
 
             focused: group.focusIndex === 2
-            label: "Palette"
+            label: qsTr("Palette")
             options: ThemePalette.builtinOptions
             current: ThemePalette.builtin
             onPicked: value => ThemePalette.set("paletteBuiltin", value)

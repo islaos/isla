@@ -2,6 +2,7 @@
 .pragma library
 
 .import "media-words.js" as Words
+.import "../../services/i18n/locale.js" as Locale
 
 const pictures = {
     png: "image/png",
@@ -19,15 +20,15 @@ const videos = {
     mov: "video/quicktime",
 };
 const labels = {
-    "image/png": "PNG image",
-    "image/jpeg": "JPEG image",
-    "image/webp": "WebP image",
-    "image/gif": "GIF image",
-    "image/avif": "AVIF image",
-    "video/mp4": "MP4 video",
-    "video/webm": "WebM video",
-    "video/x-matroska": "MKV video",
-    "video/quicktime": "MOV video",
+    "image/png": () => qsTr("PNG image"),
+    "image/jpeg": () => qsTr("JPEG image"),
+    "image/webp": () => qsTr("WebP image"),
+    "image/gif": () => qsTr("GIF image"),
+    "image/avif": () => qsTr("AVIF image"),
+    "video/mp4": () => qsTr("MP4 video"),
+    "video/webm": () => qsTr("WebM video"),
+    "video/x-matroska": () => qsTr("MKV video"),
+    "video/quicktime": () => qsTr("MOV video"),
 };
 
 function extension(path) {
@@ -57,7 +58,8 @@ function isVideo(entry) {
 }
 
 function typeLabel(entry) {
-    return labels[mimeOf(entry)] || "";
+    const label = labels[mimeOf(entry)];
+    return label ? label() : "";
 }
 
 // An entry for a path the folder's listing has not answered yet.
@@ -76,6 +78,11 @@ function stub(path) {
 
 function two(n) {
     return n < 10 ? "0" + n : String(n);
+}
+
+// An entry's modification time (seconds) as Info shows it.
+function modified(mtime) {
+    return Locale.chosen().toString(new Date(mtime * 1000), qsTr("d MMM yyyy, HH:mm"));
 }
 
 // "00:27", "01:12", "1:02:03".

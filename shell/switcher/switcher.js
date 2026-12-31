@@ -18,7 +18,7 @@ function isMinimized(t) {
 // Other special workspaces (scratchpads) stay out, and so does the
 // floating camera, always on screen.
 function switchable(t) {
-    return t !== null && t.title !== "Isla camera" && t.workspace !== null && (t.workspace.id > 0 || isMinimized(t));
+    return t !== null && t.title !== "Isla camera" && t.workspace !== null && (t.workspace.id > 0 || isMinimized(t)); // i18n: not text
 }
 
 // The Tab order from windows sorted most recent first: the minimized
@@ -29,7 +29,7 @@ function tabOrder(sorted) {
 
 // A group's label: "Workspace 3", or "Minimized".
 function label(ws) {
-    return ws.name === minimized ? "Minimized" : "Workspace " + ws.name;
+    return ws.name === minimized ? qsTr("Minimized") : qsTr("Workspace %1").arg(ws.name);
 }
 
 // The first selection: the window after the focused one (`delta` 1) or

@@ -33,9 +33,9 @@ Scope {
             job.due = Date.now() + r.delayMs;
             return false;
         }
-        api.note(r.status, r.headers ? r.headers["Retry-After"] : "");
+        api.note(r.status, r.headers ? r.headers["Retry-After"] : ""); // i18n: not text
         if (r.status === 401)
-            api.auth.expire("mock: " + JSON.stringify(r.body));
+            api.auth.expire("mock: " + JSON.stringify(r.body)); // i18n: not text
         job.cb(r.status, r.body, r.status >= 400 || r.status === 0 ? api.errorText(r.status, r.body) : "");
         return true;
     }

@@ -23,7 +23,7 @@ Rectangle {
     focus: up
 
     Accessible.role: Accessible.Dialog
-    Accessible.name: "Welcome to islaOS"
+    Accessible.name: qsTr("Welcome to islaOS")
 
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Escape) {
@@ -78,7 +78,7 @@ Rectangle {
 
             Text {
                 width: parent.width
-                text: "Welcome to islaOS"
+                text: qsTr("Welcome to islaOS")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(20)
                 font.weight: Font.Bold
@@ -87,7 +87,7 @@ Rectangle {
             }
             Text {
                 width: parent.width
-                text: "Install it on this computer, or try it first. Nothing is written to your disks until you start the installer and confirm."
+                text: qsTr("Install it on this computer, or try it first. Nothing is written to your disks until you start the installer and confirm.")
                 wrapMode: Text.Wrap
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
@@ -96,7 +96,7 @@ Rectangle {
             }
             Text {
                 width: parent.width
-                text: "After Try islaOS, Install islaOS stays at the bottom right of the screen."
+                text: qsTr("After Try islaOS, Install islaOS stays at the bottom right of the screen.")
                 wrapMode: Text.Wrap
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
@@ -110,12 +110,12 @@ Rectangle {
             spacing: 8
 
             PillButton {
-                text: "Try islaOS"
+                text: qsTr("Try islaOS")
                 focused: card.up && card.choice === 0
                 onClicked: Live.tryIt()
             }
             PillButton {
-                text: "Install islaOS"
+                text: qsTr("Install islaOS")
                 glyph: Theme.glyph.harddisk
                 primary: true
                 focused: card.up && card.choice === 1

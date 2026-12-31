@@ -26,7 +26,7 @@ Row {
         id: copyLabel
 
         anchors.verticalCenter: parent.verticalCenter
-        text: copyState.copied ? "Copied" : "Copy"
+        text: copyState.copied ? qsTr("Copied") : qsTr("Copy")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: copyState.copied ? Theme.accent : Theme.inkFaint

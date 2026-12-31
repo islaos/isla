@@ -11,7 +11,7 @@ Activity {
 
     required property string screenName
 
-    name: "spotify"
+    name: "spotify" // i18n: not text
     priority: 95
     wanted: IslaState.spotifyScreen === screenName
     keyboard: true

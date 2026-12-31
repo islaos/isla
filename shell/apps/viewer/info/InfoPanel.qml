@@ -24,13 +24,13 @@ Rectangle {
     function pictureFormat() {
         if (!ready || Viewer.video)
             return "";
-        return media.animated ? media.codec + ", animated" : media.codec;
+        return media.animated ? qsTr("%1, animated").arg(media.codec) : media.codec;
     }
 
     function videoLine() {
         if (!ready || !Viewer.video)
             return "";
-        const fps = media.fps > 0 ? ", " + Math.round(media.fps * 100) / 100 + " fps" : "";
+        const fps = media.fps > 0 ? ", " + Math.round(media.fps * 100) / 100 + " fps" : ""; // i18n: not text
         return media.codec + ", " + media.videoWidth + " \u00d7 " + media.videoHeight + fps;
     }
 
@@ -38,7 +38,7 @@ Rectangle {
     color: Theme.raised
 
     Accessible.role: Accessible.Pane
-    Accessible.name: "Info"
+    Accessible.name: qsTr("Info")
 
     InfoHead {
         id: head
@@ -54,7 +54,7 @@ Rectangle {
 
         InfoFact {
             width: parent.width
-            label: "Name"
+            label: qsTr("Name")
             value: info.entry?.name ?? ""
         }
         Row {
@@ -62,12 +62,12 @@ Rectangle {
 
             InfoFact {
                 width: info.half
-                label: "Type"
+                label: qsTr("Type")
                 value: info.entry ? Media.typeLabel(info.entry) : ""
             }
             InfoFact {
                 width: info.half
-                label: "Size"
+                label: qsTr("Size")
                 value: info.entry && info.entry.size >= 0 ? Files.formatSize(info.entry.size) : ""
             }
         }
@@ -77,38 +77,38 @@ Rectangle {
 
             InfoFact {
                 width: info.half
-                label: "Dimensions"
+                label: qsTr("Dimensions")
                 value: info.ready && !Viewer.video ? info.media.imageWidth + " \u00d7 " + info.media.imageHeight : ""
             }
             InfoFact {
                 width: info.half
-                label: "Format"
+                label: qsTr("Format")
                 value: info.pictureFormat()
             }
         }
         InfoFact {
             width: parent.width
-            label: "Duration"
+            label: qsTr("Duration")
             value: info.ready && Viewer.video && info.media.durationMs > 0 ? Media.clock(info.media.durationMs) : ""
         }
         InfoFact {
             width: parent.width
-            label: "Video"
+            label: qsTr("Video")
             value: info.videoLine()
         }
         InfoFact {
             width: parent.width
-            label: "Sound"
-            value: info.ready && Viewer.video ? (info.media.hasAudio ? "Plays through Isla" : "None") : ""
+            label: qsTr("Sound")
+            value: info.ready && Viewer.video ? (info.media.hasAudio ? qsTr("Plays through Isla") : qsTr("None")) : ""
         }
         InfoFact {
             width: parent.width
-            label: "Modified"
-            value: info.entry && info.entry.mtime > 0 ? Qt.locale().toString(new Date(info.entry.mtime * 1000), "d MMM yyyy, HH:mm") : ""
+            label: qsTr("Modified")
+            value: info.entry && info.entry.mtime > 0 ? Media.modified(info.entry.mtime) : ""
         }
         InfoFact {
             width: parent.width
-            label: "Folder"
+            label: qsTr("Folder")
             value: Files.tilde(Viewer.folder)
         }
     }
@@ -121,12 +121,12 @@ Rectangle {
 
         TextButton {
             glyph: Theme.glyph.folder
-            text: Files.appOff ? qsTr("Show in folder") : "Show in Isla Files"
+            text: Files.appOff ? qsTr("Show in folder") : qsTr("Show in Isla Files")
             onClicked: Viewer.showInFiles()
         }
         TextButton {
             glyph: Theme.glyph.link
-            text: "Copy path"
+            text: qsTr("Copy path")
             onClicked: Viewer.copyPath()
         }
     }

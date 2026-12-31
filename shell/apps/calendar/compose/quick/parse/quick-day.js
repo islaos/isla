@@ -2,11 +2,12 @@
 .pragma library
 .import "../../../core/dates.js" as Dates
 .import "quick-rules.js" as Rules
+.import "quick-pt.js" as Pt
 
 function monthIndex(word, names) {
     const w = Dates.fold(word).replace(/\.$/, "");
     const i = names.months.indexOf(w);
-    return i >= 0 ? i : names.shortMonths.indexOf(w);
+    return i >= 0 ? i % 12 : names.shortMonths.indexOf(w) % 12;
 }
 
 function inMonth(ctx, month, day) {
@@ -42,25 +43,26 @@ const RELATIVE = {
     today: 0,
     tonight: 0,
     tomorrow: 1,
-    "day after tomorrow": 2,
+    "day after tomorrow": 2, // i18n: not text
 };
 
 function weekdayIndex(word, names) {
     const w = Dates.fold(word);
     const i = names.days.indexOf(w);
-    return i >= 0 ? i : names.shortDays.indexOf(w);
+    return i >= 0 ? i % 7 : names.shortDays.indexOf(w) % 7;
 }
 
 // A date, then "today" / "tomorrow", then a weekday (the next one).
 function parseDay(s, base, names) {
     const words = names.days.concat(names.shortDays).filter(Boolean).join("|");
-    const rules = DATES.concat([
+    const own = names.pt ? Pt.days(names) : [];
+    const rules = own.concat(DATES, [
         {
             re: /\s(day after tomorrow|today|tonight|tomorrow)(?=\s)/i,
             make: (m, ctx) => Dates.addDays(ctx.base, RELATIVE[m[1].toLowerCase()]),
         },
         {
-            re: new RegExp("\\s(?:on |this |next )?(" + words + ")(?=\\s)", "i"),
+            re: new RegExp("\\s(?:on |this |next )?(" + words + ")(?=\\s)", "i"), // i18n: not text
             make: (m, ctx) => Dates.addDays(ctx.base, (weekdayIndex(m[1], ctx.names) - ctx.base.getDay() + 7) % 7 || 7),
         },
     ]);

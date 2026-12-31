@@ -18,12 +18,12 @@ Column {
     width: parent.width
 
     ChoiceRow {
-        title: "Categories"
-        sub: "At least one"
+        title: qsTr("Categories")
+        sub: qsTr("At least one")
 
         MultiToggle {
-            label: "Categories"
-            options: [["general", "General"], ["anime", "Anime"], ["people", "People"]]
+            label: qsTr("Categories")
+            options: [["general", qsTr("General")], ["anime", qsTr("Anime")], ["people", qsTr("People")]]
             on: ({
                     general: rows.f.general,
                     anime: rows.f.anime,
@@ -35,12 +35,12 @@ Column {
     }
 
     ChoiceRow {
-        title: "Rating"
-        sub: Wallhaven.keyed ? "NSFW comes with your API key" : "NSFW needs an API key, under the key button"
+        title: qsTr("Rating")
+        sub: Wallhaven.keyed ? qsTr("NSFW comes with your API key") : qsTr("NSFW needs an API key, under the key button")
 
         MultiToggle {
-            label: "Rating"
-            options: [["sfw", "Safe"], ["sketchy", "Sketchy"], ["nsfw", "NSFW"]]
+            label: qsTr("Rating")
+            options: [["sfw", qsTr("Safe")], ["sketchy", qsTr("Sketchy")], ["nsfw", qsTr("NSFW")]]
             on: ({
                     sfw: rows.f.sfw,
                     sketchy: rows.f.sketchy,

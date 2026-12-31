@@ -53,7 +53,7 @@ Item {
         }
         Text {
             width: parent.width
-            text: "from " + row.item.from
+            text: qsTr("from %1").arg(row.item.from)
             elide: Text.ElideLeft
             font.family: Theme.font
             font.pixelSize: Theme.fs(11)
@@ -99,7 +99,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         diameter: 26
         glyph: FileIcons.close
-        label: "Remove from shelf"
+        label: qsTr("Remove from shelf")
         opacity: rowMouse.containsMouse || hovered ? 1 : 0.5
         onClicked: Files.shelfRemove([row.item.path])
     }

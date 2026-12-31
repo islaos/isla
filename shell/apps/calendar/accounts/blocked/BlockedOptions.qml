@@ -32,12 +32,12 @@ CardFrame {
         width: parent.width
         glyph: Icons.shieldLock
         tone: "danger"
-        title: card.account.label + " blocked by the admin"
+        title: qsTr("%1 blocked by the admin").arg(card.account.label)
         sub: card.account.email + " · " + Rules.kindLabel(card.account)
     }
     BodyText {
         width: parent.width
-        text: "The admin of the " + card.account.label + " account does not let third party apps access the calendar (GNOME's sign in included)."
+        text: qsTr("The admin of the %1 account does not let third party apps access the calendar (GNOME's sign in included).").arg(card.account.label)
     }
     Column {
         width: parent.width
@@ -47,24 +47,24 @@ CardFrame {
             width: parent.width
             accent: true
             glyph: Icons.rss
-            title: "Use the secret address (ICS), read only"
-            sub: "You see the events; replies and new events stay in the browser."
+            title: qsTr("Use the secret address (ICS), read only")
+            sub: qsTr("You see the events; replies and new events stay in the browser.")
             onClicked: card.ics()
         }
         OptionRow {
             width: parent.width
             glyph: card.copied ? Icons.check : Icons.copy
             tail: Icons.copy
-            title: card.copied ? "Request copied" : "Copy a request for the admin"
-            sub: card.copied ? "Paste it in the support chat or email." : "A short note asking to allow access."
+            title: card.copied ? qsTr("Request copied") : qsTr("Copy a request for the admin")
+            sub: card.copied ? qsTr("Paste it in the support chat or email.") : qsTr("A short note asking to allow access.")
             onClicked: card.copyRequest()
         }
         OptionRow {
             width: parent.width
             glyph: Icons.eyeOff
             tail: Icons.eyeOff
-            title: "Hide " + card.account.label
-            sub: "Leaves Isla; you can show it again in Calendars and accounts."
+            title: qsTr("Hide %1").arg(card.account.label)
+            sub: qsTr("Leaves Isla; you can show it again in Calendars and accounts.")
             onClicked: card.hide()
         }
     }
@@ -94,8 +94,8 @@ CardFrame {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "Google: " + (card.account.reason || "admin_policy_enforced")
-            font.family: "DejaVu Sans Mono"
+            text: "Google: " + (card.account.reason || "admin_policy_enforced") // i18n: not text
+            font.family: "DejaVu Sans Mono" // i18n: not text
             font.pixelSize: Theme.fs(11)
             color: Theme.inkFaint
             renderType: Theme.textRendering
@@ -106,11 +106,11 @@ CardFrame {
             spacing: 6
 
             KeyCap {
-                text: "Esc"
+                text: "Esc" // i18n: not text
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "close"
+                text: qsTr("close")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.inkFaint

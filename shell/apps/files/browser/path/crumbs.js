@@ -5,7 +5,7 @@ function local(path, home) {
     const underHome = path === home || path.startsWith(home + "/");
     const base = underHome
         ? {
-              name: "Home",
+              name: qsTr("Home"),
               path: home,
           }
         : {

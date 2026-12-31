@@ -19,7 +19,7 @@ function apply(raw) {
     if (next.paletteSource === "community") {
         // Built-in ids are their names in lower case ("adw", "laguna");
         // builtin() falls back to the first for an unknown id.
-        const name = String(next.paletteCommunity ?? "ADW").toLowerCase();
+        const name = String(next.paletteCommunity ?? "ADW").toLowerCase(); // i18n: not text
         if (Palettes.builtin(name).id === name) next.paletteBuiltin = name;
         next.paletteSource = "builtin";
         changed = true;

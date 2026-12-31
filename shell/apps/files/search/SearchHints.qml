@@ -8,22 +8,22 @@ Row {
 
     KeyHint {
         anchors.verticalCenter: parent.verticalCenter
-        keys: ["Up", "Down"]
-        text: "Move"
+        keys: ["Up", "Down"] // i18n: not text
+        text: qsTr("Move")
     }
     KeyHint {
         anchors.verticalCenter: parent.verticalCenter
-        keys: ["Space"]
-        text: "Quick Look"
+        keys: ["Space"] // i18n: not text
+        text: qsTr("Quick Look")
     }
     KeyHint {
         anchors.verticalCenter: parent.verticalCenter
-        keys: ["Ctrl", "Enter"]
-        text: "Show in folder"
+        keys: ["Ctrl", "Enter"] // i18n: not text
+        text: qsTr("Show in folder")
     }
     KeyHint {
         anchors.verticalCenter: parent.verticalCenter
         keys: ["/"]
-        text: "Type a path like ~/Doc"
+        text: qsTr("Type a path like ~/Doc")
     }
 }

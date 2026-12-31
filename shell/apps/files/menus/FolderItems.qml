@@ -11,9 +11,10 @@ QtObject {
 
     function hiddenItem() {
         return {
-            "text": "Show hidden files",
+            "text": qsTr("Show hidden files"),
             "checked": IslaState.filesHidden,
             "glyph": FileIcons.eyeOff,
+            // i18n: not text
             "shortcut": "Ctrl H",
             "action": () => IslaState.setFilesPref("filesHidden", !IslaState.filesHidden)
         };
@@ -21,8 +22,9 @@ QtObject {
 
     function selectAllItem() {
         return {
-            "text": "Select all",
+            "text": qsTr("Select all"),
             "glyph": FileIcons.check,
+            // i18n: not text
             "shortcut": "Ctrl A",
             "enabled": desk.folder.entries.length > 0,
             "action": () => root.desk.selection.selectAll()
@@ -31,8 +33,9 @@ QtObject {
 
     function newFolderItem() {
         return {
-            "text": "New folder",
+            "text": qsTr("New folder"),
             "glyph": FileIcons.newFolder,
+            // i18n: not text
             "shortcut": "Ctrl Shift N",
             "action": () => root.desk.ops.newFolder()
         };
@@ -62,11 +65,11 @@ QtObject {
             items.push({
                 "separator": true
             }, {
-                "text": "Copy folder path",
+                "text": qsTr("Copy folder path"),
                 "glyph": FileIcons.link,
                 "action": () => root.desk.ops.copyPaths([root.desk.folder.path])
             }, {
-                "text": "Properties",
+                "text": qsTr("Properties"),
                 "glyph": FileIcons.info,
                 "action": () => root.folderProperties()
             });
@@ -76,7 +79,7 @@ QtObject {
     function trashItems() {
         return [
             {
-                "text": "Empty Trash",
+                "text": qsTr("Empty Trash"),
                 "glyph": FileIcons.deleteForever,
                 "danger": true,
                 "enabled": desk.folder.entries.length > 0,
@@ -88,7 +91,7 @@ QtObject {
     function editItems() {
         return [newFolderItem(),
             {
-                "text": "New empty file",
+                "text": qsTr("New empty file"),
                 "glyph": FileIcons.newFile,
                 "action": () => root.desk.ops.newFile()
             },
@@ -96,15 +99,17 @@ QtObject {
                 "separator": true
             },
             {
-                "text": "Paste",
+                "text": qsTr("Paste"),
                 "glyph": FileIcons.paste,
+                // i18n: not text
                 "shortcut": "Ctrl V",
                 "enabled": Files.clip.paths.length > 0,
                 "action": () => root.desk.ops.paste()
             },
             {
-                "text": "Drop the shelf here",
+                "text": qsTr("Drop the shelf here"),
                 "glyph": FileIcons.shelf,
+                // i18n: not text
                 "shortcut": "Ctrl Shift V",
                 "enabled": Files.shelf.length > 0,
                 "action": () => root.desk.ops.dropShelf(false)

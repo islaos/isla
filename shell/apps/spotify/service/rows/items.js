@@ -2,11 +2,13 @@
 .pragma library
 .import "../format.js" as Format
 .import "base.js" as Base
+.import "words.js" as Words
 
 // Art size for list rows.
 const ROW_ART = 64;
 
 function trackRow(t, play, fallbackImage) {
+    // i18n: not text
     return Base.row("track", "note", {
         uri: t.uri,
         title: t.name,
@@ -22,10 +24,11 @@ function trackRow(t, play, fallbackImage) {
 // `play` undefined plays the episode alone; null leaves Enter unbound.
 function episodeRow(e, play, fallbackImage) {
     const art = e.images && e.images.length > 0 ? e.images : e.show ? e.show.images : null;
+    // i18n: not text
     return Base.row("episode", "show", {
         uri: e.uri,
         title: e.name,
-        subtitle: [Base.shortDate(e.release_date), Base.mins(e.duration_ms || 0)].filter((x) => x).join(" \u00b7 "),
+        subtitle: Base.releasedLine(e.release_date, e.duration_ms || 0),
         image: Format.imageOf(art, ROW_ART) || fallbackImage || "",
         play: play === undefined ? { uris: [e.uri] } : play,
         queueable: true,
@@ -39,15 +42,16 @@ function itemRow(t, play, fallbackImage) {
 }
 
 function albumLabel(a) {
-    return String(a.album_type || "").toLowerCase() === "single" ? "Single" : "Album";
+    return String(a.album_type || "").toLowerCase() === "single" ? Words.SINGLE : Words.ALBUM;
 }
 
 function albumRow(a) {
     const image = Format.imageOf(a.images, ROW_ART);
+    // i18n: not text
     return Base.row("album", "album", {
         uri: a.uri,
         title: a.name,
-        subtitle: albumLabel(a) + " \u00b7 " + Base.names(a.artists),
+        subtitle: Words.join(" \u00b7 ", [Words.phrase(albumLabel(a)), Base.names(a.artists)]),
         image: image,
         meta: Base.yearOf(a.release_date),
         play: { context_uri: a.uri },
@@ -57,10 +61,11 @@ function albumRow(a) {
 
 function artistRow(a) {
     const image = Format.imageOf(a.images, ROW_ART);
+    // i18n: not text
     return Base.row("artist", "artist", {
         uri: a.uri,
         title: a.name,
-        subtitle: "Artist",
+        subtitle: Words.phrase(Words.ARTIST),
         image: image,
         round: true,
         play: { context_uri: a.uri },
@@ -91,12 +96,13 @@ function playlistRow(p, me) {
     const open = Base.openOf("playlist", p, image);
     const readable = playlistReadable(p, me);
     if (readable !== null) open.readable = readable;
+    // i18n: not text
     return Base.row("playlist", "playlist", {
         uri: p.uri,
         title: p.name,
-        subtitle: "Playlist \u00b7 " + ownerName(p),
+        subtitle: Words.phrase(Words.PLAYLIST_BY, ownerName(p)),
         image: image,
-        meta: total === null ? "" : Base.count(total, "song"),
+        meta: total === null ? "" : Words.count("song", total),
         play: total === 0 ? null : { context_uri: p.uri },
         open: open,
     });
@@ -105,10 +111,11 @@ function playlistRow(p, me) {
 // Podcasts open on Enter; their episodes play.
 function showRow(s) {
     const image = Format.imageOf(s.images, ROW_ART);
+    // i18n: not text
     return Base.row("show", "show", {
         uri: s.uri,
         title: s.name,
-        subtitle: "Podcast \u00b7 " + (s.publisher || ""),
+        subtitle: Words.phrase(Words.PODCAST_BY, s.publisher || ""),
         image: image,
         open: Base.openOf("show", s, image),
     });

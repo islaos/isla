@@ -27,7 +27,7 @@ QtObject {
     // The session did not start and the card has left, with nothing on screen
     // to try again with: end the greeter, and greetd starts a new one.
     function fresh() {
-        console.warn("isla-greeter: the session did not start, starting over");
+        console.warn("isla-greeter: the session did not start, starting over"); // i18n: not text
         Qt.quit();
     }
 

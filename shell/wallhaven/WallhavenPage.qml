@@ -34,12 +34,12 @@ ControlPage {
     readonly property FiltersGroup filtersItem: filters.item as FiltersGroup
 
     cardWidth: 640
-    title: "Wallhaven"
+    title: "Wallhaven" // i18n: not text
     sub: Wallhaven.summary
     glyph: Theme.glyph.imageSearch
     trailing: Component {
         RoundButton {
-            label: "API key, kept in the keyring"
+            label: qsTr("API key, kept in the keyring")
             glyph: Theme.glyph.key
             onClicked: page.toggleKey()
         }

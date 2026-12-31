@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.files.picker
 import qs.services.state
+import "tray-logic.js" as Logic
 
 Item {
     id: status
@@ -18,7 +19,7 @@ Item {
     Text {
         anchors.centerIn: parent
         visible: !status.controller.loading && status.controller.entries.length === 0
-        text: status.controller.error !== "" ? status.controller.error : (status.controller.filtering && status.controller.raw.length > 0 ? "No " + status.controller.typesLabel.toLowerCase() + " here. F shows every file." : "Nothing here")
+        text: status.controller.error !== "" ? status.controller.error : (status.controller.filtering && status.controller.raw.length > 0 ? Logic.noneLabel(status.controller.types) : qsTr("Nothing here"))
         font.family: Theme.font
         font.pixelSize: Theme.fs(Math.round(13 * status.factor))
         color: Theme.inkFaint

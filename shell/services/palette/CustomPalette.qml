@@ -32,12 +32,12 @@ Scope {
                 custom.problem = "";
             } catch (e) {
                 custom.json = null;
-                custom.problem = "palette.json is not valid JSON: " + e.message;
+                custom.problem = "palette.json is not valid JSON: " + e.message; // i18n: not text
             }
         }
         onLoadFailed: {
             custom.json = null;
-            custom.problem = "No file yet: create ~/.config/isla/palette.json (see docs/themes.md)";
+            custom.problem = "No file yet: create ~/.config/isla/palette.json (see docs/themes.md)"; // i18n: not text
         }
     }
 

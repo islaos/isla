@@ -17,7 +17,7 @@ Rectangle {
 
     required property var view
     readonly property var writable: CalendarStore.revision >= 0 ? CalendarStore.calendars.filter(c => c.writable) : []
-    readonly property var names: Parse.localeNames(Qt.locale())
+    readonly property var names: Parse.localeNames(Dates.loc())
     readonly property var parsed: Parse.parse(input.text, Clock.now, writable, names)
     // The picker writes view.draft.calendarId; it counts once it differs from what we offered.
     readonly property string pickedId: view.draft && view.draft.calendarId && view.draft.calendarId !== view.draft.offered ? view.draft.calendarId : ""
@@ -112,7 +112,7 @@ Rectangle {
             visible: !!quick.check && quick.check.hit
             kind: "warn"
             text: quick.check ? quick.check.text : ""
-            side: quick.check && quick.range ? Dates.hm(quick.range.start) + " to " + Dates.hm(quick.range.end) : ""
+            side: quick.check && quick.range ? Dates.span(quick.range) : ""
         }
         QuickFooter {
             width: parent.width
@@ -123,7 +123,7 @@ Rectangle {
     }
 
     Loader {
-        active: Quickshell.env("ISLA_DEV") === "1"
+        active: Quickshell.env("ISLA_DEV") === "1" // i18n: not text
         source: Quickshell.shellPath("dev/calendar/ViewHook.qml")
         onLoaded: {
             item.name = "quick";

@@ -49,7 +49,7 @@ Rectangle {
             dim: true
             glyph: G.close
             glyphSize: 12
-            label: "Remove " + F.name(chip.modelData)
+            label: qsTr("Remove %1").arg(F.name(chip.modelData))
             onClicked: chip.removeWanted()
         }
     }

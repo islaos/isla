@@ -77,7 +77,7 @@ Rectangle {
         width: parent.width - 40
         horizontalAlignment: Text.AlignHCenter
         visible: box.folders.length === 0
-        text: box.loading ? "Loading…" : (box.error || "No folders here")
+        text: box.loading ? qsTr("Loading…") : (box.error || qsTr("No folders here"))
         wrapMode: Text.Wrap
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)

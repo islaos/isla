@@ -11,8 +11,8 @@ import "rules.js" as Rules
 Singleton {
     id: root
 
-    readonly property string binary: Quickshell.env("ISLA_PLUGIN_BIN") || "isla-plugin"
-    readonly property string dir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/isla"
+    readonly property string binary: Quickshell.env("ISLA_PLUGIN_BIN") || "isla-plugin" // i18n: not text
+    readonly property string dir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/isla" // i18n: not text
     // `isla-plugin list --json`, or [] while it is not needed.
     property var entries: []
     // The Plugins page is on screen.
@@ -73,7 +73,7 @@ Singleton {
     Process {
         id: create
 
-        command: ["sh", "-c", "mkdir -p \"$1\" && { [ -e \"$1/plugins.json\" ] || echo '{}' > \"$1/plugins.json\"; }", "sh", root.dir]
+        command: ["sh", "-c", "mkdir -p \"$1\" && { [ -e \"$1/plugins.json\" ] || echo '{}' > \"$1/plugins.json\"; }", "sh", root.dir] // i18n: not text
         onExited: code => {
             if (code === 0)
                 file.reload();
@@ -91,7 +91,7 @@ Singleton {
             onStreamFinished: {
                 const found = Rules.listing(text);
                 if (found.length === 0 && text.trim() !== "[]")
-                    console.warn("isla-plugin list: no usable listing, plugins are off");
+                    console.warn("isla-plugin list: no usable listing, plugins are off"); // i18n: not text
                 root.entries = Rules.gate(found, root.enabled);
             }
         }

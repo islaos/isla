@@ -63,10 +63,10 @@ Column {
 
     function gameLine(game) {
         if (game.exes.length === 0)
-            return "No program found in its folder";
+            return qsTr("No program found in its folder");
         if (game.exes.length === 1)
-            return taken(game.exes[0]) ? "Already an exception" : Rules.programLine(game.exes[0].exe, game.exes[0].wine);
-        return game.exes.length + " programs, pick one";
+            return taken(game.exes[0]) ? qsTr("Already an exception") : Rules.programLine(game.exes[0].exe, game.exes[0].wine);
+        return qsTr("%n program(s), pick one", "", game.exes.length);
     }
 
     width: parent ? parent.width : 0
@@ -79,8 +79,8 @@ Column {
         x: 4
         width: parent.width - 8
         glyph: Theme.glyph.search
-        label: "Search your Steam games"
-        placeholder: "Search your Steam games"
+        label: qsTr("Search your Steam games")
+        placeholder: qsTr("Search your Steam games")
         focused: picker.focusAt === 0
         onTyped: text => {
             picker.query = text;
@@ -94,13 +94,13 @@ Column {
         x: 12
         width: parent.width - 24
         visible: Games.libraryState === "loading"
-        label: "Reading the Steam library"
+        label: qsTr("Reading the Steam library")
     }
 
     ErrorLine {
         x: 12
         width: parent.width - 24
-        text: Games.libraryState === "failed" ? "The Steam library can't be read. Close Add game and open it again." : ""
+        text: Games.libraryState === "failed" ? qsTr("The Steam library can't be read. Close Add game and open it again.") : ""
     }
 
     Repeater {
@@ -114,8 +114,8 @@ Column {
             compact: true
             glyph: program ? "" : Theme.glyph.gamepad
             glyphColor: Theme.inkDim
-            title: program ? (modelData.program.wine ? modelData.program.exe + ".exe" : modelData.program.exe) : modelData.game.name
-            sub: program ? (picker.taken(modelData.program) ? "Already an exception" : modelData.program.wine ? "Through Proton" : "Native") : picker.gameLine(modelData.game)
+            title: program ? (modelData.program.wine ? modelData.program.exe + ".exe" : modelData.program.exe) : modelData.game.name // i18n: not text
+            sub: program ? (picker.taken(modelData.program) ? qsTr("Already an exception") : modelData.program.wine ? qsTr("Through Proton") : qsTr("Native")) : picker.gameLine(modelData.game)
             trail: program ? "" : modelData.game.exes.length > 1 ? (picker.opened === modelData.game.appid ? Theme.glyph.chevronUp : Theme.glyph.chevronDown) : ""
             focused: picker.focusAt === index + 1
             onClicked: picker.pick(modelData)

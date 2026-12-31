@@ -22,7 +22,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         diameter: 28
         glyph: FileIcons.up
-        label: "Up"
+        label: qsTr("Up")
         available: bar.dir !== ""
         onClicked: bar.up()
     }

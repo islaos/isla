@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
 import qs.services.state
+import "../../../services/i18n/fill.js" as Fill
 
 // A card showing `entry` (a stat of the existing or the incoming file)
 // under `title`: "Folder" or its size, then "modified" and its date.
@@ -42,7 +43,7 @@ Rectangle {
         }
         Text {
             width: parent.width
-            text: card.entry ? (card.entry.dir ? "Folder" : Files.formatSize(card.entry.size)) + ", modified " + Files.formatDate(card.entry.mtime) : ""
+            text: card.entry ? Fill.fill(qsTr("%1, modified %2"), [card.entry.dir ? qsTr("Folder") : Files.formatSize(card.entry.size), Files.formatDate(card.entry.mtime)]) : ""
             elide: Text.ElideRight
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)

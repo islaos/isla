@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.files
 import qs.services.state
 import qs.ui
+import "../../../../services/i18n/fill.js" as Fill
 
 // The mock's Usage (Sidebar.jsx): the line in `ink` at 12, a 4 px bar on
 // `fill` with Drive's part in the accent and Gmail and Photos' in
@@ -19,13 +20,17 @@ Column {
     readonly property real usedPart: total > 0 ? (account ? account.used || 0 : total - free) / total : 0
     readonly property real otherPart: account && total > 0 ? (account.other || 0) / total : 0
 
+    function freeText() {
+        return Fill.fill(qsTr("%1 free of %2"), [Files.formatSize(foot.free), Files.formatSize(foot.total)]);
+    }
+
     spacing: 7
     Accessible.role: Accessible.StaticText
-    Accessible.name: Files.formatSize(free) + " free of " + Files.formatSize(total) + (account ? ", Drive " + Files.formatSize(account.used || 0) + ", Mail and photos " + Files.formatSize(account.other || 0) : "")
+    Accessible.name: freeText() + (account ? Fill.fill(qsTr(", Drive %1, Mail and photos %2"), [Files.formatSize(account.used || 0), Files.formatSize(account.other || 0)]) : "")
 
     Text {
         width: parent.width
-        text: Files.formatSize(foot.free) + " free of " + Files.formatSize(foot.total)
+        text: foot.freeText()
         elide: Text.ElideRight
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
@@ -59,7 +64,7 @@ Column {
         spacing: 12
 
         Repeater {
-            model: [["Drive", Theme.accent], ["Mail and photos", Theme.warning]]
+            model: [["Drive", Theme.accent], [qsTr("Mail and photos"), Theme.warning]] // i18n: not text
 
             Row {
                 id: legend

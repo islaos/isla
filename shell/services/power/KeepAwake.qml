@@ -104,7 +104,7 @@ Singleton {
     // holds a systemd idle inhibitor, which isla-idle still honours. It dies
     // with the island: setpriv's parent death signal, on both processes.
     Process {
-        running: root.on && !!Quickshell.env("ISLA_LOCKER") && !IdleSettings.appsKeepAwake
-        command: ["setpriv", "--pdeathsig", "TERM", "systemd-inhibit", "--what=idle", "--who=Isla", "--why=Keep awake", "--mode=block", "setpriv", "--pdeathsig", "TERM", "sleep", "infinity"]
+        running: root.on && !!Quickshell.env("ISLA_LOCKER") && !IdleSettings.appsKeepAwake // i18n: not text
+        command: ["setpriv", "--pdeathsig", "TERM", "systemd-inhibit", "--what=idle", "--who=Isla", "--why=Keep awake", "--mode=block", "setpriv", "--pdeathsig", "TERM", "sleep", "infinity"] // i18n: not text
     }
 }

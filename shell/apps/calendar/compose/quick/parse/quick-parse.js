@@ -4,47 +4,32 @@
 .import "quick-rules.js" as Rules
 .import "quick-day.js" as Day
 .import "quick-time.js" as Time
+.import "quick-pt.js" as Pt
 
 const LONG = 0; // Locale.LongFormat
 const SHORT = 1; // Locale.ShortFormat
 
-// The locale's words (Qt.locale()), folded:
-// { days: [7 long, Sunday first], shortDays, months: [12 long], shortMonths, dayFirst }.
-function localeNames(locale) {
-    const days = [];
-    const shortDays = [];
-    const months = [];
-    const shortMonths = [];
-    for (let i = 0; i < 7; i++) {
-        days.push(Dates.fold(locale.dayName(i, LONG)));
-        shortDays.push(Dates.fold(locale.dayName(i, SHORT)).replace(/\.$/, ""));
-    }
-    for (let i = 0; i < 12; i++) {
-        months.push(Dates.fold(locale.monthName(i, LONG)));
-        shortMonths.push(Dates.fold(locale.monthName(i, SHORT)).replace(/\.$/, ""));
-    }
-    return {
-        days: days,
-        shortDays: shortDays,
-        months: months,
-        shortMonths: shortMonths,
-        dayFirst: /^\W*d/i.test(locale.dateFormat(SHORT)),
-    };
+// `count` names of each locale, folded, one locale after the other.
+function named(locales, method, count, form) {
+    return locales.flatMap((locale) =>
+        Array.from({ length: count }, (_, i) => Dates.fold(locale[method](i, form)).replace(/\.$/, ""))
+    );
 }
 
-// "#personal" -> Personal, "#family" -> Family, "#team" -> Reservations team (writable `calendars`).
-function calendarOf(tag, calendars) {
-    const t = Dates.fold(tag);
-    if (t.length < 3) return null;
-    return (
-        calendars.find((c) => Dates.fold(c.name).startsWith(t)) ||
-        calendars.find((c) =>
-            Dates.fold(c.name)
-                .split(" ")
-                .some((w) => w.startsWith(t))
-        ) ||
-        null
-    );
+// The locale's words (Qt.locale()), folded:
+// { days: [7 long, Sunday first], shortDays, months: [12 long], shortMonths, dayFirst }.
+// Portuguese holds the English ones after its own: both are read.
+function localeNames(locale) {
+    const pt = String(locale.name).startsWith("pt");
+    const locales = pt ? [locale, Qt.locale("en_US")] : [locale]; // i18n: not text
+    return {
+        days: named(locales, "dayName", 7, LONG), // i18n: not text
+        shortDays: named(locales, "dayName", 7, SHORT), // i18n: not text
+        months: named(locales, "monthName", 12, LONG), // i18n: not text
+        shortMonths: named(locales, "monthName", 12, SHORT), // i18n: not text
+        dayFirst: /^\W*d/i.test(locale.dateFormat(SHORT)),
+        pt: pt,
+    };
 }
 
 const MEET = [/\s(?:with|on|via|over) (?:google )?meet(?=\s)/i, /\s(?:video call|meet)(?=\s)/i];
@@ -56,19 +41,19 @@ function parseFlags(s, out, calendars) {
     const m = Rules.take(s, TAG);
     if (m) {
         out.tag = m[1];
-        out.calendar = calendarOf(m[1], calendars);
+        out.calendar = Rules.calendarOf(m[1], calendars);
     }
     const found = MEET.map((re) => Rules.take(s, re));
-    out.meet = found.some(Boolean);
-    out.allDay = !!Rules.take(s, ALL_DAY);
+    out.meet = found.some(Boolean) || out.meet;
+    out.allDay = !!Rules.take(s, ALL_DAY) || out.allDay;
 }
 
 // What is left is the title, capitalised, without a trailing "and" or comma.
-function titleOf(text) {
+function titleOf(text, pt) {
     const t = text
         .replace(/\s+/g, " ")
         .trim()
-        .replace(/\s(?:and|,)$/i, "");
+        .replace(pt ? /\s(?:and|e|,)$/i : /\s(?:and|,)$/i, "");
     return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
@@ -88,13 +73,14 @@ function parse(text, now, calendars, names) {
         calendar: null,
         meet: false,
     };
+    if (names.pt) Pt.parse(s, out);
     parseFlags(s, out, calendars);
     Time.parseLength(s, out);
     out.day = Day.parseDay(s, base, names);
-    out.start = out.start || Rules.first(s, Time.TIMES, null);
+    out.start = out.start || Rules.first(s, names.pt ? Pt.TIMES.concat(Time.TIMES) : Time.TIMES, null);
     if (out.start && !out.day) out.day = base;
     if (out.allDay) out.start = null;
-    out.title = titleOf(s.text);
+    out.title = titleOf(s.text, names.pt);
     return out;
 }
 

@@ -23,7 +23,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         visible: !preview.target
         wrapMode: Text.WordWrap
-        text: preview.query.trim() !== "" ? "Couldn't read that date" : Parse.hint()
+        text: preview.query.trim() !== "" ? qsTr("Couldn't read that date") : Parse.hint()
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: preview.query.trim() !== "" ? Theme.danger : Theme.inkFaint
@@ -60,7 +60,7 @@ Item {
             Text {
                 width: parent.width
                 elide: Text.ElideRight
-                text: preview.target ? preview.target.how + " · " + (preview.count ? preview.count + (preview.count === 1 ? " event" : " events") : "free") : ""
+                text: preview.target ? preview.target.how + " · " + (preview.count ? qsTr("%n event(s)", "", preview.count) : qsTr("free")) : ""
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.inkFaint
@@ -73,7 +73,7 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: 4
             anchors.verticalCenter: parent.verticalCenter
-            key: "Enter"
+            key: "Enter" // i18n: not text
         }
     }
 }

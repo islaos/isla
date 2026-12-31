@@ -28,13 +28,15 @@ Singleton {
     property int lastPage: 0
     property int total: 0
     property bool searching: false
-    // The last search's failure in words, "" for none.
-    property string error: ""
+    // The last search's failure code, "" for none, and whether it was a next page; `error` in words.
+    property string failure: ""
+    property bool failedMore: false
+    readonly property string error: failure === "" ? "" : Words.searchError(failure, failedMore)
     // The last search found a key in the keyring.
     property bool keyed: false
     // A keyring answered the last probe (true until one says otherwise).
     property bool keyring: true
-    readonly property string keyringError: keyring ? "" : Words.noKeyring
+    readonly property string keyringError: keyring ? "" : Words.noKeyring()
     // The id being downloaded, "" for none.
     property string busy: ""
     // Nothing searched yet.

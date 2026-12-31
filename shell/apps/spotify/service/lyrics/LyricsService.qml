@@ -85,7 +85,7 @@ Scope {
     }
 
     function fromEntry(entry) {
-        return entry.kind === "hit" ? Rec.fromRecord(entry.record, clock) : Rec.empty("missing");
+        return entry.kind === "hit" ? Rec.fromRecord(entry.record, clock) : Rec.empty("missing"); // i18n: not text
     }
 
     function apply(id, entry) {

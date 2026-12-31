@@ -29,7 +29,7 @@ Sheet {
         phase = "name";
         remote = "";
         again = false;
-        field.text = Files.drive.accounts.length === 0 ? "Personal" : "";
+        field.text = Files.drive.accounts.length === 0 ? "Personal" : ""; // i18n: not text
         open = true;
         field.focusAll();
     }
@@ -124,7 +124,7 @@ Sheet {
 
     Text {
         visible: !sheet.again
-        text: "Name in Files"
+        text: qsTr("Name in Files")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkDim

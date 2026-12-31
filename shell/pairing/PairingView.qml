@@ -91,7 +91,7 @@ Activity {
         guard.focusKeys();
     }
 
-    name: "pairing"
+    name: "pairing" // i18n: not text
     priority: 110
     covers: true
     keyboard: (asked?.started ?? false) || clicked

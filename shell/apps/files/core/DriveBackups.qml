@@ -65,7 +65,7 @@ DriveCopies {
         for (const want of ["signedOut", "uploadLimit", "offline"])
             if (states.some(s => s.reason === want && (s.state === "failed" || s.state === "waiting")))
                 return want;
-        return states.some(s => s.state === "running") ? "running" : "";
+        return states.some(s => s.state === "running") ? "running" : ""; // i18n: not text
     }
 
     DrivePacked {

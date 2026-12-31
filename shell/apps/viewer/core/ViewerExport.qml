@@ -20,16 +20,16 @@ QtObject {
 
     function start(picture, name, done) {
         if (pending !== null)
-            return "busy";
+            return "busy"; // i18n: not text
         if (!picture)
             return "not-ready";
         if (picture.status === "error")
-            return picture.error || "failed";
+            return picture.error || "failed"; // i18n: not text
         if (picture.status !== "ready")
             return "not-ready";
         if (!picture.exportable)
             return "too-large";
-        const dir = Quickshell.env("XDG_RUNTIME_DIR");
+        const dir = Quickshell.env("XDG_RUNTIME_DIR"); // i18n: not text
         if (!dir)
             return "no-runtime";
         const handler = (path, ok, error) => job.exported(path, ok, error);
@@ -43,7 +43,7 @@ QtObject {
         if (picture.exportPng(pending.path))
             return "";
         cancel();
-        return picture.exportable ? "failed" : "too-large";
+        return picture.exportable ? "failed" : "too-large"; // i18n: not text
     }
 
     function cancel() {

@@ -119,7 +119,7 @@ Singleton {
 
     function go(workspace) {
         const id = workspace.id;
-        defer.later(() => Hyprland.dispatch('hl.dsp.focus({ workspace = "' + id + '" })'));
+        defer.later(() => Hyprland.dispatch('hl.dsp.focus({ workspace = "' + id + '" })')); // i18n: not text
     }
 
     // A click on a window: it takes focus, on its workspace.
@@ -137,7 +137,7 @@ Singleton {
     function move(toplevel, workspace) {
         if (!shown || !toplevel || !workspace || toplevel.workspace === workspace)
             return;
-        Hyprland.dispatch('hl.dsp.window.move({ workspace = "' + workspace.id + '", follow = false, window = "address:0x' + WindowPlaces.bare(toplevel.address) + '" })');
+        Hyprland.dispatch('hl.dsp.window.move({ workspace = "' + workspace.id + '", follow = false, window = "address:0x' + WindowPlaces.bare(toplevel.address) + '" })'); // i18n: not text
         refresh.restart();
     }
 

@@ -14,7 +14,7 @@ QtObject {
     // next file before it is replaced.
     property var current: null
     // Extra meta the body learns (pages, duration).
-    property string detail: ""
+    property var detail: "" // the meta line's words, or a PDF's page count
     // The default app's name for the Open button.
     property string appName: ""
     // readText's answer for `current`.
@@ -129,7 +129,7 @@ QtObject {
     function cardNote() {
         if (failure !== "")
             return failure;
-        return current && !current.dir ? "No preview for this kind of file" : "";
+        return current && !current.dir ? qsTr("No preview for this kind of file") : "";
     }
 
     // Google's own documents have no size to show.

@@ -11,21 +11,21 @@ QtObject {
                 header: item.tooltipTitle || item.title || item.id
             },
             {
-                text: "Open",
+                text: qsTr("Open"),
                 glyph: Theme.glyph.openInNew,
                 action: () => row.open(item)
             }
         ];
         if (item.hasMenu)
             rows.push({
-                text: "App menu",
+                text: qsTr("App menu"),
                 glyph: Theme.glyph.dotsCircle,
                 action: () => row.showMenuRequested(item)
             });
         rows.push({
             separator: true
         }, {
-            text: "Quit",
+            text: qsTr("Quit"),
             glyph: Theme.glyph.close,
             danger: true,
             enabled: quit.canQuit,

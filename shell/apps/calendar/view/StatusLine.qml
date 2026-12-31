@@ -105,36 +105,39 @@ Item {
             model: status.selected ? [
                 {
                     keys: ["E"],
-                    text: "Edit"
+                    text: qsTr("Edit")
                 },
                 {
+                    // i18n: not text
                     keys: ["Del"],
-                    text: "Delete"
+                    text: qsTr("Delete")
                 },
                 {
                     keys: ["J"],
-                    text: "Join"
+                    text: qsTr("Join")
                 },
                 {
+                    // i18n: not text
                     keys: ["Esc"],
-                    text: "Deselect"
+                    text: qsTr("Deselect")
                 }
             ] : [
                 {
                     keys: ["N"],
-                    text: "New"
+                    text: qsTr("New")
                 },
                 {
                     keys: ["T"],
-                    text: "Today"
+                    text: qsTr("Today")
                 },
                 {
                     keys: ["1", "2", "3"],
-                    text: "Views"
+                    text: qsTr("Views")
                 },
                 {
+                    // i18n: not text
                     keys: ["Esc"],
-                    text: "Close"
+                    text: qsTr("Close")
                 }
             ]
 

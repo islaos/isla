@@ -19,7 +19,7 @@ Rectangle {
     scale: mouse.pressed ? 0.94 : 1
 
     Accessible.role: Accessible.Button
-    Accessible.name: refreshing ? "Syncing calendar…" : "Refresh calendar"
+    Accessible.name: refreshing ? qsTr("Syncing calendar…") : qsTr("Refresh calendar")
 
     Glyph {
         id: icon

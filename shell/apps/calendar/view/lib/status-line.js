@@ -6,33 +6,38 @@
 // { glyph, text, warn?, faint?, spin?, fix?, account?, after? } for `store` (CalendarStore), its connected `accounts`, those not ok (`bad`) and the minutes since the sync (`ago`).
 function line(store, accounts, bad, ago) {
     const s = store.status;
-    const plural = accounts.length === 1 ? " account" : " accounts";
-    if (s === "signedOut") return { glyph: G.alert, text: "No accounts", faint: true };
+    const n = accounts.length;
+    if (s === "signedOut") return { glyph: G.alert, text: qsTr("No accounts"), faint: true };
     if (s === "offline")
         return {
             glyph: G.wifiOff,
-            text: "Offline. Showing events synced at " + (store.offlineSince ? Dates.hm(store.offlineSince) : "--:--"),
+            text: qsTr("Offline. Showing events synced at %1").arg(
+                store.offlineSince ? Dates.hm(store.offlineSince) : "--:--"
+            ),
             warn: true,
         };
     if (s === "loading" || store.refreshing)
-        return { glyph: G.sync, text: "Syncing " + accounts.length + plural, spin: true };
+        return { glyph: G.sync, text: qsTr("Syncing %n account(s)", "", n), spin: true };
     if (bad.length) return problem(bad[0], ago);
-    const syncText = ago === 0 ? "Synced just now" : "Synced " + ago + " min ago";
-    return { glyph: G.checkCircleOutline, text: syncText + ", " + accounts.length + plural };
+    const text =
+        ago === 0
+            ? qsTr("Synced just now, %n account(s)", "", n)
+            : qsTr("Synced %1 min ago, %n account(s)", "", n).arg(ago);
+    return { glyph: G.checkCircleOutline, text };
 }
 
 function problem(a, ago) {
     const texts = {
-        reauth: a.label + " needs to sign in again",
-        blocked: a.label + " blocked by the administrator",
-        ics: a.label + " read only (ICS)",
+        reauth: qsTr("%1 needs to sign in again").arg(a.label),
+        blocked: qsTr("%1 blocked by the administrator").arg(a.label),
+        ics: qsTr("%1 read only (ICS)").arg(a.label),
     };
     return {
         glyph: a.state === "ics" ? G.rss : G.accountAlert,
         text: texts[a.state] || a.label + ": " + (a.reason || a.state),
         warn: a.state !== "ics",
-        fix: a.state === "reauth" ? "Sign in" : a.state === "blocked" ? "See options" : "",
+        fix: a.state === "reauth" ? qsTr("Sign in") : a.state === "blocked" ? qsTr("See options") : "",
         account: a,
-        after: "· synced " + ago + " min ago",
+        after: qsTr("· synced %1 min ago").arg(ago),
     };
 }

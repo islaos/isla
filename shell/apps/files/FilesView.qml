@@ -80,7 +80,7 @@ Activity {
         desk: view
     }
 
-    name: "files"
+    name: "files" // i18n: not text
     priority: 95
     keyboard: true
     canKeepOpen: true

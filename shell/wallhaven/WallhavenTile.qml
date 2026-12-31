@@ -35,7 +35,7 @@ Item {
     signal applied
 
     Accessible.role: Accessible.RadioButton
-    Accessible.name: pixels.replace("x", " by ") + (purity !== "sfw" ? ", " + purity : "")
+    Accessible.name: qsTr("%1 by %2").arg(pixels.split("x")[0]).arg(pixels.split("x")[1]) + (purity === "sfw" ? "" : ", " + (purity === "nsfw" ? purity : qsTr("sketchy")))
     Accessible.checkable: true
     Accessible.checked: selected
     Accessible.onPressAction: picked()
@@ -92,7 +92,7 @@ Item {
                 // The loading bar takes its place while the image downloads.
                 visible: thumb.status === Image.Ready && !tile.downloading
                 elide: Text.ElideRight
-                text: tile.pixels + (tile.purity === "sfw" ? "" : tile.purity === "nsfw" ? ", NSFW" : ", Sketchy")
+                text: tile.pixels + (tile.purity === "sfw" ? "" : tile.purity === "nsfw" ? ", NSFW" : ", " + qsTr("Sketchy")) // i18n: not text
                 textFormat: Text.PlainText
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
@@ -108,7 +108,7 @@ Item {
                 width: parent.width - 24
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 12
-                label: tile.downloading ? "Downloading" : "Loading"
+                label: tile.downloading ? qsTr("Downloading") : qsTr("Loading")
                 visible: tile.downloading || (thumb.status !== Image.Ready && !tile.broken)
             }
         }

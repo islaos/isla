@@ -51,7 +51,7 @@ Item {
         dim: true
         glyph: Theme.glyph.close
         glyphSize: 15
-        label: "Close"
+        label: qsTr("Close")
         onClicked: head.close()
     }
 }

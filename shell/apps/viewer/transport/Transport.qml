@@ -71,8 +71,8 @@ Rectangle {
             filled: true
             glyphSize: 20
             glyph: transport.paused ? Theme.glyph.play : Theme.glyph.pause
-            tipTitle: transport.paused ? "Play" : "Pause"
-            tipKey: "Space"
+            tipTitle: transport.paused ? qsTr("Play") : qsTr("Pause")
+            tipKey: "Space" // i18n: not text
             tips: transport.tips
             onClicked: transport.toggle()
         }
@@ -93,7 +93,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             available: transport.video !== null && transport.video.hasAudio
             glyph: transport.playback.muted || transport.playback.volume === 0 ? Theme.glyph.volumeOff : Theme.glyph.volumeHigh
-            tipTitle: transport.playback.muted ? "Unmute" : "Mute"
+            tipTitle: transport.playback.muted ? qsTr("Unmute") : qsTr("Mute")
             tipKey: "M"
             tips: transport.tips
             onClicked: transport.playback.muted = !transport.playback.muted
@@ -109,7 +109,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             glyph: Theme.glyph.repeat
             on: transport.playback.loop
-            tipTitle: "Loop"
+            tipTitle: qsTr("Loop")
             tipKey: "R"
             tips: transport.tips
             onClicked: transport.playback.loop = !transport.playback.loop
@@ -118,7 +118,7 @@ Rectangle {
             id: speeds
 
             anchors.verticalCenter: parent.verticalCenter
-            options: [[0.5, "0.5x", "Speed", "[ ]"], [1, "1x", "Speed", "[ ]"], [1.5, "1.5x", "Speed", "[ ]"], [2, "2x", "Speed", "[ ]"]]
+            options: [[0.5, "0.5x", qsTr("Speed"), "[ ]"], [1, "1x", qsTr("Speed"), "[ ]"], [1.5, "1.5x", qsTr("Speed"), "[ ]"], [2, "2x", qsTr("Speed"), "[ ]"]]
             chosen: [transport.playback.speed]
             tips: transport.tips
             onPicked: value => transport.playback.speed = value

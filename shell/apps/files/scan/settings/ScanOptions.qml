@@ -21,7 +21,7 @@ Column {
     enabled: !form.controller.busy
 
     ScanLabel {
-        text: "Resolution (dpi)"
+        text: qsTr("Resolution (dpi)")
     }
     PrintSegmented {
         options: ScanChoices.resolutionOptions(form.controller.caps, form.controller.resolution)
@@ -30,7 +30,7 @@ Column {
     }
 
     ScanLabel {
-        text: "Color"
+        text: qsTr("Color")
     }
     PrintSegmented {
         options: ScanChoices.colorOptions(form.controller.caps)
@@ -39,7 +39,7 @@ Column {
     }
 
     ScanLabel {
-        text: "Save as"
+        text: qsTr("Save as")
     }
     PrintSegmented {
         options: ScanChoices.formatOptions()
@@ -48,7 +48,7 @@ Column {
     }
 
     ScanLabel {
-        text: "Name"
+        text: qsTr("Name")
     }
     Rectangle {
         width: parent.width
@@ -79,7 +79,7 @@ Column {
     }
 
     ScanLabel {
-        text: "Into"
+        text: qsTr("Into")
     }
     Row {
         width: parent.width

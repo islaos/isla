@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
 import qs.services.state
+import "../../../../services/i18n/fill.js" as Fill
 
 Column {
     id: name
@@ -30,7 +31,7 @@ Column {
     Text {
         width: parent.width
         visible: name.showsSpace
-        text: name.showsSpace ? Files.formatSize(name.place.free) + " free of " + Files.formatSize(name.place.total) : ""
+        text: name.showsSpace ? Fill.fill(qsTr("%1 free of %2"), [Files.formatSize(name.place.free), Files.formatSize(name.place.total)]) : ""
         elide: Text.ElideRight
         font.family: Theme.font
         font.pixelSize: Theme.fs(11)

@@ -3,8 +3,8 @@
 
 function code(name) {
     const n = String(name || "").toLowerCase();
-    if (n.indexOf("brazil") >= 0) return "BR";
-    if (n.indexOf("english (us)") >= 0 || n === "english") return "US";
+    if (n.indexOf("brazil") >= 0) return "BR"; // i18n: not text
+    if (n.indexOf("english (us)") >= 0 || n === "english") return "US"; // i18n: not text
     const m = String(name || "").match(/\(([^)]+)\)/);
     return (m ? m[1] : String(name || "")).slice(0, 3).toUpperCase();
 }

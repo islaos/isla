@@ -20,7 +20,7 @@ import qs.services.core
 Singleton {
     id: root
 
-    readonly property string opener: Quickshell.env("ISLA_XDG_OPEN") || "xdg-open"
+    readonly property string opener: Quickshell.env("ISLA_XDG_OPEN") || "xdg-open" // i18n: not text
 
     // `title` "Screenshot captured" or "Annotated screenshot"; `where`
     // the folder's label ("Pictures/Screenshots").
@@ -28,7 +28,9 @@ Singleton {
         const wait = notice.createObject(root, {
             path: path,
             folder: folder,
-            command: ["notify-send", "--app-name=Screenshot", "--icon=" + path, "--hint=string:image-path:" + path, "--action=default=Open", "--action=edit=Edit", "--action=folder=Folder", "--wait", title, "Copied, and saved to " + where]
+            // The app name is what Do not disturb and mutes know the notice by.
+            command: ["notify-send", "--app-name=Screenshot", "--icon=" + path, "--hint=string:image-path:" + path] // i18n: not text
+            .concat(["--action=default=" + qsTr("Open"), "--action=edit=" + qsTr("Edit"), "--action=folder=" + qsTr("Folder"), "--wait", title, qsTr("Copied, and saved to %1").arg(where)]) // i18n: not text
         });
         wait.running = true;
     }

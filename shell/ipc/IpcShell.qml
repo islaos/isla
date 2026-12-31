@@ -107,9 +107,9 @@ IpcHandler {
     // Persisted, like the Island settings row.
     function appearance(mode: string): string {
         if (["auto", "light", "dark"].indexOf(mode) < 0)
-            return "appearance is auto, light or dark";
+            return "appearance is auto, light or dark"; // i18n: not text
         IslaState.setIslandPref("appearance", mode);
-        return "ok";
+        return "ok"; // i18n: not text
     }
 
     // The glance carousel of the focused monitor (gestures SPEC 7):

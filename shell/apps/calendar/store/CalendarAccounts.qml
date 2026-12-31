@@ -72,7 +72,7 @@ CalendarPrefs {
         pref("setUp", true);
         const a = store.account(accountId);
         if (a && !on)
-            store.saved(a.label + " disconnected from Isla");
+            store.saved(qsTr("%1 disconnected from Isla").arg(a.label));
     }
 
     function setIcs(accountId, url, cb) {
@@ -82,7 +82,7 @@ CalendarPrefs {
         }, (ok, r, message) => {
             const a = store.account(accountId);
             if (ok && a)
-                store.saved(a.label + " is read only (ICS)");
+                store.saved(qsTr("%1 is read only (ICS)").arg(a.label));
             if (cb)
                 cb(ok, ok ? r : {
                     error: r,

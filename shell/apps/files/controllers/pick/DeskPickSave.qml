@@ -48,12 +48,12 @@ QtObject {
     // What is wrong with `name` as a file to save here, "" when nothing.
     function nameProblem(name) {
         if (name === "")
-            return "Type a name";
+            return qsTr("Type a name");
         if (name.indexOf("/") >= 0)
-            return "A name cannot contain “/”";
+            return qsTr("A name cannot contain “/”");
         if (name === "." || name === "..")
-            return "Not a valid name";
-        return pick.canWrite() ? "" : "Choose a folder to save in";
+            return qsTr("Not a valid name");
+        return pick.canWrite() ? "" : qsTr("Choose a folder to save in");
     }
 
     // Saves as `text` in this folder: a bad name is refused in the bar,
@@ -82,7 +82,7 @@ QtObject {
                 root.pick.history.navigate(target);
                 root.setName(asked.name, true);
             } else {
-                root.pick.confirm.ask("Replace “" + name + "”?", "A file with this name already exists in “" + Files.baseName(dir) + "”. Replacing it overwrites what it holds.", "Replace", () => root.pick.finish([target]), target);
+                root.pick.confirm.ask(qsTr("Replace “%1”?").arg(name), qsTr("A file with this name already exists in “%1”. Replacing it overwrites what it holds.").arg(Files.baseName(dir)), qsTr("Replace"), () => root.pick.finish([target]), target);
             }
         });
     }

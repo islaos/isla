@@ -40,6 +40,11 @@ Singleton {
         return masks(n) ? qsTr("New message") : n.body;
     }
 
+    // A fake's words: a name as it is, a sentence as a function so it follows the language.
+    function text(words) {
+        return typeof words === "function" ? words() : words;
+    }
+
     // Sends the next fake of `kind` (fakes.js); false for an unknown kind.
     function send(kind) {
         const list = Fakes.notices[kind];
@@ -59,7 +64,7 @@ Singleton {
         const svg = f.face ? Fakes.faceSvg(f.face, f.hue, Theme.font) : "";
         sender.createObject(root, {
             opens: f.opens,
-            command: ["sh", "-c", "[ -z \"$2\" ] || { mkdir -p \"$(dirname \"$1\")\" && printf '%s' \"$2\" > \"$1\"; }; shift 2; exec \"$@\"", "sh", path, svg].concat(args, ["--", f.summary, f.body]) // i18n: not text
+            command: ["sh", "-c", "[ -z \"$2\" ] || { mkdir -p \"$(dirname \"$1\")\" && printf '%s' \"$2\" > \"$1\"; }; shift 2; exec \"$@\"", "sh", path, svg].concat(args, ["--", text(f.summary), text(f.body)]) // i18n: not text
         });
         return true;
     }

@@ -44,7 +44,7 @@ MediaSource {
     // "none" (nothing to drive) or "unsupported".
     function mediaKey(action) {
         if (["playPause", "play", "pause", "next", "previous"].indexOf(action) < 0)
-            return "unsupported";
+            return "unsupported"; // i18n: not text
         if (keysToSpotify()) {
             Spotify.hold(keyHold);
             keyHold.restart();
@@ -52,12 +52,12 @@ MediaSource {
                 spotifyKey(action);
             else
                 _pendingKey = action;
-            return "spotify";
+            return "spotify"; // i18n: not text
         }
         if (player === null)
-            return "none";
+            return "none"; // i18n: not text
         mprisKey(action);
-        return "mpris";
+        return "mpris"; // i18n: not text
     }
 
     function keysToSpotify() {

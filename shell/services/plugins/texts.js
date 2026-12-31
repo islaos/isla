@@ -3,7 +3,7 @@
 
 // The languages to try for "pt_BR": pt-BR, pt, then en.
 function order(code) {
-    return [code.replace("_", "-"), code.split("_")[0], "en"];
+    return [code.replace("_", "-"), code.split("_")[0], "en"]; // i18n: not text
 }
 
 // Portuguese and French count 0 and 1 as one; the rest here only 1.
@@ -33,10 +33,10 @@ function setting(texts, code, spec) {
     if (!spec) return spec;
     const own = (name, fallback) => manifest(texts, code, "settings." + spec.key + "." + name, fallback);
     const words = {
-        label: own("label", spec.label),
-        description: own("description", spec.description),
+        label: own("label", spec.label), // i18n: not text
+        description: own("description", spec.description), // i18n: not text
     };
     if (spec.choices)
-        words.choices = spec.choices.map((c) => ({ value: c.value, label: own("choices." + c.value, c.label) }));
+        words.choices = spec.choices.map((c) => ({ value: c.value, label: own("choices." + c.value, c.label) })); // i18n: not text
     return Object.assign({}, spec, words);
 }

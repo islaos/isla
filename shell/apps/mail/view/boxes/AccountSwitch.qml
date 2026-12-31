@@ -63,7 +63,8 @@ Column {
         color: mouse.containsMouse ? Theme.fill : Qt.alpha(Theme.fill, 0)
 
         Accessible.role: Accessible.Button
-        Accessible.name: line.head ? "Account " + (line.account ? line.account.email : "") + (sw.rail ? ", switch to the next" : "") : "Switch to " + (line.account ? line.account.email : "")
+        readonly property string email: account ? account.email : ""
+        Accessible.name: line.head ? (sw.rail ? qsTr("Account %1, switch to the next") : qsTr("Account %1")).arg(email) : qsTr("Switch to %1").arg(email)
 
         Avatar {
             id: face

@@ -43,7 +43,7 @@ Item {
             height: 18
             elide: Text.ElideRight
             verticalAlignment: Text.AlignVCenter
-            text: mini.track ? mini.track.title : "Nothing playing"
+            text: mini.track ? mini.track.title : qsTr("Nothing playing")
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
@@ -66,7 +66,7 @@ Item {
                 width: parent.width - x
                 anchors.verticalCenter: parent.verticalCenter
                 elide: Text.ElideRight
-                text: mini.noticing ? Spotify.notice : mini.track ? mini.track.artists : "Type to search"
+                text: mini.noticing ? Spotify.notice : mini.track ? mini.track.artists : qsTr("Type to search")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 color: mini.noticing && Spotify.noticeKind === "error" ? Theme.danger : Theme.inkDim
@@ -113,7 +113,7 @@ Item {
         cursorShape: Qt.PointingHandCursor
         onClicked: mini.expand()
         Accessible.role: Accessible.Button
-        Accessible.name: "Show the player"
+        Accessible.name: qsTr("Show the player")
     }
 
     MiniButtons {

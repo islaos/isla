@@ -21,6 +21,7 @@ function parallel(tasks, cb) {
 
 // One GET: done({ ok, status, body, error }).
 function get(api, req, done) {
+    // i18n: not text
     api.request("GET", req.path, { query: req.query || {} }, (status, body, err) => {
         const ok = status === 200 && body !== null && body !== undefined;
         done({ ok: ok, status: status, body: body, error: ok ? "" : err || api.errorText(status, body) });

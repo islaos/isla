@@ -28,7 +28,7 @@ QtObject {
         if (polkit.current === null || !polkit.asked || polkit.busy || polkit.failed || !IslaSystem.available)
             return false;
         if (text === "") {
-            polkit.error = "Type your password to allow it.";
+            polkit.error = qsTr("Type your password to allow it.");
             return false;
         }
         const id = polkit.current.request;
@@ -50,7 +50,7 @@ QtObject {
             polkit.busy = false;
             if (code === "notAsked")
                 return;
-            polkit.error = "Could not check the password. Try again.";
+            polkit.error = qsTr("Could not check the password. Try again.");
             polkit.cleared();
         });
         return true;

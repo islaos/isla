@@ -102,11 +102,17 @@ jobs:
         with:
           cache: check${{ matrix.share != 'rest' && format('-{0}', matrix.share) || '' }}
 
-  # Beside the others, not after them: waiting added this job's whole time to
-  # every pull request, and ci-ok needs them all anyway.
-  e2e:
+  # The behaviour flows only: the shell's goldens carry the maintainer's theme
+  # and GPU, so they stay a local check (docs/quality/README.md).
+  flows:
+    name: flows (${{ matrix.shard }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Another number here is one more machine: the flows split evenly.
+        shard: [1, 2]
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
-    timeout-minutes: 110
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
@@ -118,30 +124,44 @@ jobs:
         run: tools/ci/runner/vm-setup.sh "$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#mesa.out)"
 
       # On its own, so building (about 40 minutes with no cache) never eats the
-      # flows' time. On GitHub's runners a failed flow also keeps the builds;
-      # VMX publishes its disk only when the whole job succeeds.
+      # flows' time, and a failed flow still keeps the builds.
       - name: Build
         timeout-minutes: 65
-        run: |
-          nix run .#ci-ui-check -- --build
-          nix run .#ci-storybook-check -- --build
+        run: nix run .#ci-ui-check -- --build
 
+      # One shard writes the cache: both build the same.
       - uses: ./tools/ci/runner/nix-save
+        if: matrix.shard == 1
         with:
           cache: e2e
 
-      # The behaviour flows only: the shell's goldens carry the maintainer's
-      # theme and GPU, so they stay a local check (docs/quality/README.md).
       - name: Shell flows
         timeout-minutes: 25
-        run: nix run .#ci-ui-check -- --flows
+        run: nix run .#ci-ui-check -- --flows --shard "${{ matrix.shard }}/${{ strategy.job-total }}"
+
+  storybook:
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - uses: ./tools/ci/runner/nix-setup
+        with:
+          cache: storybook
+
+      - name: Build
+        run: nix run .#ci-storybook-check -- --build
+
+      - uses: ./tools/ci/runner/nix-save
+        with:
+          cache: storybook
 
       - name: Storybook stories
         timeout-minutes: 15
         run: nix run .#ci-storybook-check
 
   ci-ok:
-    needs: [static, quality, check, e2e]
+    needs: [static, quality, check, flows, storybook]
     if: always()
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
     timeout-minutes: 5

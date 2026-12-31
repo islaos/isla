@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // The shell's UI regression check: drives an isla-sandbox through the named states and flows, compares shots with goldens and the mock.
 //
-// Usage: ui-check.mjs [--update] [--only NAME] [--states | --flows] [--config DIR]
+// Usage: ui-check.mjs [--update] [--only NAME] [--states | --flows] [--shard I/N] [--config DIR]
 //   --update   rewrite the shell goldens and the mock distances from this run
 //   --only     one state or flow by name
+//   --shard    the Ith of N even shares of the flows (CI runs each on a machine)
 //   --config   the shell config (default: ../../shell)
 // With ISLA_SANDBOX set it attaches to that sandbox and leaves it running.
 import { mkdtempSync } from "node:fs";
@@ -11,7 +12,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Sandbox } from "./lib/sandbox.mjs";
-import { parseArgs, sleep } from "./lib/run.mjs";
+import { parseArgs, shardOf, sleep } from "./lib/run.mjs";
 import { checkGolden, distance, goldenFile, readJson, writeJson } from "./lib/golden.mjs";
 import { STATES, WINDOW, reset, specProblems } from "./states.mjs";
 import { FLOWS, installBinds } from "./flows.mjs";
@@ -74,12 +75,13 @@ async function runFaked(config, states, o) {
 }
 
 async function main() {
-  const { flags, opts } = parseArgs(process.argv.slice(2), ["--only", "--config"]);
+  const { flags, opts } = parseArgs(process.argv.slice(2), ["--only", "--shard", "--config"]);
   const config = resolve(opts.get("--config") || join(HERE, "..", "..", "shell"));
   const only = opts.get("--only");
   // An attached sandbox keeps its own HOME, whose folder names would end up in the goldens.
   if (flags.has("--update") && process.env.ISLA_SANDBOX)
     throw new Error("--update cannot attach to ISLA_SANDBOX; unset it");
+  const flows = shardOf([...FLOWS, ...I18N_FLOWS, ...GLANCE_FLOWS], opts.get("--shard"));
   const o = {
     update: flags.has("--update"),
     out: mkdtempSync(join(tmpdir(), "isla-ui-")),
@@ -95,8 +97,7 @@ async function main() {
     if (!flags.has("--flows"))
       for (const s of pick([...STATES, ...I18N_STATES, ...GLANCE_STATES, ...SETTINGS_STATES]))
         results.push(await runState(sb, s, o));
-    if (!flags.has("--states"))
-      for (const f of pick([...FLOWS, ...I18N_FLOWS, ...GLANCE_FLOWS])) results.push(await runFlow(sb, f));
+    if (!flags.has("--states")) for (const f of pick(flows)) results.push(await runFlow(sb, f));
     if (!flags.has("--flows")) results.push(...(await runFaked(config, pick(I18N_FAKE_STATES), o)));
     done = true;
   } finally {

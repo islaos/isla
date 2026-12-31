@@ -41,3 +41,11 @@ export function parseArgs(argv, withValue = []) {
   }
   return { flags, opts, rest };
 }
+
+/** The `i`th of `n` even shares of `list`, for a spec "i/n" (1/3, 2/3, 3/3); all of it without one. */
+export function shardOf(list, spec) {
+  if (spec === undefined) return list;
+  const [, i, n] = (/^([1-9]\d*)\/([1-9]\d*)$/.exec(spec) || []).map(Number);
+  if (!(i <= n)) throw new Error(`--shard takes I/N with I from 1 to N, not ${spec}`);
+  return list.filter((_, at) => at % n === i - 1);
+}

@@ -1,0 +1,20 @@
+# Keeps what a CI job on main built, for the next runs of the same job.
+name: Save Nix builds
+description: Adds the job's builds to its Nix cache, on main only
+inputs:
+  cache:
+    description: The cache's name, as given to nix-setup
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Add to the Nix cache
+      shell: bash
+      run: tools/ci/runner/nix-cache.sh save
+
+    - name: Save the Nix cache
+      if: runner.environment == 'github-hosted' && github.ref == 'refs/heads/main'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/nix-cache
+        key: nix-${{ inputs.cache }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}

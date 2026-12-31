@@ -23,11 +23,11 @@ here, apply it again:
 
 ## Required checks
 
-A check's name is its job id (the jobs set no `name:`):
+A check's name is its job id (these two set no `name:`):
 
 |Check|Workflow|What it covers|
 |---|---|---|
-|`ci-ok`|`ci.yml`|succeeds only when `check` and `e2e` did|
+|`ci-ok`|`ci.yml`|succeeds only when every other job of the workflow did|
 |`policy`|`policy.yml`|PR title, coverage floors and baseline not loosened|
 
 GitHub blocks `pull_request_target` on public repositories by default, and

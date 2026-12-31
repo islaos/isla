@@ -6,14 +6,11 @@ use std::time::Instant;
 
 use serde_json::{Map, Value, json};
 
-use super::{Config, FIRST, Kinds, Msg, PROCESSES_EVERY, PROCESSES_FIRST, Watch, World, fake, host};
+use super::{Config, FIRST, Kinds, Msg, Watch, World, fake, host};
 use crate::proto;
+use schedule::Running;
 
-struct Running {
-    watch: Watch,
-    next: Instant,
-    processes_at: Instant,
-}
+mod schedule;
 
 /// The sampler thread's state.
 pub struct Worker {
@@ -62,17 +59,16 @@ impl Worker {
 
     /// Applies a watch in place and returns the reply.
     pub fn watch(&mut self, watch: Watch, now: Instant) -> Value {
-        if watch.kinds.has(Kinds::GPU) && self.gpu_allowed && self.gpu.is_none() {
+        let uses_gpu = watch.kinds.has(Kinds::GPU.with(Kinds::PROCESS_TABLE));
+        if uses_gpu && self.gpu_allowed && self.gpu.is_none() {
             self.gpu = Some(self.world.gpu());
         }
         let old = self.running.as_ref().map_or(Kinds::default(), |running| running.watch.kinds);
         let added = Kinds(watch.kinds.0 & !old.0);
-        self.world.baseline(added, now);
+        self.world.baseline(added, old, now);
         match &mut self.running {
             Some(running) => {
-                if added.has(Kinds::PROCESSES) {
-                    running.processes_at = processes_start(now);
-                }
+                running.restart_processes(added, old, now);
                 // New kinds report 500 ms after their baselines, never on a
                 // deadline a few ms away (a rate over a few ms is a spike);
                 // a shorter interval takes effect at once.
@@ -83,8 +79,7 @@ impl Worker {
                 running.watch = watch;
             }
             None => {
-                let processes_at = processes_start(now);
-                self.running = Some(Running { watch, next: now + FIRST, processes_at });
+                self.running = Some(Running::start(watch, now));
             }
         }
         let name = self.gpu_name();
@@ -106,14 +101,7 @@ impl Worker {
     pub fn tick(&mut self, now: Instant) -> Value {
         let Some(running) = &mut self.running else { return Value::Null };
         let interval = running.watch.interval;
-        let mut kinds = running.watch.kinds;
-        if kinds.has(Kinds::PROCESSES) {
-            if now.saturating_duration_since(running.processes_at) >= PROCESSES_EVERY {
-                running.processes_at = now;
-            } else {
-                kinds = kinds.without(Kinds::PROCESSES);
-            }
-        }
+        let mut kinds = running.due(now);
         running.next += interval;
         if running.next <= now {
             // Asleep or stalled: skip the missed ticks instead of bursting.
@@ -132,10 +120,4 @@ impl Worker {
     fn gpu_name(&self) -> Option<&str> {
         self.gpu.as_ref().and_then(Option::as_deref)
     }
-}
-
-/// The processes' first refresh comes 1 s after their baseline, then every
-/// 2 s: the card fills its list sooner than a full period.
-fn processes_start(now: Instant) -> Instant {
-    now.checked_sub(PROCESSES_EVERY - PROCESSES_FIRST).unwrap_or(now)
 }

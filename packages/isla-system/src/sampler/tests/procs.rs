@@ -5,20 +5,20 @@ use serde_json::{Value, json};
 use super::super::procs::{Procs, clean_name};
 use super::*;
 
-fn page() -> u64 {
+pub(super) fn page() -> u64 {
     // SAFETY: sysconf has no preconditions.
     u64::try_from(unsafe { libc::sysconf(libc::_SC_PAGESIZE) }).unwrap()
 }
 
 /// A /proc/<pid>/stat line: `ticks` split over utime and stime.
-fn line(pid: u32, comm: &str, flags: u64, ticks: u64, rss: u64) -> String {
+pub(super) fn line(pid: u32, comm: &str, flags: u64, ticks: u64, rss: u64) -> String {
     let (utime, stime) = (ticks / 2, ticks - ticks / 2);
     format!(
         "{pid} ({comm}) S 1 {pid} {pid} 0 -1 {flags} 0 0 0 0 {utime} {stime} 0 0 20 0 1 0 100 1000 {rss} 0 0"
     )
 }
 
-fn refresh(procs: &mut Procs, total: u64, lines: &[(u32, String)]) -> Option<Value> {
+pub(super) fn refresh(procs: &mut Procs, total: u64, lines: &[(u32, String)]) -> Option<Value> {
     procs.begin();
     for (pid, text) in lines {
         procs.add(*pid, text);

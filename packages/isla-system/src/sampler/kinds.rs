@@ -10,7 +10,7 @@ const DEFAULT_INTERVAL: f64 = 2000.0;
 
 /// A set of the kinds a watch asks for.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Kinds(pub(super) u8);
+pub struct Kinds(pub(super) u16);
 
 impl Kinds {
     pub const CPU: Kinds = Kinds(1);
@@ -21,7 +21,10 @@ impl Kinds {
     pub const SENSORS: Kinds = Kinds(32);
     pub const LOAD: Kinds = Kinds(64);
     pub const PROCESSES: Kinds = Kinds(128);
-    const NAMES: [(&str, Kinds); 8] = [
+    pub const PROCESS_TABLE: Kinds = Kinds(256);
+    /// The kinds one `/proc` pass answers.
+    pub const ANY_PROCESSES: Kinds = Kinds(128 | 256);
+    const NAMES: [(&str, Kinds); 9] = [
         ("cpu", Kinds::CPU),
         ("memory", Kinds::MEMORY),
         ("disks", Kinds::DISKS),
@@ -30,6 +33,7 @@ impl Kinds {
         ("sensors", Kinds::SENSORS),
         ("load", Kinds::LOAD),
         ("processes", Kinds::PROCESSES),
+        ("processTable", Kinds::PROCESS_TABLE),
     ];
 
     pub fn has(self, kind: Kinds) -> bool {

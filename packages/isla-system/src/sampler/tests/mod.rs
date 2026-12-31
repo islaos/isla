@@ -6,6 +6,7 @@ mod fake;
 mod parsers;
 mod procs;
 mod rules;
+mod table;
 mod worker;
 
 const STAT: &str = include_str!("fixtures/stat");

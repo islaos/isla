@@ -7,8 +7,8 @@ use serde_json::{Value, json};
 use super::super::{Config, Kinds, Watch, Worker, parse_watch};
 use crate::proto::Req;
 
-pub(super) const ALL: [&str; 8] =
-    ["cpu", "memory", "disks", "network", "gpu", "sensors", "load", "processes"];
+pub(super) const ALL: [&str; 9] =
+    ["cpu", "memory", "disks", "network", "gpu", "sensors", "load", "processes", "processTable"];
 
 pub(super) fn ms(n: u64) -> Duration {
     Duration::from_millis(n)
@@ -46,7 +46,7 @@ fn kinds_must_be_a_non_empty_list_of_known_names() {
     for bad in [r#","kinds":[]"#, r#","kinds":"cpu""#, r#","kinds":["cpu","fans"]"#, r#","kinds":[1]"#, ""] {
         assert!(parsed(bad).is_err(), "{bad}");
     }
-    assert_eq!(watch(&ALL, 1000).kinds, Kinds(255));
+    assert_eq!(watch(&ALL, 1000).kinds, Kinds(511));
 }
 
 #[test]

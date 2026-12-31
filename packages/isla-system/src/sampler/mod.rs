@@ -46,8 +46,9 @@ pub trait World {
     fn cores(&mut self) -> usize;
     /// Loads the GPU: its name, None when there is none.
     fn gpu(&mut self) -> Option<String>;
-    /// Takes the readings later samples of these kinds are deltas against.
-    fn baseline(&mut self, kinds: Kinds, now: Instant);
+    /// Takes the readings later samples of the `added` kinds are deltas
+    /// against; `old` is what was watched until now.
+    fn baseline(&mut self, added: Kinds, old: Kinds, now: Instant);
     /// Adds the fields of these kinds (`gpu` only when it loaded).
     fn sample(&mut self, kinds: Kinds, now: Instant, out: &mut Map<String, Value>);
     /// Back to idle: every baseline and smoothing state dropped.

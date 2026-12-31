@@ -2,6 +2,7 @@
 //! cleaned name, kernel threads skipped.
 
 mod parse;
+mod table;
 
 use std::collections::HashMap;
 use std::fmt::Write as _;
@@ -9,20 +10,13 @@ use std::io::Read;
 
 use serde_json::{Value, json};
 
-use super::round1;
-
 #[cfg(test)]
 pub use parse::Stat;
 pub use parse::{clean_name, parse_stat};
+pub use table::GpuUse;
+use table::{Group, share};
 
 const TOP: usize = 5;
-
-#[derive(Default)]
-struct Group {
-    ticks: u64,
-    rss: u64,
-    seen: bool,
-}
 
 /// A process across refreshes: its pid and start time, so a pid reused
 /// between two refreshes is a new process, never a delta against the old.
@@ -34,6 +28,9 @@ pub struct Procs {
     after: HashMap<Key, u64>,
     groups: HashMap<String, Group>,
     total: Option<u64>,
+    elapsed: u64,
+    /// The GPU's use by pid, set before a refresh.
+    pub used: HashMap<u32, GpuUse>,
     page: u64,
     line: String,
     path: String,
@@ -43,6 +40,7 @@ impl Procs {
     pub fn reset(&mut self) {
         self.total = None;
         self.before.clear();
+        self.used.clear();
     }
 
     /// Reads every process; the `processes` field, or None for the first
@@ -95,21 +93,24 @@ impl Procs {
         if let Some(group) = self.groups.get_mut(name) {
             group.ticks += ticks;
             group.rss += stat.rss * self.page;
-            group.seen = true;
+            group.pids += 1;
+            if let Some(used) = self.used.get(&pid) {
+                group.gpu.add(*used);
+            }
         }
     }
 
     pub fn finish(&mut self, total: u64) -> Option<Value> {
         std::mem::swap(&mut self.before, &mut self.after);
-        self.groups.retain(|_, group| group.seen);
-        let elapsed = total.saturating_sub(self.total.replace(total)?);
+        self.groups.retain(|_, group| group.pids > 0);
+        self.elapsed = total.saturating_sub(self.total.replace(total)?);
+        let elapsed = self.elapsed;
         let mut top: Vec<(&String, &Group)> = self.groups.iter().collect();
         top.sort_by(|(a_name, a), (b_name, b)| {
             b.ticks.cmp(&a.ticks).then(b.rss.cmp(&a.rss)).then_with(|| a_name.cmp(b_name))
         });
-        let share = |ticks: u64| if elapsed == 0 { 0.0 } else { ticks as f64 * 100.0 / elapsed as f64 };
         let list = top.iter().take(TOP).map(
-            |(name, group)| json!({ "name": name, "cpu": round1(share(group.ticks)), "memory": group.rss }),
+            |(name, group)| json!({ "name": name, "cpu": share(group.ticks, elapsed), "memory": group.rss }),
         );
         Some(Value::Array(list.collect()))
     }

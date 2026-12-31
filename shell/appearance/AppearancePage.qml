@@ -11,8 +11,8 @@ ControlPage {
     id: page
 
     cardWidth: 640
-    title: qsTr("Appearance")
-    sub: qsTr("Light or dark, the palette, the apps it recolors")
+    title: qsTrId("appearance.appearancePage.appearance")
+    sub: qsTrId("appearance.appearancePage.lightOrDarkThePalette")
     glyph: Theme.glyph.themeLightDark
     sections: [view.keys.group("appearance", look.stops, 1, () => {}, (i, dir) => look.adjust(i, dir)), view.keys.group("recolor", recolor.stops, 2, i => recolor.activate(i))]
 

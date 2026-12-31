@@ -30,12 +30,12 @@ ControlPage {
 
     function stateLine() {
         if (Focus.offUntil !== "")
-            return Fill.fill(qsTr("Time off through %1"), [timeOff.label(Focus.offUntil)]);
+            return Fill.fill(qsTrId("settings.focusPage.timeOffThrough"), [timeOff.label(Focus.offUntil)]);
         if (Focus.active)
-            return Fill.fill(qsTr("Blocking now, until %1"), [Focus.windowEnd]);
+            return Fill.fill(qsTrId("settings.focusPage.blockingNowUntil"), [Focus.windowEnd]);
         if (Focus.paused)
-            return Fill.fill(qsTr("Paused until %1"), [Qt.formatTime(new Date(Focus.pausedUntil * 1000), "HH:mm")]); // i18n: not text
-        return qsTr("Not blocking now");
+            return Fill.fill(qsTrId("settings.focusPage.pausedUntil"), [Qt.formatTime(new Date(Focus.pausedUntil * 1000), "HH:mm")]); // i18n: not text
+        return qsTrId("settings.focusPage.notBlockingNow");
     }
 
     Group {
@@ -48,7 +48,7 @@ ControlPage {
             topPadding: 12
             bottomPadding: 12
             visible: !Focus.installed
-            text: qsTr("Focus isn't set up on this computer. Turn on modules.isla.focus in its NixOS config, then switch.")
+            text: qsTrId("settings.focusPage.focusIsntSetUpOn")
         }
 
         InfoRow {
@@ -56,11 +56,11 @@ ControlPage {
             glyph: Theme.glyph.focus
             glyphColor: Focus.active ? Theme.accent : Theme.ink
             title: page.stateLine()
-            sub: Focus.locked ? qsTr("Until then you can add sites, apps and hours, not remove them") : qsTr("Edits apply within a second")
+            sub: Focus.locked ? qsTrId("settings.focusPage.untilThenYouCanAdd") : qsTrId("settings.focusPage.editsApplyWithinASecond")
         }
 
         Hint {
-            text: Focus.locked ? qsTr("To get in now, use Unlock on the Focus glance: a 60 second wait, then 15 minutes open.") : ""
+            text: Focus.locked ? qsTrId("settings.focusPage.toGetInNowUse") : ""
         }
     }
 

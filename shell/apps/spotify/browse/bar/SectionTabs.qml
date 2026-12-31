@@ -31,57 +31,57 @@ Item {
     readonly property var tabs: [
         {
             id: "home",
-            label: qsTr("Home")
+            label: qsTrId("spotify.sectionTabs.home")
         },
         {
             id: "playlists",
-            label: qsTr("Playlists")
+            label: qsTrId("spotify.sectionTabs.playlists")
         },
         {
             id: "albums",
-            label: qsTr("Albums")
+            label: qsTrId("spotify.sectionTabs.albums")
         },
         {
             id: "artists",
-            label: qsTr("Artists")
+            label: qsTrId("spotify.sectionTabs.artists")
         },
         {
             id: "liked",
-            label: qsTr("Liked")
+            label: qsTrId("spotify.sectionTabs.liked")
         },
         {
             id: "recent",
-            label: qsTr("Recent")
+            label: qsTrId("spotify.sectionTabs.recent")
         },
         {
             id: "queue",
-            label: qsTr("Queue")
+            label: qsTrId("spotify.sectionTabs.queue")
         }
     ]
     readonly property var filters: [
         {
             id: "all",
-            label: qsTr("All")
+            label: qsTrId("spotify.sectionTabs.all")
         },
         {
             id: "track",
-            label: qsTr("Songs")
+            label: qsTrId("spotify.sectionTabs.songs")
         },
         {
             id: "artist",
-            label: qsTr("Artists")
+            label: qsTrId("spotify.sectionTabs.artists")
         },
         {
             id: "album",
-            label: qsTr("Albums")
+            label: qsTrId("spotify.sectionTabs.albums")
         },
         {
             id: "playlist",
-            label: qsTr("Playlists")
+            label: qsTrId("spotify.sectionTabs.playlists")
         },
         {
             id: "show",
-            label: qsTr("Podcasts")
+            label: qsTrId("spotify.sectionTabs.podcasts")
         }
     ]
 

@@ -51,8 +51,8 @@ Item {
                     size: "sm"
                     enabled: TimerService.state === "idle"
                     opacity: enabled ? 1 : 0.4
-                    text: qsTr("%1 min").arg(modelData)
-                    label: qsTr("Set %n minute(s)", "", modelData)
+                    text: qsTrId("glances.timerDial.min").arg(modelData)
+                    label: qsTrId("glances.timerDial.setNMinuteS", modelData)
                     tinted: TimerService.duration === modelData * 60000
                     onClicked: {
                         TimerService.duration = modelData * 60000;

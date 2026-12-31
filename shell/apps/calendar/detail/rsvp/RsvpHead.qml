@@ -22,7 +22,7 @@ Item {
 
         y: head.stacked ? 0 : (36 - height) / 2
         width: head.stacked ? parent.width - 34 : chips.x - 6
-        text: head.host.ask ? qsTr("Going?") : qsTr("Your answer")
+        text: head.host.ask ? qsTrId("calendar.rsvpHead.going") : qsTrId("calendar.rsvpHead.yourAnswer")
         elide: Text.ElideRight
         font.family: Theme.font
         font.pointSize: Theme.pt(13.5)
@@ -49,7 +49,7 @@ Item {
         dim: true
         glyph: G.dots
         glyphSize: 15
-        label: qsTr("More reply options")
+        label: qsTrId("calendar.rsvpHead.moreReplyOptions")
         onClicked: head.host.menu(headMore)
     }
 }

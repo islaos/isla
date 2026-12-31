@@ -42,14 +42,14 @@ CompactRow {
         bold: true
         tnum: true
         color: Theme.accent
-        text: count.lead > 0 ? Fmt.clock(count.lead) : Fill.fill(qsTr("started %1 ago"), [Fmt.clock(-count.lead)])
+        text: count.lead > 0 ? Fmt.clock(count.lead) : Fill.fill(qsTrId("glances.countRow.startedAgo"), [Fmt.clock(-count.lead)])
     }
     Glyph {
         visible: LiveMeeting.clash !== null
         size: 14
         color: Theme.danger
         text: CalGlyph.calAlert
-        Accessible.name: LiveMeeting.clash ? Fill.fill(qsTr("Overlaps %1"), [Fmt.nick(LiveMeeting.clash.title)]) : ""
+        Accessible.name: LiveMeeting.clash ? Fill.fill(qsTrId("glances.countRow.overlaps"), [Fmt.nick(LiveMeeting.clash.title)]) : ""
     }
     AccountMark {
         event: count.event

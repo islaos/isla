@@ -51,7 +51,7 @@ Item {
         dim: true
         glyph: Theme.glyph.close
         glyphSize: 15
-        label: qsTr("Close")
+        label: qsTrId("calendar.paneHead.close")
         onClicked: head.close()
     }
 }

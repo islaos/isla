@@ -17,38 +17,38 @@ SettingsCard {
         IslaState.setIslandPref(key, value);
     }
 
-    label: qsTr("Glances")
+    label: qsTrId("settings.glancesGroup.glances")
 
     SettingRow {
         nixKey: "sync" // i18n: not text
-        title: qsTr("Glances on monitors")
+        title: qsTrId("settings.glancesGroup.glancesOnMonitors")
 
         Segmented {
-            label: qsTr("Glances on monitors")
-            options: [["monitor", qsTr("Each its own")], ["sync", qsTr("Synced")]]
+            label: qsTrId("settings.glancesGroup.glancesOnMonitors")
+            options: [["monitor", qsTrId("settings.glancesGroup.eachItsOwn")], ["sync", qsTrId("settings.glancesGroup.synced")]]
             current: IslaState.sync
             onPicked: value => group.set("sync", value)
         }
     }
     SettingRow {
         nixKey: "glancePill" // i18n: not text
-        title: qsTr("Which glances show")
-        sub: qsTr("Order, and which ones show in the pill; holding the pill also edits")
+        title: qsTrId("settings.glancesGroup.whichGlancesShow")
+        sub: qsTrId("settings.glancesGroup.orderAndWhichOnesShow")
 
         Chip {
             interactive: true
             glyph: String.fromCodePoint(0xF03EB)
-            text: qsTr("Edit")
+            text: qsTrId("settings.glancesGroup.edit")
             onClicked: group.editRequested()
         }
     }
     SettingRow {
         nixKey: "showPlaying" // i18n: not text
-        title: qsTr("Show what is playing")
-        sub: qsTr("Titles, artists and artwork in the pill and on the lock screen")
+        title: qsTrId("settings.glancesGroup.showWhatIsPlaying")
+        sub: qsTrId("settings.glancesGroup.titlesArtistsAndArtworkIn")
 
         Toggle {
-            label: qsTr("Show what is playing")
+            label: qsTrId("settings.glancesGroup.showWhatIsPlaying")
             checked: IslaState.showPlaying
             onToggled: value => group.set("showPlaying", value)
         }
@@ -56,10 +56,10 @@ SettingsCard {
     SettingRow {
         off: !IslaState.showPlaying
         nixKey: "trackPeek" // i18n: not text
-        title: qsTr("Peek at the track on song change")
+        title: qsTrId("settings.glancesGroup.peekAtTheTrackOn")
 
         Toggle {
-            label: qsTr("Peek at the track on song change")
+            label: qsTrId("settings.glancesGroup.peekAtTheTrackOn")
             available: IslaState.showPlaying
             checked: IslaState.trackPeek
             onToggled: value => group.set("trackPeek", value)
@@ -68,7 +68,7 @@ SettingsCard {
     SettingRow {
         byNix: IslaState.nixSets("spotifyEnabled") || IslaState.appsOffByNix.includes("spotify") // i18n: not text
         title: "Spotify" // i18n: not text
-        sub: qsTr("Show what plays, with its controls")
+        sub: qsTrId("settings.glancesGroup.showWhatPlaysWithIts")
 
         Toggle {
             label: "Spotify" // i18n: not text
@@ -78,11 +78,11 @@ SettingsCard {
     }
     SettingRow {
         byNix: IslaState.nixSets("slackRestyle") || IslaState.appsOriginalByNix.includes("slack") // i18n: not text
-        title: qsTr("Slack in Isla's look")
-        sub: qsTr("Messages arrive as Isla notifications")
+        title: qsTrId("settings.glancesGroup.slackInIslasLook")
+        sub: qsTrId("settings.glancesGroup.messagesArriveAsIslaNotifications")
 
         Toggle {
-            label: qsTr("Slack in Isla's look")
+            label: qsTrId("settings.glancesGroup.slackInIslasLook")
             checked: IslaState.appsRestyle.slack
             onToggled: value => group.set("slackRestyle", value)
         }

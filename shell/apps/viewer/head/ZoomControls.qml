@@ -22,7 +22,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.zoomOut
         quiet: true
-        tipTitle: qsTr("Zoom out")
+        tipTitle: qsTrId("viewer.zoomControls.zoomOut")
         tipKey: "-"
         tips: zoom.tips
         onClicked: zoom.port?.zoomOut()
@@ -41,13 +41,13 @@ Row {
         color: Theme.ink
         renderType: Theme.textRendering
         Accessible.role: Accessible.StaticText
-        Accessible.name: qsTr("Zoom %1").arg(text)
+        Accessible.name: qsTrId("viewer.zoomControls.zoom").arg(text)
     }
     ViewerButton {
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.zoomIn
         quiet: true
-        tipTitle: qsTr("Zoom in")
+        tipTitle: qsTrId("viewer.zoomControls.zoomIn")
         tipKey: "+"
         tips: zoom.tips
         onClicked: zoom.port?.zoomIn()
@@ -58,7 +58,7 @@ Row {
     }
     MiniSegmented {
         anchors.verticalCenter: parent.verticalCenter
-        options: [["fit", qsTr("Fit"), qsTr("Fit"), "0"], ["actual", "100%", "100%", "1"]]
+        options: [["fit", qsTrId("viewer.zoomControls.fit"), qsTrId("viewer.zoomControls.fit"), "0"], ["actual", "100%", "100%", "1"]]
         chosen: [zoom.atFit ? "fit" : "", zoom.atOne ? "actual" : ""]
         tips: zoom.tips
         onPicked: value => {

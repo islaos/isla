@@ -32,7 +32,7 @@ Column {
         height: 20
 
         Accessible.role: Accessible.Button
-        Accessible.name: qsTr("Details")
+        Accessible.name: qsTrId("polkit.polkitDetails.details")
         Accessible.onPressAction: details.toggled()
 
         Row {
@@ -51,7 +51,7 @@ Column {
                 id: label
 
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("Details")
+                text: qsTrId("polkit.polkitDetails.details")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 font.weight: Font.Bold

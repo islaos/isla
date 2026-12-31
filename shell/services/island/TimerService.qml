@@ -21,7 +21,7 @@ Singleton {
     property string state: "idle" // i18n: not text
     property string mode: "timer"
     // Kept as a function, so the default names follow the interface's language.
-    property var naming: () => qsTr("Timer")
+    property var naming: () => qsTrId("island.timerService.timer")
     readonly property string label: naming()
     property real duration: 5 * 60 * 1000
     property real remaining: duration
@@ -147,7 +147,7 @@ Singleton {
         id: al
 
         onDue: {
-            root.naming = () => qsTr("Alarm");
+            root.naming = () => qsTrId("island.timerService.alarm");
             root.duration = 60000;
             root.ring("alarm");
         }

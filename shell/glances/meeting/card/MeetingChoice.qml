@@ -61,8 +61,8 @@ Item {
                 width: parent.width
                 glyph: CalGlyph.calAlert
                 tone: Theme.danger
-                title: Fill.fill(qsTr("Two events at %1"), [choice.later])
-                sub: choice.a ? Markup.esc(Fill.fill(qsTr("%1 starts in %2 · %3 at %4"), [Fmt.nick(choice.a.title), Fmt.clock(choice.a.start - LiveMeeting.now), Fmt.nick(choice.b.title), Fmt.hm(choice.b.start)])) : ""
+                title: Fill.fill(qsTrId("glances.meetingChoice.twoEventsAt"), [choice.later])
+                sub: choice.a ? Markup.esc(Fill.fill(qsTrId("glances.meetingChoice.startsInAt"), [Fmt.nick(choice.a.title), Fmt.clock(choice.a.start - LiveMeeting.now), Fmt.nick(choice.b.title), Fmt.hm(choice.b.start)])) : ""
                 chevron: choice.inBubble
                 back: choice.fromPanel
                 onFold: choice.closeRequested()

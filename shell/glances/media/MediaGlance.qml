@@ -16,7 +16,7 @@ GlanceDef {
     readonly property bool several: MediaSources.several
 
     name: "media" // i18n: not text
-    label: qsTr("Media")
+    label: qsTrId("glances.mediaGlance.media")
     glyph: String.fromCodePoint(0xF075A)
     available: Media.active
     row: Component {
@@ -69,7 +69,7 @@ GlanceDef {
     function actions(entry) {
         const rows = [
             {
-                label: Media.playing ? qsTr("Pause") : qsTr("Play"),
+                label: Media.playing ? qsTrId("glances.mediaGlance.pause") : qsTrId("glances.mediaGlance.play"),
                 glyph: String.fromCodePoint(Media.playing ? 0xF03E4 : 0xF040A),
                 keep: true,
                 run: () => Media.togglePlaying()
@@ -77,14 +77,14 @@ GlanceDef {
         ];
         if (Media.canGoNext)
             rows.push({
-                label: qsTr("Next"),
+                label: qsTrId("glances.mediaGlance.next"),
                 glyph: String.fromCodePoint(0xF04AD),
                 hint: IslaState.showPlaying ? nextTitle() : "",
                 run: () => Media.next()
             });
         if (Media.canLike)
             rows.push({
-                label: Media.liked ? qsTr("Liked") : qsTr("Like"),
+                label: Media.liked ? qsTrId("glances.mediaGlance.liked") : qsTrId("glances.mediaGlance.like"),
                 glyph: String.fromCodePoint(Media.liked ? 0xF02D1 : 0xF02D5),
                 on: Media.liked,
                 keep: true,
@@ -96,12 +96,12 @@ GlanceDef {
     function viewActions() {
         return [
             {
-                label: qsTr("Open player"),
+                label: qsTrId("glances.mediaGlance.openPlayer"),
                 glyph: glyph,
                 run: (deck, e) => e && e.side ? deck.bubbles.openCard(e.key) : deck.open(e)
             },
             {
-                label: qsTr("Show what is playing"),
+                label: qsTrId("glances.mediaGlance.showWhatIsPlaying"),
                 glyph: String.fromCodePoint(IslaState.showPlaying ? 0xF0208 : 0xF0209),
                 on: IslaState.showPlaying,
                 keep: true,

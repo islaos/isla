@@ -1,0 +1,9 @@
+{
+  "audio.audio.lineIn": "Entrada de linha",
+  "audio.audio.lineOut": "Saída de linha",
+  "audio.audio.onboardAudio": "áudio integrado",
+  "audio.audio.virtualDevice": "Dispositivo virtual",
+  "audio.cards.noProfile": "Sem perfil",
+  "audio.cards.pipewireDidNotTakeThat": "O PipeWire não aceitou esse perfil.",
+  "audio.cards.soundCardsAreUnavailable": "As placas de som estão indisponíveis."
+}

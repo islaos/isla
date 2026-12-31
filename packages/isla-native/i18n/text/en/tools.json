@@ -1,0 +1,11 @@
+{
+  "tools.screenColor.copied": "%1 copied",
+  "tools.screenColor.couldNotPickAColor": "Could not pick a color",
+  "tools.screenText.couldNotReadText": "Could not read text",
+  "tools.screenText.nLineSCopied": {
+    "one": "%n line copied",
+    "other": "%n lines copied"
+  },
+  "tools.screenText.noTextFound": "No text found",
+  "tools.toolRun.anotherScreenToolIsRunning": "Another screen tool is running"
+}

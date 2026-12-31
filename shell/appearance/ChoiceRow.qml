@@ -19,7 +19,7 @@ Item {
     // says so and the control takes no input.
     property string nixKey
     property bool byNix: IslaState.nixSets(nixKey)
-    readonly property string line: byNix ? qsTr("Set in the Nix configuration") : sub
+    readonly property string line: byNix ? qsTrId("appearance.choiceRow.setInTheNixConfiguration") : sub
     default property alias trailing: slot.data
     property alias below: under.data
 

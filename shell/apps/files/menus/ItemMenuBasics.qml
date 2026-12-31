@@ -17,7 +17,7 @@ QtObject {
 
     function quickLookItem() {
         return {
-            "text": qsTr("Quick Look"),
+            "text": qsTrId("files.itemMenuBasics.quickLook"),
             "glyph": FileIcons.eye,
             // i18n: not text
             "shortcut": "Space",
@@ -27,7 +27,7 @@ QtObject {
 
     function copyPathItem(paths) {
         return {
-            "text": paths.length === 1 ? qsTr("Copy path") : qsTr("Copy paths"),
+            "text": paths.length === 1 ? qsTrId("files.itemMenuBasics.copyPath") : qsTrId("files.itemMenuBasics.copyPaths"),
             "glyph": FileIcons.link,
             // i18n: not text
             "shortcut": "Ctrl Shift C",
@@ -37,7 +37,7 @@ QtObject {
 
     function propertiesItem(one, shortcut) {
         return {
-            "text": qsTr("Properties"),
+            "text": qsTrId("files.itemMenuBasics.properties"),
             "glyph": FileIcons.info,
             "enabled": one !== null,
             "shortcut": shortcut,
@@ -49,7 +49,7 @@ QtObject {
         const one = entries.length === 1 ? entries[0] : null;
         const items = [
             {
-                "text": one && one.dir ? qsTr("Open") : desk.pick.acceptLabel,
+                "text": one && one.dir ? qsTrId("files.itemMenuBasics.open") : desk.pick.acceptLabel,
                 "glyph": one && one.dir ? FileIcons.open : FileIcons.check,
                 // i18n: not text
                 "shortcut": "Enter",
@@ -66,12 +66,12 @@ QtObject {
         const paths = entries.map(e => e.path);
         return [
             {
-                "text": qsTr("Restore"),
+                "text": qsTrId("files.itemMenuBasics.restore"),
                 "glyph": FileIcons.restore,
                 "action": () => root.desk.ops.restore(paths)
             },
             {
-                "text": qsTr("Delete forever"),
+                "text": qsTrId("files.itemMenuBasics.deleteForever"),
                 "glyph": FileIcons.deleteForever,
                 // i18n: not text
                 "shortcut": "Del",

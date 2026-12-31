@@ -48,7 +48,7 @@ Rectangle {
             height: 26
             verticalAlignment: Text.AlignVCenter
             visible: box.removes > box.shown.length
-            text: qsTr("and %n more", "", box.removes - box.shown.length)
+            text: qsTrId("files.mirrorRemovals.andNMore", box.removes - box.shown.length)
         }
     }
 }

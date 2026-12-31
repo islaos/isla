@@ -22,28 +22,28 @@ Group {
             id: "lock",
             glyph: Theme.glyph.lock,
             //: Verb: lock the screen
-            title: qsTr("Lock"),
+            title: qsTrId("control.sessionGroup.lock"),
             key: IslaState.keyText("lock")
         },
         {
             id: "suspend",
             glyph: Theme.glyph.powerSleep,
-            title: qsTr("Suspend")
+            title: qsTrId("control.sessionGroup.suspend")
         },
         {
             id: "logout",
             glyph: Theme.glyph.logout,
-            title: qsTr("Log out")
+            title: qsTrId("control.sessionGroup.logOut")
         },
         {
             id: "reboot",
             glyph: Theme.glyph.restart,
-            title: qsTr("Restart")
+            title: qsTrId("control.sessionGroup.restart")
         },
         {
             id: "poweroff",
             glyph: Theme.glyph.power,
-            title: qsTr("Shut down")
+            title: qsTrId("control.sessionGroup.shutDown")
         }
     ]
 
@@ -61,7 +61,7 @@ Group {
     }
 
     Caption {
-        text: qsTr("Session")
+        text: qsTrId("control.sessionGroup.session")
     }
 
     Row {

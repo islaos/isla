@@ -56,7 +56,7 @@ Item {
                     return LiveMeeting.elapsed;
                 if (mini.phase === "ended")
                     return Fmt.dur(LiveMeeting.endedMin);
-                return LiveMeeting.lead > 0 ? Fmt.clock(LiveMeeting.lead) : qsTr("now");
+                return LiveMeeting.lead > 0 ? Fmt.clock(LiveMeeting.lead) : qsTrId("glances.meetingMini.now");
             }
         }
     }

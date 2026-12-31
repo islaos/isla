@@ -15,10 +15,10 @@ Item {
     readonly property int total: Registry.all(IslaState.featureView).length
     readonly property string line: {
         if (Guide.query !== "")
-            return Guide.matched.length === 0 ? qsTr("Nothing matches \u201c%1\u201d.").arg(Guide.query) : qsTr("%n of %1 features match", "", Guide.matched.length).arg(total);
+            return Guide.matched.length === 0 ? qsTrId("guide.guideHead.nothingMatches").arg(Guide.query) : qsTrId("guide.guideHead.nOfFeaturesMatch", Guide.matched.length).arg(total);
         const fresh = Guide.newIds.length;
-        const count = qsTr("%n feature(s)", "", total);
-        return fresh === 0 ? count : Fill.fill(qsTr("%1, %n new since your last look", "", fresh), [count]);
+        const count = qsTrId("guide.guideHead.nFeatureS", total);
+        return fresh === 0 ? count : Fill.fill(qsTrId("guide.guideHead.nNewSinceYourLast", fresh), [count]);
     }
 
     implicitHeight: 40
@@ -48,7 +48,7 @@ Item {
 
         Text {
             width: parent.width
-            text: qsTr("Features")
+            text: qsTrId("guide.guideHead.features")
             font.family: Theme.font
             font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold

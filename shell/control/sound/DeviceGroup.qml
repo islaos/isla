@@ -53,7 +53,7 @@ Group {
             Audio.setInput(node);
         } else {
             Audio.setOutput(node);
-            view.toast(qsTr("Sound plays on %1").arg(Audio.name(node)));
+            view.toast(qsTrId("control.deviceGroup.soundPlaysOn").arg(Audio.name(node)));
         }
     }
 
@@ -75,13 +75,13 @@ Group {
     }
 
     Caption {
-        text: group.input ? qsTr("Input") : qsTr("Output")
+        text: group.input ? qsTrId("control.deviceGroup.input") : qsTrId("control.deviceGroup.output")
     }
 
     ListRow {
         glyph: group.current ? group.glyphOf(group.current) : (group.input ? Theme.glyph.microphoneOff : Theme.glyph.volumeOff)
         glyphColor: group.current ? Theme.accent : Theme.ink
-        title: group.current ? Audio.name(group.current) : group.input ? qsTr("No input") : qsTr("No output")
+        title: group.current ? Audio.name(group.current) : group.input ? qsTrId("control.deviceGroup.noInput") : qsTrId("control.deviceGroup.noOutput")
         sub: group.current ? Audio.detail(group.current, group.input) : ""
         trail: group.nodes.length < 2 ? "" : group.open ? Theme.glyph.chevronUp : Theme.glyph.chevronDown
         focused: group.focusIndex === 0
@@ -105,10 +105,10 @@ Group {
         visible: group.ready
         glyph: group.input ? (group.muted ? Theme.glyph.microphoneOff : Theme.glyph.microphone) : SystemStatus.volumeGlyph
         glyphColor: group.muted ? Theme.danger : Theme.ink
-        buttonLabel: group.muted ? qsTr("Unmute") : qsTr("Mute")
-        sliderLabel: group.input ? qsTr("Input volume") : qsTr("Output volume")
+        buttonLabel: group.muted ? qsTrId("control.deviceGroup.unmute") : qsTrId("control.deviceGroup.mute")
+        sliderLabel: group.input ? qsTrId("control.deviceGroup.inputVolume") : qsTrId("control.deviceGroup.outputVolume")
         value: group.muted ? 0 : group.level
-        valueText: group.muted ? qsTr("Muted") : Math.round(group.level * 100) + "%"
+        valueText: group.muted ? qsTrId("control.deviceGroup.muted") : Math.round(group.level * 100) + "%"
         focusedPart: ["button", "slider"][stop] ?? ""
         onButtonClicked: group.toggleMute()
         onMoved: v => group.setLevel(v)

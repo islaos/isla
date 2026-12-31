@@ -18,7 +18,7 @@ Connections {
             sheet.phase = message.state;
             sheet.error = message.error || "";
         } else if (message.state === "cancelled") {
-            sheet.fail(qsTr("The sign in was cancelled."));
+            sheet.fail(qsTrId("files.connectEvents.theSignInWasCancelled"));
         }
     }
 }

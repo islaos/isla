@@ -113,7 +113,7 @@ Item {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: row.modelData.app !== null && row.modelData.app.desktopEntry === "" ? qsTr("Open in the island") : row.modelData.open ? qsTr("Switch to window") : qsTr("Open", "open the selected result")
+            text: row.modelData.app !== null && row.modelData.app.desktopEntry === "" ? qsTrId("launcher.appRow.openInTheIsland") : row.modelData.open ? qsTrId("launcher.appRow.switchToWindow") : qsTrId("launcher.appRow.open")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim

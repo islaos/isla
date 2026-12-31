@@ -65,14 +65,14 @@ GlanceRow {
             face: Theme.danger
             ink: Theme.inkOnDanger
             glyph: LiveStyle.hangup
-            label: qsTr("Decline")
+            label: qsTrId("glances.ringRow.decline")
             onClicked: SlackCalls.action("decline")
         }
         RingButton {
             face: Theme.successFill
             ink: Theme.inkOnSuccess
             glyph: LiveStyle.phone
-            label: qsTr("Answer")
+            label: qsTrId("glances.ringRow.answer")
             breathing: true
             onClicked: SlackCalls.action("join")
         }

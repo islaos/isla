@@ -74,8 +74,8 @@ Column {
         x: 12
         width: parent.width - 24
         glyph: Theme.glyph.search
-        label: qsTr("Search apps or type a window class")
-        placeholder: qsTr("Search apps or type a window class")
+        label: qsTrId("settings.addApp.searchAppsOrTypeA")
+        placeholder: qsTrId("settings.addApp.searchAppsOrTypeA")
         focused: picker.focusAt === 0
         onTyped: text => picker.query = text
         onSubmitted: picker.pick(picker.rows[0])
@@ -93,8 +93,8 @@ Column {
             compact: true
             glyph: modelData.name === "" ? Theme.glyph.window : Theme.glyph.program
             glyphColor: Theme.inkDim
-            title: modelData.name === "" ? Fill.fill(qsTr("Window class %1"), [modelData.cls]) : modelData.name
-            sub: taken ? qsTr("Already blocked") : modelData.name === "" ? qsTr("For an app with no menu entry") : modelData.cls
+            title: modelData.name === "" ? Fill.fill(qsTrId("settings.addApp.windowClass"), [modelData.cls]) : modelData.name
+            sub: taken ? qsTrId("settings.addApp.alreadyBlocked") : modelData.name === "" ? qsTrId("settings.addApp.forAnAppWithNo") : modelData.cls
             focused: picker.focusAt === index + 1
             onClicked: picker.pick(modelData)
         }
@@ -102,6 +102,6 @@ Column {
 
     Hint {
         topPadding: 4
-        text: picker.query.trim() === "" && picker.rows.length === 0 ? qsTr("Type an app's name. Apps with a window open show here.") : ""
+        text: picker.query.trim() === "" && picker.rows.length === 0 ? qsTrId("settings.addApp.typeAnAppsNameApps") : ""
     }
 }

@@ -3,107 +3,108 @@
 
 // HANDOFF "Slice 15". `control` names the Control center page a section
 // hosts (its `go(name)` maps back here); `needs` hides a section until
-// the host has what it depends on ("lock": modules.isla.lock).
+// the host has what it depends on ("lock": modules.isla.lock). `glyph` is
+// the id when left out.
 const groups = [
     {
-        title: QT_TR_NOOP("System"),
+        title: QT_TRID_NOOP("settings.sections.system"),
         items: [
             {
                 id: "network",
-                title: QT_TR_NOOP("Network"),
+                title: QT_TRID_NOOP("settings.sections.network"),
                 glyph: "lan",
                 control: "network",
-                sub: QT_TR_NOOP("Wired and Wi-Fi, VPN"),
+                sub: QT_TRID_NOOP("settings.sections.wiredAndWiFiVpn"),
             },
             {
                 id: "bluetooth",
-                title: QT_TR_NOOP("Bluetooth"),
-                glyph: "bluetooth",
+                title: QT_TRID_NOOP("settings.sections.bluetooth"),
                 control: "bluetooth",
-                sub: QT_TR_NOOP("Pair and connect devices"),
+                sub: QT_TRID_NOOP("settings.sections.pairAndConnectDevices"),
             },
             {
                 id: "sound",
-                title: QT_TR_NOOP("Sound"),
+                title: QT_TRID_NOOP("settings.sections.sound"),
                 glyph: "volumeHigh",
                 control: "sound",
-                sub: QT_TR_NOOP("Outputs, inputs and app volumes"),
+                sub: QT_TRID_NOOP("settings.sections.outputsInputsAndAppVolumes"),
             },
             {
                 id: "camera",
-                title: QT_TR_NOOP("Camera"),
-                glyph: "camera",
-                sub: QT_TR_NOOP("The floating camera, its shape and picture"),
+                title: QT_TRID_NOOP("settings.sections.camera"),
+                sub: QT_TRID_NOOP("settings.sections.theFloatingCameraItsShape"),
             },
             {
                 id: "displays",
-                title: QT_TR_NOOP("Displays"),
+                title: QT_TRID_NOOP("settings.sections.displays"),
                 glyph: "monitor",
                 control: "display",
-                sub: QT_TR_NOOP("Brightness and night light"),
+                sub: QT_TRID_NOOP("settings.sections.brightnessAndNightLight"),
             },
             {
                 id: "power",
-                title: QT_TR_NOOP("Power"),
-                glyph: "power",
+                title: QT_TRID_NOOP("settings.sections.power"),
                 control: "power",
-                sub: QT_TR_NOOP("Power mode, keep awake and the session"),
+                sub: QT_TRID_NOOP("settings.sections.powerModeKeepAwakeAnd"),
             },
             {
                 id: "games",
-                title: QT_TR_NOOP("Games"),
+                title: QT_TRID_NOOP("settings.sections.games"),
                 glyph: "gamepad",
-                sub: QT_TR_NOOP("Frame rate, pacing and the overlay"),
+                sub: QT_TRID_NOOP("settings.sections.frameRatePacingAndThe"),
             },
             {
                 id: "location",
-                title: QT_TR_NOOP("Location"),
+                title: QT_TRID_NOOP("settings.sections.location"),
                 glyph: "mapMarker",
-                sub: QT_TR_NOOP("For the weather and night light"),
+                sub: QT_TRID_NOOP("settings.sections.forTheWeatherAndNight"),
             },
         ],
     },
     {
-        title: QT_TR_NOOP("Look"),
+        title: QT_TRID_NOOP("settings.sections.look"),
         items: [
             {
                 id: "appearance",
-                title: QT_TR_NOOP("Appearance"),
+                title: QT_TRID_NOOP("settings.sections.appearance"),
                 glyph: "themeLightDark",
                 control: "appearance",
-                sub: QT_TR_NOOP("Light and dark, and their themes"),
+                sub: QT_TRID_NOOP("settings.sections.lightAndDarkAndTheir"),
             },
             {
                 id: "wallpaper",
-                title: QT_TR_NOOP("Wallpaper"),
+                title: QT_TRID_NOOP("settings.sections.wallpaper"),
                 glyph: "palette",
                 control: "wallpaper",
-                sub: QT_TR_NOOP("Images, shaders and videos per monitor"),
+                sub: QT_TRID_NOOP("settings.sections.imagesShadersAndVideosPer"),
             },
         ],
     },
     {
-        title: QT_TR_NOOP("Session"),
+        title: QT_TRID_NOOP("settings.sections.session"),
         items: [
             {
                 id: "lockidle",
-                title: QT_TR_NOOP("Lock and idle"),
+                title: QT_TRID_NOOP("settings.sections.lockAndIdle"),
                 glyph: "lock",
                 needs: "lock",
-                sub: QT_TR_NOOP("When the screen locks and the monitors sleep"),
+                sub: QT_TRID_NOOP("settings.sections.whenTheScreenLocksAnd"),
             },
-            { id: "focus", title: QT_TR_NOOP("Focus"), glyph: "focus", sub: QT_TR_NOOP("Quiet hours for work") }, // i18n: not text
+            {
+                id: "focus",
+                title: QT_TRID_NOOP("settings.sections.focus"),
+                sub: QT_TRID_NOOP("settings.sections.quietHoursForWork"),
+            }, // i18n: not text
             {
                 id: "keyboard",
-                title: QT_TR_NOOP("Keyboard"),
-                glyph: "keyboard",
-                sub: QT_TR_NOOP("Layouts and the order they cycle in"),
+                title: QT_TRID_NOOP("settings.sections.keyboard"),
+                sub: QT_TRID_NOOP("settings.sections.layoutsAndTheOrderThey"),
             },
             {
                 id: "privacy",
-                title: QT_TR_NOOP("Clipboard and privacy"),
+                title: QT_TRID_NOOP("settings.sections.clipboardAndPrivacy"),
                 glyph: "clipboard",
-                sub: QT_TR_NOOP("What is kept, and who is listening"),
+                sub: QT_TRID_NOOP("settings.sections.whatIsKeptAndWho"),
             },
         ],
     },
@@ -112,40 +113,38 @@ const groups = [
         items: [
             {
                 id: "apps",
-                title: QT_TR_NOOP("Apps"),
+                title: QT_TRID_NOOP("settings.sections.apps"),
                 glyph: "dashboard",
-                sub: QT_TR_NOOP("Which apps the island runs"),
+                sub: QT_TRID_NOOP("settings.sections.whichAppsTheIslandRuns"),
             },
             {
                 id: "island",
-                title: QT_TR_NOOP("Island"),
-                glyph: "island",
-                sub: QT_TR_NOOP("How the pill looks and behaves"),
+                title: QT_TRID_NOOP("settings.sections.island"),
+                sub: QT_TRID_NOOP("settings.sections.howThePillLooksAnd"),
             },
             {
                 id: "mail",
-                title: QT_TR_NOOP("Mail"),
-                glyph: "mail",
+                title: QT_TRID_NOOP("settings.sections.mail"),
                 needs: "mail",
-                sub: QT_TR_NOOP("Accounts, notifications and rules"),
+                sub: QT_TRID_NOOP("settings.sections.accountsNotificationsAndRules"),
             },
             {
                 id: "features",
-                title: QT_TR_NOOP("Features"),
+                title: QT_TRID_NOOP("settings.sections.features"),
                 glyph: "star",
-                sub: QT_TR_NOOP("What Isla can do, and what is new"),
+                sub: QT_TRID_NOOP("settings.sections.whatIslaCanDoAnd"),
             },
             {
                 id: "plugins",
-                title: QT_TR_NOOP("Plugins"),
+                title: QT_TRID_NOOP("settings.sections.plugins"),
                 glyph: "puzzle",
-                sub: QT_TR_NOOP("Add to Isla, and take away"),
+                sub: QT_TRID_NOOP("settings.sections.addToIslaAndTake"),
             },
             {
                 id: "about",
-                title: QT_TR_NOOP("About"),
+                title: QT_TRID_NOOP("settings.sections.about"),
                 glyph: "information",
-                sub: QT_TR_NOOP("Versions of everything underneath"),
+                sub: QT_TRID_NOOP("settings.sections.versionsOfEverythingUnderneath"),
             },
         ],
     },
@@ -153,14 +152,14 @@ const groups = [
 
 // A section with its words in the chosen language; its id stays.
 function translated(section) {
-    return Object.assign({}, section, { title: qsTr(section.title), sub: qsTr(section.sub) });
+    return Object.assign({ glyph: section.id }, section, { title: qsTrId(section.title), sub: qsTrId(section.sub) });
 }
 
 // The groups with the sections `has` (a set of `needs` names) allows.
 function visible(has) {
     return groups
         .map((g) => ({
-            title: qsTr(g.title),
+            title: qsTrId(g.title),
             items: g.items.filter((s) => !s.needs || has.includes(s.needs)).map(translated),
         }))
         .filter((g) => g.items.length > 0);

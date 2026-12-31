@@ -1,0 +1,59 @@
+{
+  "notifications.bannerActions.reply": "Responder",
+  "notifications.bannerText.close": "Fechar",
+  "notifications.bannerText.now": "agora",
+  "notifications.clearedNote.nothingHereMessagesThatArrive": "Nada aqui. As mensagens que chegam com o Não perturbe ligado esperam nesta lista.",
+  "notifications.historyHeader.clearAll": "Apagar tudo",
+  "notifications.historyHeader.doNotDisturbIsOn": "Não perturbe ligado",
+  "notifications.historyHeader.nNewNotificationS": {
+    "one": "%n notificação nova",
+    "other": "%n notificações novas"
+  },
+  "notifications.historyHeader.noNotifications": "Nenhuma notificação",
+  "notifications.historyHeader.showNMore": {
+    "one": "Mostrar mais %n",
+    "other": "Mostrar mais %n"
+  },
+  "notifications.historyHeader.turnOffDoNotDisturb": "Desligar o Não perturbe",
+  "notifications.historyHeader.turnOnDoNotDisturb": "Ligar o Não perturbe",
+  "notifications.historyRow.dismiss": "Dispensar",
+  "notifications.markAllRead.markAllAsRead": "Marcar tudo como lido",
+  "notifications.markAllRead.markAllAsReadN": {
+    "one": "Marcar tudo como lido (mais %n)",
+    "other": "Marcar tudo como lido (mais %n)"
+  },
+  "notifications.noticePresent.notification": "Notificação, %1: %2",
+  "notifications.noticePresent.notification2": "Notificação, %1",
+  "notifications.noticeRow.minAgo": "há %1 min",
+  "notifications.noticeRow.now": "agora",
+  "notifications.noticeRow.reply": "Responder",
+  "notifications.noticeSide.reply": "Responder",
+  "notifications.notificationHistory.newNotificationsWaitHereQuietly": "As novas notificações esperam aqui em silêncio.",
+  "notifications.notificationHistory.youAreAllCaughtUp": "Você está em dia.",
+  "notifications.notificationsColumn.allRead": "Tudo lido",
+  "notifications.notificationsColumn.earlier": "Anteriores",
+  "notifications.notificationsColumn.notifications": "Notificações",
+  "notifications.notificationsColumn.pending": "Pendentes",
+  "notifications.notificationsView.allRead": "Tudo lido",
+  "notifications.notificationsView.backToPanel": "Voltar ao painel",
+  "notifications.notificationsView.historyCleared": "Histórico apagado",
+  "notifications.notificationsView.nPending": {
+    "one": "%n pendente",
+    "other": "%n pendentes"
+  },
+  "notifications.notificationsView.nToday": {
+    "one": "%n hoje",
+    "other": "%n hoje"
+  },
+  "notifications.notificationsView.nothingPending": "nada pendente",
+  "notifications.notificationsView.text": "%1, %2",
+  "notifications.notificationsView.undo": "Desfazer",
+  "notifications.replyField.notSent": "Não enviada",
+  "notifications.replyField.reply": "Responder",
+  "notifications.replyField.sendReply": "Enviar resposta",
+  "notifications.replyField.sending": "Enviando",
+  "notifications.replyField.sent": "Enviada",
+  "notifications.replyField.tryAgain": "Tentar de novo",
+  "notifications.screenFoot.clearHistory": "Apagar histórico",
+  "notifications.screenHead.back": "Voltar"
+}

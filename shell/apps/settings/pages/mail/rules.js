@@ -2,17 +2,17 @@
 .pragma library
 
 const MODES = [
-    ["off", QT_TR_NOOP("Off")],
-    ["rules", QT_TR_NOOP("Matching rules")],
-    ["all", QT_TR_NOOP("All new mail")],
+    ["off", QT_TRID_NOOP("settings.rules.off")],
+    ["rules", QT_TRID_NOOP("settings.rules.matchingRules")],
+    ["all", QT_TRID_NOOP("settings.rules.allNewMail")],
 ];
 const CATEGORIES = [
-    ["", QT_TR_NOOP("Any")],
-    ["primary", QT_TR_NOOP("Primary")],
-    ["social", QT_TR_NOOP("Social")],
-    ["promotions", QT_TR_NOOP("Promotions")],
-    ["updates", QT_TR_NOOP("Updates")],
-    ["forums", QT_TR_NOOP("Forums")],
+    ["", QT_TRID_NOOP("settings.rules.any")],
+    ["primary", QT_TRID_NOOP("settings.rules.primary")],
+    ["social", QT_TRID_NOOP("settings.rules.social")],
+    ["promotions", QT_TRID_NOOP("settings.rules.promotions")],
+    ["updates", QT_TRID_NOOP("settings.rules.updates")],
+    ["forums", QT_TRID_NOOP("settings.rules.forums")],
 ];
 
 // The Segmented options: [[value, label], ...].
@@ -25,7 +25,7 @@ function categories() {
 }
 
 function named(option) {
-    return [option[0], qsTr(option[1])];
+    return [option[0], qsTrId(option[1])];
 }
 
 function blank() {
@@ -73,33 +73,32 @@ function setMode(settings, mode) {
 
 // The line under the mode choice.
 function modeHint(settings) {
-    if (settings.mode === "off") return qsTr("No banners for new mail, and no count on Home's Mail button.");
-    if (settings.mode === "all")
-        return qsTr("A banner for every new message in the Inbox. Home's Mail button counts every unread one.");
-    if (settings.rules.length === 0) return qsTr("No rules yet: add one, or nothing shows a banner.");
-    return qsTr(
-        "A banner only for new messages in the Inbox that match a rule below. Home's Mail button counts the unread ones that match."
-    );
+    if (settings.mode === "off") return qsTrId("settings.rules.noBannersForNewMail");
+    if (settings.mode === "all") return qsTrId("settings.rules.aBannerForEveryNew");
+    if (settings.rules.length === 0) return qsTrId("settings.rules.noRulesYetAddOne");
+    return qsTrId("settings.rules.aBannerOnlyForNew");
 }
 
 // What a rule matches, in words ("Primary, from ana@example.com").
 function ruleLine(rule) {
     const parts = [];
     const cat = CATEGORIES.find((c) => c[0] === rule.category);
-    if (rule.category) parts.push(cat ? qsTr(cat[1]) : rule.category);
-    if (rule.from) parts.push(qsTr("from %1").arg(rule.from));
-    if (rule.query) parts.push(qsTr("matching %1").arg(rule.query));
-    return parts.length ? parts.join(", ") : qsTr("Every new message");
+    if (rule.category) parts.push(cat ? qsTrId(cat[1]) : rule.category);
+    if (rule.from) parts.push(qsTrId("settings.rules.from").arg(rule.from));
+    if (rule.query) parts.push(qsTrId("settings.rules.matching").arg(rule.query));
+    return parts.length ? parts.join(", ") : qsTrId("settings.rules.everyNewMessage");
 }
 
 const STATES = {
-    ok: QT_TR_NOOP("Connected"),
-    reauth: QT_TR_NOOP("Sign in again in Online Accounts"),
-    mailOff: QT_TR_NOOP("Mail is off for this account in Online Accounts"),
-    offline: QT_TR_NOOP("Offline"),
+    ok: QT_TRID_NOOP("settings.rules.connected"),
+    reauth: QT_TRID_NOOP("settings.rules.signInAgainInOnline"),
+    mailOff: QT_TRID_NOOP("settings.rules.mailIsOffForThis"),
+    offline: QT_TRID_NOOP("settings.rules.offline"),
 };
 
 function stateLine(account) {
-    if (STATES[account.state]) return qsTr(STATES[account.state]);
-    return account.reason ? qsTr("Not working: %1").arg(account.reason) : qsTr("Not working");
+    if (STATES[account.state]) return qsTrId(STATES[account.state]);
+    return account.reason
+        ? qsTrId("settings.rules.notWorking").arg(account.reason)
+        : qsTrId("settings.rules.notWorking2");
 }

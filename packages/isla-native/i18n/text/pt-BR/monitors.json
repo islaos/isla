@@ -1,0 +1,9 @@
+{
+  "monitors.monitorConfig.hyprlandDidNotMoveThe": "O Hyprland não moveu os outros monitores.",
+  "monitors.monitorConfig.hyprlandDidNotTakeThe": "O Hyprland não aceitou a mudança.",
+  "monitors.monitorConfig.hyprlandDidNotTakeTheOld": "O Hyprland não restaurou os ajustes anteriores.",
+  "monitors.monitorRule.hyprlandKeptHzOn": "O Hyprland manteve %1 Hz em %2.",
+  "monitors.monitorRule.hyprlandKeptOn": "O Hyprland manteve %1 em %2.",
+  "monitors.monitorRule.hyprlandLostTheMonitor": "O Hyprland perdeu o monitor %1.",
+  "monitors.monitorRule.hyprlandUsedOnInstead": "O Hyprland usou %1% em %2."
+}

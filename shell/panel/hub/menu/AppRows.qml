@@ -24,31 +24,31 @@ QtObject {
                 header: app.name
             },
             {
-                text: qsTr("Open"),
+                text: qsTrId("panel.appRows.open"),
                 glyph: Theme.glyph.openInNew,
                 action: () => app.openRequested(menu.screenName)
             }
         ];
         if (app.entry !== null)
             rows.push({
-                text: qsTr("New window"),
+                text: qsTrId("panel.appRows.newWindow"),
                 glyph: Theme.glyph.plus,
                 action: () => app.entry.execute()
             });
         if (page !== null && app.running)
             rows.push({
-                text: qsTr("Reload"),
+                text: qsTrId("panel.appRows.reload"),
                 glyph: Theme.glyph.reload,
                 action: () => page.reload()
             });
         rows.push({
-            text: qsTr("Unpin from the hub"),
+            text: qsTrId("panel.appRows.unpinFromTheHub"),
             glyph: Theme.glyph.pinOff,
             action: () => IslaState.setHubApp(app.name, false)
         }, {
             separator: true
         }, {
-            text: qsTr("Quit %1").arg(app.name),
+            text: qsTrId("panel.appRows.quit").arg(app.name),
             glyph: Theme.glyph.power,
             danger: true,
             enabled: app.running,

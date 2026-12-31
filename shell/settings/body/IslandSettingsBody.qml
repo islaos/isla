@@ -33,6 +33,6 @@ Column {
         delay: 180
     }
     GroupNote {
-        text: qsTr("Appearance, light and dark themes moved to their own page under Look.")
+        text: qsTrId("settings.islandSettingsBody.appearanceLightAndDarkThemes")
     }
 }

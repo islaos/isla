@@ -49,7 +49,7 @@ Column {
             width: remove.x - x - 8
             anchors.verticalCenter: parent.verticalCenter
             elide: Text.ElideRight
-            text: Sentence.fill(qsTr("Rule %1: %2"), [card.index + 1, Rules.ruleLine(card.modelData)])
+            text: Sentence.fill(qsTrId("settings.ruleCard.rule"), [card.index + 1, Rules.ruleLine(card.modelData)])
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
@@ -64,7 +64,7 @@ Column {
             anchors.right: parent.right
             anchors.rightMargin: 12
             small: true
-            text: qsTr("Remove")
+            text: qsTrId("settings.ruleCard.remove")
             focused: card.focusAt === 3
             onClicked: card.removed()
         }
@@ -74,7 +74,7 @@ Column {
         id: category
 
         x: 12
-        label: qsTr("Category")
+        label: qsTrId("settings.ruleCard.category")
         options: Rules.categories()
         current: card.modelData.category ?? ""
         focused: card.focusAt === 0
@@ -87,8 +87,8 @@ Column {
         x: 12
         width: parent.width - 24
         glyph: Theme.glyph.mail
-        label: qsTr("From")
-        placeholder: qsTr("From: a name or an address")
+        label: qsTrId("settings.ruleCard.from")
+        placeholder: qsTrId("settings.ruleCard.fromANameOrAn")
         value: card.modelData.from ?? ""
         focused: card.focusAt === 1
         // i18n: not text
@@ -102,8 +102,8 @@ Column {
         x: 12
         width: parent.width - 24
         glyph: Theme.glyph.search
-        label: qsTr("Gmail search")
-        placeholder: qsTr("Gmail search, optional (has:attachment, subject:invoice)")
+        label: qsTrId("settings.ruleCard.gmailSearch")
+        placeholder: qsTrId("settings.ruleCard.gmailSearchOptionalHasAttachment")
         value: card.modelData.query ?? ""
         focused: card.focusAt === 2
         // i18n: not text

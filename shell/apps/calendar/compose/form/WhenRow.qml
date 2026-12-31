@@ -30,7 +30,7 @@ Flow {
         id: startField
 
         visible: !when.form.f.allDay
-        label: qsTr("Start")
+        label: qsTrId("calendar.whenRow.start")
         value: when.form.f.start
         onOpened: anchor => when.form.openTimes("start", anchor)
         onClosed: when.form.menus.timePop.close()
@@ -49,7 +49,7 @@ Flow {
         id: endField
 
         visible: !when.form.f.allDay
-        label: qsTr("End")
+        label: qsTrId("calendar.whenRow.end")
         value: when.form.f.end
         onOpened: anchor => when.form.openTimes("end", anchor)
         onClosed: when.form.menus.timePop.close()

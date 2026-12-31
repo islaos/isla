@@ -11,7 +11,7 @@ Column {
         leftPadding: 10
         verticalAlignment: Text.AlignVCenter
         textFormat: Text.StyledText
-        text: "<b><font color=\"" + Theme.ink + "\">" + qsTr("Today") + "</font></b>&nbsp;" + Days.dayHead(Clock.now, Clock.now).rest // i18n: not text
+        text: "<b><font color=\"" + Theme.ink + "\">" + qsTrId("calendar.agendaLoading.today") + "</font></b>&nbsp;" + Days.dayHead(Clock.now, Clock.now).rest // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim

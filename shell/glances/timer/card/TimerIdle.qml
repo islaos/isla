@@ -49,14 +49,14 @@ Item {
 
                     required property int modelData
 
-                    text: qsTr("%1 min").arg(preset.modelData)
+                    text: qsTrId("glances.timerIdle.min").arg(preset.modelData)
                     chosen: body.minutes === preset.modelData
                     onClicked: body.minutes = preset.modelData
                 }
             }
             Chip {
                 glyph: String.fromCodePoint(0xF051F)
-                text: qsTr("Pomodoro")
+                text: qsTrId("glances.timerIdle.pomodoro")
                 onClicked: body.minutes = 25
             }
         }
@@ -65,7 +65,7 @@ Item {
             size: "lg"
             accent: true
             glyph: Theme.glyph.play
-            text: qsTr("Start")
+            text: qsTrId("glances.timerIdle.start")
             onClicked: TimerService.start(body.minutes * 60000)
         }
     }

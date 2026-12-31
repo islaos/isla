@@ -4,16 +4,16 @@
 // The head's title for `phase`, with the account's `name`.
 function title(phase, name) {
     return {
-        name: qsTr("Connect Google account"),
-        waiting: qsTr("Continue in your browser"),
-        done: qsTr("%1 is connected").arg(name),
-        failed: qsTr("Could not connect %1").arg(name),
+        name: qsTrId("files.connectWords.connectGoogleAccount"),
+        waiting: qsTrId("files.connectWords.continueInYourBrowser"),
+        done: qsTrId("files.connectWords.isConnected").arg(name),
+        failed: qsTrId("files.connectWords.couldNotConnect").arg(name),
     }[phase];
 }
 
 // The head's line under the title.
 function sub(phase, again, name) {
     return phase === "name"
-        ? qsTr("Google Drive in Isla Files")
-        : (again ? qsTr("Reconnecting %1") : qsTr("Connecting %1")).arg(name);
+        ? qsTrId("files.connectWords.googleDriveInIslaFiles")
+        : (again ? qsTrId("files.connectWords.reconnecting") : qsTrId("files.connectWords.connecting")).arg(name);
 }

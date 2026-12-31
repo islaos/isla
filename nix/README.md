@@ -7,7 +7,7 @@ The flake's parts: packages, apps, checks and the environment of the UI tests.
 - `homeManagerModules.default` and `nixosModules.default`: [`modules`](../modules/README.md).
 - `nixosConfigurations.islaos-live`, `islaos-vm` and `islaos`: [islaOS](../modules/islaos/README.md). Its ISO and VM are also packages.
 - `packages`: the helpers in `packages/`, `isla-sandbox`, `quality`, `site` (the landing page), `storybook` (static files) and `coverage-data`.
-- `apps`: `isla-sandbox`, `islaos-vm`, `i18n-update`, `quality`, `quality-fast` (no qmllint, no clippy), `ui-check`, `storybook-check`, and `ci-ui-check` and `ci-storybook-check` for CI.
+- `apps`: `isla-sandbox`, `islaos-vm`, `quality`, `quality-fast` (no qmllint, no clippy), `ui-check`, `storybook-check`, and `ci-ui-check` and `ci-storybook-check` for CI.
 - `checks`: the pre-commit hook, the builds of `site` and `storybook`, the tests of tools and packages, `binds`, `i18n`, `features-guide`, `monitors-layout`, the `isla-native` tests, the wallpaper player's fuzz pass, the Isla Files sandbox tests and `coverage`.
 - `devShells.default` installs the pre-commit hook. `formatter` is `nixfmt-tree`.
 
@@ -21,7 +21,7 @@ There are two nixpkgs pins. `nixpkgs-isla` is Isla's own Qt: `quickshell-webengi
 
 ## Files
 
-- `apps.nix`: Isla's `nix run` apps for one system: sandbox, quality, i18n-update, ui-check, storybook-check.
+- `apps.nix`: Isla's `nix run` apps for one system: sandbox, quality, ui-check, storybook-check.
 - `checks.nix`: Isla's quick checks for one system: the pre-commit hook and the tests of scripts, tools and shell data.
 - `coverage.nix`: Line coverage of every suite, one lcov file per component: building `coverage-data` runs the tests, checks.coverage compares it with tools/coverage/floors.json.
 - `formatter.nix`: `nix fmt`: one command for every language that has a formatter; the quality gate checks the same ones.

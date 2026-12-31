@@ -52,7 +52,7 @@ Item {
         if (!wanted)
             return false;
         deck.home.rest();
-        deck.say(qsTr("At rest"));
+        deck.say(qsTrId("pill.deckIdle.atRest"));
         return true;
     }
 
@@ -69,7 +69,7 @@ Item {
         show();
         const ws = d.monitor ? d.monitor.activeWorkspace : null;
         if (ws)
-            d.say(qsTr("Workspace %1").arg(ws.id));
+            d.say(qsTrId("pill.deckIdle.workspace").arg(ws.id));
     }
 
     // A window on this monitor asks for attention.

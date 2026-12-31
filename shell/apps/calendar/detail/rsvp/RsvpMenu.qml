@@ -15,12 +15,12 @@ PanePopover {
     PickMenu {
         rows: popover.bar ? [
             {
-                "text": popover.bar.sentNote !== "" ? qsTr("Edit note") : qsTr("Add note"),
+                "text": popover.bar.sentNote !== "" ? qsTrId("calendar.rsvpMenu.editNote") : qsTrId("calendar.rsvpMenu.addNote"),
                 "glyph": G.text,
                 "action": () => popover.bar.openNote()
             },
             {
-                "text": qsTr("Propose another time"),
+                "text": qsTrId("calendar.rsvpMenu.proposeAnotherTime"),
                 "glyph": G.calClock,
                 "hint": "browser",
                 "action": () => CalendarStore.openInBrowser(popover.bar.event.id)

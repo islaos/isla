@@ -1,0 +1,15 @@
+{
+  "recorder.recordNotes.couldNotRecordTheScreen": "Não foi possível gravar a tela",
+  "recorder.recordNotes.recordingSaved": "Gravação salva",
+  "recorder.recordNotes.recordingStoppedEarly": "A gravação parou antes da hora",
+  "recorder.recordState.aMonitor": "um monitor",
+  "recorder.recordState.couldNotSelectARegion": "Não foi possível selecionar a região",
+  "recorder.recordState.couldNotStartRecording": "Não foi possível iniciar a gravação",
+  "recorder.recordState.monitor": "Monitor",
+  "recorder.recordState.noMonitorToRecord": "Nenhum monitor para gravar",
+  "recorder.recordState.regionOn": "Região em %1",
+  "recorder.recordState.theRecordingEnded": "A gravação terminou",
+  "recorder.recordState.withMic": "%1, com microfone",
+  "recorder.recordState.withSystemAudio": "%1, com áudio do sistema",
+  "recorder.recordState.withSystemAudioAndMic": "%1, com áudio do sistema e microfone"
+}

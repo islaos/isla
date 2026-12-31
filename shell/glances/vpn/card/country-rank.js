@@ -3,7 +3,7 @@
 .import "../../../services/guide/features.js" as Registry
 function rank(text, countries) {
     const q = Registry.fold(text.trim());
-    const fastest = qsTr("Fastest server");
+    const fastest = qsTrId("glances.countryRank.fastestServer");
     const all = [
         {
             id: "",

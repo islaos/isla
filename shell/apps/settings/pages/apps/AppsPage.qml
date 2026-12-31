@@ -20,60 +20,60 @@ ControlPage {
             // i18n: not text
             name: "WhatsApp",
             glyph: Theme.glyph.whatsapp,
-            line: qsTr("Chats in the island")
+            line: qsTrId("settings.appsPage.chatsInTheIsland")
         },
         {
             id: "slack",
             // i18n: not text
             name: "Slack",
             glyph: Theme.glyph.slack,
-            line: qsTr("Workspaces in the island")
+            line: qsTrId("settings.appsPage.workspacesInTheIsland")
         },
         {
             id: "discord",
             // i18n: not text
             name: "Discord",
             glyph: Theme.glyph.discord,
-            line: qsTr("Servers and friends in the island")
+            line: qsTrId("settings.appsPage.serversAndFriendsInThe")
         },
         {
             id: "telegram",
             // i18n: not text
             name: "Telegram",
             glyph: Theme.glyph.telegram,
-            line: qsTr("Chats and channels in the island")
+            line: qsTrId("settings.appsPage.chatsAndChannelsInThe")
         },
         {
             id: "spotify",
             // i18n: not text
             name: "Spotify",
             glyph: Theme.glyph.spotify,
-            line: qsTr("Music in the island")
+            line: qsTrId("settings.appsPage.musicInTheIsland")
         },
         {
             id: "ytmusic",
             // i18n: not text
             name: "YouTube Music",
             glyph: Theme.glyph.ytmusic,
-            line: qsTr("Music in the island, without the videos")
+            line: qsTrId("settings.appsPage.musicInTheIslandWithout")
         },
         {
             id: "files",
-            name: qsTr("Files"),
+            name: qsTrId("settings.appsPage.files"),
             glyph: Theme.glyph.folder,
-            line: qsTr("Browse, search and print files")
+            line: qsTrId("settings.appsPage.browseSearchAndPrintFiles")
         },
         {
             id: "calendar",
-            name: qsTr("Calendar"),
+            name: qsTrId("settings.appsPage.calendar"),
             glyph: Theme.glyph.calendarToday,
-            line: qsTr("Agenda, week and month")
+            line: qsTrId("settings.appsPage.agendaWeekAndMonth")
         },
         {
             id: "mail",
-            name: qsTr("Mail"),
+            name: qsTrId("settings.appsPage.mail"),
             glyph: Theme.glyph.mail,
-            line: qsTr("Gmail: read, triage and reply")
+            line: qsTrId("settings.appsPage.gmailReadTriageAndReply")
         }
     ]
 
@@ -92,10 +92,10 @@ ControlPage {
     // What the app is while on, what off means once switched off.
     function line(id) {
         if (id === "ytmusic" && IslaState.appsEnabled[id] && !IslaState.appsRestyle[id])
-            return qsTr("Music in the island");
+            return qsTrId("settings.appsPage.musicInTheIsland");
         if (IslaState.appsEnabled[id])
             return page.apps.find(a => a.id === id).line;
-        return id === "files" ? qsTr("Hidden; file dialogs and folders still open in it") : qsTr("Off and quit; its login stays on disk");
+        return id === "files" ? qsTrId("settings.appsPage.hiddenFileDialogsAndFolders") : qsTrId("settings.appsPage.offAndQuitItsLogin");
     }
 
     Group {
@@ -127,7 +127,7 @@ ControlPage {
         delay: 120
 
         Caption {
-            text: qsTr("Isla's look")
+            text: qsTrId("settings.appsPage.islasLook")
         }
 
         Repeater {
@@ -142,7 +142,7 @@ ControlPage {
                 glyph: modelData.glyph
                 title: modelData.name
                 byNix: page.lookByNix(modelData.id)
-                sub: checked ? qsTr("Redesigned for the island") : qsTr("The site as its maker draws it")
+                sub: checked ? qsTrId("settings.appsPage.redesignedForTheIsland") : qsTrId("settings.appsPage.theSiteAsItsMaker")
                 checked: IslaState.appsRestyle[modelData.id]
                 focused: page.view.keys.indexIn("look") === index
                 onToggled: value => IslaState.setAppRestyle(modelData.id, value)

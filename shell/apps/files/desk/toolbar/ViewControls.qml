@@ -31,11 +31,11 @@ Row {
                 model: [
                     {
                         value: "grid",
-                        label: qsTr("Grid")
+                        label: qsTrId("files.viewControls.grid")
                     },
                     {
                         value: "list",
-                        label: qsTr("List")
+                        label: qsTrId("files.viewControls.list")
                     }
                 ]
 
@@ -86,7 +86,7 @@ Row {
     IconButton {
         diameter: 36
         glyph: FileIcons.sortDown
-        label: qsTr("View options")
+        label: qsTrId("files.viewControls.viewOptions")
         onClicked: {
             const pos = mapToItem(controls.desk, 0, height + 4);
             controls.desk.menus.view.openViewMenu(pos.x - 160, pos.y);

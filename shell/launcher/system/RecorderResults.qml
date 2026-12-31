@@ -13,24 +13,24 @@ QtObject {
     // An audio choice in a result's title.
     readonly property var titles: ({
             //: A recording's name and the audio it takes.
-            none: qsTr("%1 without sound"),
-            mic: qsTr("%1 with the microphone"),
-            system: qsTr("%1 with system audio"),
-            both: qsTr("%1 with system audio and the microphone")
+            none: qsTrId("launcher.recorderResults.withoutSound"),
+            mic: qsTrId("launcher.recorderResults.withTheMicrophone"),
+            system: qsTrId("launcher.recorderResults.withSystemAudio"),
+            both: qsTrId("launcher.recorderResults.withSystemAudioAndThe")
         })
     // What the remembered audio adds to a line.
     readonly property var kept: ({
             none: "",
-            mic: qsTr(", with mic"),
-            system: qsTr(", with system audio"),
-            both: qsTr(", with system audio and mic")
+            mic: qsTrId("launcher.recorderResults.withMic"),
+            system: qsTrId("launcher.recorderResults.withSystemAudio2"),
+            both: qsTrId("launcher.recorderResults.withSystemAudioAndMic")
         })
     // The words each audio answers to.
     readonly property var words: ({
-            none: qsTr("silent mute"),
-            mic: qsTr("microphone mic voice sound"),
-            system: qsTr("system audio sound desktop speakers"),
-            both: qsTr("system audio sound desktop speakers microphone mic voice")
+            none: qsTrId("launcher.recorderResults.silentMute"),
+            mic: qsTrId("launcher.recorderResults.microphoneMicVoiceSound"),
+            system: qsTrId("launcher.recorderResults.systemAudioSoundDesktopSpeakers"),
+            both: qsTrId("launcher.recorderResults.systemAudioSoundDesktopSpeakersMicrophone")
         })
     readonly property var english: ({
             // i18n: not text
@@ -44,13 +44,13 @@ QtObject {
         })
     readonly property var defs: Recorder.recording ? [
         {
-            title: qsTr("Stop recording"),
+            title: qsTrId("launcher.recorderResults.stopRecording"),
             english: Names.STOP,
-            sub: qsTr("Saves it to Videos/Isla"),
+            sub: qsTrId("launcher.recorderResults.savesItToVideosIsla"),
             glyph: Theme.glyph.stop,
             //: Search words of Stop recording.
             // i18n: not text
-            words: "record recording screen video capture stop save " + qsTr("record recording screen video capture stop save"),
+            words: "record recording screen video capture stop save " + qsTrId("launcher.recorderResults.recordRecordingScreenVideoCapture"),
             act: () => {
                 IslaState.closeLauncher();
                 Recorder.stop();
@@ -64,7 +64,7 @@ QtObject {
         const others = Recorder.audios.filter(a => a !== last).map(a => record(e, {
                 title: Fill.fill(titles[a], [Registry.text(e.name)]),
                 english: Names.english(e.name, a),
-                sub: qsTr("%1; the record keys keep this audio").arg(Registry.text(e.line))
+                sub: qsTrId("launcher.recorderResults.theRecordKeysKeepThis").arg(Registry.text(e.line))
             }, a, () => Recorder.choose(kind, a)));
         return [record(e, {
                 title: Registry.text(e.name),

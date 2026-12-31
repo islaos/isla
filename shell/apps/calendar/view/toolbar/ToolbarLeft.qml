@@ -45,7 +45,7 @@ Item {
                 quiet: true
                 glyph: G.chevronLeft
                 glyphSize: 17
-                label: qsTr("Previous (Alt+Left)")
+                label: qsTrId("calendar.toolbarLeft.previousAltLeft")
                 onClicked: left.view.step(-1)
             }
             CircleButton {
@@ -53,12 +53,12 @@ Item {
                 quiet: true
                 glyph: G.chevronRight
                 glyphSize: 17
-                label: qsTr("Next (Alt+Right)")
+                label: qsTrId("calendar.toolbarLeft.nextAltRight")
                 onClicked: left.view.step(1)
             }
         }
         PillButton {
-            text: qsTr("Today")
+            text: qsTrId("calendar.toolbarLeft.today")
             disabled: left.view.onToday
             onClicked: left.view.goToday()
         }

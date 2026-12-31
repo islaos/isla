@@ -19,7 +19,7 @@ FileView {
 
     readonly property var weather: Weather.ready ? {
         glyph: Weather.glyph,
-        text: Weather.rainHour >= 0 ? Sentence.fill(qsTr("%1, rain from %2"), [Weather.temperatureLabel, Weather.hourLabel(Weather.rainHour)]) : Sentence.fill(qsTr("%1, %2", "temperature, weather condition"), [Weather.temperatureLabel, Wmo.condition(Weather.code).toLowerCase()])
+        text: Weather.rainHour >= 0 ? Sentence.fill(qsTrId("island.lockFactsFile.rainFrom"), [Weather.temperatureLabel, Weather.hourLabel(Weather.rainHour)]) : Sentence.fill(qsTrId("island.lockFactsFile.text"), [Weather.temperatureLabel, Wmo.condition(Weather.code).toLowerCase()])
     } : null
     readonly property string facts: JSON.stringify({
         hidden: Pending.count,

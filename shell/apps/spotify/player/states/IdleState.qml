@@ -101,7 +101,7 @@ Reveal {
 
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: qsTr("Nothing playing")
+                text: qsTrId("spotify.idleState.nothingPlaying")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(16)
                 font.weight: Font.Bold
@@ -110,7 +110,7 @@ Reveal {
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: qsTr("Start something here, or from Spotify on any of your devices.")
+                text: qsTrId("spotify.idleState.startSomethingHereOrFrom")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 color: Theme.inkDim
@@ -124,12 +124,12 @@ Reveal {
             Pill {
                 accent: true
                 glyph: Icons.heartOutline
-                text: qsTr("Play Liked Songs")
+                text: qsTrId("spotify.idleState.playLikedSongs")
                 onClicked: idle.playLiked()
             }
             Pill {
                 glyph: Icons.search
-                text: qsTr("Search")
+                text: qsTrId("spotify.idleState.search")
                 onClicked: idle.search()
             }
         }

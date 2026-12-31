@@ -32,11 +32,11 @@ Item {
         return empty ? "empty" : "list"; // i18n: not text
     }
     readonly property var errors: ({
-            offline: qsTr("You're offline. Isla shows this list once Gmail answers."),
-            reauth: qsTr("Sign in again in Online Accounts."),
-            mailOff: qsTr("Mail is off for this account in Online Accounts."),
-            imap: qsTr("Gmail didn't answer."),
-            invalid: qsTr("Gmail didn't accept this search.")
+            offline: qsTrId("mail.listPane.youreOfflineIslaShowsThis"),
+            reauth: qsTrId("mail.listPane.signInAgainInOnline"),
+            mailOff: qsTrId("mail.listPane.mailIsOffForThis"),
+            imap: qsTrId("mail.listPane.gmailDidntAnswer"),
+            invalid: qsTrId("mail.listPane.gmailDidntAcceptThisSearch")
         })
 
     // The helper gets 4 s to start before the column says it isn't running.
@@ -112,17 +112,17 @@ Item {
         if (k === "unavailable")
             return {
                 glyph: G.emailOff,
-                title: qsTr("Mail isn't running"),
-                text: qsTr("Isla couldn't start its mail helper (isla-mail)."),
+                title: qsTrId("mail.listPane.mailIsntRunning"),
+                text: qsTrId("mail.listPane.islaCouldntStartItsMail"),
                 warn: true,
                 run: () => {}
             };
         if (k === "noAccount")
             return {
                 glyph: G.person,
-                title: qsTr("No Google account yet"),
-                text: qsTr("Add one in Online Accounts, with Mail turned on."),
-                action: qsTr("Open Online Accounts"),
+                title: qsTrId("mail.listPane.noGoogleAccountYet"),
+                text: qsTrId("mail.listPane.addOneInOnlineAccounts"),
+                action: qsTrId("mail.listPane.openOnlineAccounts"),
                 run: () => MailStore.openAccounts()
             };
         if (k === "problem")
@@ -137,23 +137,23 @@ Item {
         if (k === "error")
             return {
                 glyph: G.alert,
-                title: qsTr("Couldn't load this list"),
-                text: errors[MailStore.error] || qsTr("Gmail answered with an error."),
-                action: qsTr("Try again"),
+                title: qsTrId("mail.listPane.couldntLoadThisList"),
+                text: errors[MailStore.error] || qsTrId("mail.listPane.gmailAnsweredWithAnError"),
+                action: qsTrId("mail.listPane.tryAgain"),
                 warn: true,
                 run: () => MailStore.refresh()
             };
         if (q !== "")
             return {
                 glyph: G.magnify,
-                title: qsTr("No messages match"),
-                text: qsTr("Try other words, or Gmail's search words such as from: or has:attachment."),
+                title: qsTrId("mail.listPane.noMessagesMatch"),
+                text: qsTrId("mail.listPane.tryOtherWordsOrGmails"),
                 run: () => {}
             };
         return {
             glyph: G.inbox,
-            title: qsTr("Nothing in %1").arg(head.title),
-            text: qsTr("New mail shows here as it arrives."),
+            title: qsTrId("mail.listPane.nothingIn").arg(head.title),
+            text: qsTrId("mail.listPane.newMailShowsHereAs"),
             run: () => {}
         };
     }

@@ -54,7 +54,7 @@ Rectangle {
         }
         Text {
             width: parent.width
-            text: card.finder.current ? qsTr("%1, in %2").arg(card.finder.current.dir ? qsTr("Folder") : Labels.kindName(card.finder.current.kind) + ", " + Files.formatSize(card.finder.current.size)).arg(card.finder.place(card.finder.current)) : ""
+            text: card.finder.current ? qsTrId("files.previewCard.in").arg(card.finder.current.dir ? qsTrId("files.previewCard.folder") : Labels.kindName(card.finder.current.kind) + ", " + Files.formatSize(card.finder.current.size)).arg(card.finder.place(card.finder.current)) : ""
             wrapMode: Text.Wrap
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -73,28 +73,28 @@ Rectangle {
             model: [
                 {
                     "glyph": FileIcons.open,
-                    "text": card.finder.current && card.finder.current.dir ? qsTr("Open folder") : qsTr("Open"),
+                    "text": card.finder.current && card.finder.current.dir ? qsTrId("files.previewCard.openFolder") : qsTrId("files.previewCard.open"),
                     // i18n: not text
                     "keys": ["Enter"],
                     "run": () => card.finder.activate(card.finder.current, false)
                 },
                 {
                     "glyph": FileIcons.folderOpen,
-                    "text": qsTr("Show in folder"),
+                    "text": qsTrId("files.previewCard.showInFolder"),
                     // i18n: not text
                     "keys": ["Ctrl", "Enter"],
                     "run": () => card.finder.activate(card.finder.current, true)
                 },
                 {
                     "glyph": FileIcons.link,
-                    "text": qsTr("Copy path"),
+                    "text": qsTrId("files.previewCard.copyPath"),
                     // i18n: not text
                     "keys": ["Ctrl", "C"],
                     "run": () => card.finder.copyPath()
                 },
                 {
                     "glyph": FileIcons.eye,
-                    "text": qsTr("Quick Look"),
+                    "text": qsTrId("files.previewCard.quickLook"),
                     // i18n: not text
                     "keys": ["Space"],
                     "run": () => card.finder.desk.quickLookEntries([card.finder.current], 0)

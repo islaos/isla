@@ -53,7 +53,7 @@ GlanceDef {
         if (NixSwitch.cancellable)
             return [
                 {
-                    label: qsTr("Cancel switch"),
+                    label: qsTrId("glances.nixosGlance.cancelSwitch"),
                     glyph: Theme.glyph.close,
                     run: () => NixSwitch.cancel()
                 }
@@ -62,7 +62,7 @@ GlanceDef {
             return [];
         return [
             {
-                label: qsTr("Dismiss"),
+                label: qsTrId("glances.nixosGlance.dismiss"),
                 glyph: Theme.glyph.close,
                 run: () => NixSwitch.dismiss()
             }

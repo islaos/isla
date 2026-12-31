@@ -30,7 +30,7 @@ Singleton {
             folder: folder,
             // The app name is what Do not disturb and mutes know the notice by.
             command: ["notify-send", "--app-name=Screenshot", "--icon=" + path, "--hint=string:image-path:" + path] // i18n: not text
-            .concat(["--action=default=" + qsTr("Open"), "--action=edit=" + qsTr("Edit"), "--action=folder=" + qsTr("Folder"), "--wait", title, qsTr("Copied, and saved to %1").arg(where)]) // i18n: not text
+            .concat(["--action=default=" + qsTrId("annotate.shotNotice.open"), "--action=edit=" + qsTrId("annotate.shotNotice.edit"), "--action=folder=" + qsTrId("annotate.shotNotice.folder"), "--wait", title, qsTrId("annotate.shotNotice.copiedAndSavedTo").arg(where)]) // i18n: not text
         });
         wait.running = true;
     }

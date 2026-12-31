@@ -21,16 +21,16 @@ Text {
     function modeWord(mode) {
         //: Backup modes, inside "Backup of <folder>, <mode> every night".
         const words = {
-            "copy": qsTr("copy"),
-            "mirror": qsTr("mirror"),
-            "packed": qsTr("packed")
+            "copy": qsTrId("files.rowNote.copy"),
+            "mirror": qsTrId("files.rowNote.mirror"),
+            "packed": qsTrId("files.rowNote.packed")
         };
         return words[mode] || mode;
     }
 
     function driveNote() {
         if (entry.olderVersions)
-            return qsTr("Removed and replaced files, by date");
+            return qsTrId("files.rowNote.removedAndReplacedFilesBy");
         if (entry.packed)
             return Files.drive.backups.filter(b => b.mode === "packed" && b.remote === folder.driveRemote).map(b => Files.baseName(b.source)).join(", ");
         const backup = entry.backup;
@@ -38,7 +38,7 @@ Text {
             return "";
         const kept = Files.drive.backups.find(b => b.id === backup.id);
         const nightly = !kept || kept.daily !== "";
-        const sentence = nightly ? qsTr("Backup of %1, %2 every night") : qsTr("Backup of %1, %2 when asked");
+        const sentence = nightly ? qsTrId("files.rowNote.backupOfEveryNight") : qsTrId("files.rowNote.backupOfWhenAsked");
         return Fill.fill(sentence, [Files.tilde(backup.source), modeWord(backup.mode)]);
     }
 

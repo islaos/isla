@@ -7,37 +7,42 @@
 function line(store, accounts, bad, ago) {
     const s = store.status;
     const n = accounts.length;
-    if (s === "signedOut") return { glyph: G.alert, text: qsTr("No accounts"), faint: true };
+    if (s === "signedOut") return { glyph: G.alert, text: qsTrId("calendar.statusLine.noAccounts"), faint: true };
     if (s === "offline")
         return {
             glyph: G.wifiOff,
-            text: qsTr("Offline. Showing events synced at %1").arg(
+            text: qsTrId("calendar.statusLine.offlineShowingEventsSyncedAt").arg(
                 store.offlineSince ? Dates.hm(store.offlineSince) : "--:--"
             ),
             warn: true,
         };
     if (s === "loading" || store.refreshing)
-        return { glyph: G.sync, text: qsTr("Syncing %n account(s)", "", n), spin: true };
+        return { glyph: G.sync, text: qsTrId("calendar.statusLine.syncingNAccountS", n), spin: true };
     if (bad.length) return problem(bad[0], ago);
     const text =
         ago === 0
-            ? qsTr("Synced just now, %n account(s)", "", n)
-            : qsTr("Synced %1 min ago, %n account(s)", "", n).arg(ago);
+            ? qsTrId("calendar.statusLine.syncedJustNowNAccount", n)
+            : qsTrId("calendar.statusLine.syncedMinAgoNAccount", n).arg(ago);
     return { glyph: G.checkCircleOutline, text };
 }
 
 function problem(a, ago) {
     const texts = {
-        reauth: qsTr("%1 needs to sign in again").arg(a.label),
-        blocked: qsTr("%1 blocked by the administrator").arg(a.label),
-        ics: qsTr("%1 read only (ICS)").arg(a.label),
+        reauth: qsTrId("calendar.statusLine.needsToSignInAgain").arg(a.label),
+        blocked: qsTrId("calendar.statusLine.blockedByTheAdministrator").arg(a.label),
+        ics: qsTrId("calendar.statusLine.readOnlyIcs").arg(a.label),
     };
     return {
         glyph: a.state === "ics" ? G.rss : G.accountAlert,
         text: texts[a.state] || a.label + ": " + (a.reason || a.state),
         warn: a.state !== "ics",
-        fix: a.state === "reauth" ? qsTr("Sign in") : a.state === "blocked" ? qsTr("See options") : "",
+        fix:
+            a.state === "reauth"
+                ? qsTrId("calendar.statusLine.signIn")
+                : a.state === "blocked"
+                  ? qsTrId("calendar.statusLine.seeOptions")
+                  : "",
         account: a,
-        after: qsTr("· synced %1 min ago").arg(ago),
+        after: qsTrId("calendar.statusLine.syncedMinAgo").arg(ago),
     };
 }

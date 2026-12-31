@@ -30,7 +30,7 @@ Item {
             diameter: 32
             dim: true
             checkable: true
-            label: Spotify.muted ? qsTr("Unmute") : qsTr("Mute")
+            label: Spotify.muted ? qsTrId("spotify.volumeControl.unmute") : qsTrId("spotify.volumeControl.mute")
             glyph: Spotify.muted || Spotify.volume <= 0 ? Icons.volumeOff : Spotify.volume < 34 ? Icons.volumeLow : Spotify.volume < 67 ? Icons.volumeMedium : Icons.volumeHigh
             keyHint: "Ctrl M" // i18n: not text
             showKeys: volume.showKeys
@@ -45,7 +45,7 @@ Item {
             width: 88
             anchors.verticalCenter: parent.verticalCenter
             live: true
-            label: qsTr("Spotify volume")
+            label: qsTrId("spotify.volumeControl.spotifyVolume")
             enabledInput: volume.canChange
             value: Spotify.muted ? 0 : Spotify.volume / 100
             spokenValue: (Spotify.muted ? 0 : Spotify.volume) + "%"
@@ -74,6 +74,6 @@ Item {
         // Kept inside the island's right edge.
         anchorX: volume.width - width / 2
         shown: fixedHover.containsMouse
-        text: qsTr("This device has a fixed volume")
+        text: qsTrId("spotify.volumeControl.thisDeviceHasAFixed")
     }
 }

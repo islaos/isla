@@ -42,11 +42,11 @@ Group {
     }
 
     Caption {
-        text: qsTr("Apps")
+        text: qsTrId("settings.appsGroup.apps")
     }
 
     Hint {
-        text: group.count === 0 ? qsTr("None yet. A blocked app's windows close as soon as they open.") : ""
+        text: group.count === 0 ? qsTrId("settings.appsGroup.noneYetABlockedApps") : ""
     }
 
     Repeater {
@@ -60,7 +60,7 @@ Group {
 
             glyph: Theme.glyph.program
             title: modelData.name
-            sub: Fill.fill(qsTr("Window class %1"), [modelData.class])
+            sub: Fill.fill(qsTrId("settings.appsGroup.windowClass"), [modelData.class])
             removable: FocusConfig.canNarrow
             focused: group.focusAt === index
             onRemoved: FocusConfig.removeApp(modelData.class)
@@ -78,7 +78,7 @@ Group {
             y: 8
             width: parent.width - 24
             small: true
-            text: group.adding ? qsTr("Close Add app") : qsTr("Add app")
+            text: group.adding ? qsTrId("settings.appsGroup.closeAddApp") : qsTrId("settings.appsGroup.addApp")
             focused: group.focusAt === group.count
             onClicked: group.toggle()
         }

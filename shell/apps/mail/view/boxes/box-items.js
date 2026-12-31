@@ -4,11 +4,11 @@
 .import "../../store/texts.js" as Texts
 
 const CATEGORIES = [
-    ["primary", () => qsTr("Primary"), G.primary],
-    ["promotions", () => qsTr("Promotions"), G.promotions],
-    ["social", () => qsTr("Social"), G.social],
-    ["updates", () => qsTr("Updates"), G.updates],
-    ["forums", () => qsTr("Forums"), G.forums],
+    ["primary", () => qsTrId("mail.boxItems.primary"), G.primary],
+    ["promotions", () => qsTrId("mail.boxItems.promotions"), G.promotions],
+    ["social", () => qsTrId("mail.boxItems.social"), G.social],
+    ["updates", () => qsTrId("mail.boxItems.updates"), G.updates],
+    ["forums", () => qsTrId("mail.boxItems.forums"), G.forums],
 ];
 const ROLES = [
     ["starred", G.starOutline],
@@ -28,6 +28,10 @@ function named(box) {
 function count(box) {
     if (box.role === "drafts") return box.total || 0;
     return ["inbox", "spam", "label"].includes(box.role) ? box.unread || 0 : 0; // i18n: not text
+}
+
+function labelsHead() {
+    return { kind: "labels", box: "", category: "", name: qsTrId("mail.boxItems.labels"), glyph: "", count: 0 }; // i18n: not text
 }
 
 // [{ kind: "box" | "category" | "labels", box, category, name, glyph, count }]
@@ -59,7 +63,7 @@ function rows(boxes, categories) {
         if (b) out.push({ kind: "box", box: b.id, category: "", name: named(b), glyph: r[1], count: count(b) });
     }
     const labels = list.filter((b) => b.role === "label").sort((a, b) => a.name.localeCompare(b.name));
-    if (labels.length) out.push({ kind: "labels", box: "", category: "", name: qsTr("Labels"), glyph: "", count: 0 });
+    if (labels.length) out.push(labelsHead());
     for (const b of labels)
         out.push({ kind: "label", box: b.id, category: "", name: b.name, glyph: G.label, count: count(b) });
     return out;

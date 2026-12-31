@@ -95,7 +95,7 @@ Activity {
         shown: view.shown
         delay: 100
         y: view.screensY - height - 8
-        text: qsTr("Screens")
+        text: qsTrId("share.sharePickerView.screens")
     }
 
     ScreenRow {
@@ -117,7 +117,7 @@ Activity {
         shown: view.shown && view.windows.length > 0
         delay: 140
         y: view.windowsY - height - 8
-        text: qsTr("Windows")
+        text: qsTrId("share.sharePickerView.windows")
     }
 
     WindowGrid {

@@ -29,9 +29,9 @@ function defaultCalendarId(store) {
 
 // Why an account cannot take new events, as the picker's hint.
 function blockedHint(a) {
-    if (a.state === "reauth") return qsTr("reconnect");
-    if (a.state === "blocked") return qsTr("blocked");
-    return qsTr("read only");
+    if (a.state === "reauth") return qsTrId("calendar.targets.reconnect");
+    if (a.state === "blocked") return qsTrId("calendar.targets.blocked");
+    return qsTrId("calendar.targets.readOnly");
 }
 
 // PickMenu rows grouped by connected account: header, its writable
@@ -41,21 +41,14 @@ function pickerRows(store, currentId, pick) {
     const rows = [];
     const def = defaultCalendar(store);
     store.connected.forEach((a, i) => {
-        if (i)
-            rows.push({
-                separator: true,
-            });
-        rows.push({
-            title: a.label,
-            sub: a.email,
-            glyph: a.glyph,
-        });
+        if (i) rows.push({ separator: true });
+        rows.push({ title: a.label, sub: a.email, glyph: a.glyph });
         const ok = accountOk(a);
         for (const c of writableOf(store, a.id))
             rows.push({
                 text: c.name,
                 dot: c.color,
-                tag: def && c.id === def.id ? qsTr("Default") : "",
+                tag: def && c.id === def.id ? qsTrId("calendar.targets.default") : "",
                 checked: c.id === currentId,
                 enabled: ok,
                 hint: ok ? "" : blockedHint(a),
@@ -66,45 +59,34 @@ function pickerRows(store, currentId, pick) {
     const ro = store.calendars
         .filter((c) => connectedIds.includes(c.accountId) && c.accessRole !== "owner" && c.accessRole !== "writer")
         .map((c) => c.name);
-    const only = ro.length === 1 ? qsTr("%1 is read only.") : qsTr("%1 are read only.");
-    const tail = ro.length ? " " + only.arg(ro.join(qsTr(" and "))) : "";
-    rows.push({
-        foot: qsTr("New events go to the default account.") + tail,
-    });
+    const only = ro.length === 1 ? qsTrId("calendar.targets.isReadOnly") : qsTrId("calendar.targets.areReadOnly");
+    const tail = ro.length ? " " + only.arg(ro.join(qsTrId("calendar.targets.and"))) : "";
+    rows.push({ foot: qsTrId("calendar.targets.newEventsGoToThe") + tail });
     return rows;
 }
 
 // No overlap.
-var none = {
-    hit: false,
-    text: "",
-};
+var none = { hit: false, text: "" };
 
 // Other events overlapping [start, end): { hit: bool, text }. `skip` drops
 // the event being edited (and its series when it repeats).
 function conflict(store, start, end, skip) {
-    const probe = {
-        id: skip ? skip.id : "",
-        start: start,
-        end: end,
-        allDay: false,
-    };
+    const probe = { id: skip ? skip.id : "", start: start, end: end, allDay: false };
     const list = store
         .conflicts(probe)
         .filter(
             (x) =>
                 !skip || (x.id !== skip.id && !(skip.recurringEventId && x.recurringEventId === skip.recurringEventId))
         );
-    if (!list.length)
-        return {
-            hit: false,
-            text: qsTr("Free at this time"),
-        };
+    if (!list.length) return { hit: false, text: qsTrId("calendar.targets.freeAtThisTime") };
     const first = list[0];
     const parts = [Dates.short(first.title), first.accountLabel, list.length - 1];
     return {
         hit: true,
-        text: Fill.fill(list.length > 1 ? qsTr("Overlaps %1 (%2) and %3 more") : qsTr("Overlaps %1 (%2)"), parts),
+        text: Fill.fill(
+            list.length > 1 ? qsTrId("calendar.targets.overlapsAndMore") : qsTrId("calendar.targets.overlaps"),
+            parts
+        ),
     };
 }
 

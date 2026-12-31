@@ -20,7 +20,7 @@ Rectangle {
     radius: 14
     color: mouse.containsMouse ? Theme.fillHover : Theme.fill
     Accessible.role: Accessible.ComboBox
-    Accessible.name: qsTr("Account and calendar")
+    Accessible.name: qsTrId("calendar.pickerButton.accountAndCalendar")
 
     Rectangle {
         id: dot
@@ -49,7 +49,7 @@ Rectangle {
             Text {
                 width: Math.min(implicitWidth, parent.width - (tag.visible ? tag.width + 6 : 0))
                 anchors.verticalCenter: parent.verticalCenter
-                text: button.calendar ? button.calendar.name : qsTr("Choose a calendar")
+                text: button.calendar ? button.calendar.name : qsTrId("calendar.pickerButton.chooseACalendar")
                 elide: Text.ElideRight
                 font.family: Theme.font
                 font.pointSize: Theme.pt(13.5)
@@ -71,7 +71,7 @@ Rectangle {
                     id: tagText
 
                     anchors.centerIn: parent
-                    text: qsTr("Default")
+                    text: qsTrId("calendar.pickerButton.default")
                     font.family: Theme.font
                     font.pointSize: Theme.pt(10.5)
                     font.weight: Font.Bold

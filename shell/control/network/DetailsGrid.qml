@@ -22,7 +22,7 @@ Column {
     signal forgetRequested
     signal disconnectRequested
 
-    readonly property var cells: [[qsTr("Signal"), Math.round(net.signalStrength * 100) + "%" + (details.band ? ", " + details.band : "")], [qsTr("Security"), Networks.security(net)], [qsTr("IP address"), details.address], [qsTr("Gateway"), details.gateway], [qsTr("DNS"), details.dns], [qsTr("Speed"), details.speed]]
+    readonly property var cells: [[qsTrId("control.detailsGrid.signal"), Math.round(net.signalStrength * 100) + "%" + (details.band ? ", " + details.band : "")], [qsTrId("control.detailsGrid.security"), Networks.security(net)], [qsTrId("control.detailsGrid.ipAddress"), details.address], [qsTrId("control.detailsGrid.gateway"), details.gateway], [qsTrId("control.detailsGrid.dns"), details.dns], [qsTrId("control.detailsGrid.speed"), details.speed]]
 
     Grid {
         x: 48
@@ -80,12 +80,12 @@ Column {
             spacing: 8
 
             PillButton {
-                text: qsTr("Forget network")
+                text: qsTrId("control.detailsGrid.forgetNetwork")
                 focused: grid.focusKey === "forget"
                 onClicked: grid.forgetRequested()
             }
             PillButton {
-                text: qsTr("Disconnect")
+                text: qsTrId("control.detailsGrid.disconnect")
                 focused: grid.focusKey === "disconnect"
                 onClicked: grid.disconnectRequested()
             }

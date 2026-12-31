@@ -10,7 +10,7 @@ import qs.services.state
 // (NotificationView), opened as the deck's "notification" screen.
 GlanceDef {
     name: "notification" // i18n: not text
-    label: qsTr("Notification")
+    label: qsTrId("glances.notificationGlance.notification")
     glyph: Theme.glyph.bell
     bubbleable: false
     hideable: false
@@ -47,17 +47,17 @@ GlanceDef {
         const rows = [];
         if (NoticeReplies.replyTarget(n) !== "")
             rows.push({
-                label: qsTr("Reply"),
+                label: qsTrId("glances.notificationGlance.reply"),
                 glyph: Theme.glyph.reply,
                 run: deck => NotificationCenter.show(deck, n, true)
             });
         rows.push({
-            label: qsTr("Mark as read"),
+            label: qsTrId("glances.notificationGlance.markAsRead"),
             glyph: String.fromCodePoint(0xF0139),
             run: () => NotificationCenter.markRead(n)
         });
         rows.push({
-            label: n.appName ? qsTr("Mute %1 for 1 h").arg(n.appName) : qsTr("Mute the app for 1 h"),
+            label: n.appName ? qsTrId("glances.notificationGlance.muteFor1H").arg(n.appName) : qsTrId("glances.notificationGlance.muteTheAppFor1"),
             glyph: Theme.glyph.bellOff,
             keep: true,
             on: NoticeMute.isMuted(n),

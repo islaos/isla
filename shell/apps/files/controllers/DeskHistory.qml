@@ -128,12 +128,12 @@ QtObject {
     // then goes to `pathIn(mountPath)`.
     function navigatePacked(remote, pathIn) {
         if (!Files.drive.packed.mounted[remote])
-            toast(qsTr("Opening the packed backups\u2026"));
+            toast(qsTrId("files.deskHistory.openingThePackedBackups"));
         Files.drive.mountPacked(remote, (ok, result) => {
             if (ok)
                 root.navigate(pathIn(result));
             else
-                root.toast(qsTr("Could not open the packed backups: %1").arg(result));
+                root.toast(qsTrId("files.deskHistory.couldNotOpenThePacked").arg(result));
         });
     }
 

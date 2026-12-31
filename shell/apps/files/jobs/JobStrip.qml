@@ -29,7 +29,7 @@ Column {
     // "3 files", "1 file", or "" when the job has no file count.
     function position(job, verb) {
         if (job.totalFiles > 1)
-            return Fill.fill(qsTr("%1 %2 of %n file(s)", "", job.totalFiles), [verb, Math.min(job.files + 1, job.totalFiles)]);
+            return Fill.fill(qsTrId("files.jobStrip.ofNFileS", job.totalFiles), [verb, Math.min(job.files + 1, job.totalFiles)]);
         return job.current ? verb + " " + Files.baseName(job.current) : verb;
     }
 
@@ -43,7 +43,7 @@ Column {
 
     // " to Pessoal" for a copy to Google Drive, else "".
     function destination(job, words) {
-        return job.kind === "driveCopy" ? Fill.fill(qsTr("%1 to %2"), [words, Files.drive.copyLabel(job.job) || "Google Drive"]) : words; // i18n: not text
+        return job.kind === "driveCopy" ? Fill.fill(qsTrId("files.jobStrip.to"), [words, Files.drive.copyLabel(job.job) || "Google Drive"]) : words; // i18n: not text
     }
 
     function failure(job) {
@@ -56,13 +56,13 @@ Column {
         case "done":
             return strip.destination(job, JobWords.finished(kind, job.totalFiles));
         case "failed":
-            return Fill.fill(qsTr("%1 failed: %2"), [strip.destination(job, JobWords.running(kind, qsTr("Job"))), strip.failure(job)]);
+            return Fill.fill(qsTrId("files.jobStrip.failed"), [strip.destination(job, JobWords.running(kind, qsTrId("files.jobStrip.job"))), strip.failure(job)]);
         case "cancelled":
-            return qsTr("%1 cancelled").arg(strip.destination(job, JobWords.running(kind, qsTr("Job"))));
+            return qsTrId("files.jobStrip.cancelled").arg(strip.destination(job, JobWords.running(kind, qsTrId("files.jobStrip.job"))));
         case "conflict":
-            return qsTr("%1: waiting for an answer").arg(JobWords.running(kind, qsTr("Working")));
+            return qsTrId("files.jobStrip.waitingForAnAnswer").arg(JobWords.running(kind, qsTrId("files.jobStrip.working")));
         default:
-            return strip.destination(job, strip.position(job, JobWords.running(kind, qsTr("Working"))));
+            return strip.destination(job, strip.position(job, JobWords.running(kind, qsTrId("files.jobStrip.working"))));
         }
     }
 

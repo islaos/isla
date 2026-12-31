@@ -1,0 +1,22 @@
+{
+  "lock.lockCountdown.cancel": "Cancel",
+  "lock.lockFooter.restart": "Restart",
+  "lock.lockFooter.shutDown": "Shut down",
+  "lock.lockFooter.sleep": "Sleep",
+  "lock.lockPower.logindRefused": "logind refused",
+  "lock.mediaGroup.next": "Next",
+  "lock.mediaGroup.pause": "Pause",
+  "lock.mediaGroup.play": "Play",
+  "lock.mediaGroup.previous": "Previous",
+  "lock.passwordField.password": "Password",
+  "lock.passwordField.unlock": "Unlock",
+  "lock.passwordField.unlocking": "Unlocking",
+  "lock.words.capsLockIsOff": "Caps Lock is off",
+  "lock.words.capsLockIsOn": "Caps Lock is on",
+  "lock.words.couldNotCheckThePassword": "Could not check the password. Try again.",
+  "lock.words.nNotificationSHidden": {
+    "one": "%n notification hidden",
+    "other": "%n notifications hidden"
+  },
+  "lock.words.thatPasswordDidNotWork": "That password did not work. Try again."
+}

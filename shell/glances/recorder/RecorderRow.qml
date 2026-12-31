@@ -40,7 +40,7 @@ GlanceRow {
             anchors.verticalCenter: parent.verticalCenter
             size: 13
             color: Theme.inkDim
-            text: row.saving ? qsTr("Saving") : Recorder.line
+            text: row.saving ? qsTrId("glances.recorderRow.saving") : Recorder.line
             textFormat: Text.PlainText
         }
         CircleButton {
@@ -49,7 +49,7 @@ GlanceRow {
             glyphSize: 13
             quiet: true
             available: !row.saving
-            label: qsTr("Stop recording")
+            label: qsTrId("glances.recorderRow.stopRecording")
             glyph: Theme.glyph.stop
             onClicked: Recorder.stop()
         }

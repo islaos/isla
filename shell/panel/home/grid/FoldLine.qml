@@ -37,7 +37,7 @@ Item {
             anchors.centerIn: parent
             size: 11
             color: Theme.inkDim
-            text: qsTr("Scrolls below here")
+            text: qsTrId("panel.foldLine.scrollsBelowHere")
         }
     }
 }

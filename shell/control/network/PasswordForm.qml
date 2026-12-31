@@ -89,12 +89,12 @@ Column {
             spacing: 8
 
             PillButton {
-                text: qsTr("Cancel")
+                text: qsTrId("control.passwordForm.cancel")
                 focused: form.focusKey === "cancel"
                 onClicked: form.wifi.close()
             }
             PillButton {
-                text: qsTr("Connect")
+                text: qsTrId("control.passwordForm.connect")
                 primary: true
                 focused: form.focusKey === "connect"
                 onClicked: form.submit()

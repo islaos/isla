@@ -11,11 +11,11 @@ Item {
     property bool goPending: false
     readonly property string mode: mail.draft ? "compose" : mail.reading ? "read" : "list"
     readonly property var hints: ({
-            list: [[["J", "K"], qsTr("Move")], [["Enter"], qsTr("Open")], [["E"], qsTr("Archive")], [["S"], qsTr("Star")], [["R"], qsTr("Reply")], [["/"], qsTr("Search")], [["Esc"], qsTr("Close")]] // i18n: not text
+            list: [[["J", "K"], qsTrId("mail.mailFoot.move")], [["Enter"], qsTrId("mail.mailFoot.open")], [["E"], qsTrId("mail.mailFoot.archive")], [["S"], qsTrId("mail.mailFoot.star")], [["R"], qsTrId("mail.mailFoot.reply")], [["/"], qsTrId("mail.mailFoot.search")], [["Esc"], qsTrId("mail.mailFoot.close")]] // i18n: not text
             ,
-            read: [[["J", "K"], qsTr("Next, previous")], [["E"], qsTr("Archive")], [["#"], qsTr("Delete")], [["R"], qsTr("Reply")], [["A"], qsTr("Reply all")], [["F"], qsTr("Forward")], [["U"], qsTr("Back")]] // i18n: not text
+            read: [[["J", "K"], qsTrId("mail.mailFoot.nextPrevious")], [["E"], qsTrId("mail.mailFoot.archive")], [["#"], qsTrId("mail.mailFoot.delete")], [["R"], qsTrId("mail.mailFoot.reply")], [["A"], qsTrId("mail.mailFoot.replyAll")], [["F"], qsTrId("mail.mailFoot.forward")], [["U"], qsTrId("mail.mailFoot.back")]] // i18n: not text
             ,
-            compose: [[["Ctrl+Enter"], qsTr("Send")], [["Esc"], qsTr("Leave the draft")]] // i18n: not text
+            compose: [[["Ctrl+Enter"], qsTrId("mail.mailFoot.send")], [["Esc"], qsTrId("mail.mailFoot.leaveTheDraft")]] // i18n: not text
         })
 
     height: 30
@@ -25,7 +25,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width - keys.width - 24
         elide: Text.ElideRight
-        text: foot.goPending ? qsTr("Go to: I Inbox, S Starred, T Sent, D Drafts, A All mail") : (MailStore.accounts || []).length === 1 ? MailStore.accounts[0].email : ""
+        text: foot.goPending ? qsTrId("mail.mailFoot.goToIInboxS") : (MailStore.accounts || []).length === 1 ? MailStore.accounts[0].email : ""
         textFormat: Text.PlainText
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)

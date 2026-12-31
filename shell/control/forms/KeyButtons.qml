@@ -29,18 +29,18 @@ Item {
 
         PillButton {
             visible: row.form.service.keyed
-            text: qsTr("Remove key")
+            text: qsTrId("control.keyButtons.removeKey")
             available: row.form.canSave
             focused: row.form.focusKey === "remove"
             onClicked: row.form.remove()
         }
         PillButton {
-            text: qsTr("Cancel")
+            text: qsTrId("control.keyButtons.cancel")
             focused: row.form.focusKey === "cancel"
             onClicked: row.form.closed()
         }
         PillButton {
-            text: row.form.saving ? qsTr("Saving") : qsTr("Save")
+            text: row.form.saving ? qsTrId("control.keyButtons.saving") : qsTrId("control.keyButtons.save")
             primary: true
             available: row.form.canSave && row.inputText.trim() !== ""
             focused: row.form.focusKey === "save"

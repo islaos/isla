@@ -80,7 +80,7 @@ Item {
 
                 x: 30
                 y: column.y + column.height + 22
-                text: root.plain ? qsTr("Lyrics from LRCLIB \u00b7 no timing, scroll to read") : qsTr("Lyrics from LRCLIB")
+                text: root.plain ? qsTrId("spotify.lyricViewport.lyricsFromLrclibNoTiming") : qsTrId("spotify.lyricViewport.lyricsFromLrclib")
                 font.family: Theme.font
                 // 11.5 px: pixelSize is an int, points are not (96 dpi).
                 font.pointSize: Theme.pt(11.5)

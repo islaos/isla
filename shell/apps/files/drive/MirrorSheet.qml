@@ -25,7 +25,7 @@ Sheet {
     readonly property string label: backup ? Files.drive.labelOf(backup.remote) : ""
     // The folder in Drive: a new backup's draft leaves it to the core,
     // whose dry run names it.
-    readonly property string dest: plan && plan.dest ? plan.dest : (backup && backup.dest ? backup.dest : qsTr("the folder in Drive"))
+    readonly property string dest: plan && plan.dest ? plan.dest : (backup && backup.dest ? backup.dest : qsTrId("files.mirrorSheet.theFolderInDrive"))
     readonly property int removes: plan ? plan["delete"] : 0
     readonly property var shown: plan ? (plan.deletes || []).slice(0, 5) : []
 
@@ -41,7 +41,7 @@ Sheet {
             if (sheet.backup !== newBackup)
                 return;
             if (!ok) {
-                const text = Words.say(qsTr("Could not check %1: %2"), [newBackup.dest || qsTr("the folder in Drive"), result]);
+                const text = Words.say(qsTrId("files.mirrorSheet.couldNotCheck"), [newBackup.dest || qsTrId("files.mirrorSheet.theFolderInDrive"), result]);
                 sheet.open = false;
                 if (failed)
                     failed(text);
@@ -72,8 +72,8 @@ Sheet {
     SheetHead {
         glyph: FileIcons.trash
         danger: sheet.removes > 0
-        title: !sheet.plan ? qsTr("Checking %1\u2026").arg(sheet.dest) : (sheet.removes > 0 ? Words.say(qsTr("Remove %1 from %2?"), [Words.files(sheet.removes), sheet.label]) : qsTr("Make Drive match %1?").arg(sheet.name))
-        sub: !sheet.plan ? qsTr("A dry run, nothing changes yet") : (sheet.removes > 0 ? Words.say(qsTr("%1 has them, %2 does not"), [sheet.dest, sheet.name]) : qsTr("Nothing in Drive would be removed now"))
+        title: !sheet.plan ? qsTrId("files.mirrorSheet.checking").arg(sheet.dest) : (sheet.removes > 0 ? Words.say(qsTrId("files.mirrorSheet.removeFrom"), [Words.files(sheet.removes), sheet.label]) : qsTrId("files.mirrorSheet.makeDriveMatch").arg(sheet.name))
+        sub: !sheet.plan ? qsTrId("files.mirrorSheet.aDryRunNothingChanges") : (sheet.removes > 0 ? Words.say(qsTrId("files.mirrorSheet.hasThemDoesNot"), [sheet.dest, sheet.name]) : qsTrId("files.mirrorSheet.nothingInDriveWouldBe"))
         about: sheet.backup ? sheet.backup.source : ""
     }
 
@@ -86,16 +86,16 @@ Sheet {
 
         MirrorCount {
             number: Words.number(sheet.plan ? sheet.plan.copy : 0)
-            text: qsTr("to upload, %1").arg(Files.formatSize(sheet.plan ? sheet.plan.copyBytes : 0))
+            text: qsTrId("files.mirrorSheet.toUpload").arg(Files.formatSize(sheet.plan ? sheet.plan.copyBytes : 0))
         }
         MirrorCount {
             number: Words.number(sheet.removes)
-            text: qsTr("to remove from Drive")
+            text: qsTrId("files.mirrorSheet.toRemoveFromDrive")
             danger: sheet.removes > 0
         }
         MirrorCount {
             number: Words.number(sheet.plan ? sheet.plan.unchanged : 0)
-            text: qsTr("unchanged")
+            text: qsTrId("files.mirrorSheet.unchanged")
         }
     }
 
@@ -112,7 +112,7 @@ Sheet {
 
     MirrorLine {
         visible: sheet.plan !== null && sheet.backup.daily !== ""
-        text: qsTr("Each night after this, if a backup would remove more than 50 files, it stops and asks you in the %1 folder.").arg(sheet.name)
+        text: qsTrId("files.mirrorSheet.eachNightAfterThisIf").arg(sheet.name)
     }
 
     Item {
@@ -125,11 +125,11 @@ Sheet {
             spacing: 8
 
             DeskButton {
-                text: qsTr("Cancel")
+                text: qsTrId("files.mirrorSheet.cancel")
                 onClicked: sheet.open = false
             }
             DeskButton {
-                text: qsTr("Make it match")
+                text: qsTrId("files.mirrorSheet.makeItMatch")
                 primary: true
                 danger: sheet.removes > 0
                 available: sheet.plan !== null

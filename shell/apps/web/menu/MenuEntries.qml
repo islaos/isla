@@ -36,12 +36,12 @@ QtObject {
             return [];
         return [
             {
-                text: qsTr("Open link in browser"),
+                text: qsTrId("web.menuEntries.openLinkInBrowser"),
                 glyph: Theme.glyph.openInNew,
                 action: () => openExternally(url)
             },
             {
-                text: qsTr("Copy link address"),
+                text: qsTrId("web.menuEntries.copyLinkAddress"),
                 glyph: Theme.glyph.link,
                 action: act(WebEngineView.CopyLinkToClipboard)
             }
@@ -53,17 +53,17 @@ QtObject {
             return [];
         return [
             {
-                text: qsTr("Copy image"),
+                text: qsTrId("web.menuEntries.copyImage"),
                 glyph: Theme.glyph.image,
                 action: act(WebEngineView.CopyImageToClipboard)
             },
             {
-                text: qsTr("Copy image address"),
+                text: qsTrId("web.menuEntries.copyImageAddress"),
                 glyph: Theme.glyph.link,
                 action: act(WebEngineView.CopyImageUrlToClipboard)
             },
             {
-                text: qsTr("Save image to Downloads"),
+                text: qsTrId("web.menuEntries.saveImageToDownloads"),
                 glyph: Theme.glyph.download,
                 action: act(WebEngineView.DownloadImageToDisk)
             }
@@ -73,7 +73,7 @@ QtObject {
     // A text field: each entry is enabled when the page says it can.
     // Shortcuts are spelled as the Desk's menus spell them.
     function editEntries(flags) {
-        const rows = [[qsTr("Undo"), Theme.glyph.undo, "Ctrl Z", ContextMenuRequest.CanUndo, WebEngineView.Undo], [qsTr("Redo"), Theme.glyph.redo, "Ctrl Shift Z", ContextMenuRequest.CanRedo, WebEngineView.Redo], null, [qsTr("Cut"), Theme.glyph.cut, "Ctrl X", ContextMenuRequest.CanCut, WebEngineView.Cut], [qsTr("Copy"), Theme.glyph.copy, "Ctrl C", ContextMenuRequest.CanCopy, WebEngineView.Copy], [qsTr("Paste"), Theme.glyph.paste, "Ctrl V", ContextMenuRequest.CanPaste, WebEngineView.Paste], [qsTr("Paste as plain text"), Theme.glyph.pastePlain, "Ctrl Shift V", ContextMenuRequest.CanPaste, WebEngineView.PasteAndMatchStyle], [qsTr("Select all"), Theme.glyph.selectAll, "Ctrl A", ContextMenuRequest.CanSelectAll, WebEngineView.SelectAll]]; // i18n: not text
+        const rows = [[qsTrId("web.menuEntries.undo"), Theme.glyph.undo, "Ctrl Z", ContextMenuRequest.CanUndo, WebEngineView.Undo], [qsTrId("web.menuEntries.redo"), Theme.glyph.redo, "Ctrl Shift Z", ContextMenuRequest.CanRedo, WebEngineView.Redo], null, [qsTrId("web.menuEntries.cut"), Theme.glyph.cut, "Ctrl X", ContextMenuRequest.CanCut, WebEngineView.Cut], [qsTrId("web.menuEntries.copy"), Theme.glyph.copy, "Ctrl C", ContextMenuRequest.CanCopy, WebEngineView.Copy], [qsTrId("web.menuEntries.paste"), Theme.glyph.paste, "Ctrl V", ContextMenuRequest.CanPaste, WebEngineView.Paste], [qsTrId("web.menuEntries.pasteAsPlainText"), Theme.glyph.pastePlain, "Ctrl Shift V", ContextMenuRequest.CanPaste, WebEngineView.PasteAndMatchStyle], [qsTrId("web.menuEntries.selectAll"), Theme.glyph.selectAll, "Ctrl A", ContextMenuRequest.CanSelectAll, WebEngineView.SelectAll]]; // i18n: not text
         return rows.map(row => row === null ? {
                 separator: true
             } : {
@@ -88,13 +88,13 @@ QtObject {
     function selectionEntries(text) {
         return [
             {
-                text: qsTr("Copy"),
+                text: qsTrId("web.menuEntries.copy"),
                 glyph: Theme.glyph.copy,
                 action: act(WebEngineView.Copy),
                 shortcut: "Ctrl C" // i18n: not text
             },
             {
-                text: qsTr("Search the web"),
+                text: qsTrId("web.menuEntries.searchTheWeb"),
                 glyph: Theme.glyph.search,
                 action: () => openExternally("https://www.google.com/search?q=" + encodeURIComponent(text.trim()))
             }
@@ -106,17 +106,17 @@ QtObject {
     function pageEntries() {
         return [
             {
-                text: qsTr("Back"),
+                text: qsTrId("web.menuEntries.back"),
                 glyph: Theme.glyph.back,
                 action: () => view.runJavaScript("window.__isla?.back()")
             },
             {
-                text: qsTr("Forward"),
+                text: qsTrId("web.menuEntries.forward"),
                 glyph: Theme.glyph.forward,
                 action: () => view.runJavaScript("window.__isla?.forward()")
             },
             {
-                text: qsTr("Reload"),
+                text: qsTrId("web.menuEntries.reload"),
                 glyph: Theme.glyph.reload,
                 action: act(WebEngineView.Reload)
             }

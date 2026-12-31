@@ -32,8 +32,8 @@ Singleton {
     readonly property var people: call ? call.people : []
     readonly property string where: call ? channelOf(call.channel) : ""
     // The row's title and the card's head.
-    readonly property string title: where !== "" ? qsTr("Huddle %1").arg(where) : Words.names(people.filter(p => !p.me))
-    readonly property string heading: where !== "" ? qsTr("Huddle in %1").arg(where) : title
+    readonly property string title: where !== "" ? qsTrId("glances.calls.huddle").arg(where) : Words.names(people.filter(p => !p.me))
+    readonly property string heading: where !== "" ? qsTrId("glances.calls.huddleIn").arg(where) : title
     readonly property bool muted: huddle ? huddle.muted : false
     readonly property bool video: huddle ? huddle.video : false
     readonly property bool sharing: huddle ? huddle.sharing : false
@@ -42,7 +42,7 @@ Singleton {
 
     readonly property string caller: invite ? invite.from.name : ""
     readonly property string inviteChannel: invite ? channelOf(invite.channel) : ""
-    readonly property string inviteWhere: invite ? (inviteChannel !== "" ? qsTr("Huddle in %1").arg(inviteChannel) : qsTr("Huddle in Slack")) : ""
+    readonly property string inviteWhere: invite ? (inviteChannel !== "" ? qsTrId("glances.calls.huddleIn").arg(inviteChannel) : qsTrId("glances.calls.huddleInSlack")) : ""
 
     function channelOf(channel: string): string {
         return channel === "" ? "" : channel.startsWith("#") ? channel : "#" + channel;
@@ -66,7 +66,7 @@ Singleton {
         const d = Decks.focused();
         if (!d)
             return;
-        d.say(qsTr("Call from %1").arg(caller));
+        d.say(qsTrId("glances.calls.callFrom").arg(caller));
         if (passive(d)) {
             d.temps.arrive(ringEntry());
             return;

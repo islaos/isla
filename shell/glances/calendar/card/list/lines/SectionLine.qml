@@ -21,7 +21,7 @@ Item {
         size: 12
         bold: true
         color: Theme.inkDim
-        text: root.line.day === "today" ? qsTr("Today") : qsTr("Tomorrow")
+        text: root.line.day === "today" ? qsTrId("glances.sectionLine.today") : qsTrId("glances.sectionLine.tomorrow")
     }
     CalText {
         anchors.right: parent.right
@@ -32,7 +32,7 @@ Item {
         text: {
             if (root.line.day === "tomorrow")
                 return root.line.date ? Fmt.weekday(root.line.date) : "";
-            return root.line.count < 0 ? qsTr("loading") : qsTr("%n event(s)", "", root.line.count ?? 0);
+            return root.line.count < 0 ? qsTrId("glances.sectionLine.loading") : qsTrId("glances.sectionLine.nEventS", root.line.count ?? 0);
         }
     }
 }

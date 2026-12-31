@@ -2,12 +2,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { qt } from "../texts.mjs";
 
 // A .pragma library file as a function of the imports it names.
 function load(path, scope, names) {
   const source = readFileSync(new URL(`../../../shell/${path}`, import.meta.url), "utf8");
   const body = source.replace(/^\.(pragma|import).*$/gm, "");
-  const all = { qsTr: (text) => text, QT_TR_NOOP: (text) => text, ...scope };
+  const all = { ...qt(), ...scope };
   return new Function(...Object.keys(all), `${body}\nreturn { ${names.join(", ")} };`)(...Object.values(all));
 }
 

@@ -35,7 +35,7 @@ Flickable {
         selectedTextColor: Theme.inkOnAccent
         selectByMouse: true
         renderType: Theme.textRendering
-        Accessible.name: qsTr("Message")
+        Accessible.name: qsTrId("mail.bodyEditor.message")
         onTextChanged: if (activeFocus)
             editor.edited(text)
         // Keeps the caret in view while typing.
@@ -56,7 +56,7 @@ Flickable {
         Text {
             y: area.topPadding
             visible: area.text === ""
-            text: qsTr("Write your message")
+            text: qsTrId("mail.bodyEditor.writeYourMessage")
             textFormat: Text.PlainText
             font: area.font
             color: Theme.inkFaint

@@ -17,7 +17,7 @@ Grid {
     topPadding: 4
 
     Repeater {
-        model: [[qsTr("From"), F.full(grid.message.from)], [qsTr("To"), (grid.message.to || []).map(F.full).join(", ")], [qsTr("Cc"), (grid.message.cc || []).map(F.full).join(", ")], [qsTr("Date"), F.messageDate(grid.message.date, grid.now)]].filter(r => r[1] !== "").reduce((a, r) => a.concat(r), [])
+        model: [[qsTrId("mail.messageDetails.from"), F.full(grid.message.from)], [qsTrId("mail.messageDetails.to"), (grid.message.to || []).map(F.full).join(", ")], [qsTrId("mail.messageDetails.cc"), (grid.message.cc || []).map(F.full).join(", ")], [qsTrId("mail.messageDetails.date"), F.messageDate(grid.message.date, grid.now)]].filter(r => r[1] !== "").reduce((a, r) => a.concat(r), [])
 
         Text {
             id: cell

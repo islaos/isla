@@ -24,7 +24,7 @@ Row {
         id: label
 
         anchors.verticalCenter: parent.verticalCenter
-        text: qsTr("%n change(s) waiting", "", parent.count)
+        text: qsTrId("spotify.pendingChip.nChangeSWaiting", parent.count)
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.features: {

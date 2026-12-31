@@ -43,14 +43,14 @@ function formatDate(seconds) {
     const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const t = date.getTime();
     if (t >= startOfToday) return Qt.formatTime(date, "hh:mm");
-    if (t >= startOfToday - 86400000) return qsTr("Yesterday");
+    if (t >= startOfToday - 86400000) return qsTrId("files.format.yesterday");
     if (t >= startOfToday - 6 * 86400000) return Lang.chosen().toString(date, "dddd"); // i18n: not text
-    if (date.getFullYear() === now.getFullYear()) return Lang.chosen().toString(date, qsTr("MMM d", "date format"));
-    return Lang.chosen().toString(date, qsTr("MMM d yyyy", "date format"));
+    if (date.getFullYear() === now.getFullYear()) return Lang.chosen().toString(date, qsTrId("files.format.mmmD"));
+    return Lang.chosen().toString(date, qsTrId("files.format.mmmDYyyy"));
 }
 
 // "Oct 30 2025, 14:10", or "" for a time the listing does not have.
 function stamp(seconds) {
     if (!seconds) return "";
-    return Lang.chosen().toString(new Date(seconds * 1000), qsTr("MMM d yyyy, hh:mm", "date format"));
+    return Lang.chosen().toString(new Date(seconds * 1000), qsTrId("files.format.mmmDYyyyHhMm"));
 }

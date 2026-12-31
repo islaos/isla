@@ -72,7 +72,7 @@ Item {
             }
 
             Accessible.role: Accessible.EditableText
-            Accessible.name: qsTr("Search features")
+            Accessible.name: qsTrId("settings.featureSearch.searchFeatures")
             Keys.onEscapePressed: {
                 if (input.text === "")
                     field.escaped();
@@ -86,7 +86,7 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: input.text === ""
-                text: qsTr("Search features")
+                text: qsTrId("settings.featureSearch.searchFeatures")
                 font: input.font
                 color: Theme.inkFaint
                 renderType: Theme.textRendering

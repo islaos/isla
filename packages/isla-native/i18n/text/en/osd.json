@@ -1,0 +1,8 @@
+{
+  "osd.demoOsdView.demoMode": "Demo mode",
+  "osd.demoOsdView.off": "Off",
+  "osd.demoOsdView.on": "On",
+  "osd.micOsdView.microphoneMuted": "Microphone muted",
+  "osd.micOsdView.noMicrophone": "No microphone",
+  "osd.volumeOsdView.muted": "Muted"
+}

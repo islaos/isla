@@ -24,7 +24,7 @@ Singleton {
     readonly property var wifiNetwork: wifi ? (wifi.networks.values.find(n => n.connected) ?? null) : null
     readonly property bool online: wired !== null || wifiNetwork !== null
     readonly property string networkGlyph: wired ? Theme.glyph.lan : (wifiNetwork ? Theme.glyph.wifi : Theme.glyph.wifiOff)
-    readonly property string networkLabel: wired ? qsTr("Wired") : (wifiNetwork ? wifiNetwork.name : qsTr("Offline"))
+    readonly property string networkLabel: wired ? qsTrId("system.systemStatus.wired") : (wifiNetwork ? wifiNetwork.name : qsTrId("system.systemStatus.offline"))
     // "Wired, 1 Gb/s": NetworkManager's link speed when it knows it.
     readonly property string networkCaption: {
         const rate = wired ? Networks.speed(wired.linkSpeed ?? 0) : "";
@@ -37,7 +37,7 @@ Singleton {
     readonly property real volume: audioReady ? sink.audio.volume : 0
     readonly property bool muted: audioReady && sink.audio.muted
     readonly property string volumeGlyph: !audioReady || muted || volume <= 0.001 ? Theme.glyph.volumeOff : volume < 0.34 ? Theme.glyph.volumeLow : volume < 0.67 ? Theme.glyph.volumeMedium : Theme.glyph.volumeHigh
-    readonly property string volumeLabel: !audioReady ? qsTr("No output") : muted ? qsTr("Muted") : Math.round(volume * 100) + "%"
+    readonly property string volumeLabel: !audioReady ? qsTrId("system.systemStatus.noOutput") : muted ? qsTrId("system.systemStatus.muted") : Math.round(volume * 100) + "%"
 
     // `level` moved by `steps` 5% notches, snapped to the grid. Down from
     // over 100% (another app's boost) it steps from where it is; up it
@@ -76,7 +76,7 @@ Singleton {
     readonly property bool micReady: source !== null && source.audio !== null
     readonly property real micVolume: micReady ? source.audio.volume : 0
     readonly property bool micMuted: micReady && source.audio.muted
-    readonly property string micName: micReady ? (source.description || source.nickname || source.name) : qsTr("No microphone")
+    readonly property string micName: micReady ? (source.description || source.nickname || source.name) : qsTrId("system.systemStatus.noMicrophone")
     // Apps recording a microphone now. Read from startup, which keeps
     // Captures counting from when each capture began.
     readonly property int capturing: Captures.streams.length
@@ -125,7 +125,7 @@ Singleton {
     readonly property bool bluetoothOn: adapter !== null && adapter.enabled
     readonly property var bluetoothDevice: bluetoothOn ? (adapter.devices.values.find(d => d.connected) ?? null) : null
     readonly property string bluetoothGlyph: !bluetoothOn ? Theme.glyph.bluetoothOff : (bluetoothDevice ? Theme.glyph.bluetoothConnected : Theme.glyph.bluetooth)
-    readonly property string bluetoothLabel: !bluetoothOn ? qsTr("Bluetooth off") : (bluetoothDevice ? Names.safe(bluetoothDevice.name) : qsTr("Bluetooth on"))
+    readonly property string bluetoothLabel: !bluetoothOn ? qsTrId("system.systemStatus.bluetoothOff") : (bluetoothDevice ? Names.safe(bluetoothDevice.name) : qsTrId("system.systemStatus.bluetoothOn"))
 
     readonly property var trayItems: SystemTray.items.values
     readonly property bool trayNeedsAttention: trayItems.some(i => i.status === Status.NeedsAttention)

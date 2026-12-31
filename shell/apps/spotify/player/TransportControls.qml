@@ -28,7 +28,7 @@ Row {
         dim: true
         checkable: !transport.episode
         toggled: !transport.episode && Spotify.shuffle
-        label: transport.episode ? qsTr("Back 15 seconds") : Spotify.shuffle ? qsTr("Shuffle on") : qsTr("Shuffle off")
+        label: transport.episode ? qsTrId("spotify.transportControls.back15Seconds") : Spotify.shuffle ? qsTrId("spotify.transportControls.shuffleOn") : qsTrId("spotify.transportControls.shuffleOff")
         glyph: transport.episode ? Icons.rewind15 : Icons.shuffle
         keyHint: transport.episode ? "" : "Ctrl S" // i18n: not text
         showKeys: transport.showKeys
@@ -41,7 +41,7 @@ Row {
         diameter: 40
         glyphSize: 20
         dim: true
-        label: qsTr("Previous")
+        label: qsTrId("spotify.transportControls.previous")
         glyph: Icons.previous
         keyHint: "Ctrl \u2190" // i18n: not text
         showKeys: transport.showKeys
@@ -56,7 +56,7 @@ Row {
         solid: true
         // The play triangle's mass sits left of its box.
         glyphOffset: Spotify.isPlaying ? 0 : 2
-        label: Spotify.isPlaying ? qsTr("Pause") : qsTr("Play")
+        label: Spotify.isPlaying ? qsTrId("spotify.transportControls.pause") : qsTrId("spotify.transportControls.play")
         glyph: Spotify.isPlaying ? Icons.pause : Icons.play
         keyHint: "Space" // i18n: not text
         showKeys: transport.showKeys
@@ -69,7 +69,7 @@ Row {
         diameter: 40
         glyphSize: 20
         dim: true
-        label: qsTr("Next")
+        label: qsTrId("spotify.transportControls.next")
         glyph: Icons.next
         keyHint: "Ctrl \u2192" // i18n: not text
         showKeys: transport.showKeys
@@ -82,7 +82,7 @@ Row {
         diameter: 36
         dim: true
         toggled: !transport.episode && Spotify.repeat !== "off"
-        label: transport.episode ? qsTr("Forward 30 seconds") : Spotify.repeat === "track" ? qsTr("Repeat this song") : Spotify.repeat === "context" ? qsTr("Repeat on") : qsTr("Repeat off")
+        label: transport.episode ? qsTrId("spotify.transportControls.forward30Seconds") : Spotify.repeat === "track" ? qsTrId("spotify.transportControls.repeatThisSong") : Spotify.repeat === "context" ? qsTrId("spotify.transportControls.repeatOn") : qsTrId("spotify.transportControls.repeatOff")
         glyph: transport.episode ? Icons.forward30 : Spotify.repeat === "track" ? Icons.repeatOnce : Icons.repeat
         keyHint: transport.episode ? "" : "Ctrl R" // i18n: not text
         showKeys: transport.showKeys

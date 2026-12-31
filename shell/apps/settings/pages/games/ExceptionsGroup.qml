@@ -58,11 +58,11 @@ Group {
     }
 
     Caption {
-        text: qsTr("Exceptions")
+        text: qsTrId("settings.exceptionsGroup.exceptions")
     }
 
     Hint {
-        text: group.exceptions.length === 0 ? qsTr("A game here keeps its own limit instead of the one above. Add it from your Steam library.") : ""
+        text: group.exceptions.length === 0 ? qsTrId("settings.exceptionsGroup.aGameHereKeepsIts") : ""
     }
 
     Repeater {
@@ -89,7 +89,7 @@ Group {
             y: 4
             width: parent.width - 8
             small: true
-            text: group.adding ? qsTr("Close Add game") : qsTr("Add game")
+            text: group.adding ? qsTrId("settings.exceptionsGroup.closeAddGame") : qsTrId("settings.exceptionsGroup.addGame")
             available: group.adding || Rules.canAdd(group.settings)
             focused: group.addAt === 0
             onClicked: group.toggleAdding()

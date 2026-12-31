@@ -26,7 +26,7 @@ Item {
             out.push({
                 danger: false,
                 glyph: Icons.lockOutline,
-                text: qsTr("Your session ended. Sign in again.")
+                text: qsTrId("spotify.setupCard.yourSessionEndedSignIn")
             });
         if (shownStage === "signedOut" && Spotify.authError !== "")
             out.push({
@@ -135,11 +135,11 @@ Item {
 
                 SetupPill {
                     filled: true
-                    text: setup.shownStage === "unconfigured" ? qsTr("Open the dashboard") : setup.shownStage === "authorizing" ? qsTr("Open the page again") : qsTr("Sign in with Spotify")
+                    text: setup.shownStage === "unconfigured" ? qsTrId("spotify.setupCard.openTheDashboard") : setup.shownStage === "authorizing" ? qsTrId("spotify.setupCard.openThePageAgain") : qsTrId("spotify.setupCard.signInWithSpotify")
                     onClicked: setup.primary()
                 }
                 SetupPill {
-                    text: setup.shownStage === "authorizing" ? qsTr("Cancel") : qsTr("Close")
+                    text: setup.shownStage === "authorizing" ? qsTrId("spotify.setupCard.cancel") : qsTrId("spotify.setupCard.close")
                     hint: "Esc" // i18n: not text
                     onClicked: setup.back()
                 }

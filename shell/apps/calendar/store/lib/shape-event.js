@@ -52,7 +52,7 @@ function event(e, cal, account) {
     return Object.assign(
         {
             id: e.id,
-            title: untitled(e.title) ? qsTr("(No title)") : e.title,
+            title: untitled(e.title) ? qsTrId("calendar.shapeEvent.noTitle") : e.title,
             start: new Date(e.start),
             end: new Date(e.end),
             allDay: !!e.allDay,

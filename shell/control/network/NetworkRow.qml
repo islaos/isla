@@ -48,7 +48,7 @@ Item {
 
         glyph: Networks.signalGlyph(row.net)
         title: row.net.name
-        sub: row.joining ? qsTr("Connecting") : row.saved ? (Networks.isOpen(row.net) ? qsTr("Saved, open network") : qsTr("Saved, %1").arg(Networks.security(row.net))) : Networks.isOpen(row.net) ? qsTr("Open network") : Networks.security(row.net)
+        sub: row.joining ? qsTrId("control.networkRow.connecting") : row.saved ? (Networks.isOpen(row.net) ? qsTrId("control.networkRow.savedOpenNetwork") : qsTrId("control.networkRow.saved").arg(Networks.security(row.net))) : Networks.isOpen(row.net) ? qsTrId("control.networkRow.openNetwork") : Networks.security(row.net)
         subColor: row.joining ? Theme.accent : Theme.inkDim
         hoverable: !row.open
         focused: row.focusKey === "row"

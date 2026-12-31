@@ -16,13 +16,14 @@ function openCard(deck, e) {
 function powerRow(v) {
     if (v.busy)
         return {
-            label: v.state === "connecting" ? qsTr("Cancel") : qsTr("Turning off"),
+            label: v.state === "connecting" ? qsTrId("glances.actions.cancel") : qsTrId("glances.actions.turningOff"),
             glyph: Words.glyph("power"),
             run: () => v.disconnect(),
         };
-    if (v.on) return { label: qsTr("Turn off"), glyph: Words.glyph("power"), run: () => v.disconnect() }; // i18n: not text
+    if (v.on)
+        return { label: qsTrId("glances.actions.turnOff"), glyph: Words.glyph("power"), run: () => v.disconnect() }; // i18n: not text
     return {
-        label: qsTr("Turn on"),
+        label: qsTrId("glances.actions.turnOn"),
         glyph: Words.glyph("power"),
         hint: v.name(v.preferred),
         run: () => v.connect(v.preferred),
@@ -57,12 +58,20 @@ function profileRows(v) {
 
 function rows(v) {
     if (v.isPritunl) {
-        const pick = { label: qsTr("Choose a profile"), glyph: Words.glyph("key"), run: openCard }; // i18n: not text
+        const pick = { label: qsTrId("glances.actions.chooseAProfile"), glyph: Words.glyph("key"), run: openCard }; // i18n: not text
         if (!v.profiles.length) return [pick];
         return [powerRow(v)].concat(profileRows(v), [pick]);
     }
-    const pick = { label: qsTr("Choose a country"), glyph: Words.glyph("search"), run: openCard }; // i18n: not text
+    const pick = { label: qsTrId("glances.actions.chooseACountry"), glyph: Words.glyph("search"), run: openCard }; // i18n: not text
     if (Words.needsLogin(v))
-        return [{ label: qsTr("Log in"), glyph: Words.glyph("login"), hint: "NordVPN", run: () => v.login() }, pick]; // i18n: not text
+        return [
+            {
+                label: qsTrId("glances.actions.logIn"),
+                glyph: Words.glyph("login"),
+                hint: "NordVPN", // i18n: not text
+                run: () => v.login(),
+            },
+            pick,
+        ]; // i18n: not text
     return [powerRow(v)].concat(recentRows(v), [pick]);
 }

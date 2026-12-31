@@ -12,7 +12,7 @@ import "../../services/i18n/emphasis.js" as Emphasis
 // open), Leave call, Open in Slack.
 GlanceDef {
     name: "call" // i18n: not text
-    label: qsTr("Call")
+    label: qsTrId("glances.callGlance.call")
     glyph: LiveStyle.phone
     liveRank: 30
     available: Calls.state !== ""
@@ -30,7 +30,7 @@ GlanceDef {
         if (Calls.state !== "live")
             return Object.assign({
                 glyph: LiveStyle.hangup
-            }, Emphasis.split(qsTr("Call ended, *%1 min*"), [Calls.endedMin]));
+            }, Emphasis.split(qsTrId("glances.callGlance.callEndedMin"), [Calls.endedMin]));
         return {
             glyph: LiveStyle.inTalk,
             text: Calls.title + ", ",
@@ -40,7 +40,7 @@ GlanceDef {
 
     function actions(entry) {
         const open = {
-            label: qsTr("Open in %1").arg(Calls.appName),
+            label: qsTrId("glances.callGlance.openIn").arg(Calls.appName),
             glyph: LiveStyle.openInNew,
             run: (deck, e) => IslaState.openWebApp("slack", deck.screenName)
         };
@@ -48,14 +48,14 @@ GlanceDef {
             return [open];
         return [
             {
-                label: Calls.muted ? qsTr("Unmute microphone") : qsTr("Mute microphone"),
+                label: Calls.muted ? qsTrId("glances.callGlance.unmuteMicrophone") : qsTrId("glances.callGlance.muteMicrophone"),
                 glyph: Calls.muted ? LiveStyle.microphoneOff : LiveStyle.microphone,
                 keep: true,
                 on: Calls.muted,
                 run: (deck, e) => SlackCalls.action("mute")
             },
             {
-                label: qsTr("Leave call"),
+                label: qsTrId("glances.callGlance.leaveCall"),
                 glyph: LiveStyle.hangup,
                 run: (deck, e) => SlackCalls.action("leave")
             },

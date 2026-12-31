@@ -31,7 +31,7 @@ Item {
             small: true
             visible: foot.hasLog
             glyph: foot.logOpen ? Theme.glyph.chevronUp : Theme.glyph.chevronDown
-            text: foot.logOpen ? qsTr("Hide log") : qsTr("Show log")
+            text: foot.logOpen ? qsTrId("glances.switchFoot.hideLog") : qsTrId("glances.switchFoot.showLog")
             focused: foot.focusKey === "log"
             onClicked: foot.acted("log")
         }
@@ -39,7 +39,7 @@ Item {
             small: true
             visible: foot.hasLog && foot.logOpen
             glyph: Theme.glyph.copy
-            text: foot.copied ? qsTr("Copied") : qsTr("Copy log")
+            text: foot.copied ? qsTrId("glances.switchFoot.copied") : qsTrId("glances.switchFoot.copyLog")
             focused: foot.focusKey === "copy"
             onClicked: {
                 foot.acted("copy");
@@ -53,7 +53,7 @@ Item {
         anchors.right: parent.right
         small: true
         visible: NixSwitch.cancellable
-        text: qsTr("Cancel")
+        text: qsTrId("glances.switchFoot.cancel")
         focused: foot.focusKey === "cancel"
         onClicked: foot.acted("cancel")
     }
@@ -62,7 +62,7 @@ Item {
         small: true
         visible: foot.retry
         glyph: Theme.glyph.sync
-        text: qsTr("Try again")
+        text: qsTrId("glances.switchFoot.tryAgain")
         focused: foot.focusKey === "retry"
         onClicked: foot.acted("retry")
     }

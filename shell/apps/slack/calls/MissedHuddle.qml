@@ -10,10 +10,10 @@ QtObject {
     // groups it with Slack's banners. No picture: the caller's avatar is
     // a remote URL and notify-send takes files only.
     function notify(gone) {
-        const where = gone.channel !== "" ? qsTr("in #%1").arg(gone.channel) : "";
+        const where = gone.channel !== "" ? qsTrId("slack.missedHuddle.in").arg(gone.channel) : "";
         const body = [gone.from.name, where].filter(part => part !== "").join(" ");
         const sender = sending.createObject(root, {
-            command: ["notify-send", "--app-name=Slack", "--hint=string:desktop-entry:isla-slack", "--action=default=" + qsTr("Open"), "--", qsTr("Missed huddle"), body] // i18n: not text
+            command: ["notify-send", "--app-name=Slack", "--hint=string:desktop-entry:isla-slack", "--action=default=" + qsTrId("slack.missedHuddle.open"), "--", qsTrId("slack.missedHuddle.missedHuddle"), body] // i18n: not text
         });
         sender.running = true;
     }

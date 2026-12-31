@@ -2,15 +2,22 @@
 # sandbox, fakes_dir and the start_* switches are globals of isla-sandbox.sh and start.sh.
 # shellcheck shell=bash disable=SC2154
 
-# The sandbox environment, NUL separated, on stdout.
-write_env() {
-  local k dir=$sandbox
+# What the sandbox keeps of the service's environment, NUL separated.
+kept_service_env() {
   # The service's GPU pins (NVIDIA's EGL vendor and Vulkan ICD) would
   # leave the sandbox, which renders on another card, with no driver. Its
   # spell checking dictionaries give way to the checkout's (default.nix).
+  # Its texts (Isla.I18n) come after the checkout's, whose keys the shell names.
   # The bus and audio addresses and config dirs are the sandbox's own or
   # the defaults (which resolve inside the sandbox's XDG dirs).
-  service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_(SESSION|SYSTEM)_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|XDG_(PICTURES|VIDEOS)_DIR|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES|QTWEBENGINE_DICTIONARIES_PATH|PIPEWIRE_(REMOTE|RUNTIME_DIR|CONFIG_DIR|STATE_DIR)|PULSE_(SERVER|RUNTIME_PATH)|WIREPLUMBER_CONFIG_DIR|ISLA_SWITCH_COMMAND)='
+  service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_(SESSION|SYSTEM)_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|XDG_(PICTURES|VIDEOS)_DIR|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES|QTWEBENGINE_DICTIONARIES_PATH|PIPEWIRE_(REMOTE|RUNTIME_DIR|CONFIG_DIR|STATE_DIR)|PULSE_(SERVER|RUNTIME_PATH)|WIREPLUMBER_CONFIG_DIR|ISLA_SWITCH_COMMAND)=' |
+    sed -z "s|^QML_IMPORT_PATH=|&${ISLA_SANDBOX_TEXTS:+$ISLA_SANDBOX_TEXTS:}|"
+}
+
+# The sandbox environment, NUL separated, on stdout.
+write_env() {
+  local k dir=$sandbox
+  kept_service_env
   [ -z "${ISLA_SANDBOX_DICTIONARIES:-}" ] ||
     printf '%s\0' "QTWEBENGINE_DICTIONARIES_PATH=$ISLA_SANDBOX_DICTIONARIES"
   # The System glance's sampler never reads the host's GPU (NVML) here:

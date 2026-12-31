@@ -55,22 +55,22 @@ Sheet {
                     "veiled": veiled && !!personal
                 });
         };
-        add(qsTr("Kind"), i.dir ? qsTr("Folder") : Labels.kindName(i.kind) + (i.mime ? ", " + i.mime : ""));
+        add(qsTrId("files.propertiesSheet.kind"), i.dir ? qsTrId("files.propertiesSheet.folder") : Labels.kindName(i.kind) + (i.mime ? ", " + i.mime : ""));
         if (i.dir)
-            add(qsTr("Size"), usage ? Files.formatSize(usage.size) + " (" + qsTr("%n file(s)", "", usage.files) + ", " + qsTr("%n folder(s)", "", usage.dirs) + ")" : qsTr("Counting\u2026"));
+            add(qsTrId("files.propertiesSheet.size"), usage ? Files.formatSize(usage.size) + " (" + qsTrId("files.propertiesSheet.nFileS", usage.files) + ", " + qsTrId("files.propertiesSheet.nFolderS", usage.dirs) + ")" : qsTrId("files.propertiesSheet.counting"));
         else
-            add(qsTr("Size"), Files.formatSize(i.size) + (i.size >= 1000 ? " (" + qsTr("%1 bytes").arg(i.size.toLocaleString(Qt.locale(qsTr("C", "locale code for byte counts")), "f", 0)) + ")" : ""));
-        add(qsTr("Location"), Files.tilde(i.parent), true);
+            add(qsTrId("files.propertiesSheet.size"), Files.formatSize(i.size) + (i.size >= 1000 ? " (" + qsTrId("files.propertiesSheet.bytes").arg(i.size.toLocaleString(Qt.locale(qsTrId("files.propertiesSheet.c")), "f", 0)) + ")" : ""));
+        add(qsTrId("files.propertiesSheet.location"), Files.tilde(i.parent), true);
         if (i.origin)
-            add(qsTr("Deleted from"), Files.tilde(Files.parentOf(i.origin)), true);
+            add(qsTrId("files.propertiesSheet.deletedFrom"), Files.tilde(Files.parentOf(i.origin)), true);
         if (i.link)
-            add(qsTr("Link to"), i.target, true);
-        add(qsTr("Modified"), Format.stamp(i.mtime));
-        add(qsTr("Accessed"), Format.stamp(i.atime));
-        add(qsTr("Created"), Format.stamp(i.btime));
-        add(qsTr("Permissions"), i.mode);
+            add(qsTrId("files.propertiesSheet.linkTo"), i.target, true);
+        add(qsTrId("files.propertiesSheet.modified"), Format.stamp(i.mtime));
+        add(qsTrId("files.propertiesSheet.accessed"), Format.stamp(i.atime));
+        add(qsTrId("files.propertiesSheet.created"), Format.stamp(i.btime));
+        add(qsTrId("files.propertiesSheet.permissions"), i.mode);
         if (i.owner)
-            add(qsTr("Owner"), i.group ? qsTr("%1, group %2").arg(i.owner).arg(i.group) : i.owner, true);
+            add(qsTrId("files.propertiesSheet.owner"), i.group ? qsTrId("files.propertiesSheet.group").arg(i.owner).arg(i.group) : i.owner, true);
         return list;
     }
 
@@ -110,7 +110,7 @@ Sheet {
         DeskButton {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            text: qsTr("Done")
+            text: qsTrId("files.propertiesSheet.done")
             onClicked: sheet.open = false
         }
     }

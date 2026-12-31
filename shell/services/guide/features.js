@@ -5,13 +5,13 @@
 // The areas in reading order, and the map's four columns of them
 // (balanced so the tallest column fits a 1080 p monitor at 100%).
 const AREAS = [
-    { id: "apps", title: QT_TR_NOOP("Apps") },
-    { id: "launcher", title: QT_TR_NOOP("Launcher") },
-    { id: "screen", title: QT_TR_NOOP("Screen") },
-    { id: "desktop", title: QT_TR_NOOP("Desktop") },
-    { id: "system", title: QT_TR_NOOP("System") },
-    { id: "session", title: QT_TR_NOOP("Session") },
-    { id: "island", title: QT_TR_NOOP("Island") },
+    { id: "apps", title: QT_TRID_NOOP("guide.features.apps") },
+    { id: "launcher", title: QT_TRID_NOOP("guide.features.launcher") },
+    { id: "screen", title: QT_TRID_NOOP("guide.features.screen") },
+    { id: "desktop", title: QT_TRID_NOOP("guide.features.desktop") },
+    { id: "system", title: QT_TRID_NOOP("guide.features.system") },
+    { id: "session", title: QT_TRID_NOOP("guide.features.session") },
+    { id: "island", title: QT_TRID_NOOP("guide.features.island") },
 ];
 const COLUMNS = [["apps", "launcher", "session"], ["screen", "desktop"], ["system"], ["island"]];
 
@@ -53,13 +53,13 @@ function all(view) {
 }
 
 function areas() {
-    return AREAS.map((a) => ({ id: a.id, title: qsTr(a.title) }));
+    return AREAS.map((a) => ({ id: a.id, title: qsTrId(a.title) }));
 }
 
 // A feature's name, line, words or hint in the chosen language; the
-// registry keeps the English.
+// registry keeps the key.
 function text(source) {
-    return source ? qsTranslate("feature-list", source) : "";
+    return source ? qsTrId(source) : "";
 }
 
 function columns() {
@@ -138,7 +138,12 @@ function matches(entry, query) {
     const terms = fold(String(query ?? ""))
         .split(/\s+/)
         .filter((t) => t !== "");
-    const source = [entry.name, entry.line, entry.words];
-    const hay = source.concat(source.map(text)).map(folded).join(" ");
+    const keys = [entry.name, entry.line, entry.words];
+    // "en:" is a text's English in every language (packages/isla-native/i18n).
+    const hay = keys
+        .map((key) => qsTrId("en:" + key))
+        .concat(keys.map(text))
+        .map(folded)
+        .join(" ");
     return terms.every((t) => hay.includes(t));
 }

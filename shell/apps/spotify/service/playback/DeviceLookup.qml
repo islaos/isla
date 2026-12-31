@@ -32,7 +32,7 @@ Scope {
             else if (status === 200 && !list.some(d => !d.is_restricted))
                 root.commands.noDevice();
             else if (status === 200)
-                root.commands.say(qsTr("\u201c%1\u201d is offline. Is spotifyd running?").arg(root.commands.deviceName), "error", "speakerOff");
+                root.commands.say(qsTrId("spotify.deviceLookup.isOfflineIsSpotifydRunning").arg(root.commands.deviceName), "error", "speakerOff");
             else
                 root.commands.sayError(status, body);
         });

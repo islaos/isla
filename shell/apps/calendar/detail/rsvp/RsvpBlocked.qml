@@ -26,7 +26,7 @@ Row {
     Text {
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width - 24 - (fix.visible ? fix.width + 8 : 0)
-        text: !blocked.host.account ? "" : blocked.host.account.state === "reauth" ? qsTr("Reconnect %1 to reply.").arg(blocked.host.account.label) : qsTr("Read only (ICS): replying needs full access to %1.").arg(blocked.host.account.label)
+        text: !blocked.host.account ? "" : blocked.host.account.state === "reauth" ? qsTrId("calendar.rsvpBlocked.reconnectToReply").arg(blocked.host.account.label) : qsTrId("calendar.rsvpBlocked.readOnlyIcsReplyingNeeds").arg(blocked.host.account.label)
         wrapMode: Text.Wrap
         font.family: Theme.font
         font.pointSize: Theme.pt(12.5)
@@ -39,7 +39,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         visible: blocked.host.account !== null && blocked.host.account.state === "reauth"
         small: true
-        text: qsTr("Reconnect")
+        text: qsTrId("calendar.rsvpBlocked.reconnect")
         onClicked: CalendarStore.openPanel(blocked.host.account.id)
     }
 }

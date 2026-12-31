@@ -105,7 +105,7 @@ QtObject {
                 return;
             loading = false;
             if (!ok)
-                return store.toast(qsTr("Couldn't load more"), null);
+                return store.toast(qsTrId("mail.mailList.couldntLoadMore"), null);
             const seen = {};
             for (const t of threads)
                 seen[t.id] = true;

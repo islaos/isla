@@ -33,7 +33,7 @@ Item {
 
         Text {
             width: parent.width
-            text: row.person.self ? qsTr("You") : row.person.name
+            text: row.person.self ? qsTrId("calendar.personRow.you") : row.person.name
             elide: Text.ElideRight
             font.family: Theme.font
             font.pointSize: Theme.pt(12.5)
@@ -44,7 +44,7 @@ Item {
         }
         Text {
             width: parent.width
-            text: row.person.organizer ? qsTr("Organizer") : Dates.rsvpLabel(row.response)
+            text: row.person.organizer ? qsTrId("calendar.personRow.organizer") : Dates.rsvpLabel(row.response)
             elide: Text.ElideRight
             font.family: Theme.font
             font.pixelSize: Theme.fs(11)

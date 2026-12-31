@@ -113,7 +113,7 @@ Item {
         height: ss.value
         visible: !cover.hidden
         Accessible.role: Accessible.Button
-        Accessible.name: qsTr("Open the album")
+        Accessible.name: qsTrId("spotify.flyingCover.openTheAlbum")
         Accessible.description: cover.track ? cover.track.album : ""
         Accessible.onPressAction: cover.clicked()
 

@@ -26,7 +26,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         bold: true
         visible: line.named
-        text: qsTr("Focus")
+        text: qsTrId("glances.focusLine.focus")
     }
     Label {
         anchors.verticalCenter: parent.verticalCenter

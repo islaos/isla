@@ -30,9 +30,9 @@ function baseName(path) {
 // "Latest", or a version folder's time ("2026-11-03T14:05:22+01:00") as
 // "Nov 3 2026, 14:05"; a name that is no time stays as it is.
 function versionName(name) {
-    if (name === "latest") return qsTr("Latest");
+    if (name === "latest") return qsTrId("files.packedPaths.latest");
     const date = new Date(name);
-    return isNaN(date.getTime()) ? name : Lang.chosen().toString(date, qsTr("MMM d yyyy, hh:mm", "date format"));
+    return isNaN(date.getTime()) ? name : Lang.chosen().toString(date, qsTrId("files.packedPaths.mmmDYyyyHhMm"));
 }
 
 // The version folder `path` is in, with the source's absolute folders
@@ -79,7 +79,7 @@ function crumbs(path, root, label, glyph, sourceOf) {
             glyph: glyph,
         },
         {
-            name: qsTr("Packed"),
+            name: qsTrId("files.packedPaths.packed"),
             path: p.mount + "/tags",
         },
     ];

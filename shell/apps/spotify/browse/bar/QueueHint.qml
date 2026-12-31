@@ -29,7 +29,7 @@ Row {
     Text {
         anchors.verticalCenter: parent.verticalCenter
         //: After the Shift and Enter key caps.
-        text: qsTr(" to queue")
+        text: qsTrId("spotify.queueHint.toQueue")
         font.family: Theme.font
         font.pixelSize: Theme.fs(11)
         color: Theme.inkFaint

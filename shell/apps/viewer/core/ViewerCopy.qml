@@ -25,7 +25,7 @@ QtObject {
                 "cut": false
             }, ok => {
                 if (ok)
-                    copier.done(qsTr("Copied"));
+                    copier.done(qsTrId("viewer.viewerCopy.copied"));
             });
             return;
         }
@@ -33,7 +33,7 @@ QtObject {
             if (failed !== "")
                 copier.done(Media.exportWords(failed, "copy"));
             else
-                Clipboard.copyFile(png, ["--type", "image/png"], () => copier.done(qsTr("Copied")));
+                Clipboard.copyFile(png, ["--type", "image/png"], () => copier.done(qsTrId("viewer.viewerCopy.copied")));
         });
         if (error !== "" && error !== "busy")
             done(Media.exportWords(error, "copy"));

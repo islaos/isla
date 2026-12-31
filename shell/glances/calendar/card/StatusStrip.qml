@@ -28,13 +28,13 @@ Rectangle {
     function subline() {
         if (kind === "offline") {
             const at = notice && notice.kind === "offline" && notice.at ? notice.at : new Date(AgendaClock.now);
-            return qsTr("showing data from %1").arg(Fmt.hm(at));
+            return qsTrId("glances.statusStrip.showingDataFrom").arg(Fmt.hm(at));
         }
         if (kind === "reauth")
             return Events.accountEmail(Calendar.today, Calendar.tomorrow, accountId);
         if (kind === "blocked")
-            return qsTr("this account's events are hidden");
-        return qsTr("no replying to invites or editing");
+            return qsTrId("glances.statusStrip.thisAccountsEventsAreHidden");
+        return qsTrId("glances.statusStrip.noReplyingToInvitesOr");
     }
 
     function act() {
@@ -97,12 +97,12 @@ Rectangle {
                 elide: Text.ElideRight
                 text: {
                     if (strip.kind === "offline")
-                        return qsTr("Offline");
+                        return qsTrId("glances.statusStrip.offline");
                     if (strip.kind === "reauth")
-                        return qsTr("%1 needs to sign in again").arg(strip.label);
+                        return qsTrId("glances.statusStrip.needsToSignInAgain").arg(strip.label);
                     if (strip.kind === "blocked")
-                        return qsTr("%1 blocked by the administrator").arg(strip.label);
-                    return qsTr("%1 is read only (ICS)").arg(strip.label);
+                        return qsTrId("glances.statusStrip.blockedByTheAdministrator").arg(strip.label);
+                    return qsTrId("glances.statusStrip.isReadOnlyIcs").arg(strip.label);
                 }
             }
             CalText {
@@ -122,7 +122,7 @@ Rectangle {
             look: strip.kind === "reauth" ? "accent" : ""
             glyph: strip.kind === "offline" ? CalGlyph.refresh : ""
             spin: strip.busy
-            text: strip.kind === "offline" ? qsTr("Try again") : strip.kind === "reauth" ? qsTr("Sign in") : qsTr("See options")
+            text: strip.kind === "offline" ? qsTrId("glances.statusStrip.tryAgain") : strip.kind === "reauth" ? qsTrId("glances.statusStrip.signIn") : qsTrId("glances.statusStrip.seeOptions")
             onClicked: strip.act()
         }
     }

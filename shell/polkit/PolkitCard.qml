@@ -59,7 +59,7 @@ Rectangle {
     border.color: Theme.line
 
     Accessible.role: Accessible.Dialog
-    Accessible.name: qsTr("Authentication")
+    Accessible.name: qsTrId("polkit.polkitCard.authentication")
 
     onUpChanged: {
         if (!up)

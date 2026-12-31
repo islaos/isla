@@ -26,8 +26,8 @@ Column {
 
             width: modes.cardWidth
             height: modes.cardHeight
-            title: qsTr("Copy", "backup mode")
-            body: qsTr("Adds new and changed files. Nothing in Drive is ever removed, even after you delete it here.")
+            title: qsTrId("files.modeRow.copy")
+            body: qsTrId("files.modeRow.addsNewAndChangedFiles")
             selected: modes.mode === "copy"
             onClicked: modes.chosen("copy")
         }
@@ -36,8 +36,8 @@ Column {
 
             width: modes.cardWidth
             height: modes.cardHeight
-            title: qsTr("Mirror", "backup mode")
-            body: qsTr("Drive keeps exactly what is in %1. Files you delete here are removed from Drive too.").arg(modes.name)
+            title: qsTrId("files.modeRow.mirror")
+            body: qsTrId("files.modeRow.driveKeepsExactlyWhatIs").arg(modes.name)
             selected: modes.mode === "mirror"
             onClicked: modes.chosen("mirror")
         }
@@ -46,9 +46,9 @@ Column {
 
             width: modes.cardWidth
             height: modes.cardHeight
-            title: qsTr("Packed", "backup mode")
-            body: qsTr("Best for folders with many small files. Fast to back up; in Drive it is one encrypted archive, so browse and restore it here in Isla.")
-            hint: qsTr("Needs a repository password (modules.isla.drive.resticPasswordFile)")
+            title: qsTrId("files.modeRow.packed")
+            body: qsTrId("files.modeRow.bestForFoldersWithMany")
+            hint: qsTrId("files.modeRow.needsARepositoryPasswordModules")
             available: Files.drive.packedAvailable
             selected: modes.mode === "packed"
             onClicked: modes.chosen("packed")
@@ -57,7 +57,7 @@ Column {
 
     Text {
         visible: modes.mode === "packed"
-        text: qsTr("Kept: last 7 days, 4 weeks, 12 months")
+        text: qsTrId("files.modeRow.keptLast7Days4")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkDim

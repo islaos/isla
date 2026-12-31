@@ -16,7 +16,7 @@ Row {
     property int focusIndex: -1
     readonly property int shownIndex: network.hovered ? 0 : volume.hovered ? 1 : bluetooth.hovered ? 2 : focusIndex
     readonly property bool hovered: shownIndex >= 0
-    readonly property string caption: [qsTr("Network: %1").arg(SystemStatus.networkCaption), qsTr("Volume %1").arg(SystemStatus.volumeLabel), SystemStatus.bluetoothLabel][shownIndex] ?? ""
+    readonly property string caption: [qsTrId("panel.statusButtons.network").arg(SystemStatus.networkCaption), qsTrId("panel.statusButtons.volume").arg(SystemStatus.volumeLabel), SystemStatus.bluetoothLabel][shownIndex] ?? ""
 
     signal pageRequested(string page)
 
@@ -29,7 +29,7 @@ Row {
     CircleButton {
         id: network
 
-        label: qsTr("Network: %1").arg(SystemStatus.networkLabel)
+        label: qsTrId("panel.statusButtons.network").arg(SystemStatus.networkLabel)
         glyph: SystemStatus.networkGlyph
         on: SystemStatus.online
         onClicked: trio.activate(0)
@@ -42,7 +42,7 @@ Row {
     CircleButton {
         id: volume
 
-        label: qsTr("Volume %1").arg(SystemStatus.volumeLabel)
+        label: qsTrId("panel.statusButtons.volume").arg(SystemStatus.volumeLabel)
         glyph: SystemStatus.volumeGlyph
         level: SystemStatus.audioReady && !SystemStatus.muted ? SystemStatus.volume : -1
         onClicked: trio.activate(1)

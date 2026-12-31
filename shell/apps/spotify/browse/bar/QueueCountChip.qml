@@ -56,7 +56,7 @@ Rectangle {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("Queue")
+            text: qsTrId("spotify.queueCountChip.queue")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.accent

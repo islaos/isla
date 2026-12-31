@@ -27,7 +27,7 @@ Flow {
     }
 
     function save(a) {
-        MailStore.saveAttachment(flow.message.id, a.index, (ok, result) => flow.noticed(ok ? qsTr("Saved %1 to Downloads").arg(String(result).split("/").pop()) : Fill.fill(qsTr("Couldn't save %1: %2"), [a.name, result])));
+        MailStore.saveAttachment(flow.message.id, a.index, (ok, result) => flow.noticed(ok ? qsTrId("mail.attachments.savedToDownloads").arg(String(result).split("/").pop()) : Fill.fill(qsTrId("mail.attachments.couldntSave"), [a.name, result])));
     }
 
     spacing: 8
@@ -49,7 +49,7 @@ Flow {
             color: openMouse.containsMouse ? Theme.fillHover : Theme.fill
 
             Accessible.role: Accessible.Button
-            Accessible.name: qsTr("Open %1").arg(chip.modelData.name)
+            Accessible.name: qsTrId("mail.attachments.open").arg(chip.modelData.name)
 
             MotionArea {
                 id: openMouse
@@ -101,7 +101,7 @@ Flow {
                     dim: true
                     glyph: G.download
                     glyphSize: 15
-                    label: qsTr("Save %1 to Downloads").arg(chip.modelData.name)
+                    label: qsTrId("mail.attachments.saveToDownloads").arg(chip.modelData.name)
                     onClicked: flow.save(chip.modelData)
                 }
             }

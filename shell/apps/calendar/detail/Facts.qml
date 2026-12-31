@@ -36,7 +36,7 @@ Item {
                 },
                 {
                     "glyph": facts.event.accountGlyph || "",
-                    "text": Fill.fill(qsTr("In the %1 account · %2"), [facts.event.accountLabel, facts.event.account])
+                    "text": Fill.fill(qsTrId("calendar.facts.inTheAccount"), [facts.event.accountLabel, facts.event.account])
                 }
             ]
 

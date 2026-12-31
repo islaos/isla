@@ -20,7 +20,7 @@ Column {
 
     property int focusIndex: -1
     property bool open: false
-    readonly property var options: [["", qsTr("Any")], ["landscape", qsTr("Wide")], ["portrait", qsTr("Portrait")], ["16x9", "16:9"], ["16x10", "16:10"], ["21x9", "21:9"], ["32x9", "32:9"], ["48x9", "48:9"], ["9x16", "9:16"], ["10x16", "10:16"], ["9x18", "9:18"], ["1x1", "1:1"], ["3x2", "3:2"], ["4x3", "4:3"], ["5x4", "5:4"]] // i18n: not text
+    readonly property var options: [["", qsTrId("wallhaven.ratioPick.any")], ["landscape", qsTrId("wallhaven.ratioPick.wide")], ["portrait", qsTrId("wallhaven.ratioPick.portrait")], ["16x9", "16:9"], ["16x10", "16:10"], ["21x9", "21:9"], ["32x9", "32:9"], ["48x9", "48:9"], ["9x16", "9:16"], ["10x16", "10:16"], ["9x18", "9:18"], ["1x1", "1:1"], ["3x2", "3:2"], ["4x3", "4:3"], ["5x4", "5:4"]] // i18n: not text
     readonly property var chosen: Wallhaven.filters.ratio === "" ? [] : Wallhaven.filters.ratio.split(",")
     readonly property int stops: 1 + (open ? options.length : 0)
     readonly property real cell: Math.floor(pickGrid.width / 4)
@@ -48,12 +48,12 @@ Column {
     width: parent ? parent.width : 0
 
     ChoiceRow {
-        title: qsTr("Ratio")
-        sub: pick.chosen.length === 0 ? qsTr("Any") : pick.chosen.map(v => pick.label(v)).join(", ")
+        title: qsTrId("wallhaven.ratioPick.ratio")
+        sub: pick.chosen.length === 0 ? qsTrId("wallhaven.ratioPick.any") : pick.chosen.map(v => pick.label(v)).join(", ")
 
         PillButton {
             small: true
-            text: pick.open ? qsTr("Done") : qsTr("Choose")
+            text: pick.open ? qsTrId("wallhaven.ratioPick.done") : qsTrId("wallhaven.ratioPick.choose")
             glyph: pick.open ? Theme.glyph.chevronDown : Theme.glyph.chevronRight
             focused: pick.focusIndex === 0
             onClicked: pick.open = !pick.open
@@ -85,7 +85,7 @@ Column {
             color: Theme.fill
 
             Accessible.role: Accessible.List
-            Accessible.name: qsTr("Ratio")
+            Accessible.name: qsTrId("wallhaven.ratioPick.ratio")
 
             Grid {
                 id: pickGrid

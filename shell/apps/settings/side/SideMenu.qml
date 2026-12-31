@@ -25,14 +25,14 @@ Item {
                 header: section.title
             },
             {
-                text: qsTr("Open"),
+                text: qsTrId("settings.sideMenu.open"),
                 glyph: Theme.glyph.openInNew,
                 action: () => app.go(id)
             }
         ];
         if (section.control)
             list.push({
-                text: qsTr("Open in Control center"),
+                text: qsTrId("settings.sideMenu.openInControlCenter"),
                 glyph: Theme.glyph.tune,
                 action: () => ControlCenter.open(app.deck, section.control)
             });
@@ -40,7 +40,7 @@ Item {
             list.push({
                 separator: true
             }, {
-                text: qsTr("Reset %1 settings").arg(section.title),
+                text: qsTrId("settings.sideMenu.resetSettings").arg(section.title),
                 danger: true,
                 glyph: Theme.glyph.undo,
                 action: () => menu.reset(id, section.title)
@@ -51,7 +51,7 @@ Item {
     function reset(id, title) {
         const before = resets.snapshot(id);
         resets.reset(id);
-        frame.toast(qsTr("%1 settings reset").arg(title), qsTr("Undo"), () => resets.restore(id, before));
+        frame.toast(qsTrId("settings.sideMenu.settingsReset").arg(title), qsTrId("settings.sideMenu.undo"), () => resets.restore(id, before));
     }
 
     anchors.fill: parent

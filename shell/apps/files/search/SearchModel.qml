@@ -35,15 +35,15 @@ QtObject {
     readonly property bool pathMode: query.startsWith("/") || query.startsWith("~")
     readonly property bool blank: query.trim() === ""
     readonly property string root: scope === "home" || desk.folder.isVirtual || desk.folder.path === "" ? Files.home : desk.folder.path
-    readonly property string scopeName: root === Files.home ? qsTr("Home") : Files.baseName(root)
+    readonly property string scopeName: root === Files.home ? qsTrId("files.searchModel.home") : Files.baseName(root)
 
     // Hits in display order and the rows that show them (with group
     // headers); both rebuilt per batch, a few hundred at most.
     readonly property var ordered: pathMode ? completions : (blank ? recents : SearchRows.order(hits))
     readonly property string header: {
         if (pathMode)
-            return completions.length ? qsTr("In %1").arg(Files.tilde(completionDir)) : "";
-        return blank && recents.length ? qsTr("Recent") : "";
+            return completions.length ? qsTrId("files.searchModel.in").arg(Files.tilde(completionDir)) : "";
+        return blank && recents.length ? qsTrId("files.searchModel.recent") : "";
     }
     readonly property var rows: SearchRows.build(ordered, header, !pathMode && !blank)
     readonly property var current: ordered.length ? ordered[Math.min(selected, ordered.length - 1)] : null
@@ -134,7 +134,7 @@ QtObject {
         Files.request("copyText", {
             "text": current.path
         });
-        desk.toast(qsTr("Copied the path"));
+        desk.toast(qsTrId("files.searchModel.copiedThePath"));
     }
 
     // Quick Look over the file hits, starting at the selected one.

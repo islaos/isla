@@ -47,7 +47,7 @@ PanelWindow {
             anchors.rightMargin: 20
             anchors.bottomMargin: 20
 
-            text: qsTr("Install islaOS")
+            text: qsTrId("live.liveInstallButton.installIslaos")
             glyph: Theme.glyph.harddisk
             primary: true
             onClicked: Live.install()

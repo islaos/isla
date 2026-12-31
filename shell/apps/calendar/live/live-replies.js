@@ -14,21 +14,21 @@ function decline(store, e, id, note) {
         note || "",
         "",
         null,
-        e ? qsTr("Reply sent: No (%1)").arg(e.accountLabel) + (note ? ' · "' + note + '"' : "") : ""
+        e ? qsTrId("calendar.liveReplies.replySentNo").arg(e.accountLabel) + (note ? ' · "' + note + '"' : "") : ""
     );
 }
 
 // The note to the organizer of `e` (response kept).
 function late(store, e, id, minutes) {
     const org = e.organizer;
-    const who = org && !org.self ? Dates.first(org.name) : qsTr("the organizer");
+    const who = org && !org.self ? Dates.first(org.name) : qsTrId("calendar.liveReplies.theOrganizer");
     store.rsvp(
         id,
         e.response,
-        qsTr("Running %1 min late").arg(minutes),
+        qsTrId("calendar.liveReplies.runningMinLate").arg(minutes),
         "",
         null,
-        Fill.fill(qsTr("Told %1: running %2 min late"), [who, minutes])
+        Fill.fill(qsTrId("calendar.liveReplies.toldRunningMinLate"), [who, minutes])
     );
 }
 
@@ -37,8 +37,8 @@ function resolveOne(store, keep, drop, note) {
     if (keep.invite) store.rsvp(keep.id, "accepted", "", "", null, false);
     const text =
         keep.start <= drop.start
-            ? Fill.fill(qsTr("Reply sent: No to %1 (%2)"), [Dates.nick(drop.title), drop.accountLabel])
-            : Fill.fill(qsTr("Staying in %1 · No to %2"), [Dates.nick(keep.title), Dates.nick(drop.title)]);
+            ? Fill.fill(qsTrId("calendar.liveReplies.replySentNoTo"), [Dates.nick(drop.title), drop.accountLabel])
+            : Fill.fill(qsTrId("calendar.liveReplies.stayingInNoTo"), [Dates.nick(keep.title), Dates.nick(drop.title)]);
     store.rsvp(drop.id, "declined", note || "", "", null, text);
 }
 
@@ -50,6 +50,7 @@ function choose(store, m, id, note) {
         b: b.id,
         pick: id,
     });
-    if (id === "both") store.saved(Fill.fill(qsTr("Switch set: %1 at %2"), [Dates.nick(b.title), Dates.hm(b.start)]));
+    if (id === "both")
+        store.saved(Fill.fill(qsTrId("calendar.liveReplies.switchSetAt"), [Dates.nick(b.title), Dates.hm(b.start)]));
     else if (id !== "later") resolveOne(store, id === b.id ? b : a, id === b.id ? a : b, note);
 }

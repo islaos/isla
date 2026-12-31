@@ -10,7 +10,7 @@ import "../format.js" as Format
 Row {
     id: columns
 
-    readonly property var values: [["CPU", Format.percent(Sampler.cpu?.usage)], ["RAM", Format.size(Sampler.memory?.used)], Sampler.gpu ? ["GPU", Format.degrees(Sampler.gpuNow?.temp)] : [qsTr("Temp"), Format.degrees(Sampler.cpu?.temp)]] // i18n: not text
+    readonly property var values: [["CPU", Format.percent(Sampler.cpu?.usage)], ["RAM", Format.size(Sampler.memory?.used)], Sampler.gpu ? ["GPU", Format.degrees(Sampler.gpuNow?.temp)] : [qsTrId("glances.systemColumns.temp"), Format.degrees(Sampler.cpu?.temp)]] // i18n: not text
 
     x: 12
     width: parent ? parent.width - 24 : 0

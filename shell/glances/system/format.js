@@ -38,7 +38,7 @@ function sizeOf(used, total) {
     const t = size(total);
     const unit = t.slice(t.indexOf(" "));
     const short = u.endsWith(unit) ? u.slice(0, u.length - unit.length) : u;
-    return Fill.fill(qsTr("%1 of %2"), [short, t]);
+    return Fill.fill(qsTrId("glances.format.of"), [short, t]);
 }
 
 // Bytes per second as bits: "7.9 Mb/s", "999.9 Mb/s", "1.2 Gb/s", "84 kb/s".
@@ -67,21 +67,23 @@ function uptime(seconds) {
     const min = Math.floor(seconds / 60);
     const days = Math.floor(min / 1440);
     const h = Math.floor(min / 60) % 24;
-    if (days > 0) return qsTr("Up %n day(s), %1 h", "", days).arg(h);
-    if (h > 0) return Fill.fill(qsTr("Up %1 h, %2 min"), [h, min % 60]);
-    return qsTr("Up %1 min").arg(min);
+    if (days > 0) return qsTrId("glances.format.upNDaySH", days).arg(h);
+    if (h > 0) return Fill.fill(qsTrId("glances.format.upHMin"), [h, min % 60]);
+    return qsTrId("glances.format.upMin").arg(min);
 }
 
 // The head's line: "Up 3 days, 4 h, load 1.2".
 function headLine(load) {
-    return load ? Fill.fill(qsTr("%1, load %2"), [uptime(load.uptime), Lang.decimal(load.one.toFixed(1))]) : "";
+    return load
+        ? Fill.fill(qsTrId("glances.format.load"), [uptime(load.uptime), Lang.decimal(load.one.toFixed(1))])
+        : "";
 }
 
 // "54° smoothed, 4.2 GHz".
 function cpuCaption(cpu) {
     if (!cpu) return "";
     const parts = [];
-    if (cpu.temp !== null) parts.push(qsTr("%1 smoothed").arg(degrees(cpu.temp)));
+    if (cpu.temp !== null) parts.push(qsTrId("glances.format.smoothed").arg(degrees(cpu.temp)));
     if (cpu.mhz !== null) parts.push(Lang.decimal((cpu.mhz / 1000).toFixed(1)) + " GHz"); // i18n: not text
     return parts.join(", ");
 }
@@ -99,7 +101,7 @@ function gpuCaption(name, gpu) {
 function memoryCaption(memory) {
     if (!memory) return "";
     const swap = memory.swapUsed > 0 ? size(memory.swapUsed) : "0";
-    return Fill.fill(qsTr("of %1, swap %2"), [size(memory.total), swap]);
+    return Fill.fill(qsTrId("glances.format.ofSwap"), [size(memory.total), swap]);
 }
 
 // "/ 412 of 931 GB".

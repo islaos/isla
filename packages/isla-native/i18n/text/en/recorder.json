@@ -1,0 +1,15 @@
+{
+  "recorder.recordNotes.couldNotRecordTheScreen": "Could not record the screen",
+  "recorder.recordNotes.recordingSaved": "Recording saved",
+  "recorder.recordNotes.recordingStoppedEarly": "Recording stopped early",
+  "recorder.recordState.aMonitor": "a monitor",
+  "recorder.recordState.couldNotSelectARegion": "Could not select a region",
+  "recorder.recordState.couldNotStartRecording": "Could not start recording",
+  "recorder.recordState.monitor": "Monitor",
+  "recorder.recordState.noMonitorToRecord": "No monitor to record",
+  "recorder.recordState.regionOn": "Region on %1",
+  "recorder.recordState.theRecordingEnded": "The recording ended",
+  "recorder.recordState.withMic": "%1, with mic",
+  "recorder.recordState.withSystemAudio": "%1, with system audio",
+  "recorder.recordState.withSystemAudioAndMic": "%1, with system audio and mic"
+}

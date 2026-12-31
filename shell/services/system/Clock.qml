@@ -26,7 +26,7 @@ Singleton {
     property real minute: 0
     readonly property date now: new Date(minute)
     readonly property string time: Qt.formatTime(now, "HH:mm") // i18n: not text
-    readonly property string date: I18n.locale.toString(now, qsTr("dddd, MMMM d"))
+    readonly property string date: I18n.locale.toString(now, qsTrId("system.clock.ddddMmmmD"))
 
     // The current time in ms, to the millisecond, offset included.
     function ms(): real {

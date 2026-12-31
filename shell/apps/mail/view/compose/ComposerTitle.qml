@@ -13,9 +13,9 @@ Item {
     // Cc and Bcc are already shown.
     property bool copies: false
     readonly property var titles: ({
-            reply: qsTr("Reply"),
-            replyAll: qsTr("Reply all"),
-            forward: qsTr("Forward")
+            reply: qsTrId("mail.composerTitle.reply"),
+            replyAll: qsTrId("mail.composerTitle.replyAll"),
+            forward: qsTrId("mail.composerTitle.forward")
         })
 
     signal copiesRequested
@@ -34,7 +34,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: root.titles[root.mode] || qsTr("Reply")
+            text: root.titles[root.mode] || qsTrId("mail.composerTitle.reply")
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
@@ -49,7 +49,7 @@ Item {
         visible: !root.copies
         small: true
         ghost: true
-        text: qsTr("Cc and Bcc")
+        text: qsTrId("mail.composerTitle.ccAndBcc")
         onClicked: root.copiesRequested()
     }
 }

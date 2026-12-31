@@ -41,7 +41,7 @@ Item {
                 elide: Text.ElideRight
                 size: 13
                 bold: true
-                text: Weather.place ? Fill.fill(qsTr("%1 in %2"), [Weather.condition, Weather.place]) : Weather.condition
+                text: Weather.place ? Fill.fill(qsTrId("glances.weatherHours.in"), [Weather.condition, Weather.place]) : Weather.condition
                 textFormat: Text.PlainText
             }
 

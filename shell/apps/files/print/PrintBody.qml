@@ -29,7 +29,7 @@ Flickable {
         spacing: 16
 
         PrintSection {
-            title: qsTr("Printer")
+            title: qsTrId("files.printBody.printer")
         }
 
         PrinterList {
@@ -44,7 +44,7 @@ Flickable {
         }
 
         PrintSection {
-            title: body.controller.files.length === 1 ? qsTr("File") : qsTr("%n file(s)", "", body.controller.files.length)
+            title: body.controller.files.length === 1 ? qsTrId("files.printBody.file") : qsTrId("files.printBody.nFileS", body.controller.files.length)
         }
 
         FileList {
@@ -54,7 +54,7 @@ Flickable {
 
         PrintSection {
             visible: body.controller.jobs.length > 0
-            title: qsTr("Jobs")
+            title: qsTrId("files.printBody.jobs")
         }
 
         JobList {

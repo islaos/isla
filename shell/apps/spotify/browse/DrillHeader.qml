@@ -28,7 +28,7 @@ Row {
 
     IconButton {
         anchors.verticalCenter: parent.verticalCenter
-        label: qsTr("Back")
+        label: qsTrId("spotify.drillHeader.back")
         glyph: Icons.back
         onClicked: header.backClicked()
     }

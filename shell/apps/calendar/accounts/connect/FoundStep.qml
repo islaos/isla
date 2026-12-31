@@ -23,11 +23,11 @@ Column {
         width: parent.width
         glyph: Icons.calCheck
         tone: "accent"
-        title: qsTr("Found %n Google account(s)", "", found.accounts.length)
+        title: qsTrId("calendar.foundStep.foundNGoogleAccountS", found.accounts.length)
     }
     BodyText {
         width: parent.width
-        text: qsTr("When on, the account's calendar shows in Isla. You can change it later in Calendars and accounts.")
+        text: qsTrId("calendar.foundStep.whenOnTheAccountsCalendar")
     }
     Column {
         width: parent.width
@@ -51,7 +51,7 @@ Column {
 
         ActionButton {
             accent: true
-            text: qsTr("Done")
+            text: qsTrId("calendar.foundStep.done")
             keyCap: "Enter" // i18n: not text
             available: found.anyPicked
             onClicked: found.finish()
@@ -59,7 +59,7 @@ Column {
         ActionButton {
             ghost: true
             glyph: Icons.openInNew
-            text: qsTr("Open Online Accounts")
+            text: qsTrId("calendar.foundStep.openOnlineAccounts")
             onClicked: found.openGoa()
         }
     }

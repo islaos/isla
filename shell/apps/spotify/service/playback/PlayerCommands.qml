@@ -47,7 +47,7 @@ Scope {
     }
 
     function noDevice() {
-        say(qsTr("No device online to play on"), "error", "speakerOff");
+        say(qsTrId("spotify.playerCommands.noDeviceOnlineToPlay"), "error", "speakerOff");
         deviceNeeded();
     }
 
@@ -139,7 +139,7 @@ Scope {
                     device_id: deviceId
                 }, null);
             if (ok && !quiet)
-                commands.say(qsTr("Playing on the selected device"), "ok", "castConnected");
+                commands.say(qsTrId("spotify.playerCommands.playingOnTheSelectedDevice"), "ok", "castConnected");
             if (done)
                 done(ok);
             return false;

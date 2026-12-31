@@ -31,7 +31,7 @@ Reveal {
     height: 192
     fromScale: 0.96
     Accessible.role: Accessible.Graphic
-    Accessible.name: qsTr("Arrangement: %1").arg(boxes.map(b => b.name + ", " + b.mode).join("; "))
+    Accessible.name: qsTrId("control.arrangement.arrangement").arg(boxes.map(b => b.name + ", " + b.mode).join("; "))
 
     Rectangle {
         anchors.fill: parent

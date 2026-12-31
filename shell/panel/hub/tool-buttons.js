@@ -5,18 +5,18 @@
 function list(key, glyph, edit) {
     const launcher = key("launcher"); // i18n: not text
     // One tap of Super searches, two open this panel (SuperTap).
-    const search = launcher ? qsTr("%1, %1 twice: panel").split("%1").join(launcher) : "";
+    const search = launcher ? qsTrId("panel.toolButtons.twicePanel").split("%1").join(launcher) : "";
     return [
-        { title: qsTr("Capture"), hint: key("capture"), glyph: glyph.capture }, // i18n: not text
+        { title: qsTrId("panel.toolButtons.capture"), hint: key("capture"), glyph: glyph.capture }, // i18n: not text
         {
-            title: qsTr("Search apps"),
+            title: qsTrId("panel.toolButtons.searchApps"),
             hint: search,
-            label: qsTr("Search apps (Super; Super twice opens the panel)"),
+            label: qsTrId("panel.toolButtons.searchAppsSuperSuperTwice"),
             glyph: glyph.search,
         },
-        { title: qsTr("Features"), hint: key("features"), glyph: glyph.compassOutline }, // i18n: not text
-        { title: qsTr("Settings"), hint: key("settings"), glyph: glyph.settings }, // i18n: not text
-        { title: qsTr("Power"), glyph: glyph.power },
+        { title: qsTrId("panel.toolButtons.features"), hint: key("features"), glyph: glyph.compassOutline }, // i18n: not text
+        { title: qsTrId("panel.toolButtons.settings"), hint: key("settings"), glyph: glyph.settings }, // i18n: not text
+        { title: qsTrId("panel.toolButtons.power"), glyph: glyph.power },
         { title: edit, hint: "E", glyph: String.fromCodePoint(0xf03eb) }, // i18n: not text
     ];
 }

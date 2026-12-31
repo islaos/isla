@@ -14,16 +14,16 @@ function resolutionOptions(caps, resolution) {
 }
 
 const colorLabels = {
-    color: QT_TR_NOOP("Color"),
-    gray: QT_TR_NOOP("Gray"),
-    bw: QT_TR_NOOP("Black and white"),
+    color: QT_TRID_NOOP("files.scanChoices.color"),
+    gray: QT_TRID_NOOP("files.scanChoices.gray"),
+    bw: QT_TRID_NOOP("files.scanChoices.blackAndWhite"),
 };
 
 function colorOptions(caps) {
     if (!caps) return [];
     return (caps.colors || []).map((c) => ({
         value: c,
-        label: colorLabels[c] ? qsTr(colorLabels[c]) : c,
+        label: colorLabels[c] ? qsTrId(colorLabels[c]) : c,
     }));
 }
 

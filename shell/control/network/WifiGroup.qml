@@ -106,8 +106,8 @@ Group {
 
     SwitchRow {
         glyph: group.radioOn ? Theme.glyph.wifi : Theme.glyph.wifiOff
-        title: qsTr("Wi-Fi")
-        sub: !group.radioOn ? qsTr("Off") : group.current ? qsTr("Connected to %1").arg(group.current.name) : qsTr("On, not connected")
+        title: qsTrId("control.wifiGroup.wiFi")
+        sub: !group.radioOn ? qsTrId("control.wifiGroup.off") : group.current ? qsTrId("control.wifiGroup.connectedTo").arg(group.current.name) : qsTrId("control.wifiGroup.onNotConnected")
         checked: group.radioOn
         available: Networking.wifiHardwareEnabled
         focused: group.focusKey === "switch"
@@ -135,13 +135,13 @@ Group {
 
     NetworkList {
         group: group
-        title: qsTr("Known networks")
+        title: qsTrId("control.wifiGroup.knownNetworks")
         networks: group.known
     }
 
     NetworkList {
         group: group
-        title: qsTr("Other networks")
+        title: qsTrId("control.wifiGroup.otherNetworks")
         networks: group.others
     }
 }

@@ -43,7 +43,7 @@ Item {
         y: -7
         fill: Theme.overlay
         glyph: String.fromCodePoint(0xF0374)
-        label: qsTr("Remove %1").arg(controls.cell.def.label)
+        label: qsTrId("panel.cellEdit.remove").arg(controls.cell.def.label)
         onClicked: controls.edit.remove(controls.cell.wid)
     }
 

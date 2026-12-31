@@ -12,7 +12,7 @@ import qs.services.state
 // show (NotesWatch), so a closed card and panel cost nothing.
 GlanceDef {
     name: "notes" // i18n: not text
-    label: qsTr("Scratchpad")
+    label: qsTrId("glances.notesGlance.scratchpad")
     glyph: Theme.glyph.noteText
     row: Component {
         NotesRow {}
@@ -43,7 +43,7 @@ GlanceDef {
     function actions(entry) {
         return [
             {
-                label: qsTr("Copy all"),
+                label: qsTrId("glances.notesGlance.copyAll"),
                 glyph: Theme.glyph.copy,
                 run: () => Clipboard.copyText(Notes.text)
             }

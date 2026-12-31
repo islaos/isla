@@ -17,8 +17,8 @@ QtObject {
             icon: "whatsapp"
             shortcut: chat.state.keyText("whatsapp")
             available: chat.state.appsEnabled.whatsapp
-            description: qsTr("Chats in the island")
-            keywords: ["chat", "messages", qsTr("chat messages")]
+            description: qsTrId("state.islaChatApps.chatsInTheIsland")
+            keywords: ["chat", "messages", qsTrId("state.islaChatApps.chatMessages")]
             unread: chat.state.whatsappUnread
             running: chat.state.whatsappRunning
             webApp: "whatsapp"
@@ -31,8 +31,8 @@ QtObject {
             icon: "slack"
             shortcut: chat.state.keyText("slack")
             available: chat.state.appsEnabled.slack
-            description: qsTr("Workspaces in the island")
-            keywords: ["chat", "messages", "work", qsTr("chat messages work")]
+            description: qsTrId("state.islaChatApps.workspacesInTheIsland")
+            keywords: ["chat", "messages", "work", qsTrId("state.islaChatApps.chatMessagesWork")]
             unread: chat.state.slackUnread
             running: chat.state.slackRunning
             webApp: "slack"
@@ -45,8 +45,8 @@ QtObject {
             icon: "discord"
             shortcut: chat.state.keyText("discord")
             available: chat.state.appsEnabled.discord
-            description: qsTr("Servers and friends in the island")
-            keywords: ["chat", "messages", "voice", "games", qsTr("chat messages voice games")]
+            description: qsTrId("state.islaChatApps.serversAndFriendsInThe")
+            keywords: ["chat", "messages", "voice", "games", qsTrId("state.islaChatApps.chatMessagesVoiceGames")]
             unread: chat.state.discordUnread
             running: chat.state.discordRunning
             webApp: "discord"
@@ -59,8 +59,8 @@ QtObject {
             icon: "telegram"
             shortcut: chat.state.keyText("telegram")
             available: chat.state.appsEnabled.telegram
-            description: qsTr("Chats and channels in the island")
-            keywords: ["chat", "messages", "channels", qsTr("chat messages channels")]
+            description: qsTrId("state.islaChatApps.chatsAndChannelsInThe")
+            keywords: ["chat", "messages", "channels", qsTrId("state.islaChatApps.chatMessagesChannels")]
             unread: chat.state.telegramUnread
             running: chat.state.telegramRunning
             webApp: "telegram"

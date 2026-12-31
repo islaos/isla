@@ -27,7 +27,7 @@ function icsCheck(url) {
     if (/^https:\/\/calendar\.google\.com\/calendar\/ical\/[^/]+\/public\/basic\.ics$/.test(u))
         return {
             ok: false,
-            message: qsTr("That is the public address: it only works if the calendar is public. Use the secret one."),
+            message: qsTrId("calendar.accounts.thatIsThePublicAddress"),
         };
     if (/^https:\/\/calendar\.google\.com\/calendar\/ical\/[^/]+\/private-[0-9a-f]{16,}\/basic\.ics$/.test(u))
         return {
@@ -36,27 +36,23 @@ function icsCheck(url) {
         };
     return {
         ok: false,
-        message: qsTr(
-            "This does not look like a Google Calendar secret address (it starts with https://calendar.google.com and ends in /basic.ics)."
-        ),
+        message: qsTrId("calendar.accounts.thisDoesNotLookLike"),
     };
 }
 
 // The short request a blocked account's owner sends to the admin.
 function adminRequest(email) {
-    return qsTr(
-        'Hi! I use Isla, a Linux desktop app that reads my calendar through the GNOME Online Accounts sign in. Could you allow the app "GNOME" in API controls > App access control for the account %1? It only needs the calendar.'
-    ).arg(email);
+    return qsTrId("calendar.accounts.hiIUseIslaA").arg(email);
 }
 
 // "4 min ago" style age of a sync, from two millisecond times.
 function ago(then, now) {
     if (!then) return "";
     const min = Math.max(0, Math.round((now - then) / 60000));
-    if (min < 1) return qsTr("just now");
-    if (min < 60) return qsTr("%1 min ago").arg(min);
+    if (min < 1) return qsTrId("calendar.accounts.justNow");
+    if (min < 60) return qsTrId("calendar.accounts.minAgo").arg(min);
     const h = Math.round(min / 60);
-    return qsTr("%n hour(s) ago", "", h);
+    return qsTrId("calendar.accounts.nHourSAgo", h);
 }
 
 // The connect changes to make: [{ id, on }] for the accounts whose switch differs from `connected`, or null when none is chosen.

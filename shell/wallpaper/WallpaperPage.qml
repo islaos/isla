@@ -22,13 +22,13 @@ ControlPage {
     readonly property bool owner: Wallpaper.enabled
 
     cardWidth: 640
-    title: qsTr("Wallpaper and theme")
+    title: qsTrId("wallpaper.wallpaperPage.wallpaperAndTheme")
     // Super+Shift+W is bound to this page only with Isla's wallpaper on.
-    sub: owner ? IslaState.keyText("wallpaper") : qsTr("Isla's wallpaper is off") // i18n: not text
+    sub: owner ? IslaState.keyText("wallpaper") : qsTrId("wallpaper.wallpaperPage.islasWallpaperIsOff") // i18n: not text
     glyph: Theme.glyph.image
     trailing: Component {
         RoundButton {
-            label: qsTr("Open in Settings")
+            label: qsTrId("wallpaper.wallpaperPage.openInSettings")
             glyph: Theme.glyph.appCog
             onClicked: page.view.openSettings("appearance")
         }

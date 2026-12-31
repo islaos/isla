@@ -20,11 +20,10 @@ test("planted hardcoded text fails", () => {
   assert.deepEqual(found('return "Turn on " + name;'), ["Turn on "]);
 });
 
-test("wrapped text passes, disambiguation included", () => {
-  assert.deepEqual(found('text: qsTr("Night light")'), []);
-  assert.deepEqual(found('text: qsTr("Open", "a network with no password")'), []);
-  assert.deepEqual(found('const UNNAMED = QT_TR_NOOP("A device");'), []);
-  assert.deepEqual(found('qsTranslate("Context", "Some text")'), []);
+test("a key passes, text in qsTr does not", () => {
+  assert.deepEqual(found('text: qsTrId("display.nightLight")'), []);
+  assert.deepEqual(found('const UNNAMED = QT_TRID_NOOP("bluetooth.unnamed");'), []);
+  assert.deepEqual(found('text: qsTr("Night light")'), ["Night light"]);
 });
 
 test("names, ids, compared values and marked lines are not text", () => {

@@ -11,7 +11,7 @@ import qs.services.state
 // dismisses it, and text has no actions, so no menu.
 GlanceDef {
     name: "toolnote" // i18n: not text
-    label: qsTr("Screen tool")
+    label: qsTrId("glances.toolGlance.screenTool")
     glyph: Theme.glyph.eyedropper
     bubbleable: false
     hideable: false
@@ -40,12 +40,12 @@ GlanceDef {
             return [];
         return [
             {
-                label: qsTr("Copy %1").arg(c.rgb),
+                label: qsTrId("glances.toolGlance.copy").arg(c.rgb),
                 glyph: Theme.glyph.copy,
                 run: () => Clipboard.copyText(c.rgb)
             },
             {
-                label: qsTr("Copy %1").arg(c.hsl),
+                label: qsTrId("glances.toolGlance.copy").arg(c.hsl),
                 glyph: Theme.glyph.copy,
                 run: () => Clipboard.copyText(c.hsl)
             }

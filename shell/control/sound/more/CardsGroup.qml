@@ -24,7 +24,7 @@ Group {
     readonly property var spans: Cards.cards.map(c => 1 + (c.id === openId ? c.profiles.length : 0))
     readonly property int cardStops: spans.reduce((a, b) => a + b, 0)
     readonly property int stops: cardStops + 1
-    readonly property var rateOptions: [[0, qsTr("Automatic")], [44100, "44.1 kHz"], [48000, "48 kHz"], [96000, "96 kHz"]] // i18n: not text
+    readonly property var rateOptions: [[0, qsTrId("control.cardsGroup.automatic")], [44100, "44.1 kHz"], [48000, "48 kHz"], [96000, "96 kHz"]] // i18n: not text
 
     // Card `n` and the stop inside it for the group's stop `i`.
     function locate(i) {
@@ -65,14 +65,14 @@ Group {
     Component.onCompleted: Cards.refresh()
 
     Caption {
-        text: qsTr("Card profiles")
+        text: qsTrId("control.cardsGroup.cardProfiles")
     }
 
     LoadingBar {
         x: 12
         width: parent.width - 24
         visible: !Cards.loaded
-        label: qsTr("Reading the sound cards")
+        label: qsTrId("control.cardsGroup.readingTheSoundCards")
     }
 
     Text {
@@ -82,7 +82,7 @@ Group {
         topPadding: 8
         bottomPadding: 12
         wrapMode: Text.WordWrap
-        text: qsTr("No sound card with profiles was found.")
+        text: qsTrId("control.cardsGroup.noSoundCardWithProfiles")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -116,13 +116,13 @@ Group {
     }
 
     InfoRow {
-        title: qsTr("Sample rate")
-        sub: Cards.forceRate !== 0 ? qsTr("For this session, until PipeWire restarts") : Cards.rate > 0 ? qsTr("Automatic, running at %1").arg(Cards.khz(Cards.rate)) : qsTr("Automatic, nothing playing")
+        title: qsTrId("control.cardsGroup.sampleRate")
+        sub: Cards.forceRate !== 0 ? qsTrId("control.cardsGroup.forThisSessionUntilPipewire") : Cards.rate > 0 ? qsTrId("control.cardsGroup.automaticRunningAt").arg(Cards.khz(Cards.rate)) : qsTrId("control.cardsGroup.automaticNothingPlaying")
 
         Segmented {
             id: rate
 
-            label: qsTr("Sample rate")
+            label: qsTrId("control.cardsGroup.sampleRate")
             options: group.rateOptions
             current: group.rateOptions.some(o => o[0] === Cards.forceRate) ? Cards.forceRate : 0
             focused: group.focusIndex === group.cardStops

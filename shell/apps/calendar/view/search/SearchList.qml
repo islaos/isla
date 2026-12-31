@@ -16,7 +16,7 @@ Item {
 
     required property var view
 
-    readonly property var groups: [[qsTr("Upcoming"), view.results.upcoming], [qsTr("Past"), view.results.past]].filter(g => g[1].length)
+    readonly property var groups: [[qsTrId("calendar.searchList.upcoming"), view.results.upcoming], [qsTrId("calendar.searchList.past"), view.results.past]].filter(g => g[1].length)
     readonly property string markColor: "" + Theme.mix(Theme.sheet, Theme.accent, 0.3)
     readonly property string inkColor: "" + Theme.ink
     readonly property string faintColor: "" + Theme.mix(Theme.sheet, Theme.ink, 0.34)
@@ -44,15 +44,15 @@ Item {
         anchors.fill: parent
         visible: search.view.search.trim() === ""
         glyph: G.magnify
-        title: qsTr("Search every account")
-        text: qsTr("Title, place, description or a guest's name.")
+        title: qsTrId("calendar.searchList.searchEveryAccount")
+        text: qsTrId("calendar.searchList.titlePlaceDescriptionOrA")
     }
     EmptyState {
         anchors.fill: parent
         visible: search.view.search.trim() !== "" && !search.groups.length
         glyph: G.calSearch
-        title: qsTr("Nothing for \"%1\"").arg(search.view.search.trim())
-        text: qsTr("Search covers the visible calendars, 2 weeks back and 6 ahead.")
+        title: qsTrId("calendar.searchList.nothingFor").arg(search.view.search.trim())
+        text: qsTrId("calendar.searchList.searchCoversTheVisibleCalendars")
     }
 
     MotionPane {}

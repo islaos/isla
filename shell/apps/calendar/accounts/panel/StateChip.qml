@@ -11,17 +11,17 @@ Rectangle {
     readonly property string label: {
         switch (accountState) {
         case "ok":
-            return qsTr("Connected");
+            return qsTrId("calendar.stateChip.connected");
         case "reauth":
-            return qsTr("Sign in again");
+            return qsTrId("calendar.stateChip.signInAgain");
         case "blocked":
-            return qsTr("Blocked");
+            return qsTrId("calendar.stateChip.blocked");
         case "ics":
-            return qsTr("Read only (ICS)");
+            return qsTrId("calendar.stateChip.readOnlyIcs");
         case "calendarOff":
-            return qsTr("Calendar off");
+            return qsTrId("calendar.stateChip.calendarOff");
         default:
-            return qsTr("Error");
+            return qsTrId("calendar.stateChip.error");
         }
     }
 

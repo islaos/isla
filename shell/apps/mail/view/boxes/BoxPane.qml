@@ -112,7 +112,7 @@ Item {
             color: settingsMouse.containsMouse ? Theme.fill : Qt.alpha(Theme.fill, 0)
 
             Accessible.role: Accessible.Button
-            Accessible.name: qsTr("Notifications settings")
+            Accessible.name: qsTrId("mail.boxPane.notificationsSettings")
 
             Glyph {
                 id: bell
@@ -129,7 +129,7 @@ Item {
                 anchors.leftMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !pane.rail
-                text: qsTr("Notifications")
+                text: qsTrId("mail.boxPane.notifications")
                 textFormat: Text.PlainText
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)

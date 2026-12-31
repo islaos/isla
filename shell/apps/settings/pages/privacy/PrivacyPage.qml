@@ -30,7 +30,7 @@ ControlPage {
     // page or closing the app wipes at once, so a clear is never dropped.
     function clearLater() {
         wipe.restart();
-        view.toast(qsTr("Clipboard history cleared"), qsTr("Undo"), () => wipe.stop());
+        view.toast(qsTrId("settings.privacyPage.clipboardHistoryCleared"), qsTrId("settings.privacyPage.undo"), () => wipe.stop());
     }
 
     Timer {
@@ -56,16 +56,16 @@ ControlPage {
 
             glyph: Theme.glyph.clipboard
             nixKey: "clipHistory" // i18n: not text
-            title: qsTr("Clipboard history")
-            sub: qsTr("cliphist, 200 items, in ~/.cache")
+            title: qsTrId("settings.privacyPage.clipboardHistory")
+            sub: qsTrId("settings.privacyPage.cliphist200ItemsInCache")
             checked: IslaState.saved.clipHistory
             focused: page.view.keys.indexIn("clip") === 0
             onToggled: value => page.set("clipHistory", value)
         }
 
         SwitchRow {
-            title: qsTr("Keep copies after the app closes")
-            sub: page.persist ? qsTr("wl-clip-persist, on in Nix (clipboardPersist)") : qsTr("Set clipboardPersist in Nix; applies after the next switch")
+            title: qsTrId("settings.privacyPage.keepCopiesAfterTheApp")
+            sub: page.persist ? qsTrId("settings.privacyPage.wlClipPersistOnIn") : qsTrId("settings.privacyPage.setClipboardpersistInNixApplies")
             checked: page.persist
             available: false
         }
@@ -78,8 +78,8 @@ ControlPage {
             }
 
             nixKey: "clipSkipSecrets" // i18n: not text
-            title: qsTr("Skip password managers")
-            sub: qsTr("Copies marked secret are never stored")
+            title: qsTrId("settings.privacyPage.skipPasswordManagers")
+            sub: qsTrId("settings.privacyPage.copiesMarkedSecretAreNever")
             checked: IslaState.saved.clipSkipSecrets
             available: IslaState.saved.clipHistory
             focused: page.view.keys.indexIn("clip") === 1
@@ -87,15 +87,15 @@ ControlPage {
         }
 
         InfoRow {
-            title: qsTr("Clear history")
-            sub: qsTr("Pinned items too")
+            title: qsTrId("settings.privacyPage.clearHistory")
+            sub: qsTrId("settings.privacyPage.pinnedItemsToo")
 
             PillButton {
                 id: clear
 
                 small: true
                 danger: true
-                text: qsTr("Clear")
+                text: qsTrId("settings.privacyPage.clear")
                 focused: page.view.keys.indexIn("clip") === 2
                 onClicked: page.clearLater()
             }
@@ -110,8 +110,8 @@ ControlPage {
             id: dots
 
             nixKey: "inUseDots" // i18n: not text
-            title: qsTr("Show in-use dots on the pill")
-            sub: qsTr("Microphone, camera and screen sharing")
+            title: qsTrId("settings.privacyPage.showInUseDotsOn")
+            sub: qsTrId("settings.privacyPage.microphoneCameraAndScreenSharing")
             checked: IslaState.saved.inUseDots
             focused: page.view.keys.indexIn("dots") === 0
             onToggled: value => page.set("inUseDots", value)

@@ -25,7 +25,7 @@ CardBody {
 
     function source() {
         const where = Media.fromSpotify ? "Spotify" + (Media.deviceName ? ", " + Media.deviceName : "") : Media.playerName; // i18n: not text
-        return where === "" ? qsTr("Nothing playing") : Media.playing ? where : qsTr("%1, paused").arg(where);
+        return where === "" ? qsTrId("glances.nowPlayingCard.nothingPlaying") : Media.playing ? where : qsTrId("glances.nowPlayingCard.paused").arg(where);
     }
 
     // Gone to where it plays: the island gets out of the way.
@@ -54,7 +54,7 @@ CardBody {
 
         CardHead {
             glyph: String.fromCodePoint(0xF075A)
-            title: qsTr("Now playing")
+            title: qsTrId("glances.nowPlayingCard.nowPlaying")
             sub: card.source()
             back: card.fromPanel
             onFold: card.closeRequested()

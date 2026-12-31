@@ -90,7 +90,7 @@ function accountEmail(today, tomorrow, accountId) {
 
 // The header's line: "8 ahead · free after 8 PM".
 function headline(list, now, loading, answers) {
-    if (loading) return qsTr("Syncing…");
+    if (loading) return qsTrId("glances.agendaEvents.syncing");
     const today = timed(list);
     const live = today.filter((e) => ms(e.end) > now && responseOf(e, answers) !== "declined");
     if (live.length) {
@@ -100,7 +100,9 @@ function headline(list, now, loading, answers) {
                 live.map((e) => ms(e.end))
             )
         );
-        return qsTr("%n ahead · free after %1", "", live.length).arg(Fmt.hmShort(free));
+        return qsTrId("glances.agendaEvents.nAheadFreeAfter", live.length).arg(Fmt.hmShort(free));
     }
-    return today.length ? qsTr("Free the rest of the day") : qsTr("Nothing scheduled today");
+    return today.length
+        ? qsTrId("glances.agendaEvents.freeTheRestOfThe")
+        : qsTrId("glances.agendaEvents.nothingScheduledToday");
 }

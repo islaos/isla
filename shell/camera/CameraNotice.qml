@@ -20,17 +20,17 @@ Item {
 
     function title() {
         if (problem === "missing")
-            return roomy ? qsTr("No camera found") : qsTr("No camera");
+            return roomy ? qsTrId("camera.cameraNotice.noCameraFound") : qsTrId("camera.cameraNotice.noCamera");
         if (problem === "busy")
-            return roomy ? qsTr("Camera unavailable") : qsTr("Camera busy");
-        return roomy ? qsTr("Starting camera") : qsTr("Starting");
+            return roomy ? qsTrId("camera.cameraNotice.cameraUnavailable") : qsTrId("camera.cameraNotice.cameraBusy");
+        return roomy ? qsTrId("camera.cameraNotice.startingCamera") : qsTrId("camera.cameraNotice.starting");
     }
 
     function advice() {
         if (problem === "missing")
-            return qsTr("Plug one in and it shows here.");
+            return qsTrId("camera.cameraNotice.plugOneInAndIt");
         if (problem === "busy")
-            return qsTr("Close the app using it. Trying again.");
+            return qsTrId("camera.cameraNotice.closeTheAppUsingIt");
         return "";
     }
 

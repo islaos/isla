@@ -11,9 +11,9 @@ EmptyState {
 
     warn: true
     glyph: G.alert
-    title: qsTr("Couldn't open this conversation")
-    text: qsTr("It may have moved, or Gmail didn't answer.")
-    action: qsTr("Try again")
+    title: qsTrId("mail.readerFailed.couldntOpenThisConversation")
+    text: qsTrId("mail.readerFailed.itMayHaveMovedOr")
+    action: qsTrId("mail.readerFailed.tryAgain")
     onActivated: {
         const id = root.mail.openId;
         root.mail.openId = "";

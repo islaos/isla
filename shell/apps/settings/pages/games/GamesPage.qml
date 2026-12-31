@@ -65,7 +65,7 @@ ControlPage {
             width: parent.width - 24
             topPadding: 12
             bottomPadding: 12
-            text: !Games.available ? qsTr("Isla's system helper is not running, so Games can't be changed.") : Rules.errorLine(Games.errorCode, Games.errorMessage)
+            text: !Games.available ? qsTrId("settings.gamesPage.islasSystemHelperIsNot") : Rules.errorLine(Games.errorCode, Games.errorMessage)
         }
     }
 

@@ -39,7 +39,7 @@ Singleton {
     readonly property string glyph: glyphFor(code, day)
     readonly property string condition: conditionFor(code)
     // For the Weather glance: "rain at 17:00".
-    readonly property string rainLine: rainHour >= 0 ? qsTr("rain at %1").arg(hourLabel(rainHour)) : ""
+    readonly property string rainLine: rainHour >= 0 ? qsTrId("system.weatherState.rainAt").arg(hourLabel(rainHour)) : ""
 
     // An hour of today (0 to 23) as the shell's time, "17:00".
     function hourLabel(h) {

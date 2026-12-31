@@ -18,9 +18,9 @@ Column {
         if (!(seconds > 0))
             return "";
         if (seconds < 60)
-            return qsTr("less than a minute left");
+            return qsTrId("files.stripRun.lessThanAMinuteLeft");
         const minutes = Math.round(seconds / 60);
-        return minutes < 60 ? qsTr("%n min left", "", minutes) : Words.say(qsTr("%1 h %2 min left"), [Math.floor(minutes / 60), minutes % 60]);
+        return minutes < 60 ? qsTrId("files.stripRun.nMinLeft", minutes) : Words.say(qsTrId("files.stripRun.hMinLeft"), [Math.floor(minutes / 60), minutes % 60]);
     }
 
     component Small: Text {
@@ -60,12 +60,12 @@ Column {
             spacing: 14
 
             Small {
-                text: Words.say(qsTr("%1 of %2"), [Words.number(run.stats.files), Words.files(run.stats.totalFiles)])
+                text: Words.say(qsTrId("files.stripRun.of"), [Words.number(run.stats.files), Words.files(run.stats.totalFiles)])
                 font.weight: Font.Bold
                 color: Theme.ink
             }
             Small {
-                text: Words.say(qsTr("%1 of %2"), [Files.formatSize(run.stats.bytes || 0), Files.formatSize(run.stats.totalBytes || 0)])
+                text: Words.say(qsTrId("files.stripRun.of"), [Files.formatSize(run.stats.bytes || 0), Files.formatSize(run.stats.totalBytes || 0)])
             }
             Small {
                 visible: run.stats.speed > 0

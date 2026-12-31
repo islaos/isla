@@ -18,15 +18,15 @@ CardBody {
     property int tab: 0
     readonly property string timerState: TimerService.state
     readonly property var subs: ({
-            idle: qsTr("%1, pick a time").arg(TimerService.label),
-            done: qsTr("the alarm is ringing"),
-            stopwatch: TimerService.swRunning ? qsTr("stopwatch running") : qsTr("stopwatch stopped"),
+            idle: qsTrId("glances.timerCard.pickATime").arg(TimerService.label),
+            done: qsTrId("glances.timerCard.theAlarmIsRinging"),
+            stopwatch: TimerService.swRunning ? qsTrId("glances.timerCard.stopwatchRunning") : qsTrId("glances.timerCard.stopwatchStopped"),
             alarm: alarmLine()
         })
 
     function alarmLine() {
         const on = TimerService.alarms.filter(a => a.on).length;
-        return on ? qsTr("%n alarm(s) on", "", on) : qsTr("no alarms on");
+        return on ? qsTrId("glances.timerCard.nAlarmSOn", on) : qsTrId("glances.timerCard.noAlarmsOn");
     }
 
     function sub() {
@@ -43,7 +43,7 @@ CardBody {
 
         CardHead {
             glyph: String.fromCodePoint(0xF13AB)
-            title: qsTr("Timer")
+            title: qsTrId("glances.timerCard.timer")
             sub: card.sub()
             back: card.fromPanel
             onFold: card.closeRequested()
@@ -66,7 +66,7 @@ CardBody {
                 spacing: 2
 
                 Repeater {
-                    model: [qsTr("Timer"), qsTr("Stopwatch"), qsTr("Alarm")]
+                    model: [qsTrId("glances.timerCard.timer"), qsTrId("glances.timerCard.stopwatch"), qsTrId("glances.timerCard.alarm")]
 
                     Rectangle {
                         id: tabItem

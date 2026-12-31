@@ -26,8 +26,8 @@ QtObject {
             icon: "spotify"
             shortcut: list.state.keyText("spotify")
             available: list.state.appsEnabled.spotify
-            description: qsTr("Music in the island")
-            keywords: ["music", "player", qsTr("music player")]
+            description: qsTrId("state.islaAppList.musicInTheIsland")
+            keywords: ["music", "player", qsTrId("state.islaAppList.musicPlayer")]
             running: list.state.spotifyRunning
             onOpenRequested: screen => list.state.openSpotify(screen)
         },
@@ -37,8 +37,8 @@ QtObject {
             icon: "youtube-music"
             shortcut: list.state.keyText("ytmusic")
             available: list.state.appsEnabled.ytmusic
-            description: qsTr("Music in the island, without the videos")
-            keywords: ["music", "player", "youtube", "songs", qsTr("music player songs")]
+            description: qsTrId("state.islaAppList.musicInTheIslandWithout")
+            keywords: ["music", "player", "youtube", "songs", qsTrId("state.islaAppList.musicPlayerSongs")]
             running: list.state.ytmusicRunning
             webApp: "ytmusic"
             onOpenRequested: screen => list.state.openWebApp("ytmusic", screen)
@@ -46,34 +46,34 @@ QtObject {
         },
         IslaApp {
             name: "Files" // i18n: not text
-            title: qsTr("Files")
+            title: qsTrId("state.islaAppList.files")
             glyph: String.fromCodePoint(0xF024B)
             icon: "org.gnome.Nautilus"
             shortcut: list.state.keyText("files")
             available: list.state.appsEnabled.files
-            description: qsTr("Browse, search and print files")
-            keywords: ["files", "folders", "documents", qsTr("files folders documents")]
+            description: qsTrId("state.islaAppList.browseSearchAndPrintFiles")
+            keywords: ["files", "folders", "documents", qsTrId("state.islaAppList.filesFoldersDocuments")]
             onOpenRequested: screen => list.state.openFiles(screen)
         },
         IslaApp {
             name: "Calendar" // i18n: not text
-            title: qsTr("Calendar")
+            title: qsTrId("state.islaAppList.calendar")
             // nf-md-calendar: the icon theme has no calendar tile.
             glyph: String.fromCodePoint(0xF00ED)
             shortcut: list.state.keyText("calendar")
             available: list.state.appsEnabled.calendar
-            description: qsTr("Agenda, week and month")
-            keywords: ["calendar", "events", "meetings", "agenda", qsTr("calendar events meetings agenda")]
+            description: qsTrId("state.islaAppList.agendaWeekAndMonth")
+            keywords: ["calendar", "events", "meetings", "agenda", qsTrId("state.islaAppList.calendarEventsMeetingsAgenda")]
             onOpenRequested: screen => list.state.openCalendar(screen)
         },
         IslaApp {
             name: "Mail" // i18n: not text
-            title: qsTr("Mail")
+            title: qsTrId("state.islaAppList.mail")
             glyph: Theme.glyph.mail
             shortcut: list.state.keyText("mail")
             available: list.state.appsEnabled.mail
-            description: qsTr("Gmail: read, triage and reply")
-            keywords: ["mail", "email", "gmail", "inbox", "messages", qsTr("mail email inbox messages")]
+            description: qsTrId("state.islaAppList.gmailReadTriageAndReply")
+            keywords: ["mail", "email", "gmail", "inbox", "messages", qsTrId("state.islaAppList.mailEmailInboxMessages")]
             // The watched unread (docs/mail/README.md): what banners would show.
             unread: list.state.mailUnread
             onOpenRequested: screen => list.state.openMail(screen, null)
@@ -82,8 +82,8 @@ QtObject {
             name: "Keychron Launcher" // i18n: not text
             glyph: Theme.glyph.keyboard
             icon: "keychron"
-            description: qsTr("Keychron keyboard settings, in Chrome for WebHID")
-            keywords: ["keyboard", "keychron", "keymap", "macros", "lighting", "teclado", qsTr("keyboard keymap macros lighting")]
+            description: qsTrId("state.islaAppList.keychronKeyboardSettingsInChrome")
+            keywords: ["keyboard", "keychron", "keymap", "macros", "lighting", "teclado", qsTrId("state.islaAppList.keyboardKeymapMacrosLighting")]
             // The host's Chrome web app: Isla's own pages cannot reach the
             // keyboard, QtWebEngine has no WebHID device chooser.
             desktopEntry: "webapp-keychron"
@@ -91,11 +91,11 @@ QtObject {
         },
         IslaApp {
             name: "Settings" // i18n: not text
-            title: qsTr("Settings")
+            title: qsTrId("state.islaAppList.settings")
             glyph: Theme.glyph.appCog
             shortcut: list.state.keyText("settings")
-            description: qsTr("Network, sound, displays, appearance and more")
-            keywords: ["settings", "preferences", "system", "control", "displays", "keyboard", "location", "privacy", "about", qsTr("settings preferences system control displays keyboard location privacy about")]
+            description: qsTrId("state.islaAppList.networkSoundDisplaysAppearanceAnd")
+            keywords: ["settings", "preferences", "system", "control", "displays", "keyboard", "location", "privacy", "about", qsTrId("state.islaAppList.settingsPreferencesSystemControlDisplays")]
             inHub: false
             onOpenRequested: screen => SettingsApp.open(screen, "")
         }

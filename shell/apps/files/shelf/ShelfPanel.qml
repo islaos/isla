@@ -28,7 +28,7 @@ Rectangle {
         return Object.keys(seen).length;
     }
     readonly property bool canDrop: !desk.folder.isVirtual && desk.folder.path !== "" && desk.folder.writable
-    readonly property string folderName: desk.folder.path === Files.home ? qsTr("Home") : Files.baseName(desk.folder.path)
+    readonly property string folderName: desk.folder.path === Files.home ? qsTrId("files.shelfPanel.home") : Files.baseName(desk.folder.path)
     readonly property bool folderVeiled: desk.folder.path !== Files.home && !Demo.reveals(desk.folder.path)
 
     function paths() {
@@ -70,7 +70,7 @@ Rectangle {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("Shelf")
+                text: qsTrId("files.shelfPanel.shelf")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(16)
                 font.weight: Font.Bold
@@ -80,7 +80,7 @@ Rectangle {
         }
         Text {
             width: parent.width
-            text: panel.count === 0 ? qsTr("Drop files here or press Ctrl+D to collect them from any folder.") : qsTr("%1 from %2, kept until you clear them").arg(qsTr("%n item(s)", "", panel.count)).arg(qsTr("%n place(s)", "", panel.sources))
+            text: panel.count === 0 ? qsTrId("files.shelfPanel.dropFilesHereOrPress") : qsTrId("files.shelfPanel.fromKeptUntilYouClear").arg(qsTrId("files.shelfPanel.nItemS", panel.count)).arg(qsTrId("files.shelfPanel.nPlaceS", panel.sources))
             wrapMode: Text.Wrap
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)

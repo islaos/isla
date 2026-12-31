@@ -17,8 +17,10 @@ function loc() {
 // The first day of the week (0 Sunday ... 6 Saturday), from the locale.
 const FIRST_DAY = Qt.locale().firstDayOfWeek % 7;
 function rsvpLabel(response) {
-    const labels = { accepted: qsTr("Yes"), tentative: qsTr("Maybe"), declined: qsTr("No") };
-    return response === "needsAction" ? qsTr("No response") : labels[response];
+    if (response === "accepted") return qsTrId("calendar.dates.yes");
+    if (response === "tentative") return qsTrId("calendar.dates.maybe");
+    if (response === "declined") return qsTrId("calendar.dates.no");
+    return response === "needsAction" ? qsTrId("calendar.dates.noResponse") : undefined;
 }
 
 // 0 is Sunday.
@@ -51,27 +53,24 @@ function hmShort(date) {
 // A duration in minutes: "45 min", "1h", "1h 30m".
 function dur(minutes) {
     const m = Math.round(minutes);
-    if (m < 60) return qsTr("%1 min").arg(m);
+    if (m < 60) return qsTrId("calendar.dates.min").arg(m);
     const h = Math.floor(m / 60);
-    return m % 60
-        ? qsTr("%1h %2m")
-              .arg(h)
-              .arg(m % 60)
-        : qsTr("%1h").arg(h);
+    const rest = m % 60;
+    return rest ? qsTrId("calendar.dates.hM").arg(h).arg(rest) : qsTrId("calendar.dates.h").arg(h);
 }
 
 // "All day" or "09:00 to 10:00".
 function span(e) {
-    return e.allDay ? qsTr("All day") : qsTr("%1 to %2").arg(hm(e.start)).arg(hm(e.end));
+    return e.allDay ? qsTrId("calendar.dates.allDay") : qsTrId("calendar.dates.to").arg(hm(e.start)).arg(hm(e.end));
 }
 
 // A lead in ms as words: "in 8 min", "in 1h 30m", "now", "3 min ago".
 function rel(ms) {
     const min = Math.round(ms / MIN);
-    if (Math.abs(min) < 1) return qsTr("now");
+    if (Math.abs(min) < 1) return qsTrId("calendar.dates.now");
     const a = Math.abs(min);
     const t = dur(a);
-    return min > 0 ? qsTr("in %1").arg(t) : qsTr("%1 ago").arg(t);
+    return min > 0 ? qsTrId("calendar.dates.in").arg(t) : qsTrId("calendar.dates.ago").arg(t);
 }
 
 // "m:ss" (or "h:mm:ss") of a span in ms.
@@ -84,25 +83,25 @@ function clock(ms) {
 
 // "Thursday, October 8".
 function dateLong(date) {
-    return cap(loc().toString(new Date(date), qsTr("dddd, MMMM d")));
+    return cap(loc().toString(new Date(date), qsTrId("calendar.dates.ddddMmmmD")));
 }
 
 // "Wed, Oct 7".
 function dateShort(date) {
-    return cap(loc().toString(new Date(date), qsTr("ddd, MMM d")));
+    return cap(loc().toString(new Date(date), qsTrId("calendar.dates.dddMmmD")));
 }
 
 // "October 2026".
 function monthTitle(date) {
-    return cap(loc().toString(new Date(date), qsTr("MMMM yyyy")));
+    return cap(loc().toString(new Date(date), qsTrId("calendar.dates.mmmmYyyy")));
 }
 
 // "Today", "Tomorrow", "Yesterday", or "Thursday, October 8".
 function dayLabel(date, today) {
     const diff = Math.round((dayStart(date) - dayStart(today)) / DAY);
-    if (diff === 0) return qsTr("Today");
-    if (diff === 1) return qsTr("Tomorrow");
-    if (diff === -1) return qsTr("Yesterday");
+    if (diff === 0) return qsTrId("calendar.dates.today");
+    if (diff === 1) return qsTrId("calendar.dates.tomorrow");
+    if (diff === -1) return qsTrId("calendar.dates.yesterday");
     return dateLong(date);
 }
 

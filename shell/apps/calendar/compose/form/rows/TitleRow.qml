@@ -35,14 +35,14 @@ Column {
             selectionColor: Theme.accent
             selectedTextColor: Theme.inkOnAccent
             renderType: Theme.textRendering
-            Accessible.name: qsTr("Title")
+            Accessible.name: qsTrId("calendar.titleRow.title")
             onTextEdited: row.form.set("title", text)
             Keys.onPressed: event => row.form.handleKey(event)
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: title.text === ""
-                text: qsTr("Title")
+                text: qsTrId("calendar.titleRow.title")
                 font: title.font
                 color: Theme.inkFaint
                 renderType: Theme.textRendering
@@ -59,7 +59,7 @@ Column {
         x: 38
         visible: row.missing
         height: visible ? implicitHeight : 0
-        text: qsTr("Give the event a title")
+        text: qsTrId("calendar.titleRow.giveTheEventATitle")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.danger

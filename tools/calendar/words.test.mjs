@@ -2,13 +2,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-
-const qsTr = (text, _, n) => text.replace("%n", n);
+import { qt } from "../i18n/texts.mjs";
 
 function load(path, names, scope = {}) {
   const source = readFileSync(new URL(`../../shell/apps/calendar/${path}`, import.meta.url), "utf8");
   const body = source.replace(/^\.(pragma|import).*$/gm, "");
-  const all = { qsTr, ...scope };
+  const all = { ...qt(), ...scope };
   return new Function(...Object.keys(all), `${body}\nreturn { ${names} };`)(...Object.values(all));
 }
 
@@ -98,7 +97,7 @@ test("Portuguese still reads the English day and month names", () => {
 test("English parses as before and ignores Portuguese words", () => {
   const { jump, quick } = parsers("en-US");
   assert.equal(day(jump("next week", now).date), "10/11");
-  assert.equal(jump("in 1 week", now).how, "in 1 week(s)");
+  assert.equal(jump("in 1 week", now).how, "in 1 week");
   assert.equal(jump("amanha", now), null);
   const q = quick("Coffee with Joana Friday 9:30 for 30 min with meet");
   assert.deepEqual([q.title, day(q.day), q.start, q.min, q.meet], ["Coffee with Joana", "10/9", [9, 30], 30, true]);

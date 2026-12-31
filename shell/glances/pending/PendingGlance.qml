@@ -9,7 +9,7 @@ import qs.services.state
 // last). Never bubbles, never hidden by hand.
 GlanceDef {
     name: "pending" // i18n: not text
-    label: qsTr("Pending")
+    label: qsTrId("glances.pendingGlance.pending")
     glyph: Theme.glyph.tray
     bubbleable: false
     hideable: false
@@ -21,18 +21,18 @@ GlanceDef {
     function menuHead(entry) {
         return Object.assign({
             glyph: glyph
-        }, Emphasis.split(qsTr("*%n* pending", "", Pending.count)));
+        }, Emphasis.split(qsTrId("glances.pendingGlance.nPending", Pending.count)));
     }
 
     function actions(entry) {
         return [
             {
-                label: qsTr("Mark all as read"),
+                label: qsTrId("glances.pendingGlance.markAllAsRead"),
                 glyph: String.fromCodePoint(0xF0139),
                 run: () => Pending.clear()
             },
             {
-                label: qsTr("Open pending"),
+                label: qsTrId("glances.pendingGlance.openPending"),
                 glyph: Theme.glyph.openInNew,
                 run: deck => deck.openScreen("notifications")
             }

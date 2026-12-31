@@ -16,7 +16,7 @@ CompactRow {
     CalText {
         size: 13.5
         bold: true
-        text: LiveMeeting.event ? Fill.fill(qsTr("%1 ended"), [Fmt.nick(LiveMeeting.event.title)]) : ""
+        text: LiveMeeting.event ? Fill.fill(qsTrId("glances.endedRow.ended"), [Fmt.nick(LiveMeeting.event.title)]) : ""
     }
     CalText {
         size: 13.5

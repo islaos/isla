@@ -56,7 +56,7 @@ QtObject {
     function openItems(one, files, items) {
         const list = [
             {
-                "text": qsTr("Open"),
+                "text": qsTrId("files.itemMenu.open"),
                 "glyph": FileIcons.open,
                 // i18n: not text
                 "shortcut": "Enter",
@@ -81,7 +81,7 @@ QtObject {
             }
         });
         return {
-            "text": qsTr("Open with"),
+            "text": qsTrId("files.itemMenu.openWith"),
             "glyph": FileIcons.share,
             "sub": () => root.appItems(path)
         };
@@ -92,13 +92,13 @@ QtObject {
         if (!result)
             return [
                 {
-                    "header": qsTr("Looking for apps\u2026")
+                    "header": qsTrId("files.itemMenu.lookingForApps")
                 }
             ];
         if (result.apps.length === 0)
             return [
                 {
-                    "header": qsTr("No app opens %1").arg(result.mime)
+                    "header": qsTrId("files.itemMenu.noAppOpens").arg(result.mime)
                 }
             ];
         const items = [

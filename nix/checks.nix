@@ -131,25 +131,26 @@ system: pkgs: {
   # Features' registry (shell/services/guide/features.js) names
   # every bind and public IPC call, and only binds that exist; the
   # test plants each kind of drift and expects it caught.
-  # The translation gates (docs/i18n/README.md): catalogs match the sources,
-  # translations keep their placeholders, translated areas stay translated.
+  # The translation gates (docs/i18n/README.md): every language has the same
+  # keys and placeholders, every key is used, the shell holds no text.
   i18n =
     pkgs.runCommand "isla-i18n-check"
       {
-        nativeBuildInputs = [ pkgs.nodejs-slim ];
-        LUPDATE = lib.getExe' pkgs.qt6.qttools "lupdate";
+        nativeBuildInputs = [
+          pkgs.nodejs-slim
+          pkgs.python3
+        ];
       }
       ''
-        mkdir -p packages/isla-native
+        mkdir -p packages/isla-native/i18n tools
         cp -r ${../shell} shell
-        mkdir tools
         cp -r ${../tools/i18n} tools/i18n
         cp -r ${../tools/calendar} tools/calendar
-        cp -r ${../packages/isla-native/i18n} packages/isla-native/i18n
-        node --test tools/i18n/tests/*.test.mjs tools/calendar/*.test.mjs >$out
-        node tools/i18n/text-check.mjs . >>$out
-        node tools/i18n/placeholder-check.mjs >>$out
-        bash tools/i18n/catalog-check.sh >>$out
+        cp -r ${../packages/isla-native/i18n/text} packages/isla-native/i18n/text
+        node --test tools/i18n/tests/*.test.mjs tools/calendar/*.test.mjs >$out || { cat $out; exit 1; }
+        node tools/i18n/text-check.mjs . >>$out || { cat $out; exit 1; }
+        PYTHONPATH=${../packages/isla-plugin} python3 -B tools/i18n/keys_check.py . >>$out || { cat $out; exit 1; }
+        cat $out
       '';
 
   # With nothing configured the Hyprland binds are the recorded ones.

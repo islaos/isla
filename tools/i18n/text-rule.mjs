@@ -13,7 +13,7 @@ const returned = /^\s*(case\b[^:]*:\s*|default\s*:\s*)?(if\s*\(.*\)\s*)?return\b
 // A line that carries on the statement of the one above, or is carried on by the one below.
 const continues = /^\s*([?:+]|&&|\|\|)/;
 const carried = /([?:+(=]|&&|\|\|)\s*$/;
-const call = /\b(qsTr|QT_TR_NOOP)\s*\(\s*$|\b(qsTranslate|QT_TRANSLATE_NOOP)\s*\(\s*("[^"]*"\s*,\s*)?$/;
+const call = /\b(qsTrId|QT_TRID_NOOP)\s*\(\s*$/;
 const compared = /(===|!==|==|!=)\s*$|\bcase\s+$|\b(includes|indexOf|startsWith|endsWith)\(\s*$/;
 
 // Words: two letters in a row, once placeholders, entities and escapes are gone.
@@ -51,14 +51,9 @@ function looksLikeText(literal, lines) {
 
 export function untranslated(source) {
   const lines = source.split("\n");
-  let wrapped = null;
   return literals(source).filter((literal) => {
-    // qsTr's own second argument, the disambiguation, is wrapped too.
-    const comment = wrapped && /^\s*,\s*$/.test(source.slice(wrapped.end, literal.index));
-    if (comment || call.test(source.slice(Math.max(0, literal.index - 120), literal.index))) {
-      wrapped = literal;
-      return false;
-    }
+    // A key: tools/i18n/keys_check.py holds it to the text files.
+    if (call.test(source.slice(Math.max(0, literal.index - 120), literal.index))) return false;
     if (/^\s*(import|pragma|\.pragma|\.import)\b/.test(literal.lead) || marked(lines, literal.line - 1)) return false;
     return looksLikeText(literal, lines);
   });

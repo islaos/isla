@@ -11,7 +11,7 @@ QtObject {
 
     function hiddenItem() {
         return {
-            "text": qsTr("Show hidden files"),
+            "text": qsTrId("files.folderItems.showHiddenFiles"),
             "checked": IslaState.filesHidden,
             "glyph": FileIcons.eyeOff,
             // i18n: not text
@@ -22,7 +22,7 @@ QtObject {
 
     function selectAllItem() {
         return {
-            "text": qsTr("Select all"),
+            "text": qsTrId("files.folderItems.selectAll"),
             "glyph": FileIcons.check,
             // i18n: not text
             "shortcut": "Ctrl A",
@@ -33,7 +33,7 @@ QtObject {
 
     function newFolderItem() {
         return {
-            "text": qsTr("New folder"),
+            "text": qsTrId("files.folderItems.newFolder"),
             "glyph": FileIcons.newFolder,
             // i18n: not text
             "shortcut": "Ctrl Shift N",
@@ -65,11 +65,11 @@ QtObject {
             items.push({
                 "separator": true
             }, {
-                "text": qsTr("Copy folder path"),
+                "text": qsTrId("files.folderItems.copyFolderPath"),
                 "glyph": FileIcons.link,
                 "action": () => root.desk.ops.copyPaths([root.desk.folder.path])
             }, {
-                "text": qsTr("Properties"),
+                "text": qsTrId("files.folderItems.properties"),
                 "glyph": FileIcons.info,
                 "action": () => root.folderProperties()
             });
@@ -79,7 +79,7 @@ QtObject {
     function trashItems() {
         return [
             {
-                "text": qsTr("Empty Trash"),
+                "text": qsTrId("files.folderItems.emptyTrash"),
                 "glyph": FileIcons.deleteForever,
                 "danger": true,
                 "enabled": desk.folder.entries.length > 0,
@@ -91,7 +91,7 @@ QtObject {
     function editItems() {
         return [newFolderItem(),
             {
-                "text": qsTr("New empty file"),
+                "text": qsTrId("files.folderItems.newEmptyFile"),
                 "glyph": FileIcons.newFile,
                 "action": () => root.desk.ops.newFile()
             },
@@ -99,7 +99,7 @@ QtObject {
                 "separator": true
             },
             {
-                "text": qsTr("Paste"),
+                "text": qsTrId("files.folderItems.paste"),
                 "glyph": FileIcons.paste,
                 // i18n: not text
                 "shortcut": "Ctrl V",
@@ -107,7 +107,7 @@ QtObject {
                 "action": () => root.desk.ops.paste()
             },
             {
-                "text": qsTr("Drop the shelf here"),
+                "text": qsTrId("files.folderItems.dropTheShelfHere"),
                 "glyph": FileIcons.shelf,
                 // i18n: not text
                 "shortcut": "Ctrl Shift V",

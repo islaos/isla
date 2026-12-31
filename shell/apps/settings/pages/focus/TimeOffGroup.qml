@@ -52,7 +52,7 @@ Group {
     }
 
     Caption {
-        text: qsTr("Time off")
+        text: qsTrId("settings.timeOffGroup.timeOff")
     }
 
     Row {
@@ -70,7 +70,7 @@ Group {
             border.color: Theme.accent
 
             Accessible.role: Accessible.EditableText
-            Accessible.name: qsTr("Last day off %1").arg(group.label(group.draft))
+            Accessible.name: qsTrId("settings.timeOffGroup.lastDayOff").arg(group.label(group.draft))
 
             TextInput {
                 id: day
@@ -115,13 +115,13 @@ Group {
 
         PillButton {
             small: true
-            text: group.off ? qsTr("End time off") : qsTr("Take time off")
+            text: group.off ? qsTrId("settings.timeOffGroup.endTimeOff") : qsTrId("settings.timeOffGroup.takeTimeOff")
             focused: group.focusAt === (group.off ? 0 : 1)
             onClicked: group.off ? FocusConfig.setOffUntil("") : FocusConfig.setOffUntil(group.draft)
         }
     }
 
     Hint {
-        text: group.off ? qsTr("Nothing is blocked through %1. The block comes back on its own the day after.").arg(group.label(FocusConfig.offUntil)) : qsTr("Lifts the whole block through this day, even in working hours. For holidays.")
+        text: group.off ? qsTrId("settings.timeOffGroup.nothingIsBlockedThroughThe").arg(group.label(FocusConfig.offUntil)) : qsTrId("settings.timeOffGroup.liftsTheWholeBlockThrough")
     }
 }

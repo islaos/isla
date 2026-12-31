@@ -39,7 +39,7 @@ Row {
         tnum: true
         color: Theme.inkDim
         visible: phase.counted
-        text: qsTr("of %1").arg(NixSwitch.expected)
+        text: qsTrId("glances.phaseLine.of").arg(NixSwitch.expected)
     }
 
     TextMetrics {

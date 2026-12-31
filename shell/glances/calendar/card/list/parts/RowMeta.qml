@@ -28,12 +28,12 @@ Row {
     Tag {
         anchors.verticalCenter: parent.verticalCenter
         visible: meta.item.invite
-        text: qsTr("invite")
+        text: qsTrId("glances.rowMeta.invite")
     }
     Tag {
         anchors.verticalCenter: parent.verticalCenter
         visible: meta.item.pairHead
-        text: qsTr("overlap")
+        text: qsTrId("glances.rowMeta.overlap")
         tone: Theme.danger
         lineAlpha: 0.4
     }

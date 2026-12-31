@@ -26,7 +26,7 @@ Group {
     }
 
     Caption {
-        text: qsTr("Camera")
+        text: qsTrId("settings.sourceGroup.camera")
     }
 
     Repeater {
@@ -49,20 +49,20 @@ Group {
     InfoRow {
         visible: group.count === 0
         glyph: Theme.glyph.cameraOff
-        title: qsTr("No camera found")
-        sub: qsTr("Plug one in and it shows up here")
+        title: qsTrId("settings.sourceGroup.noCameraFound")
+        sub: qsTrId("settings.sourceGroup.plugOneInAndIt")
     }
 
     InfoRow {
-        title: qsTr("Quality")
-        sub: qsTr("Auto asks for 720p")
+        title: qsTrId("settings.sourceGroup.quality")
+        sub: qsTrId("settings.sourceGroup.autoAsksFor720p")
         wraps: true
 
         Segmented {
             id: quality
 
-            label: qsTr("Quality")
-            options: [["auto", qsTr("Auto")], ["720", "720p"], ["1080", "1080p"]]
+            label: qsTrId("settings.sourceGroup.quality")
+            options: [["auto", qsTrId("settings.sourceGroup.auto")], ["720", "720p"], ["1080", "1080p"]]
             current: FloatingCamera.settings.quality
             activeFocusOnTab: false
             focused: group.qualityAt === 0

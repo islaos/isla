@@ -21,7 +21,7 @@ Item {
 
         Text {
             anchors.baseline: countText.baseline
-            text: qsTr("Calendars and accounts")
+            text: qsTrId("calendar.panelTitle.calendarsAndAccounts")
             font.family: Theme.font
             font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
@@ -33,7 +33,7 @@ Item {
 
             anchors.verticalCenter: parent.verticalCenter
             anchors.verticalCenterOffset: 1
-            text: qsTr("%n account(s)", "", title.count)
+            text: qsTrId("calendar.panelTitle.nAccountS", title.count)
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
@@ -48,7 +48,7 @@ Item {
         glyphSize: 15
         quiet: true
         glyph: Icons.close
-        label: qsTr("Close")
+        label: qsTrId("calendar.panelTitle.close")
         onClicked: title.close()
     }
 }

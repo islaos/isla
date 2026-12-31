@@ -5,11 +5,11 @@ import qs.services.state
 
 TileDef {
     key: "game"
-    title: qsTr("Game mode")
+    title: qsTrId("control.gameModeTile.gameMode")
     on: GameMode.on
     glyph: Theme.glyph.gamepad
-    state: !on ? qsTr("Off") : GameMode.clientName !== "" ? qsTr("%1 running").arg(GameMode.clientName) : qsTr("On")
-    detailLabel: qsTr("Power settings")
+    state: !on ? qsTrId("control.gameModeTile.off") : GameMode.clientName !== "" ? qsTrId("control.gameModeTile.running").arg(GameMode.clientName) : qsTrId("control.gameModeTile.on")
+    detailLabel: qsTrId("control.gameModeTile.powerSettings")
     settingsSection: "games"
 
     function toggle() {

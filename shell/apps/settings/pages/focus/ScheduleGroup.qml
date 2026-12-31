@@ -33,7 +33,7 @@ Group {
     }
 
     Caption {
-        text: qsTr("Schedule")
+        text: qsTrId("settings.scheduleGroup.schedule")
     }
 
     Flow {
@@ -66,7 +66,7 @@ Group {
         TimeField {
             id: from
 
-            label: qsTr("From")
+            label: qsTrId("settings.scheduleGroup.from")
             value: FocusConfig.schedule.start
             focused: group.focusAt === 0
             onPicked: hm => FocusConfig.setTime("start", hm)
@@ -74,7 +74,7 @@ Group {
         TimeField {
             id: to
 
-            label: qsTr("To")
+            label: qsTrId("settings.scheduleGroup.to")
             value: FocusConfig.schedule.end
             focused: group.focusAt === 1
             onPicked: hm => FocusConfig.setTime("end", hm)
@@ -82,6 +82,6 @@ Group {
     }
 
     Hint {
-        text: FocusConfig.schedule.days.length === 0 ? qsTr("No day is on, so nothing is ever blocked.") : qsTr("Sites and apps are blocked on these days between the two times.")
+        text: FocusConfig.schedule.days.length === 0 ? qsTrId("settings.scheduleGroup.noDayIsOnSo") : qsTrId("settings.scheduleGroup.sitesAndAppsAreBlocked")
     }
 }

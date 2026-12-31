@@ -25,7 +25,7 @@ test("a huddle's first names are one sentence", () => {
     /^\.(pragma|import).*$/gm,
     "",
   );
-  const { names } = new Function("Fill", "qsTr", `${source}\nreturn { names };`)(Fill, () => "%1 e %2");
+  const { names } = new Function("Fill", "qsTrId", `${source}\nreturn { names };`)(Fill, () => "%1 e %2");
   assert.equal(names([{ name: "Carla Souza" }]), "Carla");
   assert.equal(names([{ name: "Carla" }, { name: "Diego" }, { name: "Elisa %1" }]), "Carla, Diego e Elisa");
 });

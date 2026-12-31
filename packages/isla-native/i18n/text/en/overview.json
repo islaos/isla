@@ -1,0 +1,13 @@
+{
+  "overview.cellLabel.workspace": "Workspace %1",
+  "@overview.overviewHead.arrows": "The arrow keys, on a keycap.",
+  "overview.overviewHead.arrows": "Arrows",
+  "@overview.overviewHead.close": "After the Esc key: what it does.",
+  "overview.overviewHead.close": "close",
+  "overview.overviewHead.dragAWindowOntoA": "Drag a window onto a workspace to move it.",
+  "@overview.overviewHead.go": "After the Enter key: it goes to the selected workspace.",
+  "overview.overviewHead.go": "go",
+  "@overview.overviewHead.move": "After the arrow keys: what they do.",
+  "overview.overviewHead.move": "move",
+  "overview.overviewHead.workspaces": "Workspaces"
+}

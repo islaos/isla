@@ -66,7 +66,7 @@ CardBody {
             anchors.horizontalCenter: parent.horizontalCenter
             options: [["nordvpn", "NordVPN"], ["pritunl", "Pritunl"]] // i18n: not text
             current: Vpn.provider
-            label: qsTr("VPN provider")
+            label: qsTrId("glances.vpnCard.vpnProvider")
             onPicked: value => Vpn.selectProvider(value)
         }
     }
@@ -81,7 +81,7 @@ CardBody {
             size: "pill"
             accent: card.login || Vpn.state === "off"
             glyph: Words.glyph(card.login ? "login" : "power")
-            text: card.login ? qsTr("Log in") : Words.power(Vpn)
+            text: card.login ? qsTrId("glances.vpnCard.logIn") : Words.power(Vpn)
             onClicked: card.power()
         }
     }

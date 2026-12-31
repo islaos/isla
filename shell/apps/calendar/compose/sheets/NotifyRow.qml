@@ -36,7 +36,7 @@ Rectangle {
 
         Text {
             width: parent.width
-            text: qsTr("Notify guests")
+            text: qsTrId("calendar.notifyRow.notifyGuests")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold
@@ -45,7 +45,7 @@ Rectangle {
         }
         Text {
             width: parent.width
-            text: qsTr("%n person(s) get(s) an email from Google", "", row.count)
+            text: qsTrId("calendar.notifyRow.nPersonSGetS", row.count)
             wrapMode: Text.Wrap
             font.family: Theme.font
             font.pointSize: Theme.pt(11.5)
@@ -60,7 +60,7 @@ Rectangle {
         anchors.rightMargin: 10
         anchors.verticalCenter: parent.verticalCenter
         checked: row.checked
-        label: qsTr("Notify guests")
+        label: qsTrId("calendar.notifyRow.notifyGuests")
         onToggled: value => row.checked = value
     }
     MouseArea {

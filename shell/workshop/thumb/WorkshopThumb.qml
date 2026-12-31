@@ -84,7 +84,7 @@ ClippingRectangle {
         width: parent.width - 24
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 12
-        label: qsTr("Loading")
+        label: qsTrId("workshop.workshopThumb.loading")
         visible: thumb.status !== Image.Ready && thumb.status !== Image.Error && !face.broken
     }
 }

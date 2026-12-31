@@ -67,7 +67,7 @@ Rectangle {
                 small: true
                 accent: true
                 glyph: G.video
-                text: qsTr("Join")
+                text: qsTrId("calendar.meetBlock.join")
                 onClicked: CalendarStore.join(block.event.id)
             }
             Row {
@@ -96,7 +96,7 @@ Rectangle {
                     dim: true
                     glyph: G.copy
                     glyphSize: 13
-                    label: qsTr("Copy link")
+                    label: qsTrId("calendar.meetBlock.copyLink")
                     onClicked: CalendarStore.copyLink(block.event.id)
                 }
             }
@@ -114,7 +114,7 @@ Rectangle {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: block.event.meetSource === "location" ? qsTr("link found in the location") : qsTr("link found in the description")
+                text: block.event.meetSource === "location" ? qsTrId("calendar.meetBlock.linkFoundInTheLocation") : qsTrId("calendar.meetBlock.linkFoundInTheDescription")
                 font.family: Theme.font
                 font.pointSize: Theme.pt(11.5)
                 color: Theme.inkFaint

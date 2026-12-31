@@ -16,7 +16,7 @@ import "../monitors/monitors.js" as Rules
 Singleton {
     id: root
 
-    readonly property var labels: [qsTr("Main monitor"), qsTr("Second monitor"), qsTr("Third monitor"), qsTr("Fourth monitor")]
+    readonly property var labels: [qsTrId("display.screens.mainMonitor"), qsTrId("display.screens.secondMonitor"), qsTrId("display.screens.thirdMonitor"), qsTrId("display.screens.fourthMonitor")]
     // Dev only (isladevmodes): { "DP-4": { availableModes: [...], make,
     // model } } stands in for what hyprctl reports of a monitor, which
     // the sandbox's headless outputs leave nearly empty.
@@ -29,7 +29,7 @@ Singleton {
         all.sort((a, b) => (b.name === IslaState.primaryScreen) - (a.name === IslaState.primaryScreen) || a.x - b.x);
         return all.map((m, i) => ({
                     name: m.name,
-                    label: labels[i] ?? qsTr("Other monitor"),
+                    label: labels[i] ?? qsTrId("display.screens.otherMonitor"),
                     sub: [m.name, m.width + "x" + m.height, root.rate(m)].filter(s => s !== "").join(", "),
                     lost: m.lastIpcObject ? Rules.lost(root.withModes(m.lastIpcObject)) : ""
                 }));

@@ -37,7 +37,7 @@ QtObject {
     // Undo takes back the change it names: `restore` does it when others came after.
     function note(text, restore) {
         const at = HomeLayout.serial;
-        ToastBus.show(screenName, text, qsTr("Undo"), () => HomeLayout.serial === at ? edit.undo() : restore());
+        ToastBus.show(screenName, text, qsTrId("panel.homeEdit.undo"), () => HomeLayout.serial === at ? edit.undo() : restore());
     }
 
     // Widgets come and go by themselves (media, a plugin): a drag over the old set would drop the new one.
@@ -60,7 +60,7 @@ QtObject {
         const next = order[at + 1] ?? order[at - 1];
         HomeLayout.commit(Ops.remove(Widgets.specs, HomeLayout.shown, id));
         selected = editing && next ? next.id : "";
-        note(qsTr("%1 removed").arg(Widgets.def(id).label), () => {
+        note(qsTrId("panel.homeEdit.removed").arg(Widgets.def(id).label), () => {
             if (!HomeLayout.shown.some(i => i.id === id))
                 HomeLayout.commit(Layout.compact(Widgets.specs, HomeLayout.shown.concat(gone), id));
         });
@@ -90,7 +90,7 @@ QtObject {
         const before = HomeLayout.saved;
         HomeLayout.reset();
         selected = "";
-        note(qsTr("Layout reset"), () => HomeLayout.write(Store.pack(before, [])));
+        note(qsTrId("panel.homeEdit.layoutReset"), () => HomeLayout.write(Store.pack(before, [])));
     }
 
     function undo() {

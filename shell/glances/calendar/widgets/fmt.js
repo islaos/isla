@@ -45,16 +45,16 @@ function lengthOf(e) {
 
 // "2:00 PM to 3:00 PM".
 function span(e) {
-    return e.allDay ? qsTr("All day") : qsTr("%1 to %2").arg(hm(e.start)).arg(hm(e.end));
+    return e.allDay ? qsTrId("glances.fmt.allDay") : qsTrId("glances.fmt.to").arg(hm(e.start)).arg(hm(e.end));
 }
 
 // A distance in ms: "in 8 min", "in 1h20", "now", "5 min ago".
 function rel(ms) {
     const min = Math.round(ms / MIN);
-    if (Math.abs(min) < 1) return qsTr("now");
+    if (Math.abs(min) < 1) return qsTrId("glances.fmt.now");
     const a = Math.abs(min);
     const t = a < 60 ? a + " min" : dur(a); // i18n: not text
-    return min > 0 ? qsTr("in %1").arg(t) : qsTr("%1 ago").arg(t);
+    return min > 0 ? qsTrId("glances.fmt.in").arg(t) : qsTrId("glances.fmt.ago").arg(t);
 }
 
 // A countdown in ms: "4:59", "1:04:59" (whole seconds rounded up).

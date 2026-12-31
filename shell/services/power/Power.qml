@@ -69,6 +69,6 @@ Singleton {
         if (id === "Isla") // i18n: not text
             return "Game mode"; // i18n: not text
         const entry = id ? DesktopEntries.byId(id) : null;
-        return entry ? entry.name : id.substring(id.lastIndexOf(".") + 1) || qsTr("an app");
+        return entry ? entry.name : id.substring(id.lastIndexOf(".") + 1) || qsTrId("power.power.anApp");
     }
 }

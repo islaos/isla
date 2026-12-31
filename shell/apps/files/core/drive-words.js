@@ -3,6 +3,11 @@
 .import "drive-time.js" as Time
 .import "../../../services/i18n/fill.js" as Fill
 
+const NEW_OR_CHANGED = QT_TRID_NOOP("files.driveWords.nNewOrChanged");
+const UPLOADED = QT_TRID_NOOP("files.driveWords.nUploaded");
+const ASKED = QT_TRID_NOOP("files.driveWords.startedAtBecauseYouAsked");
+const ON_SCHEDULE = QT_TRID_NOOP("files.driveWords.startedAtOnSchedule");
+
 // An account's label when Isla has none: the remote without a leading
 // "gdrive-" or "drive-", first letter upper case.
 function defaultLabel(remote) {
@@ -24,16 +29,16 @@ function drivePath(remote, dest) {
 function error(text, label) {
     return (
         {
-            "drive:signedOut": qsTr("%1 is signed out").arg(label),
-            "drive:offline": qsTr("no internet connection"),
-            "drive:uploadLimit": qsTr("Google's daily upload limit is reached"),
+            "drive:signedOut": qsTrId("files.driveWords.isSignedOut").arg(label),
+            "drive:offline": qsTrId("files.driveWords.noInternetConnection"),
+            "drive:uploadLimit": qsTrId("files.driveWords.googlesDailyUploadLimitIs"),
         }[text] || String(text)
     );
 }
 
 // "1,284".
 function number(n) {
-    return Number(n || 0).toLocaleString(Qt.locale(qsTr("en_US", "locale code for thousands separators")), "f", 0);
+    return Number(n || 0).toLocaleString(Qt.locale(qsTrId("files.driveWords.enUs")), "f", 0);
 }
 
 // A sentence with names in it, for views with no room for fill.js's import.
@@ -42,7 +47,7 @@ function say(sentence, values) {
 }
 
 function files(n) {
-    return Fill.fill(qsTr("%1 file(s)", "", Number(n || 0)), [number(n)]);
+    return Fill.fill(qsTrId("files.driveWords.fileS", Number(n || 0)), [number(n)]);
 }
 
 // Text made safe inside StyledText.
@@ -53,20 +58,19 @@ function escape(text) {
 // "Copy, every day at 03:00", "Mirror, only when you ask" or "Packed, ...".
 function plan(backup) {
     //: Names of the backup modes.
-    const names = { mirror: qsTr("Mirror", "backup mode"), packed: qsTr("Packed", "backup mode") };
-    const mode = names[backup.mode] || qsTr("Copy", "backup mode");
+    const names = { mirror: qsTrId("files.driveWords.mirror"), packed: qsTrId("files.driveWords.packed") };
+    const mode = names[backup.mode] || qsTrId("files.driveWords.copy");
     return backup.daily
-        ? Fill.fill(qsTr("%1, every day at %2"), [mode, backup.daily])
-        : qsTr("%1, only when you ask").arg(mode);
+        ? Fill.fill(qsTrId("files.driveWords.everyDayAt"), [mode, backup.daily])
+        : qsTrId("files.driveWords.onlyWhenYouAsk").arg(mode);
 }
 
 // What the last run did: "214 uploaded, 37 kept in Older versions", or
 // for a packed backup "214 new or changed".
 function result(backup) {
     const r = (backup.status && backup.status.result) || {};
-    const copied = r.copied || 0;
-    const parts = [backup.mode === "packed" ? qsTr("%n new or changed", "", copied) : qsTr("%n uploaded", "", copied)];
-    if (r.deleted) parts.push(qsTr("%n kept in Older versions", "", r.deleted));
+    const parts = [qsTrId(backup.mode === "packed" ? NEW_OR_CHANGED : UPLOADED, r.copied || 0)];
+    if (r.deleted) parts.push(qsTrId("files.driveWords.nKeptInOlderVersions", r.deleted));
     return parts.join(", ");
 }
 
@@ -78,7 +82,7 @@ function why(s) {
 
 // What stopped with an error when the core gave no message.
 function failure(backup) {
-    return qsTr("%1 stopped with an error.").arg(backup.mode === "packed" ? "restic" : "rclone"); // i18n: not text
+    return qsTrId("files.driveWords.stoppedWithAnError").arg(backup.mode === "packed" ? "restic" : "rclone"); // i18n: not text
 }
 
 // A strip's look and words.
@@ -88,61 +92,55 @@ function look(tone, glyph, title, sub) {
 
 // The strip of a backup that waits to start by itself, or null.
 function waitStrip(reason, label) {
-    if (reason === "waiting")
-        return look(
-            // i18n: not text
-            "wait",
-            "timerSand",
-            qsTr("Waiting to back up to %1").arg(label),
-            qsTr("It starts in a moment, by itself.")
-        );
+    if (reason === "waiting") {
+        const title = qsTrId("files.driveWords.waitingToBackUpTo").arg(label);
+        return look("wait", "timerSand", title, qsTrId("files.driveWords.itStartsInAMoment")); // i18n: not text
+    }
     if (reason === "offline") {
-        const title = qsTr("Waiting for the internet to back up to %1").arg(label);
-        return look("wait", "wifiOff", title, qsTr("It continues by itself when you are back online.")); // i18n: not text
+        const title = qsTrId("files.driveWords.waitingForTheInternetTo").arg(label);
+        return look("wait", "wifiOff", title, qsTrId("files.driveWords.itContinuesByItselfWhen")); // i18n: not text
     }
     if (reason !== "locked") return null;
-    const sub = qsTr("The backup to %1 starts by itself once the other one is done.").arg(label);
-    return look("wait", "timerSand", qsTr("Waiting for another backup to finish"), sub); // i18n: not text
+    const sub = qsTrId("files.driveWords.theBackupToStartsBy").arg(label);
+    return look("wait", "timerSand", qsTrId("files.driveWords.waitingForAnotherBackupTo"), sub); // i18n: not text
 }
 
 function running(s, backup, to) {
-    const sentence = s.manual ? qsTr("%1. Started at %2 because you asked.") : qsTr("%1. Started at %2 on schedule.");
-    const sub = Fill.fill(sentence, [plan(backup), Time.time(s.started)]);
-    return look("run", "cloudUp", qsTr("Backing up to %1").arg(to), sub); // i18n: not text
+    const sub = Fill.fill(qsTrId(s.manual ? ASKED : ON_SCHEDULE), [plan(backup), Time.time(s.started)]);
+    return look("run", "cloudUp", qsTrId("files.driveWords.backingUpTo").arg(to), sub); // i18n: not text
 }
 
 // A packed backup's `message` says why its old versions stayed.
 function done(s, backup, to) {
-    const sub = Fill.fill(qsTr("%1. Just now: %2."), [plan(backup), result(backup)]);
-    return look("ok", "cloudCheck", qsTr("Backed up to %1").arg(to), sub + (s.message ? " " + s.message : "")); // i18n: not text
+    const sub = Fill.fill(qsTrId("files.driveWords.justNow"), [plan(backup), result(backup)]);
+    const note = s.message ? " " + s.message : "";
+    return look("ok", "cloudCheck", qsTrId("files.driveWords.backedUpTo").arg(to), sub + note); // i18n: not text
 }
 
 function uploadLimit(s, label, sizeText) {
-    const sub = Fill.fill(qsTr("%1 went up today. The rest continues %2, by itself."), [
+    const sub = Fill.fill(qsTrId("files.driveWords.wentUpTodayTheRest"), [
         sizeText(s.stats ? s.stats.bytes : 0),
         Time.when(s.retryAt),
     ]);
-    return look("wait", "timerSand", qsTr("Daily upload limit reached on %1").arg(label), sub); // i18n: not text
+    return look("wait", "timerSand", qsTrId("files.driveWords.dailyUploadLimitReachedOn").arg(label), sub); // i18n: not text
 }
 
 // The strips of a backup that stopped and waits for you, or null.
 function stopped(s, backup, label) {
     const since = s.lastSuccess
-        ? qsTr("Not backed up since %1").arg(Time.day(s.lastSuccess))
-        : qsTr("Not backed up yet");
+        ? qsTrId("files.driveWords.notBackedUpSince").arg(Time.day(s.lastSuccess))
+        : qsTrId("files.driveWords.notBackedUpYet");
     if (why(s) === "signedOut") {
-        const sub = qsTr(
-            "Google ended Isla's access, after a password change or when access is removed. Your files in Drive are safe."
-        );
-        return look("bad", "key", Fill.fill(qsTr("%1: %2 is signed out"), [since, label]), sub); // i18n: not text
+        const sub = qsTrId("files.driveWords.googleEndedIslasAccessAfter");
+        return look("bad", "key", Fill.fill(qsTrId("files.driveWords.isSignedOut2"), [since, label]), sub); // i18n: not text
     }
     if (why(s) === "tooManyDeletes") {
-        const title = Fill.fill(qsTr("%1: it would remove %2 from %3"), [since, files(s.wouldDelete), label]);
-        const sub = qsTr("Scheduled backups stop when more than 50 files would go. Review them, then it runs.");
+        const title = Fill.fill(qsTrId("files.driveWords.itWouldRemoveFrom"), [since, files(s.wouldDelete), label]);
+        const sub = qsTrId("files.driveWords.scheduledBackupsStopWhenMore");
         return look("bad", "alertCircle", title, sub); // i18n: not text
     }
     if (why(s) !== "error") return null;
-    const title = Fill.fill(qsTr("%1: the backup to %2 failed"), [since, label]);
+    const title = Fill.fill(qsTrId("files.driveWords.theBackupToFailed"), [since, label]);
     return look("bad", "alertCircle", title, s.message || failure(backup)); // i18n: not text
 }
 
@@ -150,7 +148,7 @@ function stopped(s, backup, label) {
 // {tone: "run" | "ok" | "bad" | "wait", glyph name, title, sub}.
 function strip(backup, label, sizeText) {
     const s = backup.status || {};
-    const to = label + ", " + (backup.mode === "packed" ? qsTr("packed") : backup.dest);
+    const to = label + ", " + (backup.mode === "packed" ? qsTrId("files.driveWords.packed2") : backup.dest);
     if (why(s) === "running") return running(s, backup, to);
     if (why(s) === "done") return done(s, backup, to);
     if (why(s) === "uploadLimit") return uploadLimit(s, label, sizeText);
@@ -162,16 +160,16 @@ function source(backup, tildePath) {
     const s = backup.status || {};
     const mirror = backup.mode === "mirror";
     const nightly = mirror
-        ? qsTr("Mirror, made to match it every night at %1.")
-        : qsTr("Copy, new and changed files added every night at %1.");
+        ? qsTrId("files.driveWords.mirrorMadeToMatchIt")
+        : qsTrId("files.driveWords.copyNewAndChangedFiles");
     const asked = mirror
-        ? qsTr("Mirror, made to match it when you ask.")
-        : qsTr("Copy, new and changed files added when you ask.");
+        ? qsTrId("files.driveWords.mirrorMadeToMatchItWhen")
+        : qsTrId("files.driveWords.copyNewAndChangedFilesAdded");
     const how = backup.daily ? Fill.fill(nightly, [backup.daily]) : asked;
     return {
         tone: "ok",
         glyph: "folderSync",
-        title: qsTr("Backup of %1 on this computer").arg(tildePath),
-        sub: how + (s.lastSuccess ? " " + qsTr("Last run %1.").arg(Time.ago(s.lastSuccess)) : ""),
+        title: qsTrId("files.driveWords.backupOfOnThisComputer").arg(tildePath),
+        sub: how + (s.lastSuccess ? " " + qsTrId("files.driveWords.lastRun").arg(Time.ago(s.lastSuccess)) : ""),
     };
 }

@@ -87,7 +87,7 @@ Rectangle {
         }
 
         Accessible.role: Accessible.EditableText
-        Accessible.name: qsTr("Search the Workshop")
+        Accessible.name: qsTrId("workshop.workshopSearch.searchTheWorkshop")
 
         Keys.onReturnPressed: Workshop.setQuery(input.text.trim())
         Keys.onEnterPressed: Workshop.setQuery(input.text.trim())
@@ -100,7 +100,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: qsTr("Search the Workshop")
+            text: qsTrId("workshop.workshopSearch.searchTheWorkshop")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering
@@ -126,7 +126,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: 2
         anchors.verticalCenter: parent.verticalCenter
-        label: qsTr("Sort")
+        label: qsTrId("workshop.workshopSearch.sort")
         focused: field.focusIndex === 1
         options: Workshop.sorts
         current: Workshop.sort

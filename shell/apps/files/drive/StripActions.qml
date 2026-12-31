@@ -18,26 +18,26 @@ Row {
 
     DeskButton {
         visible: actions.local && actions.status.state === "running"
-        text: qsTr("Stop")
+        text: qsTrId("files.stripActions.stop")
         glyph: FileIcons.stop
         onClicked: Files.drive.stop(actions.backup.id)
     }
     DeskButton {
         visible: actions.local && actions.why === "signedOut"
-        text: qsTr("Reconnect")
+        text: qsTrId("files.stripActions.reconnect")
         glyph: FileIcons.login
         primary: true
         onClicked: actions.strip.desk.overlays.drive.reconnect(actions.backup.remote)
     }
     DeskButton {
         visible: actions.local && actions.why === "tooManyDeletes"
-        text: qsTr("Review")
+        text: qsTrId("files.stripActions.review")
         primary: true
         onClicked: actions.strip.desk.overlays.drive.backUpNow(actions.backup)
     }
     DeskButton {
         visible: actions.local && (actions.status.state === "done" || actions.why === "error")
-        text: qsTr("Back up now")
+        text: qsTrId("files.stripActions.backUpNow")
         glyph: FileIcons.cloudUp
         onClicked: actions.strip.desk.overlays.drive.backUpNow(actions.backup)
     }
@@ -48,13 +48,13 @@ Row {
         readonly property bool packed: actions.backup !== null && actions.backup.mode === "packed"
 
         visible: actions.local && actions.status.state === "done"
-        text: whereButton.packed ? qsTr("Browse versions") : qsTr("Show in Drive")
+        text: whereButton.packed ? qsTrId("files.stripActions.browseVersions") : qsTrId("files.stripActions.showInDrive")
         glyph: whereButton.packed ? FileIcons.restore : FileIcons.gdrive
         onClicked: whereButton.packed ? actions.strip.desk.menus.driveMenu.browse(actions.backup) : actions.strip.desk.navigate(Words.drivePath(actions.backup.remote, actions.backup.dest))
     }
     DeskButton {
         visible: !actions.local
-        text: qsTr("Open %1").arg(Files.tilde(actions.backup ? actions.backup.source : ""))
+        text: qsTrId("files.stripActions.open").arg(Files.tilde(actions.backup ? actions.backup.source : ""))
         glyph: FileIcons.folderOpen
         onClicked: actions.strip.desk.navigate(actions.backup.source)
     }
@@ -64,7 +64,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         diameter: 32
         glyph: FileIcons.more
-        label: qsTr("Backup options")
+        label: qsTrId("files.stripActions.backupOptions")
         visible: actions.status.state !== "running"
         onClicked: {
             const at = more.mapToItem(actions.strip.desk, 0, more.height + 4);

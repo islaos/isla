@@ -55,14 +55,14 @@ Shifted {
         x: 44
         width: 452
         anchors.verticalCenter: parent.verticalCenter
-        label: qsTr("Playback position")
+        label: qsTrId("spotify.positionRow.playbackPosition")
         enabledInput: position.track !== null
         clock: Spotify.clock
         // Whole seconds: the clock moves the bar itself.
         value: position.duration > 0 ? Spotify.elapsedSec * 1000 / position.duration : 0
         keyStep: position.duration > 0 ? 5000 / position.duration : 0.05
         tipText: f => Spotify.formatTime(f * position.duration)
-        spokenValue: Fill.fill(qsTr("%1 of %2"), [Spotify.formatTime(Spotify.elapsedSec * 1000), Spotify.formatTime(position.duration)])
+        spokenValue: Fill.fill(qsTrId("spotify.positionRow.of"), [Spotify.formatTime(Spotify.elapsedSec * 1000), Spotify.formatTime(position.duration)])
         onMoved: v => Spotify.seek(v * position.duration)
 
         KeyTip {

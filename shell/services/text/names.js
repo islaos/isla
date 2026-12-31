@@ -85,6 +85,6 @@ function isolate(raw, unnamed) {
 function list(raws, unnamed) {
     const names = raws.slice(0, 2).map((r) => isolate(r, unnamed));
     const rest = raws.length - names.length;
-    if (rest > 0) return qsTr("%1 and %n more", "", rest).arg(names.join(", "));
-    return names.length < 2 ? names.join("") : Sentence.fill(qsTr("%1 and %2"), names);
+    if (rest > 0) return qsTrId("text.names.andNMore", rest).arg(names.join(", "));
+    return names.length < 2 ? names.join("") : Sentence.fill(qsTrId("text.names.and"), names);
 }

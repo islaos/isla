@@ -24,7 +24,7 @@ Column {
         glyph: Networks.signalGlyph(conn.net)
         glyphColor: Theme.accent
         title: conn.net.name
-        sub: qsTr("Connected")
+        sub: qsTrId("control.connectedRow.connected")
         subColor: Theme.accent
         trail: Theme.glyph.information
         focused: conn.focusKey === "conn"

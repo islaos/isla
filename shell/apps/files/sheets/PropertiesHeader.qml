@@ -38,7 +38,7 @@ Row {
             layer.effect: DemoBlur {}
         }
         Text {
-            text: head.info && head.info.dir && head.info.items >= 0 ? qsTr("%n item(s)", "", head.info.items) : ""
+            text: head.info && head.info.dir && head.info.items >= 0 ? qsTrId("files.propertiesHeader.nItemS", head.info.items) : ""
             visible: text !== ""
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)

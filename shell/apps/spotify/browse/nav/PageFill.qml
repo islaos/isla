@@ -104,7 +104,7 @@ QtObject {
             p.progress = -1;
             p.sort = pages.choices[p.kind][0];
             pages.setSort(p.kind, p.sort);
-            Spotify.say(qsTr("Couldn\u2019t load the whole list to sort it"), "error", "alert", 4000);
+            Spotify.say(qsTrId("spotify.pageFill.couldntLoadTheWholeList"), "error", "alert", 4000);
         }
         pages.touch(p);
     }

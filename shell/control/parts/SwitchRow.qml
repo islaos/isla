@@ -71,7 +71,7 @@ Item {
             width: parent.width
             elide: Text.ElideRight
             visible: text !== ""
-            text: row.byNix ? qsTr("Set in the Nix configuration") : row.sub
+            text: row.byNix ? qsTrId("control.switchRow.setInTheNixConfiguration") : row.sub
             textFormat: Text.PlainText
             maximumLineCount: 1
             font.family: Theme.font

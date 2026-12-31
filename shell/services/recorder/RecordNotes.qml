@@ -24,7 +24,7 @@ Singleton {
             kind: "temp",
             data: data,
             dwell: data.saved ? 8000 : 5000,
-            spoken: data.early ? qsTr("Recording stopped early") : data.saved ? qsTr("Recording saved") : qsTr("Could not record the screen"),
+            spoken: data.early ? qsTrId("recorder.recordNotes.recordingStoppedEarly") : data.saved ? qsTrId("recorder.recordNotes.recordingSaved") : qsTrId("recorder.recordNotes.couldNotRecordTheScreen"),
             until: Date.now() + 30000
         };
         flush();

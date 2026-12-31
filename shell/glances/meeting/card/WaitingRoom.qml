@@ -30,13 +30,13 @@ Item {
     readonly property string organizer: {
         const o = event ? event.organizer : null;
         if (!o || !(o.name || o.email || o.self))
-            return qsTr("no organizer");
-        return o.self ? qsTr("you organize") : qsTr("%1 organizes").arg(People.first(o.name || o.email));
+            return qsTrId("glances.waitingRoom.noOrganizer");
+        return o.self ? qsTrId("glances.waitingRoom.youOrganize") : qsTrId("glances.waitingRoom.organizes").arg(People.first(o.name || o.email));
     }
     readonly property string sub: {
         const base = Markup.esc("Google Meet · " + organizer + " · " + (event ? event.accountLabel || "" : "")); // i18n: not text
         const clash = LiveMeeting.clash;
-        return clash ? base + Markup.tint(" · " + qsTr("overlaps %1").arg(Fmt.nick(clash.title)), Theme.danger, false) : base;
+        return clash ? base + Markup.tint(" · " + qsTrId("glances.waitingRoom.overlaps").arg(Fmt.nick(clash.title)), Theme.danger, false) : base;
     }
 
     implicitHeight: column.implicitHeight + 28
@@ -87,7 +87,7 @@ Item {
                 title: room.event ? room.event.title : ""
                 sub: room.sub
                 count: Fmt.clock(Math.abs(room.lead))
-                countLabel: room.lead > 0 ? qsTr("to start") : qsTr("started")
+                countLabel: room.lead > 0 ? qsTrId("glances.waitingRoom.toStart") : qsTrId("glances.waitingRoom.started")
                 labelAbove: room.lead <= 0
                 chevron: room.inBubble
                 back: room.fromPanel

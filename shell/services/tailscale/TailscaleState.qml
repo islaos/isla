@@ -84,7 +84,7 @@ Singleton {
                 root.denied = true;
                 root.operator = false;
             } else {
-                root.trouble = code === "offline" ? () => qsTr("Tailscale is not running.") : message !== "" ? () => qsTr("Tailscale refused: %1").arg(message) : () => qsTr("Tailscale did not answer. Try again.");
+                root.trouble = code === "offline" ? () => qsTrId("tailscale.tailscaleState.tailscaleIsNotRunning") : message !== "" ? () => qsTrId("tailscale.tailscaleState.tailscaleRefused").arg(message) : () => qsTrId("tailscale.tailscaleState.tailscaleDidNotAnswerTry");
             }
         });
     }

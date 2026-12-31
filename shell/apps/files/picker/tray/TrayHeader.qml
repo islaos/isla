@@ -19,7 +19,7 @@ Item {
         id: title
 
         anchors.verticalCenter: parent.verticalCenter
-        text: qsTr("Attach")
+        text: qsTrId("files.trayHeader.attach")
         font.family: Theme.font
         font.pixelSize: Theme.fs(Math.round(14.5 * header.factor))
         font.weight: Font.Bold
@@ -89,7 +89,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         size: Math.round(30 * header.factor)
         glyph: FileIcons.filter
-        text: header.controller.filtering ? header.controller.typesLabel : qsTr("All files")
+        text: header.controller.filtering ? header.controller.typesLabel : qsTrId("files.trayHeader.allFiles")
         tinted: header.controller.filtering
         outline: !header.controller.filtering
         enabled: header.controller.types.length > 0

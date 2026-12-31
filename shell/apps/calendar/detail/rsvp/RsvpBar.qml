@@ -83,7 +83,7 @@ Column {
         width: parent.width
         height: 34
         glyph: G.text
-        placeholder: qsTr("Note for %1").arg(Dates.first(bar.event.organizer && bar.event.organizer.name ? bar.event.organizer.name : qsTr("the organizer")))
+        placeholder: qsTrId("calendar.rsvpBar.noteFor").arg(Dates.first(bar.event.organizer && bar.event.organizer.name ? bar.event.organizer.name : qsTrId("calendar.rsvpBar.theOrganizer")))
         onKeyPressed: event => {
             if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                 event.accepted = true;

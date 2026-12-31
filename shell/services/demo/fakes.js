@@ -10,7 +10,7 @@ const notices = {
             app: "Slack", // i18n: not text
             entry: "isla-slack",
             summary: "Ana Souza", // i18n: not text
-            body: () => qsTr("The new onboarding screens are up in #design, can you take a look before the review?"),
+            body: () => qsTrId("demo.fakes.theNewOnboardingScreensAre"),
             face: "AS", // i18n: not text
             hue: "#5b8def",
             reply: true,
@@ -20,7 +20,7 @@ const notices = {
             app: "Slack", // i18n: not text
             entry: "isla-slack",
             summary: "#design", // i18n: not text
-            body: () => qsTr("Lucas Prado: Shipped the icon refresh, thanks everyone!"),
+            body: () => qsTrId("demo.fakes.lucasPradoShippedTheIcon"),
             face: "LP", // i18n: not text
             hue: "#e5793b",
             reply: true,
@@ -30,7 +30,7 @@ const notices = {
             app: "Slack", // i18n: not text
             entry: "isla-slack",
             summary: "Marina Costa", // i18n: not text
-            body: () => qsTr("Lunch at 12:30? I'm buying."),
+            body: () => qsTrId("demo.fakes.lunchAt1230Im"),
             face: "MC", // i18n: not text
             hue: "#3fae7a",
             reply: true,
@@ -42,7 +42,7 @@ const notices = {
             app: "WhatsApp", // i18n: not text
             entry: "isla-whatsapp",
             summary: "Lucas Prado", // i18n: not text
-            body: () => qsTr("Are we still on for dinner on Friday? I booked a table for 8."),
+            body: () => qsTrId("demo.fakes.areWeStillOnFor"),
             face: "LP", // i18n: not text
             hue: "#e5793b",
             reply: true,
@@ -51,8 +51,8 @@ const notices = {
         {
             app: "WhatsApp", // i18n: not text
             entry: "isla-whatsapp",
-            summary: () => qsTr("Beach trip"),
-            body: () => qsTr("Rafael Lima: Who's bringing the speaker?"),
+            summary: () => qsTrId("demo.fakes.beachTrip"),
+            body: () => qsTrId("demo.fakes.rafaelLimaWhosBringingThe"),
             face: "BT", // i18n: not text
             hue: "#c05ccf",
             reply: true,
@@ -62,7 +62,7 @@ const notices = {
             app: "WhatsApp", // i18n: not text
             entry: "isla-whatsapp",
             summary: "Ana Souza", // i18n: not text
-            body: () => qsTr("Landing in 20 min, see you at arrivals!"),
+            body: () => qsTrId("demo.fakes.landingIn20MinSee"),
             face: "AS", // i18n: not text
             hue: "#5b8def",
             reply: true,
@@ -74,7 +74,7 @@ const notices = {
             app: "Discord", // i18n: not text
             entry: "isla-discord",
             summary: "Rafael Lima (#raid-night, Night Owls)", // i18n: not text
-            body: () => qsTr("Starting in 10, grab your gear!"),
+            body: () => qsTrId("demo.fakes.startingIn10GrabYour"),
             face: "RL", // i18n: not text
             hue: "#5865f2",
             reply: false,
@@ -84,7 +84,7 @@ const notices = {
             app: "Discord", // i18n: not text
             entry: "isla-discord",
             summary: "Marina Costa", // i18n: not text
-            body: () => qsTr("Did you see the patch notes? The new map looks huge."),
+            body: () => qsTrId("demo.fakes.didYouSeeThePatch"),
             face: "MC", // i18n: not text
             hue: "#3fae7a",
             reply: false,
@@ -96,7 +96,7 @@ const notices = {
             app: "Telegram", // i18n: not text
             entry: "isla-telegram",
             summary: "Lucas Prado", // i18n: not text
-            body: () => qsTr("Sent you the photos from the trip, check the shared album."),
+            body: () => qsTrId("demo.fakes.sentYouThePhotosFrom"),
             face: "LP", // i18n: not text
             hue: "#2aabee",
             reply: false,
@@ -105,8 +105,8 @@ const notices = {
         {
             app: "Telegram", // i18n: not text
             entry: "isla-telegram",
-            summary: () => qsTr("Book club"),
-            body: () => qsTr("Ana Souza: Next pick is up, vote by Sunday!"),
+            summary: () => qsTrId("demo.fakes.bookClub"),
+            body: () => qsTrId("demo.fakes.anaSouzaNextPickIs"),
             face: "BC", // i18n: not text
             hue: "#c05ccf",
             reply: false,
@@ -117,8 +117,8 @@ const notices = {
         {
             app: "Calendar", // i18n: not text
             entry: "isla-calendar",
-            summary: () => qsTr("Daily standup"),
-            body: () => qsTr("In 10 min, Room 2"),
+            summary: () => qsTrId("demo.fakes.dailyStandup"),
+            body: () => qsTrId("demo.fakes.in10MinRoom2"),
             face: "",
             hue: "",
             reply: false,
@@ -127,8 +127,8 @@ const notices = {
         {
             app: "Calendar", // i18n: not text
             entry: "isla-calendar",
-            summary: () => qsTr("Design review"),
-            body: () => qsTr("In 5 min, with Ana Souza and 3 others"),
+            summary: () => qsTrId("demo.fakes.designReview"),
+            body: () => qsTrId("demo.fakes.in5MinWithAna"),
             face: "",
             hue: "",
             reply: false,
@@ -139,8 +139,8 @@ const notices = {
         {
             app: "Updates", // i18n: not text
             entry: "",
-            summary: () => qsTr("Updates installed"),
-            body: () => qsTr("Everything is up to date. Restart when you are ready."),
+            summary: () => qsTrId("demo.fakes.updatesInstalled"),
+            body: () => qsTrId("demo.fakes.everythingIsUpToDate"),
             face: "",
             hue: "",
             reply: false,
@@ -149,8 +149,8 @@ const notices = {
         {
             app: "Backup", // i18n: not text
             entry: "",
-            summary: () => qsTr("Backup finished"),
-            body: () => qsTr("248 photos copied to the cloud."),
+            summary: () => qsTrId("demo.fakes.backupFinished"),
+            body: () => qsTrId("demo.fakes.248PhotosCopiedToThe"),
             face: "",
             hue: "",
             reply: false,

@@ -65,7 +65,7 @@ Column {
             Text {
                 id: pickerLabel
 
-                text: qsTr("Account and calendar")
+                text: qsTrId("calendar.formBody.accountAndCalendar")
                 font.family: Theme.font
                 font.pointSize: Theme.pt(11.5)
                 color: Theme.inkFaint
@@ -108,7 +108,7 @@ Column {
             width: parent.width
             height: Math.max(34, input.contentHeight + 14)
             glyph: G.mapMarker
-            placeholder: qsTr("Add location")
+            placeholder: qsTrId("calendar.formBody.addLocation")
             text: body.f.location
             onEdited: body.form.set("location", text)
             onKeyPressed: event => body.form.handleKey(event)

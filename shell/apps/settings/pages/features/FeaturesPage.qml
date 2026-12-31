@@ -24,7 +24,7 @@ ControlPage {
     readonly property var blocks: [
         {
             id: "new",
-            title: qsTr("New since you last looked"),
+            title: qsTrId("settings.featuresPage.newSinceYouLastLooked"),
             rows: fresh
         }
     ].concat(Registry.areas().map(a => ({
@@ -72,7 +72,7 @@ ControlPage {
         id: search
 
         width: parent.width
-        count: page.query === "" ? qsTr("%n feature(s)", "", page.total) : Sentence.fill(qsTr("%1 of %2"), [page.shownCount, page.total])
+        count: page.query === "" ? qsTrId("settings.featuresPage.nFeatureS", page.total) : Sentence.fill(qsTrId("settings.featuresPage.of"), [page.shownCount, page.total])
         focused: page.view.keys.indexIn("find") === 0
         onLeave: dir => {
             if (dir > 0)

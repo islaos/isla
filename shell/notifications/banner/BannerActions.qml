@@ -43,7 +43,7 @@ Row {
         k: actions.k
         visible: actions.canReply
         width: actions.slotWidth
-        text: qsTr("Reply")
+        text: qsTrId("notifications.bannerActions.reply")
         glyph: Theme.glyph.reply
         onClicked: actions.replyClicked()
     }

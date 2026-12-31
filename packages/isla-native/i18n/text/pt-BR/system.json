@@ -1,0 +1,23 @@
+{
+  "system.clock.ddddMmmmD": "dddd, d 'de' MMMM",
+  "system.mediaSource.music": "Música",
+  "system.mediaSource.nowPlaying": "Tocando agora",
+  "system.mediaSources.nowPlaying": "Tocando agora",
+  "system.systemStatus.bluetoothOff": "Bluetooth desativado",
+  "system.systemStatus.bluetoothOn": "Bluetooth ativado",
+  "system.systemStatus.muted": "Mudo",
+  "system.systemStatus.noMicrophone": "Nenhum microfone",
+  "system.systemStatus.noOutput": "Sem saída",
+  "system.systemStatus.offline": "Sem conexão",
+  "system.systemStatus.wired": "Com fio",
+  "system.weatherState.rainAt": "chuva às %1",
+  "system.wmoCodes.clear": "Céu limpo",
+  "system.wmoCodes.drizzle": "Garoa",
+  "system.wmoCodes.fog": "Neblina",
+  "system.wmoCodes.mostlyClear": "Quase limpo",
+  "system.wmoCodes.overcast": "Nublado",
+  "system.wmoCodes.partlyCloudy": "Parcialmente nublado",
+  "system.wmoCodes.rain": "Chuva",
+  "system.wmoCodes.snow": "Neve",
+  "system.wmoCodes.thunderstorm": "Tempestade"
+}

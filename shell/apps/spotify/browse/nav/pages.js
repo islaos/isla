@@ -8,13 +8,13 @@ const FILTERS = ["all", "track", "artist", "album", "playlist", "show"];
 const LABELS = { album: Words.ALBUM, artist: Words.ARTIST, playlist: Words.PLAYLIST, show: Words.PODCAST };
 // What a list's sort control says (docs/terms.md).
 const SORTS = {
-    added: QT_TR_NOOP("Recently added"),
-    order: QT_TR_NOOP("Your order"),
-    name: QT_TR_NOOP("A to Z"),
+    added: QT_TRID_NOOP("spotify.pages.recentlyAdded"),
+    order: QT_TRID_NOOP("spotify.pages.yourOrder"),
+    name: QT_TRID_NOOP("spotify.pages.aToZ"),
 };
 
 function sortLabel(sort) {
-    return SORTS[sort] ? qsTr(SORTS[sort]) : "";
+    return SORTS[sort] ? qsTrId(SORTS[sort]) : "";
 }
 
 // The root page spec: the search for a typed query, else the section.

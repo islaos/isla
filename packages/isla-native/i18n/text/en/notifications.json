@@ -1,0 +1,59 @@
+{
+  "notifications.bannerActions.reply": "Reply",
+  "notifications.bannerText.close": "Close",
+  "notifications.bannerText.now": "now",
+  "notifications.clearedNote.nothingHereMessagesThatArrive": "Nothing here. Messages that arrive while Do not disturb is on wait in this list.",
+  "notifications.historyHeader.clearAll": "Clear all",
+  "notifications.historyHeader.doNotDisturbIsOn": "Do not disturb is on",
+  "notifications.historyHeader.nNewNotificationS": {
+    "one": "%n new notification",
+    "other": "%n new notifications"
+  },
+  "notifications.historyHeader.noNotifications": "No notifications",
+  "notifications.historyHeader.showNMore": {
+    "one": "Show %n more",
+    "other": "Show %n more"
+  },
+  "notifications.historyHeader.turnOffDoNotDisturb": "Turn off Do not disturb",
+  "notifications.historyHeader.turnOnDoNotDisturb": "Turn on Do not disturb",
+  "notifications.historyRow.dismiss": "Dismiss",
+  "notifications.markAllRead.markAllAsRead": "Mark all as read",
+  "notifications.markAllRead.markAllAsReadN": {
+    "one": "Mark all as read (%n more)",
+    "other": "Mark all as read (%n more)"
+  },
+  "notifications.noticePresent.notification": "Notification, %1: %2",
+  "notifications.noticePresent.notification2": "Notification, %1",
+  "notifications.noticeRow.minAgo": "%1 min ago",
+  "notifications.noticeRow.now": "now",
+  "notifications.noticeRow.reply": "Reply",
+  "notifications.noticeSide.reply": "Reply",
+  "notifications.notificationHistory.newNotificationsWaitHereQuietly": "New notifications wait here quietly.",
+  "notifications.notificationHistory.youAreAllCaughtUp": "You are all caught up.",
+  "notifications.notificationsColumn.allRead": "All read",
+  "notifications.notificationsColumn.earlier": "Earlier",
+  "notifications.notificationsColumn.notifications": "Notifications",
+  "notifications.notificationsColumn.pending": "Pending",
+  "notifications.notificationsView.allRead": "All read",
+  "notifications.notificationsView.backToPanel": "Back to panel",
+  "notifications.notificationsView.historyCleared": "History cleared",
+  "notifications.notificationsView.nPending": {
+    "one": "%n pending",
+    "other": "%n pending"
+  },
+  "notifications.notificationsView.nToday": {
+    "one": "%n today",
+    "other": "%n today"
+  },
+  "notifications.notificationsView.nothingPending": "nothing pending",
+  "notifications.notificationsView.text": "%1, %2",
+  "notifications.notificationsView.undo": "Undo",
+  "notifications.replyField.notSent": "Not sent",
+  "notifications.replyField.reply": "Reply",
+  "notifications.replyField.sendReply": "Send reply",
+  "notifications.replyField.sending": "Sending",
+  "notifications.replyField.sent": "Sent",
+  "notifications.replyField.tryAgain": "Try again",
+  "notifications.screenFoot.clearHistory": "Clear history",
+  "notifications.screenHead.back": "Back"
+}

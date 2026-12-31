@@ -16,7 +16,7 @@ Row {
     readonly property bool text: Capture.target === "text"
 
     function line(seconds) {
-        const sentence = recording ? qsTr("Recording in %1") : text ? qsTr("Text in %1") : qsTr("Screenshot in %1");
+        const sentence = recording ? qsTrId("capture.countdownRow.recordingIn") : text ? qsTrId("capture.countdownRow.textIn") : qsTrId("capture.countdownRow.screenshotIn");
         return sentence.arg(seconds);
     }
 
@@ -26,7 +26,7 @@ Row {
     spacing: 8
 
     Accessible.role: Accessible.StatusBar
-    Accessible.name: qsTr("%1 seconds").arg(row.line(Capture.left))
+    Accessible.name: qsTrId("capture.countdownRow.seconds").arg(row.line(Capture.left))
 
     Glyph {
         anchors.verticalCenter: parent.verticalCenter
@@ -61,7 +61,7 @@ Row {
     ToolButton {
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.close
-        label: qsTr("Cancel")
+        label: qsTrId("capture.countdownRow.cancel")
         onClicked: Annotate.cancel()
     }
 }

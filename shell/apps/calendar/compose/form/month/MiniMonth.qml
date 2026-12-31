@@ -51,7 +51,7 @@ Rectangle {
                 diameter: 28
                 dim: true
                 glyph: G.chevronLeft
-                label: qsTr("Previous month")
+                label: qsTrId("calendar.miniMonth.previousMonth")
                 onClicked: month.shown = new Date(month.shown.getFullYear(), month.shown.getMonth() - 1, 1)
             }
             Text {
@@ -69,7 +69,7 @@ Rectangle {
                 diameter: 28
                 dim: true
                 glyph: G.chevronRight
-                label: qsTr("Next month")
+                label: qsTrId("calendar.miniMonth.nextMonth")
                 onClicked: month.shown = new Date(month.shown.getFullYear(), month.shown.getMonth() + 1, 1)
             }
         }

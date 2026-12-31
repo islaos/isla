@@ -5,20 +5,20 @@
 // Kind -> [suffix after the extension, label without one]. A null suffix
 // means the label never shows the extension.
 const KIND_LABELS = {
-    image: [QT_TR_NOOP("%1 image"), QT_TR_NOOP("Image")],
-    video: [QT_TR_NOOP("%1 video"), QT_TR_NOOP("Video")],
-    audio: [QT_TR_NOOP("%1 audio"), QT_TR_NOOP("Audio")],
-    pdf: [null, QT_TR_NOOP("PDF")],
-    text: [QT_TR_NOOP("%1 text"), QT_TR_NOOP("Text")],
-    code: [QT_TR_NOOP("%1 source"), QT_TR_NOOP("Source code")],
-    archive: [QT_TR_NOOP("%1 archive"), QT_TR_NOOP("Archive")],
-    document: [null, QT_TR_NOOP("Document")],
-    spreadsheet: [null, QT_TR_NOOP("Spreadsheet")],
-    presentation: [null, QT_TR_NOOP("Presentation")],
-    font: [null, QT_TR_NOOP("Font")],
-    executable: [null, QT_TR_NOOP("Program")],
+    image: [QT_TRID_NOOP("files.previewLabels.image"), QT_TRID_NOOP("files.previewLabels.image2")],
+    video: [QT_TRID_NOOP("files.previewLabels.video"), QT_TRID_NOOP("files.previewLabels.video2")],
+    audio: [QT_TRID_NOOP("files.previewLabels.audio"), QT_TRID_NOOP("files.previewLabels.audio2")],
+    pdf: [null, QT_TRID_NOOP("files.previewLabels.pdf")],
+    text: [QT_TRID_NOOP("files.previewLabels.text"), QT_TRID_NOOP("files.previewLabels.text2")],
+    code: [QT_TRID_NOOP("files.previewLabels.source"), QT_TRID_NOOP("files.previewLabels.sourceCode")],
+    archive: [QT_TRID_NOOP("files.previewLabels.archive"), QT_TRID_NOOP("files.previewLabels.archive2")],
+    document: [null, QT_TRID_NOOP("files.previewLabels.document")],
+    spreadsheet: [null, QT_TRID_NOOP("files.previewLabels.spreadsheet")],
+    presentation: [null, QT_TRID_NOOP("files.previewLabels.presentation")],
+    font: [null, QT_TRID_NOOP("files.previewLabels.font")],
+    executable: [null, QT_TRID_NOOP("files.previewLabels.program")],
 };
-const OTHER_LABEL = [QT_TR_NOOP("%1 file"), QT_TR_NOOP("File")];
+const OTHER_LABEL = [QT_TRID_NOOP("files.previewLabels.file"), QT_TRID_NOOP("files.previewLabels.file2")];
 // The names rclone gives Google's own documents (exported as office files,
 // drawings as SVG) or that an export format may give them.
 const GOOGLE_EXPORT = /\.(docx|xlsx|pptx|odt|ods|odp|odg|rtf|epub|svg|pdf|csv|tsv|json|html)$/i;
@@ -52,41 +52,41 @@ function viewKind(e) {
 
 function kindLabel(e) {
     if (!e) return "";
-    if (e.dir) return qsTr("Folder");
+    if (e.dir) return qsTrId("files.previewLabels.folder");
     const dot = e.name.lastIndexOf(".");
     const ext = dot > 0 ? e.name.slice(dot + 1).toUpperCase() : "";
     const label = Object.prototype.hasOwnProperty.call(KIND_LABELS, e.kind) ? KIND_LABELS[e.kind] : OTHER_LABEL;
-    return label[0] !== null && ext ? Fill.fill(qsTr(label[0]), [ext]) : qsTr(label[1]);
+    return label[0] !== null && ext ? Fill.fill(qsTrId(label[0]), [ext]) : qsTrId(label[1]);
 }
 
 // The word for an entry's kind id, as the search preview and Properties show it.
 function kindName(kind) {
     const names = {
-        image: qsTr("Image"),
-        video: qsTr("Video"),
-        audio: qsTr("Audio"),
-        pdf: qsTr("Pdf"),
-        text: qsTr("Text"),
-        code: qsTr("Code"),
-        archive: qsTr("Archive"),
-        document: qsTr("Document"),
-        spreadsheet: qsTr("Spreadsheet"),
-        presentation: qsTr("Presentation"),
-        font: qsTr("Font"),
-        executable: qsTr("Executable"),
-        other: qsTr("Other"),
+        image: qsTrId("files.previewLabels.image2"),
+        video: qsTrId("files.previewLabels.video2"),
+        audio: qsTrId("files.previewLabels.audio2"),
+        pdf: qsTrId("files.previewLabels.pdf2"),
+        text: qsTrId("files.previewLabels.text2"),
+        code: qsTrId("files.previewLabels.code"),
+        archive: qsTrId("files.previewLabels.archive2"),
+        document: qsTrId("files.previewLabels.document"),
+        spreadsheet: qsTrId("files.previewLabels.spreadsheet"),
+        presentation: qsTrId("files.previewLabels.presentation"),
+        font: qsTrId("files.previewLabels.font"),
+        executable: qsTrId("files.previewLabels.executable"),
+        other: qsTrId("files.previewLabels.other"),
     };
     return names[kind] || kind.charAt(0).toUpperCase() + kind.slice(1);
 }
 
 function itemCount(items) {
-    return items >= 0 ? qsTr("%n item(s)", "", items) : "";
+    return items >= 0 ? qsTrId("files.previewLabels.nItemS", items) : "";
 }
 
 // The header's meta line; `size` and `date` come formatted by the caller.
 function meta(e, detail, size, date) {
     const parts = [kindLabel(e)];
-    if (detail !== "") parts.push(typeof detail === "number" ? qsTr("%n page(s)", "", detail) : detail);
+    if (detail !== "") parts.push(typeof detail === "number" ? qsTrId("files.previewLabels.nPageS", detail) : detail);
     parts.push(e.dir ? itemCount(e.items) : size);
     parts.push(date);
     return parts.filter((p) => p !== "").join(", ");
@@ -116,9 +116,9 @@ function textAnswer(path, error) {
 function driveFailure(error, label) {
     return (
         {
-            "drive:signedOut": qsTr("%1 is signed out").arg(label),
-            "drive:offline": qsTr("You are offline"),
-            "drive:tooBig": qsTr("Too big to preview from Drive (over 64 MB)"),
+            "drive:signedOut": qsTrId("files.previewLabels.isSignedOut").arg(label),
+            "drive:offline": qsTrId("files.previewLabels.youAreOffline"),
+            "drive:tooBig": qsTrId("files.previewLabels.tooBigToPreviewFrom"),
         }[error] || String(error)
     );
 }

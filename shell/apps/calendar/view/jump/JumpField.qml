@@ -50,7 +50,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: qsTr("Go to…")
+            text: qsTrId("calendar.jumpField.goTo")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering

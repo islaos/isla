@@ -14,8 +14,8 @@ InfoRow {
 
     property bool focused: false
 
-    title: qsTr("Changes apply for this session")
-    sub: MonitorConfig.error !== "" ? MonitorConfig.error : MonitorConfig.pending ? qsTr("They go back on their own unless you keep them") : qsTr("Hyprland's own rules come back when it reloads")
+    title: qsTrId("control.keepRow.changesApplyForThisSession")
+    sub: MonitorConfig.error !== "" ? MonitorConfig.error : MonitorConfig.pending ? qsTrId("control.keepRow.theyGoBackOnTheir") : qsTrId("control.keepRow.hyprlandsOwnRulesComeBack")
     subColor: MonitorConfig.error !== "" ? Theme.danger : Theme.inkDim
 
     Row {
@@ -47,7 +47,7 @@ InfoRow {
             primary: MonitorConfig.pending
             available: MonitorConfig.pending && !MonitorConfig.busy
             //: Button: keep the new monitor settings
-            text: qsTr("Keep")
+            text: qsTrId("control.keepRow.keep")
             focused: row.focused
             onClicked: MonitorConfig.keep()
         }

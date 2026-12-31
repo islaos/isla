@@ -6,16 +6,16 @@ import qs.settings
 
 SettingsCard {
     visible: I18n.options.length > 0
-    label: qsTr("Language")
+    label: qsTrId("settings.languageGroup.language")
 
     SettingRow {
         stacked: true
         nixKey: "language" // i18n: not text
-        title: qsTr("Language of the island")
-        sub: qsTr("Text not translated yet stays in English")
+        title: qsTrId("settings.languageGroup.languageOfTheIsland")
+        sub: qsTrId("settings.languageGroup.textNotTranslatedYetStays")
 
         Segmented {
-            label: qsTr("Language of the island")
+            label: qsTrId("settings.languageGroup.languageOfTheIsland")
             options: I18n.options
             current: IslaState.language
             onPicked: value => IslaState.setIslandPref("language", value)

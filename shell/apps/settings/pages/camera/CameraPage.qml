@@ -18,12 +18,12 @@ ControlPage {
 
     function stateLine() {
         if (!FloatingCamera.open)
-            return IslaState.keyText("camera") ? qsTr("Off. %1 opens it too").arg(IslaState.keyText("camera")) : qsTr("Off"); // i18n: not text
+            return IslaState.keyText("camera") ? qsTrId("settings.cameraPage.offOpensItToo").arg(IslaState.keyText("camera")) : qsTrId("settings.cameraPage.off"); // i18n: not text
         if (FloatingCamera.problem === "missing")
-            return qsTr("Open, but no camera was found");
+            return qsTrId("settings.cameraPage.openButNoCameraWas");
         if (FloatingCamera.problem === "busy")
-            return qsTr("Open, but the camera is unavailable");
-        return IslaState.keyText("camera") ? qsTr("On screen. %1 closes it too").arg(IslaState.keyText("camera")) : qsTr("On screen"); // i18n: not text
+            return qsTrId("settings.cameraPage.openButTheCameraIs");
+        return IslaState.keyText("camera") ? qsTrId("settings.cameraPage.onScreenClosesItToo").arg(IslaState.keyText("camera")) : qsTrId("settings.cameraPage.onScreen"); // i18n: not text
     }
 
     Group {
@@ -35,7 +35,7 @@ ControlPage {
 
             glyph: Theme.glyph.camera
             glyphColor: FloatingCamera.open ? Theme.accent : Theme.ink
-            title: qsTr("Floating camera")
+            title: qsTrId("settings.cameraPage.floatingCamera")
             sub: page.stateLine()
             checked: FloatingCamera.open
             focused: page.view.keys.indexIn("open") === 0
@@ -44,7 +44,7 @@ ControlPage {
 
         Hint {
             topPadding: 4
-            text: qsTr("On the camera itself, drag to move it, drag its edge to resize it, scroll to zoom, and hold Ctrl while dragging to frame the picture.")
+            text: qsTrId("settings.cameraPage.onTheCameraItselfDrag")
         }
     }
 

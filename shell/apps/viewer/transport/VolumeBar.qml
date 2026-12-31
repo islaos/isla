@@ -20,7 +20,7 @@ Item {
     implicitHeight: 36
 
     Accessible.role: Accessible.Slider
-    Accessible.name: qsTr("Volume")
+    Accessible.name: qsTrId("viewer.volumeBar.volume")
 
     Rectangle {
         anchors.verticalCenter: parent.verticalCenter

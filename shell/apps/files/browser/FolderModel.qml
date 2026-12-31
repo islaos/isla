@@ -60,7 +60,7 @@ QtObject {
     // in Drive, Isla's backups and their versions under the mount.
     function displayName(entry) {
         if (entry.packed && isDrive)
-            return qsTr("Packed backups");
+            return qsTrId("files.folderModel.packedBackups");
         return isPacked ? Files.drive.packed.entryName(path, entry.name) : entry.name;
     }
 

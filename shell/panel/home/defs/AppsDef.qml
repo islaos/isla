@@ -6,7 +6,7 @@ import qs.services.state
 
 GlanceDef {
     name: "apps" // i18n: not text
-    label: qsTr("Apps")
+    label: qsTrId("panel.appsDef.apps")
     glyph: String.fromCodePoint(0xF003B)
     sizes: ["S", "Wide", "Large"] // i18n: not text
     wideColumns: 4

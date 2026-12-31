@@ -47,7 +47,7 @@ TempRow {
         Label {
             anchors.verticalCenter: parent.verticalCenter
             bold: true
-            text: row.early ? qsTr("Recording stopped early") : row.saved ? qsTr("Recording saved") : qsTr("Could not record the screen")
+            text: row.early ? qsTrId("glances.recordNoteRow.recordingStoppedEarly") : row.saved ? qsTrId("glances.recordNoteRow.recordingSaved") : qsTrId("glances.recordNoteRow.couldNotRecordTheScreen")
         }
         Label {
             anchors.verticalCenter: parent.verticalCenter
@@ -68,7 +68,7 @@ TempRow {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.saved
             size: "sm"
-            text: qsTr("Open")
+            text: qsTrId("glances.recordNoteRow.open")
             onClicked: {
                 if (Viewer.open(row.note.file, "") !== "opened")
                     Files.show("items", [row.note.file]);
@@ -79,7 +79,7 @@ TempRow {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.saved
             size: "sm"
-            text: Files.appOff ? qsTr("Show in folder") : qsTr("Show in Files")
+            text: Files.appOff ? qsTrId("glances.recordNoteRow.showInFolder") : qsTrId("glances.recordNoteRow.showInFiles")
             onClicked: {
                 Files.show("items", [row.note.file]);
                 row.done();
@@ -89,7 +89,7 @@ TempRow {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.saved
             size: "sm"
-            text: qsTr("Copy path")
+            text: qsTrId("glances.recordNoteRow.copyPath")
             onClicked: Clipboard.copyText(row.note.file, () => row.done())
         }
         Item {

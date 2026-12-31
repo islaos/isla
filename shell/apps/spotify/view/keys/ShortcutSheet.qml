@@ -49,7 +49,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("Keyboard shortcuts")
+                text: qsTrId("spotify.shortcutSheet.keyboardShortcuts")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(18)
                 font.weight: Font.Bold
@@ -66,7 +66,7 @@ Item {
             glyphSize: 16
             dim: true
             glyph: Shortcuts.closeGlyph
-            label: qsTr("Close the shortcuts")
+            label: qsTrId("spotify.shortcutSheet.closeTheShortcuts")
             onClicked: sheet.close()
         }
     }
@@ -115,7 +115,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("to close")
+                text: qsTrId("spotify.shortcutSheet.toClose")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.inkFaint

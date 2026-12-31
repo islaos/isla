@@ -4,15 +4,15 @@
 // "Copying", or `other` for a kind with no word of its own.
 function running(kind, other) {
     const words = {
-        copy: qsTr("Copying"),
-        move: qsTr("Moving"),
-        trash: qsTr("Moving to Trash"),
-        delete: qsTr("Deleting"),
-        restore: qsTr("Restoring"),
-        emptyTrash: qsTr("Emptying Trash"),
-        extract: qsTr("Extracting"),
-        compress: qsTr("Compressing"),
-        driveCopy: qsTr("Copying"),
+        copy: qsTrId("files.jobWords.copying"),
+        move: qsTrId("files.jobWords.moving"),
+        trash: qsTrId("files.jobWords.movingToTrash"),
+        delete: qsTrId("files.jobWords.deleting"),
+        restore: qsTrId("files.jobWords.restoring"),
+        emptyTrash: qsTrId("files.jobWords.emptyingTrash"),
+        extract: qsTrId("files.jobWords.extracting"),
+        compress: qsTrId("files.jobWords.compressing"),
+        driveCopy: qsTrId("files.jobWords.copying"),
     };
     return words[kind] || other;
 }
@@ -24,31 +24,31 @@ function finished(kind, files) {
 
 function plain(kind) {
     const words = {
-        copy: qsTr("Copied"),
-        move: qsTr("Moved"),
-        trash: qsTr("Moved to Trash"),
-        delete: qsTr("Deleted"),
-        restore: qsTr("Restored"),
-        emptyTrash: qsTr("Emptied Trash"),
-        extract: qsTr("Extracted"),
-        compress: qsTr("Compressed"),
-        driveCopy: qsTr("Copied"),
+        copy: qsTrId("files.jobWords.copied"),
+        move: qsTrId("files.jobWords.moved"),
+        trash: qsTrId("files.jobWords.movedToTrash"),
+        delete: qsTrId("files.jobWords.deleted"),
+        restore: qsTrId("files.jobWords.restored"),
+        emptyTrash: qsTrId("files.jobWords.emptiedTrash"),
+        extract: qsTrId("files.jobWords.extracted"),
+        compress: qsTrId("files.jobWords.compressed"),
+        driveCopy: qsTrId("files.jobWords.copied"),
     };
-    return words[kind] || qsTr("Done");
+    return words[kind] || qsTrId("files.jobWords.done");
 }
 
 // Emptying the Trash says no count.
 function counted(kind, files) {
     const words = {
-        copy: qsTr("Copied %n file(s)", "", files),
-        move: qsTr("Moved %n file(s)", "", files),
-        trash: qsTr("Moved to Trash %n file(s)", "", files),
-        delete: qsTr("Deleted %n file(s)", "", files),
-        restore: qsTr("Restored %n file(s)", "", files),
-        emptyTrash: qsTr("Emptied Trash"),
-        extract: qsTr("Extracted %n file(s)", "", files),
-        compress: qsTr("Compressed %n file(s)", "", files),
-        driveCopy: qsTr("Copied %n file(s)", "", files),
+        copy: qsTrId("files.jobWords.copiedNFileS", files),
+        move: qsTrId("files.jobWords.movedNFileS", files),
+        trash: qsTrId("files.jobWords.movedToTrashNFile", files),
+        delete: qsTrId("files.jobWords.deletedNFileS", files),
+        restore: qsTrId("files.jobWords.restoredNFileS", files),
+        emptyTrash: qsTrId("files.jobWords.emptiedTrash"),
+        extract: qsTrId("files.jobWords.extractedNFileS", files),
+        compress: qsTrId("files.jobWords.compressedNFileS", files),
+        driveCopy: qsTrId("files.jobWords.copiedNFileS", files),
     };
-    return words[kind] || qsTr("Done %n file(s)", "", files);
+    return words[kind] || qsTrId("files.jobWords.doneNFileS", files);
 }

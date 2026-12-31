@@ -6,7 +6,7 @@ import qs.services.state
 
 GlanceDef {
     name: "notifications" // i18n: not text
-    label: qsTr("Notifications")
+    label: qsTrId("panel.notificationsDef.notifications")
     glyph: Theme.glyph.bell
     sizes: ["S", "Wide", "Large"] // i18n: not text
     wideColumns: 4

@@ -50,7 +50,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: button.sorting ? Fill.fill(qsTr("Sorting, %1 of %2"), [button.number(button.loaded), button.number(button.total)]) : button.label
+            text: button.sorting ? Fill.fill(qsTrId("spotify.sortButton.sortingOf"), [button.number(button.loaded), button.number(button.total)]) : button.label
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.features: {

@@ -23,7 +23,7 @@ ListRow {
     visible: present
     glyph: Theme.glyph.appCog
     glyphColor: Theme.inkDim
-    title: qsTr("More settings")
+    title: qsTrId("control.moreRow.moreSettings")
     trail: Theme.glyph.chevronRight
     onClicked: view.openSettings(section)
 }

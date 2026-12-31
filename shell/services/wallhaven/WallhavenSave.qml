@@ -35,14 +35,14 @@ QtObject {
 
     function downloaded(path, apply, output) {
         Wallpaper.refresh();
-        const saved = Fill.fill(qsTr("Saved to %1"), [Wallpaper.dirLabel]);
+        const saved = Fill.fill(qsTrId("wallhaven.wallhavenSave.savedTo"), [Wallpaper.dirLabel]);
         if (!apply)
             wh.notice(saved);
         else if (!Wallpaper.enabled)
-            wh.notice(Fill.fill(qsTr("Saved to %1. Isla's wallpaper is off, so it was not set."), [Wallpaper.dirLabel]));
+            wh.notice(Fill.fill(qsTrId("wallhaven.wallhavenSave.savedToIslasWallpaperIs"), [Wallpaper.dirLabel]));
         else if (Wallpaper.set(path, output))
             wh.notice(Words.wallpaperSet(output, Wallpaper.outputs.length));
         else
-            wh.notice(Fill.fill(qsTr("Saved to %1. The monitor it was for is gone, so it was not set."), [Wallpaper.dirLabel]));
+            wh.notice(Fill.fill(qsTrId("wallhaven.wallhavenSave.savedToTheMonitorIt"), [Wallpaper.dirLabel]));
     }
 }

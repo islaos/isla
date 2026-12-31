@@ -37,7 +37,7 @@ Rectangle {
         border.color: row.calendar.color
 
         Accessible.role: Accessible.CheckBox
-        Accessible.name: qsTr("Show %1").arg(row.calendar.name)
+        Accessible.name: qsTrId("calendar.calendarRow.show").arg(row.calendar.name)
         Accessible.checkable: true
         Accessible.checked: row.on
         Accessible.onPressAction: row.toggle()

@@ -40,12 +40,12 @@ function typesGroup(types) {
 // What the filter chip calls the accepted types.
 function typesLabel(types) {
     const labels = {
-        all: qsTr("All files"),
-        media: qsTr("Photos and videos"),
-        photos: qsTr("Photos"),
-        videos: qsTr("Videos"),
-        audio: qsTr("Audio"),
-        supported: qsTr("Supported files"),
+        all: qsTrId("files.trayLogic.allFiles"),
+        media: qsTrId("files.trayLogic.photosAndVideos"),
+        photos: qsTrId("files.trayLogic.photos"),
+        videos: qsTrId("files.trayLogic.videos"),
+        audio: qsTrId("files.trayLogic.audio"),
+        supported: qsTrId("files.trayLogic.supportedFiles"),
     };
     return labels[typesGroup(types)];
 }
@@ -54,11 +54,11 @@ function typesLabel(types) {
 function noneLabel(types) {
     const lines = {
         all: "",
-        media: qsTr("No photos and videos here. F shows every file."),
-        photos: qsTr("No photos here. F shows every file."),
-        videos: qsTr("No videos here. F shows every file."),
-        audio: qsTr("No audio here. F shows every file."),
-        supported: qsTr("No supported files here. F shows every file."),
+        media: qsTrId("files.trayLogic.noPhotosAndVideosHere"),
+        photos: qsTrId("files.trayLogic.noPhotosHereFShows"),
+        videos: qsTrId("files.trayLogic.noVideosHereFShows"),
+        audio: qsTrId("files.trayLogic.noAudioHereFShows"),
+        supported: qsTrId("files.trayLogic.noSupportedFilesHereF"),
     };
     return lines[typesGroup(types)];
 }
@@ -71,11 +71,11 @@ function chips(shelfMatches, places) {
     if (shelfMatches)
         list.push({
             key: "shelf",
-            label: qsTr("Shelf"),
+            label: qsTrId("files.trayLogic.shelf"),
         });
     list.push({
         key: "recent:",
-        label: qsTr("Recent"),
+        label: qsTrId("files.trayLogic.recent"),
     });
     const usual = ["pictures", "screenshots", "videos", "downloads", "documents"].map((icon) =>
         places.find((p) => p.icon === icon && p.path !== "")
@@ -88,7 +88,7 @@ function chips(shelfMatches, places) {
         if (found)
             list.push({
                 key: found.path,
-                label: found.kind === "home" ? qsTr("Home") : found.name,
+                label: found.kind === "home" ? qsTrId("files.trayLogic.home") : found.name,
                 bookmark: found.kind === "bookmark",
             });
     }

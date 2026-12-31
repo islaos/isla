@@ -46,7 +46,7 @@ Rectangle {
             dim: true
             glyph: G.close
             glyphSize: 12
-            label: qsTr("Remove %1").arg(token.person.name)
+            label: qsTrId("calendar.guestToken.remove").arg(token.person.name)
             onClicked: token.removed(token.person.email)
         }
     }

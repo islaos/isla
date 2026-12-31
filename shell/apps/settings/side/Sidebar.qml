@@ -57,7 +57,7 @@ Rectangle {
         Text {
             x: 6
             anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("Settings")
+            text: qsTrId("settings.sidebar.settings")
             font.family: Theme.font
             font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold

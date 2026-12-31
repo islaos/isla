@@ -82,7 +82,7 @@ Rectangle {
         y: 14
         diameter: 34
         quiet: true
-        label: qsTr("Back to Home")
+        label: qsTrId("panel.gallery.backToHome")
         glyph: String.fromCodePoint(0xF004D)
         onClicked: gallery.edit.gallery = false
     }
@@ -94,7 +94,7 @@ Rectangle {
         verticalAlignment: Text.AlignVCenter
         size: 17
         bold: true
-        text: qsTr("Add widget")
+        text: qsTrId("panel.gallery.addWidget")
     }
 
     FadeScroll {

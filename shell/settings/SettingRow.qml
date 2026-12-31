@@ -20,7 +20,7 @@ Item {
     // says so and takes no input.
     property string nixKey
     property bool byNix: IslaState.nixSets(nixKey)
-    readonly property string line: byNix ? qsTr("Set in the Nix configuration") : sub
+    readonly property string line: byNix ? qsTrId("settings.settingRow.setInTheNixConfiguration") : sub
     default property alias control: slot.data
 
     readonly property int padLeft: indent ? 22 : 10

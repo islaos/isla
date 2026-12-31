@@ -13,7 +13,7 @@ Sheet {
 
     property string remote: ""
     property string dir: ""
-    property string verb: qsTr("Choose")
+    property string verb: qsTrId("files.folderPicker.choose")
     property var then: null
     property var folders: []
     property string error: ""
@@ -48,7 +48,7 @@ Sheet {
             if (ok)
                 sheet.folders = result.entries.filter(e => e.dir).map(e => e.name);
             else
-                sheet.error = result === "drive:offline" ? qsTr("No internet connection") : (result === "drive:signedOut" ? qsTr("%1 is signed out").arg(Files.drive.labelOf(sheet.remote)) : String(result));
+                sheet.error = result === "drive:offline" ? qsTrId("files.folderPicker.noInternetConnection") : (result === "drive:signedOut" ? qsTrId("files.folderPicker.isSignedOut").arg(Files.drive.labelOf(sheet.remote)) : String(result));
         });
     }
 
@@ -91,7 +91,7 @@ Sheet {
 
     SheetHead {
         glyph: FileIcons.gdrive
-        title: qsTr("Choose a folder in Drive")
+        title: qsTrId("files.folderPicker.chooseAFolderInDrive")
         sub: Files.drive.labelOf(sheet.remote)
     }
 

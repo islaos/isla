@@ -22,7 +22,7 @@ SizedWidget {
             glyph: Theme.glyph.focus
             glyphColor: widget.tone
             value: Words.short(Focus, FocusUnlock)
-            title: qsTr("Focus")
+            title: qsTrId("glances.focusWidget.focus")
         }
     }
 

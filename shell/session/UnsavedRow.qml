@@ -49,7 +49,7 @@ Rectangle {
         maximumLineCount: 2
         elide: Text.ElideRight
         textFormat: Text.StyledText
-        text: Sentence.fill(qsTr("<b>%1</b> has unsaved changes in %2"), [Unsaved.escape(row.app), Unsaved.escape(row.file)])
+        text: Sentence.fill(qsTrId("session.unsavedRow.bBHasUnsavedChanges"), [Unsaved.escape(row.app), Unsaved.escape(row.file)])
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.ink

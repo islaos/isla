@@ -53,7 +53,7 @@ Item {
 
                 width: (large.width - 28 - 6 * (large.places.length - 1)) / large.places.length
                 text: Vpn.name(modelData)
-                label: qsTr("Connect to %1").arg(Vpn.name(modelData))
+                label: qsTrId("glances.vpnPlaces.connectTo").arg(Vpn.name(modelData))
                 tinted: Vpn.on && Vpn.countryId === modelData
                 clip: true
                 onClicked: Vpn.connect(modelData)

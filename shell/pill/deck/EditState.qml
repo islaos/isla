@@ -36,7 +36,7 @@ QtObject {
         order = names.filter(n => Glances.def(n) !== null && (IslaState.glanceNames.includes(n) || IslaState.glanceOptional.includes(n)));
         pill = IslaState.glancePill.filter(n => order.includes(n) && n !== "home");
         on = true;
-        d.say(qsTr("Edit mode: drag to reorder, the eye puts a glance in the pill or on Home only, Done applies"));
+        d.say(qsTrId("pill.editState.editModeDragToReorder"));
     }
 
     // Moves the chip `name` to slot `to`; the others close ranks.
@@ -54,7 +54,7 @@ QtObject {
             return;
         const was = pill.includes(name);
         pill = was ? pill.filter(n => n !== name) : pill.concat([name]);
-        const sentence = !was ? qsTr("%1 shown in pill") : IslaState.glanceOptional.includes(name) ? qsTr("%1 hidden") : qsTr("%1 on Home only");
+        const sentence = !was ? qsTrId("pill.editState.shownInPill") : IslaState.glanceOptional.includes(name) ? qsTrId("pill.editState.hidden") : qsTrId("pill.editState.onHomeOnly");
         deck.say(Fill.fill(sentence, [def.label]));
     }
 
@@ -75,6 +75,6 @@ QtObject {
         if (d.indexOf(was) < 0)
             d.jumpTo("home");
         const shown = order.filter(n => inPill(n)).map(n => Glances.def(n).label);
-        d.say(Fill.fill(qsTr("In the pill: %1"), [shown.join(", ")]));
+        d.say(Fill.fill(qsTrId("pill.editState.inThePill"), [shown.join(", ")]));
     }
 }

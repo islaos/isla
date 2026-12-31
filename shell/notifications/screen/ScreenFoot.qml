@@ -36,7 +36,7 @@ Reveal {
 
             anchors.verticalCenter: parent.verticalCenter
             glyph: Theme.glyph.clearAll
-            text: qsTr("Clear history")
+            text: qsTrId("notifications.screenFoot.clearHistory")
             onClicked: foot.view.clearAll()
         }
     }

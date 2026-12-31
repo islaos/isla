@@ -1,0 +1,14 @@
+{
+  "camera.cameraNotice.cameraBusy": "Câmera ocupada",
+  "camera.cameraNotice.cameraUnavailable": "Câmera indisponível",
+  "camera.cameraNotice.closeTheAppUsingIt": "Feche o app que a usa. Tentando de novo.",
+  "camera.cameraNotice.noCamera": "Sem câmera",
+  "camera.cameraNotice.noCameraFound": "Nenhuma câmera encontrada",
+  "camera.cameraNotice.plugOneInAndIt": "Conecte uma e ela aparece aqui.",
+  "camera.cameraNotice.starting": "Iniciando",
+  "camera.cameraNotice.startingCamera": "Iniciando a câmera",
+  "camera.cameraPill.cameraSettings": "Configurações da câmera",
+  "camera.cameraPill.closeCamera": "Fechar a câmera",
+  "camera.cameraPill.mirrorPicture": "Espelhar a imagem",
+  "camera.cameraPill.nextShape": "Próximo formato"
+}

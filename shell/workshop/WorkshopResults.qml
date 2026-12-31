@@ -101,7 +101,7 @@ Item {
         x: 4
         y: results.gridHeight + 8
         width: parent.width - 8
-        label: qsTr("Loading more")
+        label: qsTrId("workshop.workshopResults.loadingMore")
         visible: Workshop.searching && Workshop.results.count > 0
     }
 
@@ -121,7 +121,7 @@ Item {
         y: results.gridHeight + 8
         visible: results.filled && Workshop.error !== ""
         small: true
-        text: qsTr("Try again")
+        text: qsTrId("workshop.workshopResults.tryAgain")
         glyph: Theme.glyph.reload
         focused: results.retryFocused
         onClicked: Workshop.loadMore()
@@ -136,7 +136,7 @@ Item {
         topPadding: 8
         wrapMode: Text.WordWrap
         lineHeight: 1.5
-        text: Workshop.query !== "" ? qsTr("No Workshop video matches. Try other words.") : qsTr("The Workshop has no videos to show.")
+        text: Workshop.query !== "" ? qsTrId("workshop.workshopResults.noWorkshopVideoMatchesTry") : qsTrId("workshop.workshopResults.theWorkshopHasNoVideos")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim

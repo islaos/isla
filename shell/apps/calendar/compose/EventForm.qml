@@ -103,7 +103,7 @@ FocusScope {
         x: 14
         y: 4
         width: parent.width - 28
-        title: form.f.id ? qsTr("Edit event") : qsTr("New event")
+        title: form.f.id ? qsTrId("calendar.eventForm.editEvent") : qsTrId("calendar.eventForm.newEvent")
         glyph: form.f.id ? G.pencil : G.calPlus
         onClose: form.cancel()
     }

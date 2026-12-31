@@ -30,7 +30,7 @@ Rectangle {
     color: base
 
     Accessible.role: Accessible.Button
-    Accessible.name: qsTr("Plays on %1, move to the next output").arg(device)
+    Accessible.name: qsTrId("control.routeChip.playsOnMoveToThe").arg(device)
     Accessible.onPressAction: chip.clicked()
 
     HoverFill {

@@ -25,7 +25,7 @@ ControlPage {
     readonly property bool inUse: InUse.any
     readonly property bool brightness: Ddc.usable.length > 0
 
-    title: qsTr("Control center")
+    title: qsTrId("control.frontPage.controlCenter")
     sub: IslaState.keyText("control") // i18n: not text
     glyph: Theme.glyph.tune
     trailing: Component {
@@ -102,10 +102,10 @@ ControlPage {
             readonly property int stop: page.view.keys.indexIn("sliders")
 
             glyph: SystemStatus.volumeGlyph
-            buttonLabel: SystemStatus.muted ? qsTr("Unmute") : qsTr("Mute")
-            sliderLabel: qsTr("Volume")
+            buttonLabel: SystemStatus.muted ? qsTrId("control.frontPage.unmute") : qsTrId("control.frontPage.mute")
+            sliderLabel: qsTrId("control.frontPage.volume")
             value: SystemStatus.muted ? 0 : SystemStatus.volume
-            link: SystemStatus.audioReady ? Audio.name(SystemStatus.sink) : qsTr("Sound")
+            link: SystemStatus.audioReady ? Audio.name(SystemStatus.sink) : qsTrId("control.frontPage.sound")
             focusedPart: ["button", "slider", "link"][stop] ?? ""
             onButtonClicked: SystemStatus.toggleMute()
             onMoved: v => SystemStatus.setVolume(v)
@@ -119,11 +119,11 @@ ControlPage {
 
             visible: page.brightness
             glyph: Theme.glyph.brightness
-            buttonLabel: qsTr("Display")
-            sliderLabel: qsTr("Brightness, every monitor")
+            buttonLabel: qsTrId("control.frontPage.display")
+            sliderLabel: qsTrId("control.frontPage.brightnessEveryMonitor")
             value: Ddc.level() / 100
             sliderEnabled: Ddc.known
-            link: Ddc.usable.length === 2 ? qsTr("Both monitors") : Ddc.usable.length > 2 ? qsTr("All monitors") : qsTr("Display")
+            link: Ddc.usable.length === 2 ? qsTrId("control.frontPage.bothMonitors") : Ddc.usable.length > 2 ? qsTrId("control.frontPage.allMonitors") : qsTrId("control.frontPage.display")
             focusedPart: ["button", "slider", "link"][stop] ?? ""
             onButtonClicked: page.view.go("display")
             onMoved: v => Ddc.setAll(v * 100)

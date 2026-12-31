@@ -34,7 +34,7 @@ CompactRow {
     CalText {
         size: 13.5
         color: Theme.inkDim
-        text: Fill.fill(qsTr("· started %1"), [Fmt.rel(LiveMeeting.lead)])
+        text: Fill.fill(qsTrId("glances.lateMinRow.started"), [Fmt.rel(LiveMeeting.lead)])
     }
     AccountMark {
         event: lateMin.event
@@ -45,7 +45,7 @@ CompactRow {
         accent: true
         glyphSize: 14
         glyph: CalGlyph.video
-        label: qsTr("Join")
+        label: qsTrId("glances.lateMinRow.join")
         onClicked: Calendar.join(lateMin.event.id)
     }
 }

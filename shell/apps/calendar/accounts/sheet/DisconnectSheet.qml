@@ -40,7 +40,7 @@ Rectangle {
         }
         CalendarStore.setConnected(a.id, false);
         if (view)
-            view.toast(qsTr("%1 disconnected from Isla").arg(a.label));
+            view.toast(qsTrId("calendar.disconnectSheet.disconnectedFromIsla").arg(a.label));
         close();
     }
 
@@ -79,7 +79,7 @@ Rectangle {
         }
         Text {
             width: parent.width
-            text: qsTr("Disconnect %1 from Isla?").arg(sheet.account ? sheet.account.label : "")
+            text: qsTrId("calendar.disconnectSheet.disconnectFromIsla").arg(sheet.account ? sheet.account.label : "")
             wrapMode: Text.Wrap
             font.family: Theme.font
             font.pixelSize: Theme.fs(16)
@@ -91,7 +91,7 @@ Rectangle {
         }
         BodyText {
             width: parent.width
-            text: qsTr("The account stays in GNOME Online Accounts; Isla stops reading and showing its calendars. Its events disappear from here.")
+            text: qsTrId("calendar.disconnectSheet.theAccountStaysInGnome")
         }
         Item {
             width: parent.width
@@ -104,13 +104,13 @@ Rectangle {
 
                 ActionButton {
                     ghost: true
-                    text: qsTr("Cancel")
+                    text: qsTrId("calendar.disconnectSheet.cancel")
                     keyCap: "Esc" // i18n: not text
                     onClicked: sheet.close()
                 }
                 ActionButton {
                     danger: true
-                    text: qsTr("Disconnect")
+                    text: qsTrId("calendar.disconnectSheet.disconnect")
                     onClicked: sheet.disconnect()
                 }
             }

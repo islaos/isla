@@ -47,7 +47,7 @@ Item {
             anchors.left: spinner.right
             anchors.leftMargin: 8
             anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("Waiting for Online Accounts…")
+            text: qsTrId("calendar.panelFooter.waitingForOnlineAccounts")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
@@ -59,7 +59,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             small: true
             ghost: true
-            text: qsTr("Cancel")
+            text: qsTrId("calendar.panelFooter.cancel")
             onClicked: footer.cancel()
         }
     }
@@ -71,7 +71,7 @@ Item {
         ghost: true
         padStart: 8
         glyph: Icons.plus
-        text: qsTr("Connect another account")
+        text: qsTrId("calendar.panelFooter.connectAnotherAccount")
         onClicked: footer.add()
     }
 
@@ -95,7 +95,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("Default account: %1").arg(footer.defaultAccount ? footer.defaultAccount.label : "")
+                text: qsTrId("calendar.panelFooter.defaultAccount").arg(footer.defaultAccount ? footer.defaultAccount.label : "")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: chipMouse.containsMouse ? Theme.ink : Theme.inkFaint
@@ -125,7 +125,7 @@ Item {
         visible: footer.menuOpen
         items: [
             {
-                header: qsTr("Where new events are created")
+                header: qsTrId("calendar.panelFooter.whereNewEventsAreCreated")
             }
         ].concat(footer.choices.map(a => ({
                     glyph: a.glyph,

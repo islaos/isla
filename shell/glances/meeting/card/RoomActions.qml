@@ -32,7 +32,7 @@ RowLayout {
         size: "lg"
         look: "accent"
         glyph: CalGlyph.video
-        text: qsTr("Join")
+        text: qsTrId("glances.roomActions.join")
         pulse: acts.pulse
         onClicked: {
             const id = acts.event.id;
@@ -44,7 +44,7 @@ RowLayout {
         size: "lg"
         pad: 16
         textSize: 13.5
-        text: acts.late ? qsTr("Dismiss") : qsTr("Snooze 1 min")
+        text: acts.late ? qsTrId("glances.roomActions.dismiss") : qsTrId("glances.roomActions.snooze1Min")
         onClicked: {
             const id = acts.event.id;
             acts.answer(acts.late ? () => Calendar.dismiss(id) : () => Calendar.snooze(id, 1));
@@ -56,7 +56,7 @@ RowLayout {
         pad: 16
         textSize: 13.5
         look: "ghost"
-        text: qsTr("Decline")
+        text: qsTrId("glances.roomActions.decline")
         onClicked: LiveMeeting.startDecline(acts.event.id)
     }
 
@@ -66,7 +66,7 @@ RowLayout {
         size: "lg"
         look: "accent"
         glyph: acts.lateNote ? CalGlyph.send : CalGlyph.close
-        text: acts.lateNote ? qsTr("Notify and join later") : LiveMeeting.note !== "" ? qsTr("Decline and send") : qsTr("Decline")
+        text: acts.lateNote ? qsTrId("glances.roomActions.notifyAndJoinLater") : LiveMeeting.note !== "" ? qsTrId("glances.roomActions.declineAndSend") : qsTrId("glances.roomActions.decline")
         onClicked: {
             const id = acts.event.id, note = LiveMeeting.note;
             if (acts.lateNote)
@@ -81,7 +81,7 @@ RowLayout {
         pad: 16
         textSize: 13.5
         look: "ghost"
-        text: qsTr("Back")
+        text: qsTrId("glances.roomActions.back")
         onClicked: LiveMeeting.clearDecline()
     }
 }

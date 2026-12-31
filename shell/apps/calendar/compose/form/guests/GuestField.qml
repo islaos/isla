@@ -103,7 +103,7 @@ Column {
                 selectionColor: Theme.accent
                 selectedTextColor: Theme.inkOnAccent
                 renderType: Theme.textRendering
-                Accessible.name: qsTr("Guests")
+                Accessible.name: qsTrId("calendar.guestField.guests")
                 Keys.onPressed: event => {
                     field.keyPressed(event);
                     if (event.accepted)
@@ -121,7 +121,7 @@ Column {
                     x: 6
                     anchors.verticalCenter: parent.verticalCenter
                     visible: input.text === "" && field.guests.length === 0
-                    text: qsTr("Guests (name or email)")
+                    text: qsTrId("calendar.guestField.guestsNameOrEmail")
                     font: input.font
                     color: Theme.inkFaint
                     renderType: Theme.textRendering
@@ -132,10 +132,10 @@ Column {
     Suggestions {
         width: parent.width
         visible: field.query !== ""
-        label: field.account ? qsTr("People from %1").arg(field.account.label) : ""
+        label: field.account ? qsTrId("calendar.guestField.peopleFrom").arg(field.account.label) : ""
         people: field.matches
         byEmail: field.byEmail ? input.text.trim() : ""
-        none: field.account ? qsTr("No one in %1 by that name. Type the email.").arg(field.account.label) : ""
+        none: field.account ? qsTrId("calendar.guestField.noOneInByThat").arg(field.account.label) : ""
         onPicked: p => field.addGuest(p)
     }
 }

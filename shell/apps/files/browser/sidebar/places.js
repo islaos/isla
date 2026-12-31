@@ -5,12 +5,16 @@
 // `places` is Files.places; `picking` hides the Google Drive group.
 // The core names Home, Recent and Trash in English; other places carry their folder's or device's name.
 function named(place) {
-    const names = { home: qsTr("Home"), recent: qsTr("Recent"), trash: qsTr("Trash") };
+    const names = {
+        home: qsTrId("files.places.home"),
+        recent: qsTrId("files.places.recent"),
+        trash: qsTrId("files.places.trash"),
+    };
     return Object.assign({}, place, { name: names[place.kind] });
 }
 
 function mountError(name, result) {
-    return Fill.fill(qsTr("Could not mount %1: %2"), [name, result]);
+    return Fill.fill(qsTrId("files.places.couldNotMount"), [name, result]);
 }
 
 function groups(places, picking) {
@@ -29,7 +33,7 @@ function groups(places, picking) {
     if (trash) drives.push(trash);
     if (!accounts.length)
         accounts.push({
-            name: qsTr("Connect account"),
+            name: qsTrId("files.places.connectAccount"),
             path: "",
             icon: "plus",
             kind: "connect",
@@ -43,12 +47,12 @@ function groups(places, picking) {
     ];
     if (folders.length)
         list.push({
-            title: qsTr("Folders"),
+            title: qsTrId("files.places.folders"),
             places: folders,
         });
     if (drives.length)
         list.push({
-            title: qsTr("Drives"),
+            title: qsTrId("files.places.drives"),
             places: drives,
         });
     if (!picking)
@@ -57,10 +61,10 @@ function groups(places, picking) {
             places: accounts,
         });
     list.push({
-        title: qsTr("Devices"),
+        title: qsTrId("files.places.devices"),
         places: [
             {
-                name: qsTr("Scanner"),
+                name: qsTrId("files.places.scanner"),
                 path: "",
                 icon: "scanner",
                 kind: "scanner",

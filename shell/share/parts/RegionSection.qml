@@ -16,7 +16,7 @@ Item {
         shown: section.shown
         delay: 180
         y: -height - 8
-        text: qsTr("Region")
+        text: qsTrId("share.regionSection.region")
     }
 
     Reveal {
@@ -30,8 +30,8 @@ Item {
         WindowRow {
             width: parent.width
             glyph: Theme.glyph.selectionDrag
-            title: qsTr("Select a region")
-            detail: qsTr("Drag over any screen")
+            title: qsTrId("share.regionSection.selectARegion")
+            detail: qsTrId("share.regionSection.dragOverAnyScreen")
             selected: section.selected
             onPicked: section.picked()
             onShared: section.shared()

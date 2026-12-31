@@ -26,14 +26,14 @@ TempRow {
 
     function title() {
         if (busy)
-            return qsTr("Another screen tool is running");
+            return qsTrId("glances.toolRow.anotherScreenToolIsRunning");
         if (failed)
-            return picked ? qsTr("Could not pick a color") : qsTr("Could not read text");
+            return picked ? qsTrId("glances.toolRow.couldNotPickAColor") : qsTrId("glances.toolRow.couldNotReadText");
         if (picked)
             return note.hex;
         if (empty)
-            return qsTr("No text found");
-        return qsTr("%n line(s) copied", "", note.lines);
+            return qsTrId("glances.toolRow.noTextFound");
+        return qsTrId("glances.toolRow.nLineSCopied", note.lines);
     }
 
     Row {
@@ -74,7 +74,7 @@ TempRow {
             visible: !row.failed && !row.empty && !row.busy
             size: 12
             color: Theme.inkDim
-            text: row.picked ? qsTr("copied, also rgb and hsl") : "por, eng" // i18n: not text
+            text: row.picked ? qsTrId("glances.toolRow.copiedAlsoRgbAndHsl") : "por, eng" // i18n: not text
         }
 
         Item {

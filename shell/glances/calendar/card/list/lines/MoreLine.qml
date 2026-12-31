@@ -24,8 +24,8 @@ Item {
         text: {
             const n = root.line.count ?? 0;
             if (root.line.which === "past")
-                return qsTr("%n earlier", "", n);
-            return root.line.which === "later" ? qsTr("+%n later", "", n) : qsTr("+%n tomorrow", "", n);
+                return qsTrId("glances.moreLine.nEarlier", n);
+            return root.line.which === "later" ? qsTrId("glances.moreLine.nLater", n) : qsTrId("glances.moreLine.nTomorrow", n);
         }
     }
     MouseArea {

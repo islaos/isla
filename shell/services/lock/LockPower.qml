@@ -69,7 +69,7 @@ Singleton {
         if (ok)
             action = "";
         else
-            error = message || qsTr("logind refused");
+            error = message || qsTrId("lock.lockPower.logindRefused");
     }
 
     Timer {

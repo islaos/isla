@@ -28,7 +28,7 @@ Item {
 
             size: 12.5
             color: Theme.inkDim
-            text: qsTr("Overlaps %1").arg(Fmt.hm(clash.modelData.start))
+            text: qsTrId("glances.peekConflict.overlaps").arg(Fmt.hm(clash.modelData.start))
         }
         CalText {
             width: Math.max(0, Math.min(implicitWidth, clash.width - 14 - at.implicitWidth - who.implicitWidth - 14 - 32))

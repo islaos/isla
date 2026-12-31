@@ -50,14 +50,14 @@ ControlPage {
         delay: 80
 
         Caption {
-            text: qsTr("Layouts, in order")
+            text: qsTrId("settings.keyboardPage.layoutsInOrder")
         }
 
         LoadingBar {
             x: 12
             width: parent.width - 24
             visible: !Layouts.loaded
-            label: qsTr("Reading the layouts")
+            label: qsTrId("settings.keyboardPage.readingTheLayouts")
         }
 
         Repeater {
@@ -79,7 +79,7 @@ ControlPage {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: page.active(layoutRow.modelData)
-                        text: qsTr("Active")
+                        text: qsTrId("settings.keyboardPage.active")
                         font.family: Theme.font
                         font.pixelSize: Theme.fs(12)
                         font.weight: Font.Bold
@@ -92,7 +92,7 @@ ControlPage {
                         visible: layoutRow.index > 0
                         small: true
                         available: !page.locked
-                        text: qsTr("Move up")
+                        text: qsTrId("settings.keyboardPage.moveUp")
                         focused: page.view.keys.indexIn("order") === layoutRow.index - 1
                         onClicked: Layouts.moveUp(layoutRow.index)
                     }
@@ -101,8 +101,8 @@ ControlPage {
         }
 
         InfoRow {
-            title: qsTr("Next layout")
-            sub: qsTr("Shows the layout on the island")
+            title: qsTrId("settings.keyboardPage.nextLayout")
+            sub: qsTrId("settings.keyboardPage.showsTheLayoutOnThe")
 
             Keycap {
                 keys: "Super+Space" // i18n: not text
@@ -110,7 +110,7 @@ ControlPage {
         }
 
         Hint {
-            text: page.locked ? qsTr("Set in the Nix configuration") : qsTr("The first layout is the one a new keyboard starts with. Your order holds until the Nix config lists other layouts.")
+            text: page.locked ? qsTrId("settings.keyboardPage.setInTheNixConfiguration") : qsTrId("settings.keyboardPage.theFirstLayoutIsThe")
         }
     }
 }

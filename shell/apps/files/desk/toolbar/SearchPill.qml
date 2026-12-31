@@ -38,7 +38,7 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("Search")
+            text: qsTrId("files.searchPill.search")
             elide: Text.ElideRight
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
@@ -58,7 +58,7 @@ Item {
         visible: !pill.wide
         diameter: 36
         glyph: FileIcons.search
-        label: qsTr("Search")
+        label: qsTrId("files.searchPill.search")
         on: pill.desk.searching
         onClicked: pill.activated()
     }

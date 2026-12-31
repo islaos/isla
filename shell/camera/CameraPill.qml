@@ -61,7 +61,7 @@ Rectangle {
 
             visible: pill.room >= 3
             glyph: Theme.glyph.shapes
-            label: qsTr("Next shape")
+            label: qsTrId("camera.cameraPill.nextShape")
             onClicked: FloatingCamera.nextShape()
         }
         PillKey {
@@ -69,7 +69,7 @@ Rectangle {
 
             visible: pill.room >= 4
             glyph: Theme.glyph.flipHorizontal
-            label: qsTr("Mirror picture")
+            label: qsTrId("camera.cameraPill.mirrorPicture")
             checkable: true
             toggled: FloatingCamera.settings.mirror
             onClicked: FloatingCamera.set("mirror", !FloatingCamera.settings.mirror)
@@ -78,14 +78,14 @@ Rectangle {
             id: settings
 
             glyph: Theme.glyph.settings
-            label: qsTr("Camera settings")
+            label: qsTrId("camera.cameraPill.cameraSettings")
             onClicked: SettingsApp.open("", "camera")
         }
         PillKey {
             id: close
 
             glyph: Theme.glyph.close
-            label: qsTr("Close camera")
+            label: qsTrId("camera.cameraPill.closeCamera")
             onClicked: FloatingCamera.hide()
         }
     }

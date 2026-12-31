@@ -15,6 +15,7 @@
   stdenv,
   cmake,
   ninja,
+  python3,
   qt6,
   libGL,
   unicode-emoji,
@@ -33,6 +34,8 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     cmake
     ninja
+    # Turns i18n's text files into Qt's catalogs.
+    python3
     qt6.qttools
   ];
   buildInputs = [

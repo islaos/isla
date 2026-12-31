@@ -109,7 +109,7 @@ Singleton {
                 done(ok, message);
         };
         if (!IslaSystem.available) {
-            reply(false, qsTr("isla-system is not running."));
+            reply(false, qsTrId("power.session.islaSystemIsNotRunning"));
             return;
         }
         IslaSystem.request("session", {

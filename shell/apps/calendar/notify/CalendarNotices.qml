@@ -76,7 +76,7 @@ Singleton {
     }
 
     function invite(e) {
-        post(e, icon("email_outline", e.color), qsTr("Invite: %1").arg(e.title), Notices.inviteBody(e), [["accepted", qsTr("Yes")], ["tentative", qsTr("Maybe")], ["declined", qsTr("No")]]);
+        post(e, icon("email_outline", e.color), qsTrId("calendar.calendarNotices.invite").arg(e.title), Notices.inviteBody(e), [["accepted", qsTrId("calendar.calendarNotices.yes")], ["tentative", qsTrId("calendar.calendarNotices.maybe")], ["declined", qsTrId("calendar.calendarNotices.no")]]);
     }
 
     function post(e, ic, summary, body, actions) {
@@ -99,7 +99,7 @@ Singleton {
                     at: at
                 }
             ]);
-            CalendarStore.saved(qsTr("I'll remind you at %1").arg(Dates.hm(at)));
+            CalendarStore.saved(qsTrId("calendar.calendarNotices.illRemindYouAt").arg(Dates.hm(at)));
             check();
         } else if (key === "accepted" || key === "tentative" || key === "declined")
             CalendarStore.rsvp(eventId, key, "", e ? e.accountId : "", null);

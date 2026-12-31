@@ -16,26 +16,33 @@ const G = {
 
 // `t` is the TimerService singleton.
 function head(t) {
-    if (t.state === "done") return Object.assign({ glyph: G.bell }, Emphasis.split(qsTr("%1 *done*"), [t.label]));
-    if (t.state === "idle") return Object.assign({ glyph: G.idle }, Emphasis.split(qsTr("Timer *stopped*")));
-    const sentence = t.state === "running" ? qsTr("%1, *%2* left") : qsTr("%1, *%2* (paused)");
+    if (t.state === "done")
+        return Object.assign({ glyph: G.bell }, Emphasis.split(qsTrId("glances.actions.done"), [t.label]));
+    if (t.state === "idle")
+        return Object.assign({ glyph: G.idle }, Emphasis.split(qsTrId("glances.actions.timerStopped")));
+    const sentence = t.state === "running" ? qsTrId("glances.actions.left") : qsTrId("glances.actions.paused");
     return Object.assign({ glyph: G.timer }, Emphasis.split(sentence, [t.label, Fmt.face(t.remaining)]));
 }
 
 function idleRows(t) {
     const start = (min) => () => t.start(min * 60000);
     return [
-        { label: qsTr("Start 5 min"), glyph: G.play, run: start(5) },
-        { label: qsTr("10 min"), glyph: G.play, run: start(10) },
-        { label: qsTr("25 min"), glyph: G.play, hint: qsTr("Pomodoro"), run: start(25) },
+        { label: qsTrId("glances.actions.start5Min"), glyph: G.play, run: start(5) },
+        { label: qsTrId("glances.actions.10Min"), glyph: G.play, run: start(10) },
+        {
+            label: qsTrId("glances.actions.25Min"),
+            glyph: G.play,
+            hint: qsTrId("glances.actions.pomodoro"),
+            run: start(25),
+        },
     ];
 }
 
 function doneRows(t) {
     return [
-        { label: qsTr("Stop the alarm"), glyph: G.stop, run: () => t.stopAlarm() },
-        { label: qsTr("+1 min"), glyph: G.plus, run: () => t.addMinute() },
-        { label: qsTr("Repeat 5 min"), glyph: G.restart, run: () => t.start(5 * 60000) },
+        { label: qsTrId("glances.actions.stopTheAlarm"), glyph: G.stop, run: () => t.stopAlarm() },
+        { label: qsTrId("glances.actions.1Min"), glyph: G.plus, run: () => t.addMinute() },
+        { label: qsTrId("glances.actions.repeat5Min"), glyph: G.restart, run: () => t.start(5 * 60000) },
     ];
 }
 
@@ -43,13 +50,13 @@ function runningRows(t) {
     const running = t.state === "running";
     return [
         {
-            label: running ? qsTr("Pause") : qsTr("Resume"),
+            label: running ? qsTrId("glances.actions.pause") : qsTrId("glances.actions.resume"),
             glyph: running ? G.pause : G.play,
             keep: true,
             run: () => t.togglePause(),
         },
-        { label: qsTr("+1 min"), glyph: G.plus, keep: true, run: () => t.addMinute() },
-        { label: qsTr("Reset"), glyph: G.restart, hint: Fmt.face(t.duration), run: () => t.reset() },
+        { label: qsTrId("glances.actions.1Min"), glyph: G.plus, keep: true, run: () => t.addMinute() },
+        { label: qsTrId("glances.actions.reset"), glyph: G.restart, hint: Fmt.face(t.duration), run: () => t.reset() },
     ];
 }
 

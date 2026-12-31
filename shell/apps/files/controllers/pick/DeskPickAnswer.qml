@@ -35,7 +35,7 @@ QtObject {
     // would.
     function open(entries) {
         if (pick.folder.isTrash) {
-            pick.toast(qsTr("Restore it from the Trash first"));
+            pick.toast(qsTrId("files.deskPickAnswer.restoreItFromTheTrash"));
             return;
         }
         const files = pick.folders ? [] : entries.filter(e => e && !e.dir);

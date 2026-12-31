@@ -1,0 +1,12 @@
+{
+  "greeter.greeterChip.keyboardLayout": "Keyboard layout %1",
+  "greeter.greeterFooter.opensThePowerMenu": "Opens the power menu",
+  "greeter.greeterFooter.power": "Power",
+  "greeter.greeterForm.signIn": "Sign in",
+  "greeter.greeterForm.signingIn": "Signing in",
+  "greeter.greeterMenu.restart": "Restart",
+  "greeter.greeterMenu.shutDown": "Shut down",
+  "greeter.greeterMenu.sleep": "Sleep",
+  "greeter.greeterWho.signingInAs": "Signing in as %1",
+  "greeter.greeterWho.switchAccount": "%1, switch account"
+}

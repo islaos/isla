@@ -56,7 +56,7 @@ Reveal {
                 color: Theme.inkDim
                 elide: Text.ElideRight
                 textFormat: Text.StyledText
-                text: Markup.tint(Fill.fill(qsTr("started %1"), [Fmt.rel(LiveMeeting.lead)]), Theme.danger, true) + " · Google Meet" // i18n: not text
+                text: Markup.tint(Fill.fill(qsTrId("glances.lateRow.started"), [Fmt.rel(LiveMeeting.lead)]), Theme.danger, true) + " · Google Meet" // i18n: not text
             }
         }
 
@@ -64,7 +64,7 @@ Reveal {
             size: "md"
             look: "accent"
             glyph: CalGlyph.video
-            text: qsTr("Join")
+            text: qsTrId("glances.lateRow.join")
             pulse: true
             onClicked: Calendar.join(late.event.id)
         }
@@ -73,7 +73,7 @@ Reveal {
             bare: true
             dim: true
             glyph: CalGlyph.close
-            label: qsTr("Dismiss")
+            label: qsTrId("glances.lateRow.dismiss")
             onClicked: Calendar.dismiss(late.event.id)
         }
     }

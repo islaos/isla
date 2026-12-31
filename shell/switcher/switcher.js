@@ -29,7 +29,9 @@ function tabOrder(sorted) {
 
 // A group's label: "Workspace 3", or "Minimized".
 function label(ws) {
-    return ws.name === minimized ? qsTr("Minimized") : qsTr("Workspace %1").arg(ws.name);
+    return ws.name === minimized
+        ? qsTrId("switcher.switcher.minimized")
+        : qsTrId("switcher.switcher.workspace").arg(ws.name);
 }
 
 // The first selection: the window after the focused one (`delta` 1) or

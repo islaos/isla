@@ -24,7 +24,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         visible: band.laneCount > 0
         horizontalAlignment: Text.AlignRight
-        text: qsTr("all day")
+        text: qsTrId("calendar.allDayBand.allDay")
         font.family: Theme.font
         font.pointSize: Theme.pt(10.5)
         color: Theme.inkFaint

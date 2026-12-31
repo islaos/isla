@@ -119,7 +119,7 @@ Column {
 
         PillButton {
             width: (parent.width - 8) / 2
-            text: qsTr("Cancel")
+            text: qsTrId("lock.lockCountdown.cancel")
             available: !LockPower.running
             onClicked: LockPower.cancel()
         }

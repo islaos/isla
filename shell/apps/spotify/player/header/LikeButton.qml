@@ -18,7 +18,7 @@ KeyButton {
     dim: true
     lit: Spotify.liked
     checkable: true
-    label: episode ? (Spotify.liked ? qsTr("Remove from Your Episodes") : qsTr("Save episode")) : (Spotify.liked ? qsTr("Remove from Liked Songs") : qsTr("Save to Liked Songs"))
+    label: episode ? (Spotify.liked ? qsTrId("spotify.likeButton.removeFromYourEpisodes") : qsTrId("spotify.likeButton.saveEpisode")) : (Spotify.liked ? qsTrId("spotify.likeButton.removeFromLikedSongs") : qsTrId("spotify.likeButton.saveToLikedSongs"))
     glyph: episode ? (Spotify.liked ? Icons.bookmark : Icons.bookmarkOutline) : (Spotify.liked ? Icons.heart : Icons.heartOutline)
     keyHint: "Ctrl L" // i18n: not text
     hintSide: "right"

@@ -42,7 +42,7 @@ Item {
 
         Text {
             width: parent.width
-            text: qsTr("Workspaces")
+            text: qsTrId("overview.overviewHead.workspaces")
             elide: Text.ElideRight
             font.family: Theme.font
             font.pixelSize: Theme.fs(15)
@@ -53,7 +53,7 @@ Item {
 
         Text {
             width: parent.width
-            text: qsTr("Drag a window onto a workspace to move it.")
+            text: qsTrId("overview.overviewHead.dragAWindowOntoA")
             elide: Text.ElideRight
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -71,25 +71,25 @@ Item {
 
         Keycap {
             //: The arrow keys, on a keycap.
-            key: qsTr("Arrows")
+            key: qsTrId("overview.overviewHead.arrows")
         }
         Hint {
             //: After the arrow keys: what they do.
-            text: qsTr("move")
+            text: qsTrId("overview.overviewHead.move")
         }
         Keycap {
             key: "Enter" // i18n: not text
         }
         Hint {
             //: After the Enter key: it goes to the selected workspace.
-            text: qsTr("go")
+            text: qsTrId("overview.overviewHead.go")
         }
         Keycap {
             key: "Esc" // i18n: not text
         }
         Hint {
             //: After the Esc key: what it does.
-            text: qsTr("close")
+            text: qsTrId("overview.overviewHead.close")
         }
     }
 }

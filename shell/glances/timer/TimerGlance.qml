@@ -9,7 +9,7 @@ import "actions.js" as Actions
 // (SPEC 3.1).
 GlanceDef {
     name: "timer" // i18n: not text
-    label: qsTr("Timer")
+    label: qsTrId("glances.timerGlance.timer")
     glyph: String.fromCodePoint(0xF13AB)
     busyGuard: TimerService.state === "running" || TimerService.state === "done"
     liveRank: TimerService.state === "running" || TimerService.state === "paused" ? 10 : 0

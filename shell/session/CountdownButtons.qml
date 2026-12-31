@@ -21,7 +21,7 @@ Reveal {
 
         PillButton {
             width: (parent.width - 8) / 2
-            text: qsTr("Cancel")
+            text: qsTrId("session.countdownButtons.cancel")
             focused: buttons.focusIndex === 0
             available: !Session.running
             onClicked: Session.cancel()

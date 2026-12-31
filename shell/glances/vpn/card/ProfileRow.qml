@@ -24,7 +24,7 @@ Rectangle {
     color: current ? Theme.accentTint : mouse.containsMouse ? Theme.fill : "transparent"
 
     Accessible.role: Accessible.Button
-    Accessible.name: !inUse ? modelData.name : Vpn.on ? qsTr("%1, connected").arg(modelData.name) : qsTr("%1, connecting").arg(modelData.name)
+    Accessible.name: !inUse ? modelData.name : Vpn.on ? qsTrId("glances.profileRow.connected").arg(modelData.name) : qsTrId("glances.profileRow.connecting").arg(modelData.name)
     Accessible.onPressAction: row.picked()
 
     Glyph {
@@ -69,7 +69,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             size: 12
             color: Theme.accent
-            text: qsTr("Connecting")
+            text: qsTrId("glances.profileRow.connecting2")
             visible: !Vpn.on
         }
     }

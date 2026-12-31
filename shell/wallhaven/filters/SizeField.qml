@@ -68,7 +68,7 @@ Rectangle {
         selectedTextColor: Theme.ink
         clip: true
 
-        Accessible.name: qsTr("Size, width by height")
+        Accessible.name: qsTrId("wallhaven.sizeField.sizeWidthByHeight")
 
         Keys.onReturnPressed: field.done()
         Keys.onEnterPressed: field.done()

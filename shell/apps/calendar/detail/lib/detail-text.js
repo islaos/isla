@@ -24,11 +24,7 @@ const EMPTY = {
     meetUrl: "",
     meetCode: "",
     meetSource: "",
-    organizer: {
-        name: "",
-        email: "",
-        self: false,
-    },
+    organizer: { name: "", email: "", self: false },
     attendees: [],
     response: "accepted",
     invite: false,
@@ -55,55 +51,42 @@ function when(ev, now) {
     if (ev.allDay) {
         const n = Math.round((ev.end - ev.start) / 86400000);
         const last = new Date(ev.end.getTime() - 86400000);
-        return day + (n > 1 ? qsTr(" to %1").arg(Dates.dateLong(last)) : "") + qsTr(" · all day");
+        return (
+            day +
+            (n > 1 ? qsTrId("calendar.detailText.to").arg(Dates.dateLong(last)) : "") +
+            qsTrId("calendar.detailText.allDay")
+        );
     }
     return day + ", " + Dates.span(ev) + " · " + Dates.dur((ev.end - ev.start) / 60000);
 }
 
 // The live pill: { text, kind: "soon" | "now" | "off" }; empty past 6 h ahead.
 function status(ev, nowMs) {
-    if (!ev || ev.allDay || ev.start.getTime() - nowMs > 6 * HOUR)
-        return {
-            text: "",
-            kind: "",
-        };
-    if (nowMs < ev.start.getTime())
-        return {
-            text: Dates.rel(ev.start.getTime() - nowMs),
-            kind: "soon",
-        };
+    if (!ev || ev.allDay || ev.start.getTime() - nowMs > 6 * HOUR) return { text: "", kind: "" };
+    if (nowMs < ev.start.getTime()) return { text: Dates.rel(ev.start.getTime() - nowMs), kind: "soon" }; // i18n: not text
     if (nowMs < ev.end.getTime())
-        return {
-            text: qsTr("now · ends %1").arg(Dates.rel(ev.end.getTime() - nowMs)),
-            kind: "now",
-        };
-    return {
-        text: qsTr("ended"),
-        kind: "off",
-    };
+        return { text: qsTrId("calendar.detailText.nowEnds").arg(Dates.rel(ev.end.getTime() - nowMs)), kind: "now" }; // i18n: not text
+    return { text: qsTrId("calendar.detailText.ended"), kind: "off" }; // i18n: not text
 }
 
 // "Reminder 10 min before", "Reminders 10 min and 1h before", "No reminder".
 function reminders(ev) {
     const list = ev.reminders || [];
-    if (!list.length) return qsTr("No reminder");
-    if (list.length === 1) return qsTr("Reminder %1 before").arg(Dates.dur(list[0]));
-    return qsTr("Reminders %1 before").arg(list.map(Dates.dur).join(qsTr(" and ")));
+    if (!list.length) return qsTrId("calendar.detailText.noReminder");
+    if (list.length === 1) return qsTrId("calendar.detailText.reminderBefore").arg(Dates.dur(list[0]));
+    return qsTrId("calendar.detailText.remindersBefore").arg(
+        list.map(Dates.dur).join(qsTrId("calendar.detailText.and"))
+    );
 }
 
 // "5 yes, 1 maybe, 1 no reply".
 function counts(people) {
-    const c = {
-        accepted: 0,
-        tentative: 0,
-        declined: 0,
-        needsAction: 0,
-    };
+    const c = { accepted: 0, tentative: 0, declined: 0, needsAction: 0 };
     for (const p of people) c[p.response] = (c[p.response] || 0) + 1;
-    const bits = [qsTr("%1 yes").arg(c.accepted)];
-    if (c.tentative) bits.push(qsTr("%1 maybe").arg(c.tentative));
-    if (c.declined) bits.push(qsTr("%1 no").arg(c.declined));
-    if (c.needsAction) bits.push(qsTr("%1 no reply").arg(c.needsAction));
+    const bits = [qsTrId("calendar.detailText.yes").arg(c.accepted)];
+    if (c.tentative) bits.push(qsTrId("calendar.detailText.maybe").arg(c.tentative));
+    if (c.declined) bits.push(qsTrId("calendar.detailText.no").arg(c.declined));
+    if (c.needsAction) bits.push(qsTrId("calendar.detailText.noReply").arg(c.needsAction));
     return bits.join(", ");
 }
 
@@ -111,10 +94,7 @@ function counts(people) {
 function people(ev) {
     const rank = (p) => (p.organizer ? 0 : p.self ? 1 : 2);
     return (ev.attendees || [])
-        .map((p, i) => ({
-            p: p,
-            i: i,
-        }))
+        .map((p, i) => ({ p: p, i: i }))
         .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
         .map((x) => x.p);
 }
@@ -122,7 +102,7 @@ function people(ev) {
 // The organizer's name for "Invite from X".
 function host(ev) {
     const o = (ev.attendees || []).find((p) => p.organizer);
-    return o ? o.name : (ev.organizer && ev.organizer.name) || qsTr("someone");
+    return o ? o.name : (ev.organizer && ev.organizer.name) || qsTrId("calendar.detailText.someone");
 }
 
 // The RSVP footer shows when I am a guest, not the organizer.

@@ -6,24 +6,41 @@
 // `m` is LiveMeeting, `cal` the Calendar provider, `g` CalGlyph.
 function head(m, g) {
     const e = m.event;
-    if (!e) return { glyph: g.videoOutline, text: qsTr("Meeting") };
+    if (!e) return { glyph: g.videoOutline, text: qsTrId("glances.menu.meeting") };
     const nick = Fmt.nick(e.title);
     if (m.phase === "call")
-        return { glyph: g.videoOutline, text: qsTr("In call: "), bold: nick, tail: " · " + Fmt.clock(m.elapsedMs) };
-    if (m.phase === "ended") return { glyph: g.videoOutline, text: qsTr("Ended: "), bold: nick };
+        return {
+            glyph: g.videoOutline,
+            text: qsTrId("glances.menu.inCall"),
+            bold: nick,
+            tail: " · " + Fmt.clock(m.elapsedMs),
+        };
+    if (m.phase === "ended") return { glyph: g.videoOutline, text: qsTrId("glances.menu.ended"), bold: nick };
     const lead = m.lead;
     const when =
-        lead > 0 ? Fill.fill(qsTr("in %1"), [Fmt.clock(lead)]) : Fill.fill(qsTr("started %1"), [Fmt.rel(lead)]);
+        lead > 0
+            ? Fill.fill(qsTrId("glances.menu.in"), [Fmt.clock(lead)])
+            : Fill.fill(qsTrId("glances.menu.started"), [Fmt.rel(lead)]);
     return { glyph: g.videoOutline, text: "", bold: nick, tail: " · " + Fmt.hm(e.start) + " · " + when };
 }
 
 function copy(cal, g, e) {
-    return { label: qsTr("Copy link"), glyph: g.copy, hint: Fmt.meetAddress(e), run: () => cal.copyLink(e.id) };
+    return {
+        label: qsTrId("glances.menu.copyLink"),
+        glyph: g.copy,
+        hint: Fmt.meetAddress(e),
+        run: () => cal.copyLink(e.id),
+    };
 }
 
 function browser(cal, g, e) {
     const service = "Google Calendar"; // i18n: not text
-    return { label: qsTr("Open in browser"), glyph: g.openInNew, hint: service, run: () => cal.openInBrowser(e.id) };
+    return {
+        label: qsTrId("glances.menu.openInBrowser"),
+        glyph: g.openInNew,
+        hint: service,
+        run: () => cal.openInBrowser(e.id),
+    };
 }
 
 // In a call: the switch (when planned), the link, the browser, leaving.
@@ -33,14 +50,14 @@ function callRows(m, cal, g, e) {
     const nx = plan ? plan.event : null;
     if (nx)
         rows.push({
-            label: Fill.fill(qsTr("Switch to %1"), [Fmt.nick(nx.title)]),
+            label: Fill.fill(qsTrId("glances.menu.switchTo"), [Fmt.nick(nx.title)]),
             glyph: g.swap,
             hint: Fmt.hm(nx.start),
             on: true,
             run: () => cal.switchTo(nx.id),
         });
     rows.push(copy(cal, g, e), browser(cal, g, e));
-    rows.push({ label: qsTr("Leave call"), glyph: g.phoneHangup, run: () => cal.leave(e.id) });
+    rows.push({ label: qsTrId("glances.menu.leaveCall"), glyph: g.phoneHangup, run: () => cal.leave(e.id) });
     return rows;
 }
 
@@ -49,24 +66,29 @@ function callRows(m, cal, g, e) {
 // the browser.
 function waitRows(m, cal, g, e) {
     return [
-        { label: qsTr("Join"), glyph: g.video, hint: cal.joinKeys, on: true, run: () => cal.join(e.id) },
+        { label: qsTrId("glances.menu.join"), glyph: g.video, hint: cal.joinKeys, on: true, run: () => cal.join(e.id) },
         copy(cal, g, e),
         {
-            label: qsTr("Snooze 5 min"),
+            label: qsTrId("glances.menu.snooze5Min"),
             glyph: g.alarmSnooze,
-            hint: Fill.fill(qsTr("until %1"), [Fmt.hm(new Date(m.now + 5 * 60000))]),
+            hint: Fill.fill(qsTrId("glances.menu.until"), [Fmt.hm(new Date(m.now + 5 * 60000))]),
             run: () => cal.snooze(e.id, 5),
         },
         {
-            label: qsTr("Decline…"),
+            label: qsTrId("glances.menu.decline"),
             glyph: g.closeCircle,
-            hint: qsTr("optional note"),
+            hint: qsTrId("glances.menu.optionalNote"),
             run: (deck, entry) => {
                 m.startDecline(e.id);
                 deck.open(entry);
             },
         },
-        { label: qsTr("Dismiss"), glyph: g.close, hint: qsTr("no reply sent"), run: () => cal.dismiss(e.id) },
+        {
+            label: qsTrId("glances.menu.dismiss"),
+            glyph: g.close,
+            hint: qsTrId("glances.menu.noReplySent"),
+            run: () => cal.dismiss(e.id),
+        },
         browser(cal, g, e),
     ];
 }
@@ -77,8 +99,8 @@ function rows(m, cal, g) {
     if (!e) return [];
     if (m.phase === "conflict")
         return [
-            { label: qsTr("Choose"), glyph: g.swap, on: true, run: (deck, entry) => deck.open(entry) },
-            { label: qsTr("Decide later"), glyph: g.clockOutline, run: () => cal.choose("later") }, // i18n: not text
+            { label: qsTrId("glances.menu.choose"), glyph: g.swap, on: true, run: (deck, entry) => deck.open(entry) },
+            { label: qsTrId("glances.menu.decideLater"), glyph: g.clockOutline, run: () => cal.choose("later") }, // i18n: not text
         ];
     if (m.phase === "call") return callRows(m, cal, g, e);
     if (m.phase === "ended") return [copy(cal, g, e), browser(cal, g, e)];

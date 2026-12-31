@@ -24,7 +24,7 @@ Scope {
             // Later, like the helper's answer: callers run inside bindings.
             Qt.callLater(() => {
                 root.owner.expire("access token expired and ISLA_SPOTIFY_NO_REFRESH=1"); // i18n: not text
-                fail(qsTr("Spotify sign-in ended."));
+                fail(qsTrId("spotify.authProcs.spotifySignInEnded"));
             });
             return;
         }
@@ -47,7 +47,7 @@ Scope {
             waiters.forEach(w => w.ok());
             return;
         }
-        const message = refreshP.lastMessage || qsTr("Couldn't refresh the Spotify sign-in.");
+        const message = refreshP.lastMessage || qsTrId("spotify.authProcs.couldntRefreshTheSpotifySign");
         // A revoked or unknown grant can't recover: sign out cleanly.
         if (code === 2)
             root.owner.expire(message);
@@ -78,7 +78,7 @@ Scope {
             root.owner.reloadToken();
             root.owner.authorizing = false;
             if (code !== 0 && root.owner.authError === "" && root.owner.token === null)
-                root.owner.authError = qsTr("Sign-in stopped before Spotify answered.");
+                root.owner.authError = qsTrId("spotify.authProcs.signInStoppedBeforeSpotify");
         }
     }
 

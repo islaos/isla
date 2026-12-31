@@ -22,7 +22,7 @@ Item {
 
         Action {
             glyph: G.back
-            label: qsTr("Back to the list (U)")
+            label: qsTrId("mail.actionBar.backToTheListU")
             available: true
             onClicked: bar.mail.closeReader()
         }
@@ -34,28 +34,28 @@ Item {
         }
         Action {
             glyph: G.archive
-            label: qsTr("Archive (E)")
+            label: qsTrId("mail.actionBar.archiveE")
             onClicked: bar.mail.triage.remove("archive")
         }
         Action {
             glyph: G.trash
-            label: qsTr("Delete (#)")
+            label: qsTrId("mail.actionBar.delete")
             onClicked: bar.mail.triage.remove("trash")
         }
         Action {
             glyph: G.spam
-            label: qsTr("Report spam (!)")
+            label: qsTrId("mail.actionBar.reportSpam")
             onClicked: bar.mail.triage.remove("spam")
         }
         Action {
             glyph: G.markUnread
-            label: qsTr("Mark as unread (Shift+U)")
+            label: qsTrId("mail.actionBar.markAsUnreadShiftU")
             onClicked: bar.mail.triage.markUnread()
         }
         Action {
             glyph: bar.starred ? G.star : G.starOutline
             lit: bar.starred
-            label: bar.starred ? qsTr("Remove star (S)") : qsTr("Add star (S)")
+            label: bar.starred ? qsTrId("mail.actionBar.removeStarS") : qsTrId("mail.actionBar.addStarS")
             onClicked: bar.mail.triage.toggleStar()
         }
     }
@@ -67,17 +67,17 @@ Item {
 
         Action {
             glyph: G.reply
-            label: qsTr("Reply (R)")
+            label: qsTrId("mail.actionBar.replyR")
             onClicked: bar.mail.replies.reply("reply")
         }
         Action {
             glyph: G.replyAll
-            label: qsTr("Reply all (A)")
+            label: qsTrId("mail.actionBar.replyAllA")
             onClicked: bar.mail.replies.reply("replyAll")
         }
         Action {
             glyph: G.forward
-            label: qsTr("Forward (F)")
+            label: qsTrId("mail.actionBar.forwardF")
             onClicked: bar.mail.replies.reply("forward")
         }
     }

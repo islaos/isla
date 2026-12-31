@@ -69,7 +69,7 @@ Item {
             file: imageBody.file
             glyphOnly: true
             meta: imageBody.meta
-            note: imageBody.picture ? Media.errorWords(imageBody.picture.error, imageBody.picture.limit, false)[0] : qsTr("This image can't be shown")
+            note: imageBody.picture ? Media.errorWords(imageBody.picture.error, imageBody.picture.limit, false)[0] : qsTrId("files.imageBody.thisImageCantBeShown")
         }
     }
 }

@@ -31,8 +31,8 @@ RowLayout {
         textFormat: Text.StyledText
         text: {
             if (tail.next)
-                return Fill.fill(qsTr("Next: %1 at %2"), [Markup.tint(Fmt.nick(tail.next.title), Theme.inkDim, true), Fmt.hm(tail.next.start)]);
-            return tail.event ? Fill.fill(qsTr("until %1"), [Fmt.hm(tail.event.end)]) : "";
+                return Fill.fill(qsTrId("glances.callTail.nextAt"), [Markup.tint(Fmt.nick(tail.next.title), Theme.inkDim, true), Fmt.hm(tail.next.start)]);
+            return tail.event ? Fill.fill(qsTrId("glances.callTail.until"), [Fmt.hm(tail.event.end)]) : "";
         }
     }
     Glyph {
@@ -53,7 +53,7 @@ RowLayout {
         bold: true
         tnum: true
         color: Theme.accent
-        text: tail.nextLead > 0 ? Fill.fill(qsTr("in %1"), [Fmt.clock(tail.nextLead)]) : qsTr("started")
+        text: tail.nextLead > 0 ? Fill.fill(qsTrId("glances.callTail.in"), [Fmt.clock(tail.nextLead)]) : qsTrId("glances.callTail.started")
     }
     CalButton {
         Layout.leftMargin: 2
@@ -63,7 +63,7 @@ RowLayout {
         pad: 11
         textSize: 12.5
         look: "accent"
-        text: qsTr("Switch")
+        text: qsTrId("glances.callTail.switch")
         onClicked: Calendar.switchTo(tail.next.id)
     }
 }

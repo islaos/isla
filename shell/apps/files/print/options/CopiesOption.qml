@@ -10,7 +10,7 @@ OptionRow {
 
     required property PrintController controller
 
-    label: qsTr("Copies")
+    label: qsTrId("files.copiesOption.copies")
 
     Row {
         spacing: 10
@@ -19,7 +19,7 @@ OptionRow {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 30
             glyph: FileIcons.minus
-            label: qsTr("Fewer copies")
+            label: qsTrId("files.copiesOption.fewerCopies")
             opacity: copiesOption.controller.copies > 1 ? 1 : 0.4
             onClicked: copiesOption.controller.copies = Math.max(1, copiesOption.controller.copies - 1)
         }
@@ -38,7 +38,7 @@ OptionRow {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 30
             glyph: FileIcons.plus
-            label: qsTr("More copies")
+            label: qsTrId("files.copiesOption.moreCopies")
             opacity: copiesOption.controller.copies < copiesOption.controller.maxCopies ? 1 : 0.4
             onClicked: copiesOption.controller.copies = Math.min(copiesOption.controller.maxCopies, copiesOption.controller.copies + 1)
         }

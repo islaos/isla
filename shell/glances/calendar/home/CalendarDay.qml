@@ -25,7 +25,7 @@ Item {
         Label {
             size: 11
             color: Theme.inkDim
-            text: day.next ? Fmt.dateLong(day.next.start) : qsTr("Calendar")
+            text: day.next ? Fmt.dateLong(day.next.start) : qsTrId("glances.calendarDay.calendar")
         }
 
         Label {

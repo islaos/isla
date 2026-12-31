@@ -44,7 +44,7 @@ Rectangle {
 
         x: 12
         y: 10
-        text: qsTr("Color of %1").arg(picker.calendar.name)
+        text: qsTrId("calendar.colorPicker.colorOf").arg(picker.calendar.name)
         font.family: Theme.font
         font.pointSize: Theme.pt(11.5)
         color: Theme.inkFaint
@@ -74,7 +74,7 @@ Rectangle {
                 scale: mouse.containsMouse ? 1.12 : 1
 
                 Accessible.role: Accessible.Button
-                Accessible.name: swatch.modelData.name
+                Accessible.name: qsTrId(swatch.modelData.name)
                 Accessible.onPressAction: picker.picked(swatch.hex)
 
                 Behavior on scale {

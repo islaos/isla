@@ -13,7 +13,7 @@ Item {
     id: large
 
     readonly property var meters: Meters.list(Sampler, Format)
-    readonly property string foot: Sampler.load ? Fill.fill(qsTr("%1. Network %2 down, %3 up."), [Format.uptime(Sampler.load.uptime), Format.rate(Sampler.network?.rx), Format.rate(Sampler.network?.tx)]) : ""
+    readonly property string foot: Sampler.load ? Fill.fill(qsTrId("glances.systemMeters.networkDownUp"), [Format.uptime(Sampler.load.uptime), Format.rate(Sampler.network?.rx), Format.rate(Sampler.network?.tx)]) : ""
 
     Column {
         x: 14

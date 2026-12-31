@@ -22,8 +22,8 @@ DeskOpsBase {
         const paths = editable(given);
         if (picking || paths.length === 0)
             return;
-        const what = paths.length === 1 ? "\u201c" + Files.baseName(paths[0]) + "\u201d" : qsTr("%n item(s)", "", paths.length);
-        confirm.ask(qsTr("Delete %1 forever?").arg(what), qsTr("This cannot be undone."), qsTr("Delete"), () => follow("delete", {
+        const what = paths.length === 1 ? "\u201c" + Files.baseName(paths[0]) + "\u201d" : qsTrId("files.deskOpsFiles.nItemS", paths.length);
+        confirm.ask(qsTrId("files.deskOpsFiles.deleteForever").arg(what), qsTrId("files.deskOpsFiles.thisCannotBeUndone"), qsTrId("files.deskOpsFiles.delete"), () => follow("delete", {
                 "paths": paths
             }), paths.length === 1 ? paths[0] : "");
     }
@@ -32,8 +32,8 @@ DeskOpsBase {
         if (picking)
             return;
         const count = Files.trashCount;
-        const body = count > 0 ? qsTr("%n item(s) will be deleted forever. This cannot be undone.", "", count) : qsTr("Everything in the Trash will be deleted forever. This cannot be undone.");
-        confirm.ask(qsTr("Empty the Trash?"), body, qsTr("Empty Trash"), () => follow("emptyTrash", {}));
+        const body = count > 0 ? qsTrId("files.deskOpsFiles.nItemSWillBe", count) : qsTrId("files.deskOpsFiles.everythingInTheTrashWill");
+        confirm.ask(qsTrId("files.deskOpsFiles.emptyTheTrash"), body, qsTrId("files.deskOpsFiles.emptyTrash"), () => follow("emptyTrash", {}));
     }
 
     function restore(paths) {
@@ -48,7 +48,7 @@ DeskOpsBase {
         if (paths.length === 0)
             return;
         Files.setClip(paths, cut);
-        toast(cut ? qsTr("Cut %n item(s)", "", paths.length) : qsTr("Copied %n item(s)", "", paths.length));
+        toast(cut ? qsTrId("files.deskOpsFiles.cutNItemS", paths.length) : qsTrId("files.deskOpsFiles.copiedNItemS", paths.length));
     }
 
     function paste(dir) {
@@ -69,7 +69,7 @@ DeskOpsBase {
         Files.request("copyText", {
             "text": paths.join("\n")
         });
-        toast(paths.length === 1 ? qsTr("Copied the path") : qsTr("Copied %n path(s)", "", paths.length));
+        toast(paths.length === 1 ? qsTrId("files.deskOpsFiles.copiedThePath") : qsTrId("files.deskOpsFiles.copiedNPathS", paths.length));
     }
 
     function isCut(path) {

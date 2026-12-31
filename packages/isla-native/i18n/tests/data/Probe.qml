@@ -9,7 +9,7 @@ QtObject {
         language: "en"
     }
     property int count: 2
-    readonly property string plain: qsTr("Hello")
+    readonly property string plain: qsTrId("probe.hello")
     readonly property string scripted: Words.bye()
-    readonly property string plural: qsTr("%n file(s)", "", count)
+    readonly property string plural: qsTrId("probe.files", count)
 }

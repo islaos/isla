@@ -162,6 +162,6 @@ Item {
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
-    Accessible.name: bubble.def ? (bubble.cardOn ? qsTr("%1, open in bubble") : qsTr("%1, bubble")).arg(bubble.def.label) : ""
+    Accessible.name: bubble.def ? (bubble.cardOn ? qsTrId("pill.bubble.openInBubble") : qsTrId("pill.bubble.bubble")).arg(bubble.def.label) : ""
     Keys.onPressed: event => input.keyPressed(event)
 }

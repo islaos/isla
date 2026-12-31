@@ -15,6 +15,6 @@ CircleButton {
     lit: starred
     glyph: starred ? G.star : G.starOutline
     glyphSize: 15
-    label: starred ? qsTr("Remove star") : qsTr("Add star")
+    label: starred ? qsTrId("mail.starButton.removeStar") : qsTrId("mail.starButton.addStar")
     onClicked: MailStore.act(root.starred ? "unstar" : "star", [root.thread.id])
 }

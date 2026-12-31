@@ -32,12 +32,12 @@ CardFrame {
         width: parent.width
         glyph: Icons.shieldLock
         tone: "danger"
-        title: qsTr("%1 blocked by the admin").arg(card.account.label)
+        title: qsTrId("calendar.blockedOptions.blockedByTheAdmin").arg(card.account.label)
         sub: card.account.email + " · " + Rules.kindLabel(card.account)
     }
     BodyText {
         width: parent.width
-        text: qsTr("The admin of the %1 account does not let third party apps access the calendar (GNOME's sign in included).").arg(card.account.label)
+        text: qsTrId("calendar.blockedOptions.theAdminOfTheAccount").arg(card.account.label)
     }
     Column {
         width: parent.width
@@ -47,24 +47,24 @@ CardFrame {
             width: parent.width
             accent: true
             glyph: Icons.rss
-            title: qsTr("Use the secret address (ICS), read only")
-            sub: qsTr("You see the events; replies and new events stay in the browser.")
+            title: qsTrId("calendar.blockedOptions.useTheSecretAddressIcs")
+            sub: qsTrId("calendar.blockedOptions.youSeeTheEventsReplies")
             onClicked: card.ics()
         }
         OptionRow {
             width: parent.width
             glyph: card.copied ? Icons.check : Icons.copy
             tail: Icons.copy
-            title: card.copied ? qsTr("Request copied") : qsTr("Copy a request for the admin")
-            sub: card.copied ? qsTr("Paste it in the support chat or email.") : qsTr("A short note asking to allow access.")
+            title: card.copied ? qsTrId("calendar.blockedOptions.requestCopied") : qsTrId("calendar.blockedOptions.copyARequestForThe")
+            sub: card.copied ? qsTrId("calendar.blockedOptions.pasteItInTheSupport") : qsTrId("calendar.blockedOptions.aShortNoteAskingTo")
             onClicked: card.copyRequest()
         }
         OptionRow {
             width: parent.width
             glyph: Icons.eyeOff
             tail: Icons.eyeOff
-            title: qsTr("Hide %1").arg(card.account.label)
-            sub: qsTr("Leaves Isla; you can show it again in Calendars and accounts.")
+            title: qsTrId("calendar.blockedOptions.hide").arg(card.account.label)
+            sub: qsTrId("calendar.blockedOptions.leavesIslaYouCanShow")
             onClicked: card.hide()
         }
     }
@@ -110,7 +110,7 @@ CardFrame {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("close")
+                text: qsTrId("calendar.blockedOptions.close")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.inkFaint

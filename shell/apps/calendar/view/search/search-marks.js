@@ -24,7 +24,11 @@ function marked(text, from, to, mark, ink) {
 // { title, snippet } HTML for one Hit ({ event, field, snippet, from, to }).
 function rows(hit, mark, ink, faint) {
     if (hit.field === "title") return { title: marked(hit.snippet, hit.from, hit.to, mark, ink), snippet: "" };
-    const labels = { location: qsTr("location"), description: qsTr("description"), guests: qsTr("guests") };
+    const labels = {
+        location: qsTrId("calendar.searchMarks.location"),
+        description: qsTrId("calendar.searchMarks.description"),
+        guests: qsTrId("calendar.searchMarks.guests"),
+    };
     const label = labels[hit.field] || hit.field;
     return {
         title: escape(hit.event.title),

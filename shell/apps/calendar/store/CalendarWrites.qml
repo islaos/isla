@@ -21,7 +21,7 @@ QtObject {
     function blocked(cb) {
         if (!Demo.active)
             return false;
-        const text = qsTr("Not saved: demo mode is on");
+        const text = qsTrId("calendar.calendarWrites.notSavedDemoModeIs");
         store.saved(text);
         if (cb)
             cb(false, {
@@ -74,7 +74,7 @@ QtObject {
         const acc = store.account(account);
         send("rsvp", args, cb, r => {
             if (text !== false)
-                store.saved(text || (comment ? qsTr("Reply sent: %1 (%2) · with note") : qsTr("Reply sent: %1 (%2)")).arg(Dates.rsvpLabel(response)).arg(acc ? acc.label : ""));
+                store.saved(text || (comment ? qsTrId("calendar.calendarWrites.replySentWithNote") : qsTrId("calendar.calendarWrites.replySent")).arg(Dates.rsvpLabel(response)).arg(acc ? acc.label : ""));
             return land(r.event);
         });
     }
@@ -96,11 +96,11 @@ QtObject {
             meet: !!draft.meet,
             notify: draft.notify !== false
         }, cb, r => {
-            const bits = [qsTr("Saved to %1").arg(Wr.calLabel(cal, store.account(cal.accountId)))];
+            const bits = [qsTrId("calendar.calendarWrites.savedTo").arg(Wr.calLabel(cal, store.account(cal.accountId)))];
             if (draft.meet)
-                bits.push(qsTr("Meet link created"));
+                bits.push(qsTrId("calendar.calendarWrites.meetLinkCreated"));
             if (guests)
-                bits.push(guests === 1 ? qsTr("invite sent") : qsTr("%n invite(s) sent", "", guests));
+                bits.push(guests === 1 ? qsTrId("calendar.calendarWrites.inviteSent") : qsTrId("calendar.calendarWrites.nInviteSSent", guests));
             store.saved(bits.join(" · "));
             return land(r.event);
         });
@@ -122,7 +122,7 @@ QtObject {
         send("restore", {
             undo: token
         }, cb, r => {
-            store.saved(qsTr("Event restored"));
+            store.saved(qsTrId("calendar.calendarWrites.eventRestored"));
             return land(r.event);
         });
     }

@@ -122,7 +122,7 @@ Item {
         diameter: 22
         quiet: true
         visible: rowMouse.containsMouse || hovered
-        label: qsTr("Dismiss")
+        label: qsTrId("notifications.historyRow.dismiss")
         glyph: Theme.glyph.close
         onClicked: NotificationCenter.dismiss(row.n)
     }

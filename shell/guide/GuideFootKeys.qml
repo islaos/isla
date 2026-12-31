@@ -57,7 +57,7 @@ Row {
     }
     Hint {
         visible: keys.entry !== null && keys.entry.opens !== false
-        text: qsTr("opens", "what Enter does")
+        text: qsTrId("guide.guideFootKeys.opens")
         rightPadding: 8
     }
     Keycap {
@@ -65,6 +65,6 @@ Row {
         key: "Esc" // i18n: not text
     }
     Hint {
-        text: qsTr("closes", "what Esc does")
+        text: qsTrId("guide.guideFootKeys.closes")
     }
 }

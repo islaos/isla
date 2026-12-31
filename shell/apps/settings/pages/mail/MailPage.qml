@@ -48,14 +48,14 @@ ControlPage {
 
         InfoRow {
             glyph: Theme.glyph.mail
-            title: qsTr("Notifications")
+            title: qsTrId("settings.mailPage.notifications")
             nixKey: "mailNotify" // i18n: not text
-            sub: qsTr("Banners for new mail")
+            sub: qsTrId("settings.mailPage.bannersForNewMail")
 
             Segmented {
                 id: mode
 
-                label: qsTr("Notifications")
+                label: qsTrId("settings.mailPage.notifications")
                 options: Rules.modes()
                 current: page.settings.mode
                 focused: page.view.keys.indexIn("mode") === 0
@@ -74,7 +74,7 @@ ControlPage {
         delay: 120
 
         Caption {
-            text: qsTr("Rules")
+            text: qsTrId("settings.mailPage.rules")
         }
 
         Repeater {
@@ -101,7 +101,7 @@ ControlPage {
                 y: 4
                 width: parent.width - 8
                 small: true
-                text: qsTr("Add rule")
+                text: qsTrId("settings.mailPage.addRule")
                 focused: page.view.keys.indexIn("add") === 0
                 onClicked: page.save(Rules.add(page.settings))
             }
@@ -109,7 +109,7 @@ ControlPage {
 
         Hint {
             topPadding: 12
-            text: qsTr("A new message shows a banner when it matches any rule. Within a rule, every part you set must match; a rule with nothing set matches every message. From takes a name or an address; the search takes Gmail's own words (from:, subject:, has:attachment, label:).")
+            text: qsTrId("settings.mailPage.aNewMessageShowsA")
         }
     }
 

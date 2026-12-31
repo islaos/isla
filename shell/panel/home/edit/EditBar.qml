@@ -52,7 +52,7 @@ Item {
         size: 13
         bold: bar.edit.item !== null
         color: bar.edit.item ? Theme.ink : Theme.inkDim
-        text: bar.edit.item ? Widgets.def(bar.edit.item.id).label : qsTr("Drag to move. Select a widget to resize it.")
+        text: bar.edit.item ? Widgets.def(bar.edit.item.id).label : qsTrId("panel.editBar.dragToMoveSelectA")
         textFormat: Text.PlainText
     }
 
@@ -73,7 +73,7 @@ Item {
 
                 size: "sm"
                 text: Sizes.name(modelData)
-                label: qsTr("Size %1").arg(text)
+                label: qsTrId("panel.editBar.size").arg(text)
                 tinted: bar.edit.item?.size === modelData
                 onClicked: bar.press(index)
 

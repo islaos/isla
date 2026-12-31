@@ -21,7 +21,7 @@ ViewerTrash {
             viewer.publish(rest, kept >= 0 ? kept : Math.min(at, rest.length - 1));
             viewer.path = rest[viewer.index].path;
         }
-        viewer.toast(qsTr("Moved to Trash"), true);
+        viewer.toast(qsTrId("viewer.viewerRemoval.movedToTrash"), true);
     }
 
     function inFolder(item) {

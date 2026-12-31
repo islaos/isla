@@ -1,0 +1,12 @@
+{
+  "greeter.greeterChip.keyboardLayout": "Layout do teclado %1",
+  "greeter.greeterFooter.opensThePowerMenu": "Abre o menu de energia",
+  "greeter.greeterFooter.power": "Energia",
+  "greeter.greeterForm.signIn": "Entrar",
+  "greeter.greeterForm.signingIn": "Entrando",
+  "greeter.greeterMenu.restart": "Reiniciar",
+  "greeter.greeterMenu.shutDown": "Desligar",
+  "greeter.greeterMenu.sleep": "Suspender",
+  "greeter.greeterWho.signingInAs": "Entrando como %1",
+  "greeter.greeterWho.switchAccount": "%1, trocar de conta"
+}

@@ -16,9 +16,9 @@ function order(hits) {
 }
 
 function groupOf(hit, i) {
-    if (i === 0 && hit.lineNo === undefined) return qsTr("Best match");
-    if (hit.lineNo !== undefined) return qsTr("Inside files");
-    return hit.dir ? qsTr("Folders") : qsTr("Files");
+    if (i === 0 && hit.lineNo === undefined) return qsTrId("files.searchRows.bestMatch");
+    if (hit.lineNo !== undefined) return qsTrId("files.searchRows.insideFiles");
+    return hit.dir ? qsTrId("files.searchRows.folders") : qsTrId("files.searchRows.files");
 }
 
 // Rows for the list: an optional leading header, then each hit (with its

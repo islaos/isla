@@ -25,54 +25,54 @@ Group {
     readonly property var apps: [
         {
             id: "hyprland",
-            title: qsTr("Hyprland borders"),
-            sub: qsTr("isla-colors.lua, applied live")
+            title: qsTrId("appearance.recolorGroup.hyprlandBorders"),
+            sub: qsTrId("appearance.recolorGroup.islaColorsLuaAppliedLive")
         },
         {
             id: "isla",
             // i18n: not text
             title: "Isla",
-            sub: qsTr("colors.json, the island itself")
+            sub: qsTrId("appearance.recolorGroup.colorsJsonTheIslandItself")
         },
         {
             id: "gtk",
-            title: qsTr("GTK and libadwaita"),
-            sub: qsTr("adw-gtk3 and the GNOME color scheme")
+            title: qsTrId("appearance.recolorGroup.gtkAndLibadwaita"),
+            sub: qsTrId("appearance.recolorGroup.adwGtk3AndTheGnome")
         },
         {
             id: "ghostty",
             // i18n: not text
             title: "Ghostty",
-            sub: qsTr("terminal colors")
+            sub: qsTrId("appearance.recolorGroup.terminalColors")
         },
         {
             id: "qt",
             // i18n: not text
             title: "Qt",
-            sub: qsTr("qt6ct palette")
+            sub: qsTrId("appearance.recolorGroup.qt6ctPalette")
         },
         {
             id: "btop",
             // i18n: not text
             title: "btop",
-            sub: qsTr("system monitor in the terminal")
+            sub: qsTrId("appearance.recolorGroup.systemMonitorInTheTerminal")
         },
         {
             id: "kitty",
             // i18n: not text
             title: "kitty",
-            sub: qsTr("terminal colors")
+            sub: qsTrId("appearance.recolorGroup.terminalColors")
         },
         {
             id: "helix",
             // i18n: not text
             title: "Helix",
-            sub: qsTr("editor theme")
+            sub: qsTrId("appearance.recolorGroup.editorTheme")
         }
     ]
 
     Caption {
-        text: qsTr("Recolor apps with the palette")
+        text: qsTrId("appearance.recolorGroup.recolorAppsWithThePalette")
     }
 
     Grid {
@@ -111,7 +111,7 @@ Group {
         width: parent.width - 24
         height: implicitHeight + 12
         wrapMode: Text.WordWrap
-        text: qsTr("Chrome is the browser here, so the Firefox theme is not offered.")
+        text: qsTrId("appearance.recolorGroup.chromeIsTheBrowserHere")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkDim

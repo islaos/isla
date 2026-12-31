@@ -15,7 +15,7 @@ Rectangle {
     color: Theme.fill
 
     Accessible.role: Accessible.StaticText
-    Accessible.name: qsTr("Code %1").arg(value)
+    Accessible.name: qsTrId("pairing.pairingCode.code").arg(value)
 
     Text {
         anchors.centerIn: parent

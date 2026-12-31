@@ -22,19 +22,19 @@ Item {
             return [
                 {
                     id: "decline",
-                    label: qsTr("Decline"),
+                    label: qsTrId("glances.callControls.decline"),
                     glyph: LiveStyle.hangup,
                     tone: "danger"
                 },
                 {
                     id: "message",
-                    label: qsTr("Message"),
+                    label: qsTrId("glances.callControls.message"),
                     glyph: LiveStyle.reply,
                     tone: ""
                 },
                 {
                     id: "join",
-                    label: qsTr("Answer"),
+                    label: qsTrId("glances.callControls.answer"),
                     glyph: LiveStyle.phone,
                     tone: "accept"
                 }
@@ -43,7 +43,7 @@ Item {
             return [
                 {
                     id: "open",
-                    label: qsTr("Open in Slack"),
+                    label: qsTrId("glances.callControls.openInSlack"),
                     glyph: LiveStyle.openInNew,
                     tone: ""
                 }
@@ -51,25 +51,25 @@ Item {
         return [
             {
                 id: "mute",
-                label: Calls.muted ? qsTr("Muted") : qsTr("Microphone"),
+                label: Calls.muted ? qsTrId("glances.callControls.muted") : qsTrId("glances.callControls.microphone"),
                 glyph: Calls.muted ? LiveStyle.microphoneOff : LiveStyle.microphone,
                 tone: Calls.muted ? "off" : ""
             },
             {
                 id: "video",
-                label: qsTr("Camera"),
+                label: qsTrId("glances.callControls.camera"),
                 glyph: Calls.video ? LiveStyle.video : LiveStyle.videoOff,
                 tone: Calls.video ? "on" : ""
             },
             {
                 id: "share",
-                label: Calls.sharing ? qsTr("Sharing") : qsTr("Share screen"),
+                label: Calls.sharing ? qsTrId("glances.callControls.sharing") : qsTrId("glances.callControls.shareScreen"),
                 glyph: LiveStyle.share,
                 tone: Calls.sharing ? "on" : ""
             },
             {
                 id: "leave",
-                label: qsTr("Leave"),
+                label: qsTrId("glances.callControls.leave"),
                 glyph: LiveStyle.hangup,
                 tone: "danger"
             }

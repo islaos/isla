@@ -99,10 +99,10 @@ Activity {
         target: MailStore
 
         function onToast(text, undo) {
-            toast.show(text, undo ? qsTr("Undo") : "", undo);
+            toast.show(text, undo ? qsTrId("mail.mailView.undo") : "", undo);
         }
         function onSent() {
-            toast.show(qsTr("Message sent"), "", null);
+            toast.show(qsTrId("mail.mailView.messageSent"), "", null);
         }
         function onThreadChanged() {
             activity.mail.replies.threadLoaded();

@@ -9,19 +9,19 @@ import qs.ui
 Foot {
     property string upNext
 
-    note: upNext !== "" ? qsTr("Up next: %1").arg(upNext) : ""
+    note: upNext !== "" ? qsTrId("glances.mediaFoot.upNext").arg(upNext) : ""
 
     FootIcon {
         on: Spotify.shuffle
         text: String.fromCodePoint(0xF049D)
-        label: qsTr("Shuffle")
+        label: qsTrId("glances.mediaFoot.shuffle")
         visible: Media.fromSpotify
         onClicked: Spotify.toggleShuffle()
     }
     FootIcon {
         on: Spotify.repeat !== "off"
         text: String.fromCodePoint(Spotify.repeat === "track" ? 0xF0458 : 0xF0456)
-        label: qsTr("Repeat")
+        label: qsTrId("glances.mediaFoot.repeat")
         visible: Media.fromSpotify
         onClicked: Spotify.cycleRepeat()
     }
@@ -31,7 +31,7 @@ Foot {
         bare: true
         on: Media.liked
         glyph: String.fromCodePoint(Media.liked ? 0xF02D1 : 0xF02D5)
-        label: Media.liked ? qsTr("Liked") : qsTr("Like")
+        label: Media.liked ? qsTrId("glances.mediaFoot.liked") : qsTrId("glances.mediaFoot.like")
         visible: Media.canLike
         onClicked: Media.toggleLike()
     }

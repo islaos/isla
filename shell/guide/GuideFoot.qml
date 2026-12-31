@@ -37,7 +37,7 @@ Rectangle {
         Text {
             width: parent.width
             elide: Text.ElideRight
-            text: foot.entry ? Registry.text(foot.entry.name) : qsTr("Nothing to open")
+            text: foot.entry ? Registry.text(foot.entry.name) : qsTrId("guide.guideFoot.nothingToOpen")
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
@@ -48,7 +48,7 @@ Rectangle {
         Text {
             width: parent.width
             elide: Text.ElideRight
-            text: foot.entry ? Registry.text(foot.entry.line) : qsTr("Try other words.")
+            text: foot.entry ? Registry.text(foot.entry.line) : qsTrId("guide.guideFoot.tryOtherWords")
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)

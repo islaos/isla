@@ -37,9 +37,9 @@ Group {
     ListRow {
         visible: Vpn.installed
         glyph: Vpn.on || Vpn.busy ? Theme.glyph.vpnOn : Theme.glyph.vpnOff
-        title: qsTr("VPN")
-        sub: Sentence.fill(Vpn.state === "connecting" ? qsTr("%1, connecting") : Vpn.state === "disconnecting" ? qsTr("%1, turning off") : !Vpn.on ? qsTr("%1, off") : Vpn.country ? qsTr("%1, connected to %2") : qsTr("%1, connected"), [Vpn.providerName, Vpn.country])
-        trailText: qsTr("Open VPN")
+        title: qsTrId("control.linksGroup.vpn")
+        sub: Sentence.fill(Vpn.state === "connecting" ? qsTrId("control.linksGroup.connecting") : Vpn.state === "disconnecting" ? qsTrId("control.linksGroup.turningOff") : !Vpn.on ? qsTrId("control.linksGroup.off") : Vpn.country ? qsTrId("control.linksGroup.connectedTo") : qsTrId("control.linksGroup.connected"), [Vpn.providerName, Vpn.country])
+        trailText: qsTrId("control.linksGroup.openVpn")
         trail: Theme.glyph.chevronRight
         focused: group.focusIndex === 0
         onClicked: group.view.openVpn()
@@ -49,8 +49,8 @@ Group {
         visible: group.editorRow
         glyph: Theme.glyph.appCog
         glyphColor: Theme.inkDim
-        title: qsTr("More settings")
-        sub: qsTr("Hidden networks, static IP, proxies")
+        title: qsTrId("control.linksGroup.moreSettings")
+        sub: qsTrId("control.linksGroup.hiddenNetworksStaticIpProxies")
         trail: Theme.glyph.chevronRight
         focused: group.focusIndex === group.stops - 1
         onClicked: group.openEditor()

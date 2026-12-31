@@ -26,7 +26,7 @@ Item {
     implicitHeight: 36
 
     Accessible.role: Accessible.Slider
-    Accessible.name: qsTr("Seek")
+    Accessible.name: qsTrId("viewer.seekBar.seek")
 
     Rectangle {
         id: track

@@ -33,11 +33,11 @@ PickMenu {
     }
 
     function moveTo(calendarId) {
-        CalendarStore.move(event.id, calendarId, (ok, r) => ok || view.toast(qsTr("Could not move: %1").arg((r && r.message) || qsTr("try again"))));
+        CalendarStore.move(event.id, calendarId, (ok, r) => ok || view.toast(qsTrId("calendar.eventMenu.couldNotMove").arg((r && r.message) || qsTrId("calendar.eventMenu.tryAgain"))));
     }
     readonly property var moveRows: [
         {
-            "text": qsTr("Back"),
+            "text": qsTrId("calendar.eventMenu.back"),
             "glyph": G.chevronLeft,
             "keep": true,
             "action": () => menu.moving = false
@@ -57,29 +57,29 @@ PickMenu {
             "title": event.title
         },
         {
-            "text": qsTr("Open"),
+            "text": qsTrId("calendar.eventMenu.open"),
             "glyph": G.openNew,
             // i18n: not text
             "hint": "Enter",
             "action": () => view.select(event.id)
         },
         call ? {
-            "text": qsTr("Join video call"),
+            "text": qsTrId("calendar.eventMenu.joinVideoCall"),
             "glyph": G.video,
             "hint": "J",
             "action": () => CalendarStore.join(event.id)
         } : null, call ? {
-            "text": qsTr("Copy call link"),
+            "text": qsTrId("calendar.eventMenu.copyCallLink"),
             "glyph": G.copy,
             "action": () => CalendarStore.copyLink(event.id)
         } : null, answers ? {
             "separator": true
-        } : null, answers ? row(qsTr("Going"), "accepted") : null, answers ? row(qsTr("Maybe"), "tentative") : null, answers ? row(qsTr("Not going"), "declined") : null,
+        } : null, answers ? row(qsTrId("calendar.eventMenu.going"), "accepted") : null, answers ? row(qsTrId("calendar.eventMenu.maybe"), "tentative") : null, answers ? row(qsTrId("calendar.eventMenu.notGoing"), "declined") : null,
         {
             "separator": true
         },
         editable ? {
-            "text": qsTr("Edit"),
+            "text": qsTrId("calendar.eventMenu.edit"),
             "glyph": G.pencil,
             "hint": "E",
             "action": () => {
@@ -87,19 +87,19 @@ PickMenu {
                 view.edit();
             }
         } : null, editable ? {
-            "text": qsTr("Duplicate"),
+            "text": qsTrId("calendar.eventMenu.duplicate"),
             "glyph": G.copy,
             // i18n: not text
             "hint": "Ctrl D",
             "action": () => view.compose("form", DraftOut.duplicate(event))
         } : null, editable && targets.length > 1 ? {
-            "text": qsTr("Move to calendar"),
+            "text": qsTrId("calendar.eventMenu.moveToCalendar"),
             "glyph": G.calBlank,
             "more": true,
             "keep": true,
             "action": () => menu.moving = true
         } : null, editable ? {
-            "text": qsTr("Delete"),
+            "text": qsTrId("calendar.eventMenu.delete"),
             "glyph": G.trash,
             // i18n: not text
             "hint": "Del",

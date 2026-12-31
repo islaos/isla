@@ -86,7 +86,7 @@ Rectangle {
         }
 
         Accessible.role: Accessible.EditableText
-        Accessible.name: qsTr("Search by title or tag")
+        Accessible.name: qsTrId("wallpaper.findField.searchByTitleOrTag")
 
         Keys.onEscapePressed: input.text === "" ? field.leave(0) : field.clear()
         Keys.onTabPressed: field.leave(1)
@@ -97,7 +97,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: qsTr("Search by title or tag")
+            text: qsTrId("wallpaper.findField.searchByTitleOrTag")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering
@@ -111,7 +111,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         visible: input.text !== ""
         glyph: Theme.glyph.close
-        label: qsTr("Clear the search")
+        label: qsTrId("wallpaper.findField.clearTheSearch")
         onClicked: field.clear()
     }
 

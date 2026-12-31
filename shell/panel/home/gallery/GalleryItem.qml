@@ -57,7 +57,7 @@ Item {
 
                 size: "sm"
                 text: Sizes.name(modelData)
-                label: qsTr("Preview %1 %2").arg(entry.def.label).arg(text)
+                label: qsTrId("panel.galleryItem.preview").arg(entry.def.label).arg(text)
                 tinted: entry.size === modelData
                 onClicked: entry.gallery.preview(entry.modelData, modelData)
             }
@@ -68,8 +68,8 @@ Item {
             enabled: !entry.added
             accent: !entry.added
             opacity: entry.added ? 0.45 : 1
-            text: entry.added ? qsTr("On Home") : qsTr("Add")
-            label: entry.added ? qsTr("%1 is on Home").arg(entry.def.label) : qsTr("Add %1").arg(entry.def.label)
+            text: entry.added ? qsTrId("panel.galleryItem.onHome") : qsTrId("panel.galleryItem.add")
+            label: entry.added ? qsTrId("panel.galleryItem.isOnHome").arg(entry.def.label) : qsTrId("panel.galleryItem.add2").arg(entry.def.label)
             onClicked: entry.gallery.edit.add(entry.modelData, entry.size)
         }
     }

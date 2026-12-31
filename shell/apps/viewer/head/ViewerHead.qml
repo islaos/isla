@@ -40,7 +40,7 @@ Item {
 
         ViewerButton {
             glyph: Theme.glyph.copy
-            tipTitle: qsTr("Copy")
+            tipTitle: qsTrId("viewer.viewerHead.copy")
             tipKey: "Ctrl+C" // i18n: not text
             tips: head.frame.tips
             onClicked: Viewer.copy()
@@ -48,7 +48,7 @@ Item {
         ViewerButton {
             visible: !Viewer.video
             glyph: Theme.glyph.pen
-            tipTitle: qsTr("Edit in Annotate")
+            tipTitle: qsTrId("viewer.viewerHead.editInAnnotate")
             tipKey: "E"
             tips: head.frame.tips
             available: head.frame.canEdit
@@ -56,14 +56,14 @@ Item {
         }
         ViewerButton {
             glyph: Theme.glyph.folder
-            tipTitle: Files.appOff ? qsTr("Show in folder") : qsTr("Show in Isla Files")
+            tipTitle: Files.appOff ? qsTrId("viewer.viewerHead.showInFolder") : qsTrId("viewer.viewerHead.showInIslaFiles")
             tipKey: "F"
             tips: head.frame.tips
             onClicked: Viewer.showInFiles()
         }
         ViewerButton {
             glyph: Theme.glyph.trashCanOutline
-            tipTitle: qsTr("Move to Trash")
+            tipTitle: qsTrId("viewer.viewerHead.moveToTrash")
             tipKey: "Delete" // i18n: not text
             tips: head.frame.tips
             onClicked: Viewer.moveToTrash()
@@ -71,7 +71,7 @@ Item {
         ViewerButton {
             glyph: Theme.glyph.information
             on: head.frame.infoOpen
-            tipTitle: qsTr("Info")
+            tipTitle: qsTrId("viewer.viewerHead.info")
             tipKey: "I"
             tips: head.frame.tips
             onClicked: head.frame.infoOpen = !head.frame.infoOpen
@@ -91,7 +91,7 @@ Item {
         ViewerButton {
             glyph: Theme.glyph.close
             quiet: true
-            tipTitle: qsTr("Close")
+            tipTitle: qsTrId("viewer.viewerHead.close")
             tipKey: "Esc" // i18n: not text
             tips: head.frame.tips
             onClicked: Viewer.back()

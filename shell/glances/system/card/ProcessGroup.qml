@@ -39,7 +39,7 @@ Block {
             Text {
                 x: 4
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("Top processes")
+                text: qsTrId("glances.processGroup.topProcesses")
                 font: head.font
                 color: Theme.inkDim
                 renderType: Theme.textRendering
@@ -61,7 +61,7 @@ Block {
                 width: 72
                 anchors.verticalCenter: parent.verticalCenter
                 horizontalAlignment: Text.AlignRight
-                text: qsTr("Memory")
+                text: qsTrId("glances.processGroup.memory")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 font.weight: Font.Bold
@@ -81,7 +81,7 @@ Block {
                 x: 4
                 width: parent.width - 8
                 anchors.verticalCenter: parent.verticalCenter
-                label: qsTr("Loading")
+                label: qsTrId("glances.processGroup.loading")
             }
         }
 

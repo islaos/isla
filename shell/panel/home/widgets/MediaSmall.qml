@@ -34,6 +34,6 @@ Item {
         cursorShape: Qt.PointingHandCursor
         onClicked: Media.togglePlaying()
         Accessible.role: Accessible.Button
-        Accessible.name: (Media.playing ? qsTr("Pause") : qsTr("Play")) + " " + Media.title
+        Accessible.name: (Media.playing ? qsTrId("panel.mediaSmall.pause") : qsTrId("panel.mediaSmall.play")) + " " + Media.title
     }
 }

@@ -55,7 +55,7 @@ Scope {
         if (!ready || !row || !row.uri)
             return;
         commit(rows.concat([entry(row)]), true);
-        commands.say(qsTr("Added to the queue"), "ok", "playlistPlus", 2000);
+        commands.say(qsTrId("spotify.queueStore.addedToTheQueue"), "ok", "playlistPlus", 2000);
     }
 
     // Moves row `index` by `delta` places; false when it can't move.
@@ -73,14 +73,14 @@ Scope {
         if (index < 0 || index >= rows.length)
             return;
         commit(rows.filter((r, i) => i !== index), true);
-        commands.say(qsTr("Removed from the queue"), "info", "playlistRemove", 4000);
+        commands.say(qsTrId("spotify.queueStore.removedFromTheQueue"), "info", "playlistRemove", 4000);
     }
 
     function undo() {
         if (_before === null)
             return;
         commit(_before, false);
-        commands.clearNotice(qsTr("Removed from the queue"));
+        commands.clearNotice(qsTrId("spotify.queueStore.removedFromTheQueue"));
     }
 
     // Hands the head to Spotify; then() runs once Spotify answered.

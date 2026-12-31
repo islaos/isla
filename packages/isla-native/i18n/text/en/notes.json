@@ -1,0 +1,4 @@
+{
+  "notes.notes.couldNotReadCheckThe": "Could not read %2 (%1). Check the file, then open the Scratchpad again.",
+  "notes.notes.couldNotSaveTheNote": "Could not save the note (%1). It stays here until a save works."
+}

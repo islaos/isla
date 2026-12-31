@@ -31,7 +31,7 @@ QtObject {
                 from: how === "pull" ? "pull" : "edge"
             }
         ]);
-        const popped = side === "r" ? qsTr("%1 popped out as a bubble on the right") : qsTr("%1 popped out as a bubble on the left");
+        const popped = side === "r" ? qsTrId("pill.bubbleMoves.poppedOutAsABubble") : qsTrId("pill.bubbleMoves.poppedOutAsABubbleOn");
         bubbles.deck.say(popped.arg(bubbles.deck.labelOf(e)));
         return true;
     }
@@ -61,12 +61,12 @@ QtObject {
         bubbles.list = bubbles.list.filter(x => x.key !== key);
         if (bubbles.deck.indexOf(key) >= 0) {
             bubbles.jumpHere(key);
-            bubbles.deck.say(qsTr("%1 returned to the island").arg(bubbles.deck.labelOf(b)));
+            bubbles.deck.say(qsTrId("pill.bubbleMoves.returnedToTheIsland").arg(bubbles.deck.labelOf(b)));
         } else if (opening !== true) {
             if (b.id === "timer" && TimerService.state === "done")
                 bubbles.deck.temps.timerDone();
             else
-                bubbles.deck.say(qsTr("%1 is on Home only").arg(bubbles.deck.labelOf(b)));
+                bubbles.deck.say(qsTrId("pill.bubbleMoves.isOnHomeOnly").arg(bubbles.deck.labelOf(b)));
         }
     }
 

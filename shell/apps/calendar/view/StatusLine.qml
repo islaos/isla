@@ -105,39 +105,39 @@ Item {
             model: status.selected ? [
                 {
                     keys: ["E"],
-                    text: qsTr("Edit")
+                    text: qsTrId("calendar.statusLine.edit")
                 },
                 {
                     // i18n: not text
                     keys: ["Del"],
-                    text: qsTr("Delete")
+                    text: qsTrId("calendar.statusLine.delete")
                 },
                 {
                     keys: ["J"],
-                    text: qsTr("Join")
+                    text: qsTrId("calendar.statusLine.join")
                 },
                 {
                     // i18n: not text
                     keys: ["Esc"],
-                    text: qsTr("Deselect")
+                    text: qsTrId("calendar.statusLine.deselect")
                 }
             ] : [
                 {
                     keys: ["N"],
-                    text: qsTr("New")
+                    text: qsTrId("calendar.statusLine.new")
                 },
                 {
                     keys: ["T"],
-                    text: qsTr("Today")
+                    text: qsTrId("calendar.statusLine.today")
                 },
                 {
                     keys: ["1", "2", "3"],
-                    text: qsTr("Views")
+                    text: qsTrId("calendar.statusLine.views")
                 },
                 {
                     // i18n: not text
                     keys: ["Esc"],
-                    text: qsTr("Close")
+                    text: qsTrId("calendar.statusLine.close")
                 }
             ]
 

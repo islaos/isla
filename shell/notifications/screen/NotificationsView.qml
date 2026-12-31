@@ -32,7 +32,7 @@ Activity {
     property string lastView: ""
     property bool fromPanel: false
     property bool fromHub: false
-    readonly property string backLabel: fromHub ? deck.hub.backLabel : qsTr("Back to panel")
+    readonly property string backLabel: fromHub ? deck.hub.backLabel : qsTrId("notifications.notificationsView.backToPanel")
     // The notification whose row shows its ReplyField.
     property var replying: null
     property var now: new Date()
@@ -46,15 +46,15 @@ Activity {
 
     function subLine() {
         if (cleared)
-            return qsTr("All read");
+            return qsTrId("notifications.notificationsView.allRead");
         const p = pending.length;
-        const waiting = p === 0 ? qsTr("nothing pending") : qsTr("%n pending", "", p);
-        return Fill.fill(qsTr("%1, %2"), [waiting, qsTr("%n today", "", today.length)]);
+        const waiting = p === 0 ? qsTrId("notifications.notificationsView.nothingPending") : qsTrId("notifications.notificationsView.nPending", p);
+        return Fill.fill(qsTrId("notifications.notificationsView.text"), [waiting, qsTrId("notifications.notificationsView.nToday", today.length)]);
     }
 
     function clearAll() {
         NotificationCenter.clearHistory(true);
-        ToastBus.show(screenName, qsTr("History cleared"), qsTr("Undo"), NotificationCenter.clearing.undo);
+        ToastBus.show(screenName, qsTrId("notifications.notificationsView.historyCleared"), qsTrId("notifications.notificationsView.undo"), NotificationCenter.clearing.undo);
     }
 
     function openRow(n) {

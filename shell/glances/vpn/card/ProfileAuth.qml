@@ -103,7 +103,7 @@ Column {
             size: "pill"
             accent: true
             glyph: Words.glyph("power")
-            text: qsTr("Connect")
+            text: qsTrId("glances.profileAuth.connect")
             onClicked: auth.submit()
         }
 
@@ -111,7 +111,7 @@ Column {
             width: (parent.width - 8) / 2
             size: "pill"
             accent: false
-            text: qsTr("Cancel")
+            text: qsTrId("glances.profileAuth.cancel")
             onClicked: Vpn.cancelAuth()
         }
     }

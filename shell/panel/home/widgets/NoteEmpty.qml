@@ -18,6 +18,6 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         size: 13
         color: Theme.inkFaint
-        text: IslaState.dnd ? qsTr("New notifications wait here quietly.") : qsTr("You are all caught up.")
+        text: IslaState.dnd ? qsTrId("panel.noteEmpty.newNotificationsWaitHereQuietly") : qsTrId("panel.noteEmpty.youAreAllCaughtUp")
     }
 }

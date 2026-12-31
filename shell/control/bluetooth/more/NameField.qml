@@ -65,7 +65,7 @@ Rectangle {
         selectedTextColor: Theme.ink
         clip: true
 
-        Accessible.name: qsTr("Bluetooth name")
+        Accessible.name: qsTrId("control.nameField.bluetoothName")
 
         onActiveFocusChanged: if (!activeFocus)
             text = Qt.binding(() => field.name)

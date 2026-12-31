@@ -96,7 +96,7 @@ Rectangle {
             color: Theme.inkDim
             elide: Text.ElideRight
             textFormat: Text.StyledText
-            text: opt.event ? Markup.esc(opt.event.calendar || "") + " · " + (opt.invite ? Markup.tint(qsTr("invite"), Theme.accent, false) : qsTr("%n people", "", (opt.event.attendees || []).length)) : ""
+            text: opt.event ? Markup.esc(opt.event.calendar || "") + " · " + (opt.invite ? Markup.tint(qsTrId("glances.optionCard.invite"), Theme.accent, false) : qsTrId("glances.optionCard.nPeople", (opt.event.attendees || []).length)) : ""
         }
         DropNote {
             width: parent.width
@@ -117,7 +117,7 @@ Rectangle {
         size: "sm"
         look: opt.mode === "kept" ? "accent" : ""
         glyph: opt.mode === "kept" ? CalGlyph.check : ""
-        text: opt.mode === "kept" ? qsTr("Staying here") : qsTr("Stay in this one")
+        text: opt.mode === "kept" ? qsTrId("glances.optionCard.stayingHere") : qsTrId("glances.optionCard.stayInThisOne")
         onClicked: {
             if (opt.mode === "")
                 opt.picked();

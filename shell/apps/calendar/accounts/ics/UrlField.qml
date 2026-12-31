@@ -90,7 +90,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: qsTr("Paste the secret address here")
+            text: qsTrId("calendar.urlField.pasteTheSecretAddressHere")
             font.family: Theme.font
             font.pointSize: Theme.pt(13.5)
             color: Theme.inkFaint

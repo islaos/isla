@@ -19,21 +19,21 @@ CardBody {
     function updated() {
         const min = Math.floor((card.now - Weather.updatedAt) / 60000);
         if (Weather.updatedAt <= 0 || min < 1)
-            return qsTr("now");
-        return min < 60 ? qsTr("%1 min ago").arg(min) : qsTr("%1 h ago").arg(Math.floor(min / 60));
+            return qsTrId("glances.weatherCard.now");
+        return min < 60 ? qsTrId("glances.weatherCard.minAgo").arg(min) : qsTrId("glances.weatherCard.hAgo").arg(Math.floor(min / 60));
     }
 
     function range() {
         if (isNaN(Weather.min) || isNaN(Weather.max))
             return Weather.place;
-        const r = Fill.fill(qsTr("low %1\u00b0, high %2\u00b0"), [Math.round(Weather.min), Math.round(Weather.max)]);
-        return Weather.place ? Fill.fill(qsTr("%1, %2"), [Weather.place, r]) : r;
+        const r = Fill.fill(qsTrId("glances.weatherCard.lowHigh"), [Math.round(Weather.min), Math.round(Weather.max)]);
+        return Weather.place ? Fill.fill(qsTrId("glances.weatherCard.text"), [Weather.place, r]) : r;
     }
 
     function rainText() {
         if (Weather.rainHour < 0)
-            return qsTr("No rain in the next few hours");
-        return qsTr("Rain at %1, take an umbrella").arg(Weather.hourLabel(Weather.rainHour));
+            return qsTrId("glances.weatherCard.noRainInTheNext");
+        return qsTrId("glances.weatherCard.rainAtTakeAnUmbrella").arg(Weather.hourLabel(Weather.rainHour));
     }
 
     Section {

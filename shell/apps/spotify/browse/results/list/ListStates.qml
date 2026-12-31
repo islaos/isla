@@ -27,9 +27,9 @@ Item {
         visible: !panel.pane.loading && (failed || (copy !== null && (panel.pane.rows.length === 0 || panel.pane.heroOnly)))
         tone: failed ? "danger" : ""
         glyph: failed ? Icons.alert : copy ? Icons[copy.glyph] : Icons.info
-        title: failed ? qsTr("Couldn’t load this list") : copy ? copy.title : ""
+        title: failed ? qsTrId("spotify.listStates.couldntLoadThisList") : copy ? copy.title : ""
         text: failed ? panel.pane.error : copy ? copy.text : ""
-        actionText: failed ? qsTr("Try again") : ""
+        actionText: failed ? qsTrId("spotify.listStates.tryAgain") : ""
         onAction: panel.pane.retry()
     }
 }

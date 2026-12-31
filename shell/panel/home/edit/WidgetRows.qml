@@ -22,12 +22,12 @@ QtObject {
                 separator: true
             },
             {
-                text: qsTr("Edit Home"),
+                text: qsTrId("panel.widgetRows.editHome"),
                 glyph: String.fromCodePoint(0xF03EB),
                 action: () => edit.enter(item.id)
             },
             {
-                text: qsTr("Remove"),
+                text: qsTrId("panel.widgetRows.remove"),
                 glyph: String.fromCodePoint(0xF0374),
                 action: () => edit.remove(item.id)
             }

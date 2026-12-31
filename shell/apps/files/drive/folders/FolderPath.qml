@@ -22,7 +22,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         diameter: 28
         glyph: FileIcons.up
-        label: qsTr("Up")
+        label: qsTrId("files.folderPath.up")
         available: bar.dir !== ""
         onClicked: bar.up()
     }

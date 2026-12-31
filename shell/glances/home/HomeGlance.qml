@@ -6,7 +6,7 @@ import qs.services.system
 
 GlanceDef {
     name: "home" // i18n: not text
-    label: qsTr("Home")
+    label: qsTrId("glances.homeGlance.home")
     glyph: Theme.glyph.monitor
     bubbleable: false
     hideable: false
@@ -24,7 +24,7 @@ GlanceDef {
         return {
             glyph: Theme.glyph.monitor,
             //: Before the time, which shows in bold.
-            text: qsTr("Home, "),
+            text: qsTrId("glances.homeGlance.home2"),
             bold: Clock.time
         };
     }
@@ -33,19 +33,19 @@ GlanceDef {
     function actions(entry) {
         return [
             {
-                label: qsTr("Edit glances"),
+                label: qsTrId("glances.homeGlance.editGlances"),
                 glyph: String.fromCodePoint(0xF03EB),
                 run: deck => deck.edit.enter()
             },
             {
-                label: qsTr("Do not disturb"),
+                label: qsTrId("glances.homeGlance.doNotDisturb"),
                 glyph: IslaState.dnd ? Theme.glyph.bellOff : Theme.glyph.bellOutline,
                 on: IslaState.dnd,
                 keep: true,
                 run: deck => IslaState.toggleDnd()
             },
             {
-                label: qsTr("Pin expanded pill"),
+                label: qsTrId("glances.homeGlance.pinExpandedPill"),
                 glyph: String.fromCodePoint(IslaState.pinned ? 0xF0403 : 0xF0931),
                 on: IslaState.pinned,
                 keep: true,
@@ -55,12 +55,12 @@ GlanceDef {
                 }
             },
             {
-                label: qsTr("Notifications"),
+                label: qsTrId("glances.homeGlance.notifications"),
                 glyph: Theme.glyph.bell,
                 run: deck => deck.openScreen("notifications")
             },
             {
-                label: qsTr("Island settings"),
+                label: qsTrId("glances.homeGlance.islandSettings"),
                 glyph: Theme.glyph.island,
                 run: deck => SettingsApp.open(deck.screenName, "island")
             }

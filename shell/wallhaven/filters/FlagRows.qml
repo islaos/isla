@@ -18,12 +18,12 @@ Column {
     width: parent.width
 
     ChoiceRow {
-        title: qsTr("Categories")
-        sub: qsTr("At least one")
+        title: qsTrId("wallhaven.flagRows.categories")
+        sub: qsTrId("wallhaven.flagRows.atLeastOne")
 
         MultiToggle {
-            label: qsTr("Categories")
-            options: [["general", qsTr("General")], ["anime", qsTr("Anime")], ["people", qsTr("People")]]
+            label: qsTrId("wallhaven.flagRows.categories")
+            options: [["general", qsTrId("wallhaven.flagRows.general")], ["anime", qsTrId("wallhaven.flagRows.anime")], ["people", qsTrId("wallhaven.flagRows.people")]]
             on: ({
                     general: rows.f.general,
                     anime: rows.f.anime,
@@ -35,12 +35,12 @@ Column {
     }
 
     ChoiceRow {
-        title: qsTr("Rating")
-        sub: Wallhaven.keyed ? qsTr("NSFW comes with your API key") : qsTr("NSFW needs an API key, under the key button")
+        title: qsTrId("wallhaven.flagRows.rating")
+        sub: Wallhaven.keyed ? qsTrId("wallhaven.flagRows.nsfwComesWithYourApi") : qsTrId("wallhaven.flagRows.nsfwNeedsAnApiKey")
 
         MultiToggle {
-            label: qsTr("Rating")
-            options: [["sfw", qsTr("Safe")], ["sketchy", qsTr("Sketchy")], ["nsfw", qsTr("NSFW")]]
+            label: qsTrId("wallhaven.flagRows.rating")
+            options: [["sfw", qsTrId("wallhaven.flagRows.safe")], ["sketchy", qsTrId("wallhaven.flagRows.sketchy")], ["nsfw", qsTrId("wallhaven.flagRows.nsfw")]]
             on: ({
                     sfw: rows.f.sfw,
                     sketchy: rows.f.sketchy,

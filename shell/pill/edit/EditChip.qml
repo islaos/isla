@@ -101,7 +101,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 color: eye.containsMouse ? Theme.fillHover : "transparent"
                 Accessible.role: Accessible.Button
-                Accessible.name: chip.homeOnly ? qsTr("Show in pill") : qsTr("Home only")
+                Accessible.name: chip.homeOnly ? qsTrId("pill.editChip.showInPill") : qsTrId("pill.editChip.homeOnly")
                 Accessible.onPressAction: chip.eyeClicked()
 
                 Glyph {

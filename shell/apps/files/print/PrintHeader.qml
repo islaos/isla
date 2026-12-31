@@ -42,7 +42,7 @@ Item {
         spacing: 2
 
         Text {
-            text: qsTr("Print")
+            text: qsTrId("files.printHeader.print")
             font.family: Theme.font
             font.pixelSize: Theme.fs(17)
             font.weight: Font.Bold
@@ -52,7 +52,7 @@ Item {
         Text {
             width: parent.width
             elide: Text.ElideMiddle
-            text: header.files.length === 1 ? header.files[0].name : qsTr("%n file(s)", "", header.files.length)
+            text: header.files.length === 1 ? header.files[0].name : qsTrId("files.printHeader.nFileS", header.files.length)
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
@@ -70,7 +70,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         diameter: 34
         glyph: FileIcons.close
-        label: qsTr("Close")
+        label: qsTrId("files.printHeader.close")
         onClicked: header.closeClicked()
     }
 }

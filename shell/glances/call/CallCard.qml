@@ -43,7 +43,7 @@ GlanceCard {
                 width: parent.width
                 icon: Calls.icon
                 title: card.ringing ? Calls.inviteWhere : Calls.heading
-                sub: card.ringing ? qsTr("%1 is calling...").arg(Calls.caller) : Calls.state === "ended" ? qsTr("Ended, %1 min").arg(Calls.endedMin) : Calls.muted ? qsTr("Live, %1, microphone muted").arg(Calls.elapsed) : qsTr("Live, %1").arg(Calls.elapsed)
+                sub: card.ringing ? qsTrId("glances.callCard.isCalling").arg(Calls.caller) : Calls.state === "ended" ? qsTrId("glances.callCard.endedMin").arg(Calls.endedMin) : Calls.muted ? qsTrId("glances.callCard.liveMicrophoneMuted").arg(Calls.elapsed) : qsTrId("glances.callCard.live").arg(Calls.elapsed)
                 subColor: card.ringing || Calls.state === "ended" ? Theme.inkDim : Theme.success
                 back: card.fromPanel
                 onFold: card.closeRequested()

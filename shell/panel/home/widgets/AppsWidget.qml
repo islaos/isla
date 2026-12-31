@@ -80,7 +80,7 @@ Item {
             height: 32
             bare: true
             text: "+" + widget.hidden.length
-            label: qsTr("%n more app(s)", "", widget.hidden.length)
+            label: qsTrId("panel.appsWidget.nMoreAppS", widget.hidden.length)
             onClicked: widget.showRest(more)
 
             HubRing {

@@ -14,7 +14,7 @@ SizedWidget {
 
     readonly property bool running: TimerService.state === "running"
     readonly property string face: TimerService.state === "done" ? "0:00" : Fmt.face(TimerService.remaining)
-    readonly property string action: running ? qsTr("Pause timer") : qsTr("Start timer")
+    readonly property string action: running ? qsTrId("glances.timerWidget.pauseTimer") : qsTrId("glances.timerWidget.startTimer")
 
     // Idle starts the last duration, a ringing one is stopped.
     function toggle() {
@@ -32,7 +32,7 @@ SizedWidget {
                 glyph: widget.running ? Theme.glyph.pause : String.fromCodePoint(0xF13AB)
                 glyphColor: Theme.accent
                 value: widget.face
-                title: qsTr("Timer")
+                title: qsTrId("glances.timerWidget.timer")
             }
 
             TileTap {
@@ -45,7 +45,7 @@ SizedWidget {
     wideForm: Component {
         WideLine {
             title: widget.face
-            sub: qsTr("Timer")
+            sub: qsTrId("glances.timerWidget.timer")
             captioned: true
 
             PillButton {
@@ -55,7 +55,7 @@ SizedWidget {
                 enabled: TimerService.state !== "idle"
                 opacity: enabled ? 1 : 0.4
                 text: "+1"
-                label: qsTr("Add one minute")
+                label: qsTrId("glances.timerWidget.addOneMinute")
                 onClicked: TimerService.addMinute()
             }
 

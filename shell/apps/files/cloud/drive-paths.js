@@ -27,7 +27,7 @@ function crumbs(path, label, glyph) {
             glyph: glyph,
         },
         {
-            name: qsTr("My Drive"),
+            name: qsTrId("files.drivePaths.myDrive"),
             path: root,
         },
     ];

@@ -87,7 +87,7 @@ Scope {
         }
 
         if (!auth.enabled) {
-            cb(401, null, qsTr("Spotify is off in Island settings."));
+            cb(401, null, qsTrId("spotify.spotifyApi.spotifyIsOffInIsland"));
             return;
         }
         if (mock) {
@@ -104,7 +104,7 @@ Scope {
             return;
         }
         if (!auth.token) {
-            cb(401, null, qsTr("Not signed in to Spotify."));
+            cb(401, null, qsTrId("spotify.spotifyApi.notSignedInToSpotify"));
             return;
         }
         const retry = () => request(method, path, Object.assign({}, opts, {

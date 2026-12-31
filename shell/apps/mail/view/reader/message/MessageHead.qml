@@ -101,7 +101,7 @@ Item {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("to %1").arg(F.recipients((head.m.to || []).concat(head.m.cc || [])) || qsTr("undisclosed recipients"))
+                text: qsTrId("mail.messageHead.to").arg(F.recipients((head.m.to || []).concat(head.m.cc || [])) || qsTrId("mail.messageHead.undisclosedRecipients"))
                 textFormat: Text.PlainText
                 width: Math.min(implicitWidth, column.width - 30)
                 elide: Text.ElideRight
@@ -116,7 +116,7 @@ Item {
                 dim: true
                 glyph: head.details ? G.chevronUp : G.chevronDown
                 glyphSize: 13
-                label: head.details ? qsTr("Hide details") : qsTr("Show details")
+                label: head.details ? qsTrId("mail.messageHead.hideDetails") : qsTrId("mail.messageHead.showDetails")
                 onClicked: head.details = !head.details
             }
         }

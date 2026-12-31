@@ -10,7 +10,7 @@ import "actions.js" as Actions
 // comes to the front of the carousel until the block is back.
 GlanceDef {
     name: "focus" // i18n: not text
-    label: qsTr("Focus")
+    label: qsTrId("glances.focusGlance.focus")
     glyph: Theme.glyph.focus
     available: Focus.installed
     liveRank: Focus.paused || FocusUnlock.running ? 5 : 0

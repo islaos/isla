@@ -27,7 +27,7 @@ ContextMenu {
     // A history row's right-click menu at the pointer (`x`, `y` in `row`):
     // the app as its header, Open, Mute for an hour, then Dismiss.
     function showNote(n, row, x, y) {
-        const app = n.appName || qsTr("Notification");
+        const app = n.appName || qsTrId("panel.hubMenu.notification");
         const muted = NoticeMute.isMuted(n);
         const p = row.mapToItem(menu, x, y);
         trayFor = null;
@@ -36,12 +36,12 @@ ContextMenu {
                 header: app
             },
             {
-                text: qsTr("Open"),
+                text: qsTrId("panel.hubMenu.open"),
                 glyph: Theme.glyph.openInNew,
                 action: () => NotificationCenter.open(n)
             },
             {
-                text: muted ? qsTr("Unmute %1").arg(app) : qsTr("Mute %1 for an hour").arg(app),
+                text: muted ? qsTrId("panel.hubMenu.unmute").arg(app) : qsTrId("panel.hubMenu.muteForAnHour").arg(app),
                 glyph: Theme.glyph.bellOff,
                 action: () => NoticeMute.mute(n, 3600000)
             },
@@ -49,7 +49,7 @@ ContextMenu {
                 separator: true
             },
             {
-                text: qsTr("Dismiss"),
+                text: qsTrId("panel.hubMenu.dismiss"),
                 glyph: Theme.glyph.close,
                 action: () => NotificationCenter.dismiss(n)
             }

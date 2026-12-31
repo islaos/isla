@@ -32,7 +32,7 @@ Row {
     spacing: 4
 
     Accessible.role: Accessible.ToolBar
-    Accessible.name: qsTr("Annotate the screen")
+    Accessible.name: qsTrId("annotate.annotateToolbar.annotateTheScreen")
 
     Repeater {
         model: bar.tools
@@ -43,7 +43,7 @@ Row {
             anchors.verticalCenter: parent.verticalCenter
             glyph: modelData[1]
             // Here, not in `tools`: a change of language keeps the buttons.
-            label: [qsTr("Pen"), qsTr("Highlighter"), qsTr("Arrow"), qsTr("Box"), qsTr("Text"), qsTr("Pixelate"), qsTr("Eraser")][modelData[2]]
+            label: [qsTrId("annotate.annotateToolbar.pen"), qsTrId("annotate.annotateToolbar.highlighter"), qsTrId("annotate.annotateToolbar.arrow"), qsTrId("annotate.annotateToolbar.box"), qsTrId("annotate.annotateToolbar.text"), qsTrId("annotate.annotateToolbar.pixelate"), qsTrId("annotate.annotateToolbar.eraser")][modelData[2]]
             on: Annotate.tool === modelData[0]
             onClicked: bar.use(() => Annotate.setTool(modelData[0]))
         }
@@ -61,7 +61,7 @@ Row {
 
             anchors.verticalCenter: parent.verticalCenter
             tint: Annotate.colors[index]
-            label: [qsTr("Coral"), qsTr("Blue"), qsTr("Green"), qsTr("White")][index]
+            label: [qsTrId("annotate.annotateToolbar.coral"), qsTrId("annotate.annotateToolbar.blue"), qsTrId("annotate.annotateToolbar.green"), qsTrId("annotate.annotateToolbar.white")][index]
             on: Annotate.color === index
             onClicked: bar.use(() => Annotate.setColor(index))
         }
@@ -74,7 +74,7 @@ Row {
     ToolButton {
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.snowflake
-        label: qsTr("Freeze the screen")
+        label: qsTrId("annotate.annotateToolbar.freezeTheScreen")
         on: Annotate.frozen
         available: Annotate.file === "" && (!Annotate.frozen || Annotate.canThaw)
         onClicked: bar.use(Annotate.toggleFreeze)
@@ -83,7 +83,7 @@ Row {
     ToolButton {
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.crop
-        label: qsTr("Crop")
+        label: qsTrId("annotate.annotateToolbar.crop")
         onClicked: bar.use(Annotate.beginCrop)
     }
 
@@ -92,7 +92,7 @@ Row {
 
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.undo
-        label: qsTr("Undo")
+        label: qsTrId("annotate.annotateToolbar.undo")
         enabled: any
         opacity: any ? 1 : 0.34
         onClicked: bar.use(Annotate.undo)
@@ -104,7 +104,7 @@ Row {
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold
-        text: qsTr("Copied")
+        text: qsTrId("annotate.annotateToolbar.copied")
     }
 
     // Copy and Done sit 4 further out than the rest.
@@ -120,7 +120,7 @@ Row {
             width: Math.max(implicitWidth, Math.ceil(copiedWidth.advanceWidth) + 16 + 8 + 24)
             small: true
             glyph: Annotate.copied ? Theme.glyph.check : Theme.glyph.copy
-            text: Annotate.copied ? qsTr("Copied") : qsTr("Copy")
+            text: Annotate.copied ? qsTrId("annotate.annotateToolbar.copied") : qsTrId("annotate.annotateToolbar.copy")
             onClicked: bar.use(Annotate.copy)
         }
     }
@@ -136,7 +136,7 @@ Row {
             x: 4
             small: true
             primary: true
-            text: qsTr("Done")
+            text: qsTrId("annotate.annotateToolbar.done")
             onClicked: Annotate.done()
         }
     }

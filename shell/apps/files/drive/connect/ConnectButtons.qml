@@ -23,19 +23,19 @@ Item {
         DeskButton {
             visible: bar.sheet.phase === "waiting" || bar.sheet.phase === "failed"
             available: !bar.sheet.restarting
-            text: bar.sheet.phase === "failed" ? qsTr("Try again") : qsTr("Open browser again")
+            text: bar.sheet.phase === "failed" ? qsTrId("files.connectButtons.tryAgain") : qsTrId("files.connectButtons.openBrowserAgain")
             glyph: FileIcons.web
             onClicked: bar.sheet.restart()
         }
         DeskButton {
-            text: bar.sheet.phase === "done" ? qsTr("Done") : (bar.sheet.phase === "failed" ? qsTr("Close") : qsTr("Cancel"))
+            text: bar.sheet.phase === "done" ? qsTrId("files.connectButtons.done") : (bar.sheet.phase === "failed" ? qsTrId("files.connectButtons.close") : qsTrId("files.connectButtons.cancel"))
             primary: bar.sheet.phase === "done"
             onClicked: bar.sheet.close()
         }
         DeskButton {
             visible: bar.sheet.phase === "name"
             available: bar.name.trim() !== ""
-            text: qsTr("Continue in your browser")
+            text: qsTrId("files.connectButtons.continueInYourBrowser")
             primary: true
             onClicked: bar.sheet.start()
         }

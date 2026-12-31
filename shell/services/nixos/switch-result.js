@@ -2,13 +2,13 @@
 .pragma library
 
 // The words a run's error can be, kept in English: said() puts them in the interface's language.
-const NOT_AUTHORIZED = QT_TR_NOOP("Not authorized, or pkexec is not available. Nothing was switched.");
-const REFUSED = QT_TR_NOOP("The activation refused the new system. Nothing was switched.");
-const NOT_STARTED = QT_TR_NOOP("The switch could not start.");
+const NOT_AUTHORIZED = QT_TRID_NOOP("nixos.switchResult.notAuthorizedOrPkexecIs");
+const REFUSED = QT_TRID_NOOP("nixos.switchResult.theActivationRefusedTheNew");
+const NOT_STARTED = QT_TRID_NOOP("nixos.switchResult.theSwitchCouldNotStart");
 
 // An error for the card: ours translated, another tool's as it is.
 function said(error) {
-    return [NOT_AUTHORIZED, REFUSED, NOT_STARTED].includes(error) ? qsTr(error) : error;
+    return [NOT_AUTHORIZED, REFUSED, NOT_STARTED].includes(error) ? qsTrId(error) : error;
 }
 
 // 0 switched, 4 switched with failed services, 126 the password dismissed.

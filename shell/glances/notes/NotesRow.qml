@@ -36,7 +36,7 @@ GlanceRow {
             width: Math.min(implicitWidth, 240)
             elide: Text.ElideRight
             bold: true
-            text: Notes.firstLine || qsTr("Scratchpad")
+            text: Notes.firstLine || qsTrId("glances.notesRow.scratchpad")
             textFormat: Text.PlainText
         }
     }

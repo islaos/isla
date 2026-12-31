@@ -73,7 +73,7 @@ Item {
             visible: input.activeFocus
         }
         clip: true
-        Accessible.name: qsTr("Search Spotify")
+        Accessible.name: qsTrId("spotify.searchField.searchSpotify")
 
         Keys.onPressed: event => {
             if (field.keyHandler && field.keyHandler(event, true))
@@ -87,7 +87,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: qsTr("Search songs, artists, albums and podcasts")
+            text: qsTrId("spotify.searchField.searchSongsArtistsAlbumsAnd")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering
@@ -108,7 +108,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         visible: input.text !== ""
         glyph: Icons.clearField
-        label: qsTr("Clear the search")
+        label: qsTrId("spotify.searchField.clearTheSearch")
         onClicked: field.focusField("")
     }
 

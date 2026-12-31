@@ -21,16 +21,16 @@ Item {
         if (!source.loaded || source.items.length > 0)
             return null;
         if (source.error === "helper")
-            return ["steam", qsTr("Steam's libraries can't be listed"), qsTr("Isla's system helper is not running.")]; // i18n: not text
+            return ["steam", qsTrId("wallpaper.workshopNote.steamsLibrariesCantBeListed"), qsTrId("wallpaper.workshopNote.islasSystemHelperIsNot")]; // i18n: not text
         if (source.error !== "")
-            return ["steam", qsTr("Steam's libraries can't be read"), qsTr("Isla could not read libraryfolders.vdf. Open this page again to retry.")]; // i18n: not text
+            return ["steam", qsTrId("wallpaper.workshopNote.steamsLibrariesCantBeRead"), qsTrId("wallpaper.workshopNote.islaCouldNotReadLibraryfolders")]; // i18n: not text
         if (!source.steam)
-            return ["steam", qsTr("Steam isn't installed"), qsTr("Isla finds Wallpaper Engine's Workshop items in Steam's libraries. Browsing works already.")]; // i18n: not text
+            return ["steam", qsTrId("wallpaper.workshopNote.steamIsntInstalled"), qsTrId("wallpaper.workshopNote.islaFindsWallpaperEnginesWorkshop")]; // i18n: not text
         if (!source.installed)
-            return ["steam", qsTr("Wallpaper Engine isn't installed"), qsTr("Install it in Steam and never press Play: Isla plays its Workshop videos itself. Browsing works already.")]; // i18n: not text
+            return ["steam", qsTrId("wallpaper.workshopNote.wallpaperEngineIsntInstalled"), qsTrId("wallpaper.workshopNote.installItInSteamAnd")]; // i18n: not text
         if (lost !== "")
-            return ["harddisk", qsTr("The Workshop's library is unavailable"), Fill.fill(qsTr("Wallpaper Engine is installed on %1, which is not mounted. Mount it and its items show here."), [lost])]; // i18n: not text
-        return ["steam", qsTr("No Workshop items yet"), qsTr("Find a video with Browse Workshop and press Get in Steam, then Subscribe there. It shows here once Steam has downloaded it.")]; // i18n: not text
+            return ["harddisk", qsTrId("wallpaper.workshopNote.theWorkshopsLibraryIsUnavailable"), Fill.fill(qsTrId("wallpaper.workshopNote.wallpaperEngineIsInstalledOn"), [lost])]; // i18n: not text
+        return ["steam", qsTrId("wallpaper.workshopNote.noWorkshopItemsYet"), qsTrId("wallpaper.workshopNote.findAVideoWithBrowse")]; // i18n: not text
     }
     readonly property bool notice: empty === null && lost !== ""
 
@@ -110,7 +110,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             elide: Text.ElideMiddle
             textFormat: Text.PlainText
-            text: Fill.fill(qsTr("%1 is not mounted, so its Workshop items are missing"), [note.lost])
+            text: Fill.fill(qsTrId("wallpaper.workshopNote.isNotMountedSoIts"), [note.lost])
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim

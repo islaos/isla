@@ -23,7 +23,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         visible: !preview.target
         wrapMode: Text.WordWrap
-        text: preview.query.trim() !== "" ? qsTr("Couldn't read that date") : Parse.hint()
+        text: preview.query.trim() !== "" ? qsTrId("calendar.jumpPreview.couldntReadThatDate") : Parse.hint()
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: preview.query.trim() !== "" ? Theme.danger : Theme.inkFaint
@@ -60,7 +60,7 @@ Item {
             Text {
                 width: parent.width
                 elide: Text.ElideRight
-                text: preview.target ? preview.target.how + " · " + (preview.count ? qsTr("%n event(s)", "", preview.count) : qsTr("free")) : ""
+                text: preview.target ? preview.target.how + " · " + (preview.count ? qsTrId("calendar.jumpPreview.nEventS", preview.count) : qsTrId("calendar.jumpPreview.free")) : ""
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.inkFaint

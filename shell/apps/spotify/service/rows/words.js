@@ -4,47 +4,49 @@
 .import "../../../../services/i18n/locale.js" as Lang
 .import "dates.js" as Dates
 
-const LIKED_SONGS = QT_TR_NOOP("Liked Songs");
-const YOUR_PLAYLISTS = QT_TR_NOOP("Your playlists");
-const YOUR_ALBUMS = QT_TR_NOOP("Your albums");
-const YOUR_ARTISTS = QT_TR_NOOP("Your artists");
-const FOLLOWED = QT_TR_NOOP("Artists you follow");
-const JUMP_BACK_IN = QT_TR_NOOP("Jump back in");
-const TOP_SONGS = QT_TR_NOOP("Your top songs this month");
-const ONLY_YOU = QT_TR_NOOP("only you see this");
-const MOST_PLAYED = QT_TR_NOOP("Your most played");
-const FROM_HISTORY = QT_TR_NOOP("from your history");
-const SONGS = QT_TR_NOOP("Songs");
-const ARTISTS = QT_TR_NOOP("Artists");
-const ALBUMS = QT_TR_NOOP("Albums");
-const PLAYLISTS = QT_TR_NOOP("Playlists");
-const PODCASTS = QT_TR_NOOP("Podcasts");
-const SINGLES = QT_TR_NOOP("Singles and EPs");
-const EPISODES = QT_TR_NOOP("Episodes");
-const ALBUM = QT_TR_NOOP("Album");
-const SINGLE = QT_TR_NOOP("Single");
-const ARTIST = QT_TR_NOOP("Artist");
-const PLAYLIST = QT_TR_NOOP("Playlist");
-const PODCAST = QT_TR_NOOP("Podcast");
-const COLLABORATIVE = QT_TR_NOOP("Collaborative playlist");
-const PLAYLIST_BY = QT_TR_NOOP("Playlist · %1");
-const PODCAST_BY = QT_TR_NOOP("Podcast · %1");
-const PLAYING_NOW = QT_TR_NOOP("Playing now");
-const PLAYING = QT_TR_NOOP("Playing");
-const SKIP_TO = QT_TR_NOOP("Skip to");
-const NEXT_FROM = QT_TR_NOOP("Next from %1");
-const SET_BY_SPOTIFY = QT_TR_NOOP("set by Spotify");
-const QUEUED_BY_YOU = QT_TR_NOOP("Queued by you");
-const TODAY = QT_TR_NOOP("Today");
-const YESTERDAY = QT_TR_NOOP("Yesterday");
-const MINUTES_AGO = QT_TR_NOOP("%1 min ago");
-const HOURS_AGO = QT_TR_NOOP("%1 h ago");
-const LOCKED_TITLE = QT_TR_NOOP("Spotify doesn’t list this playlist’s songs");
-const LOCKED_TEXT = QT_TR_NOOP("It only lists songs of playlists you own. Playing it works as usual.");
+const LIKED_SONGS = QT_TRID_NOOP("spotify.words.likedSongs");
+const YOUR_PLAYLISTS = QT_TRID_NOOP("spotify.words.yourPlaylists");
+const YOUR_ALBUMS = QT_TRID_NOOP("spotify.words.yourAlbums");
+const YOUR_ARTISTS = QT_TRID_NOOP("spotify.words.yourArtists");
+const FOLLOWED = QT_TRID_NOOP("spotify.words.artistsYouFollow");
+const JUMP_BACK_IN = QT_TRID_NOOP("spotify.words.jumpBackIn");
+const TOP_SONGS = QT_TRID_NOOP("spotify.words.yourTopSongsThisMonth");
+const ONLY_YOU = QT_TRID_NOOP("spotify.words.onlyYouSeeThis");
+const MOST_PLAYED = QT_TRID_NOOP("spotify.words.yourMostPlayed");
+const FROM_HISTORY = QT_TRID_NOOP("spotify.words.fromYourHistory");
+const SONGS = QT_TRID_NOOP("spotify.words.songs");
+const ARTISTS = QT_TRID_NOOP("spotify.words.artists");
+const ALBUMS = QT_TRID_NOOP("spotify.words.albums");
+const PLAYLISTS = QT_TRID_NOOP("spotify.words.playlists");
+const PODCASTS = QT_TRID_NOOP("spotify.words.podcasts");
+const SINGLES = QT_TRID_NOOP("spotify.words.singlesAndEps");
+const EPISODES = QT_TRID_NOOP("spotify.words.episodes");
+const ALBUM = QT_TRID_NOOP("spotify.words.album");
+const SINGLE = QT_TRID_NOOP("spotify.words.single");
+const ARTIST = QT_TRID_NOOP("spotify.words.artist");
+const PLAYLIST = QT_TRID_NOOP("spotify.words.playlist");
+const PODCAST = QT_TRID_NOOP("spotify.words.podcast");
+const COLLABORATIVE = QT_TRID_NOOP("spotify.words.collaborativePlaylist");
+const PLAYLIST_BY = QT_TRID_NOOP("spotify.words.playlist2");
+const PODCAST_BY = QT_TRID_NOOP("spotify.words.podcast2");
+const PLAYING_NOW = QT_TRID_NOOP("spotify.words.playingNow");
+const PLAYING = QT_TRID_NOOP("spotify.words.playing");
+const SKIP_TO = QT_TRID_NOOP("spotify.words.skipTo");
+const NEXT_FROM = QT_TRID_NOOP("spotify.words.nextFrom");
+const SET_BY_SPOTIFY = QT_TRID_NOOP("spotify.words.setBySpotify");
+const QUEUED_BY_YOU = QT_TRID_NOOP("spotify.words.queuedByYou");
+const TODAY = QT_TRID_NOOP("spotify.words.today");
+const YESTERDAY = QT_TRID_NOOP("spotify.words.yesterday");
+const MINUTES_AGO = QT_TRID_NOOP("spotify.words.minAgo");
+const HOURS_AGO = QT_TRID_NOOP("spotify.words.hAgo");
+const LOCKED_TITLE = QT_TRID_NOOP("spotify.words.spotifyDoesntListThisPlaylists");
+const LOCKED_TEXT = QT_TRID_NOOP("spotify.words.itOnlyListsSongsOf");
 
-// The kind names a drilled page stores as plain text.
+// The kind names a drilled page stores as plain English text.
 function kind(label) {
-    return [ALBUM, SINGLE, ARTIST, PLAYLIST, PODCAST, COLLABORATIVE].indexOf(label) >= 0 ? qsTr(label) : label || "";
+    const kinds = [ALBUM, SINGLE, ARTIST, PLAYLIST, PODCAST, COLLABORATIVE];
+    const key = kinds.find((k) => k === label || qsTrId("en:" + k) === label);
+    return key ? qsTrId(key) : label || "";
 }
 
 // Phrases: a sentence with values, a count of things, a date, or a list of those.
@@ -61,10 +63,10 @@ function join(sep, parts) {
 }
 
 function plural(unit, n) {
-    if (unit === "song") return qsTr("%n song(s)", "", n);
-    if (unit === "artist") return qsTr("%n artist(s)", "", n);
-    if (unit === "album") return qsTr("%n album(s)", "", n);
-    return qsTr("%n playlist(s)", "", n);
+    if (unit === "song") return qsTrId("spotify.words.nSongS", n);
+    if (unit === "artist") return qsTrId("spotify.words.nArtistS", n);
+    if (unit === "album") return qsTrId("spotify.words.nAlbumS", n);
+    return qsTrId("spotify.words.nPlaylistS", n);
 }
 
 function counted(x, translated) {
@@ -81,7 +83,7 @@ function render(x, translated) {
     if (x.date !== undefined) return Dates.short(x.date, translated);
     if (x.weekday !== undefined) return Dates.weekday(x.weekday, translated);
     const values = x.v.map((value) => render(value, translated));
-    return Fill.fill(translated ? qsTr(x.p) : x.p, values);
+    return Fill.fill(qsTrId(translated ? x.p : "en:" + x.p), values);
 }
 
 function english(x) {

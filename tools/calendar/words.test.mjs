@@ -25,14 +25,15 @@ const locale = (code) => {
 
 function parsers(code) {
   const chosen = locale(code);
+  const Qt = { locale: (name) => (name ? locale("en-US") : chosen) };
   const Lang = { chosen: () => chosen };
   const Dates = load("core/dates.js", "loc, fold, dayStart, addDays, FIRST_DAY", {
     Lang,
-    Qt: { locale: () => chosen },
+    Qt,
   });
   const Calc = load("view/jump/jump-calc.js", "addDays, addMonths, valid, rel, inUnits, unitsAgo");
   const Pt = load("view/jump/jump-pt.js", "english");
-  const Words = load("view/jump/jump-words.js", "typed, weekdayIndex, monthIndex, monthFirstLocale", { Dates, Pt });
+  const Words = load("view/jump/jump-words.js", "typed, weekdayIndex, monthIndex, monthFirstLocale", { Dates, Pt, Qt });
   const Jump = load("view/jump/jump-parse.js", "parse", { Dates, Words, Calc });
   const Rules = load("compose/quick/parse/quick-rules.js", "take, hour, first, minutes, calendarOf", { Dates });
   const QuickPt = load("compose/quick/parse/quick-pt.js", "days, parse, TIMES", { Dates, Rules });
@@ -44,6 +45,7 @@ function parsers(code) {
     Day,
     Time,
     Pt: QuickPt,
+    Qt,
   });
   return { jump: Jump.parse, quick: (text) => Quick.parse(text, now, [], Quick.localeNames(chosen)) };
 }
@@ -67,6 +69,8 @@ test("Go to reads Portuguese words", () => {
     "15 de novembro": "11/15",
     "dia 20": "10/20",
     "20/11": "11/20",
+    friday: "10/9",
+    "nov 15": "11/15",
   };
   for (const [typed, expected] of Object.entries(cases)) assert.equal(day(jump(typed, now).date), expected, typed);
 });
@@ -80,6 +84,15 @@ test("quick add reads Portuguese words and keeps the rest as the title", () => {
   const s = quick("Folga dia inteiro 15 de novembro");
   assert.deepEqual([s.title, day(s.day), s.allDay], ["Folga", "11/15", true]);
   assert.equal(day(quick("Retro no dia 20 as 16h").day), "10/20");
+  const t = quick("Turma de 30 a 40 alunos");
+  assert.deepEqual([t.title, t.start], ["Turma de 30 a 40 alunos", null]);
+});
+
+test("Portuguese still reads the English day and month names", () => {
+  const { quick } = parsers("pt-BR");
+  assert.equal(day(quick("Coffee Friday 9:30").day), "10/9");
+  assert.equal(day(quick("Launch Nov 15").day), "11/15");
+  assert.equal(day(quick("Launch 15 de november").day), "11/15");
 });
 
 test("English parses as before and ignores Portuguese words", () => {

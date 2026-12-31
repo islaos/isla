@@ -9,28 +9,26 @@
 const LONG = 0; // Locale.LongFormat
 const SHORT = 1; // Locale.ShortFormat
 
+// `count` names of each locale, folded, one locale after the other.
+function named(locales, method, count, form) {
+    return locales.flatMap((locale) =>
+        Array.from({ length: count }, (_, i) => Dates.fold(locale[method](i, form)).replace(/\.$/, ""))
+    );
+}
+
 // The locale's words (Qt.locale()), folded:
 // { days: [7 long, Sunday first], shortDays, months: [12 long], shortMonths, dayFirst }.
+// Portuguese holds the English ones after its own: both are read.
 function localeNames(locale) {
-    const days = [];
-    const shortDays = [];
-    const months = [];
-    const shortMonths = [];
-    for (let i = 0; i < 7; i++) {
-        days.push(Dates.fold(locale.dayName(i, LONG)));
-        shortDays.push(Dates.fold(locale.dayName(i, SHORT)).replace(/\.$/, ""));
-    }
-    for (let i = 0; i < 12; i++) {
-        months.push(Dates.fold(locale.monthName(i, LONG)));
-        shortMonths.push(Dates.fold(locale.monthName(i, SHORT)).replace(/\.$/, ""));
-    }
+    const pt = String(locale.name).startsWith("pt");
+    const locales = pt ? [locale, Qt.locale("en_US")] : [locale]; // i18n: not text
     return {
-        days: days,
-        shortDays: shortDays,
-        months: months,
-        shortMonths: shortMonths,
+        days: named(locales, "dayName", 7, LONG), // i18n: not text
+        shortDays: named(locales, "dayName", 7, SHORT), // i18n: not text
+        months: named(locales, "monthName", 12, LONG), // i18n: not text
+        shortMonths: named(locales, "monthName", 12, SHORT), // i18n: not text
         dayFirst: /^\W*d/i.test(locale.dateFormat(SHORT)),
-        pt: String(locale.name).startsWith("pt"),
+        pt: pt,
     };
 }
 

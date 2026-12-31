@@ -7,7 +7,7 @@
 function monthIndex(word, names) {
     const w = Dates.fold(word).replace(/\.$/, "");
     const i = names.months.indexOf(w);
-    return i >= 0 ? i : names.shortMonths.indexOf(w);
+    return i >= 0 ? i % 12 : names.shortMonths.indexOf(w) % 12;
 }
 
 function inMonth(ctx, month, day) {
@@ -49,7 +49,7 @@ const RELATIVE = {
 function weekdayIndex(word, names) {
     const w = Dates.fold(word);
     const i = names.days.indexOf(w);
-    return i >= 0 ? i : names.shortDays.indexOf(w);
+    return i >= 0 ? i % 7 : names.shortDays.indexOf(w) % 7;
 }
 
 // A date, then "today" / "tomorrow", then a weekday (the next one).

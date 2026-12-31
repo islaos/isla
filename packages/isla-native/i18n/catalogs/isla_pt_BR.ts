@@ -44,7 +44,7 @@
     </message>
     <message>
         <source>Disconnect from Isla</source>
-        <translation>Desconectar da Isla</translation>
+        <translation>Desconectar do Isla</translation>
     </message>
 </context>
 <context>
@@ -644,7 +644,7 @@
     </message>
     <message>
         <source>Isla&apos;s palette writer is off (modules.isla.palette.enable): nothing writes colors.json, so the island reads it as it is.</source>
-        <translation>O gerador de paletas da Isla está desligado (modules.isla.palette.enable): nada grava o colors.json, então a ilha o lê como está.</translation>
+        <translation>O gerador de paletas do Isla está desligado (modules.isla.palette.enable): nada grava o colors.json, então a ilha o lê como está.</translation>
     </message>
     <message>
         <source>Scheme</source>
@@ -672,7 +672,7 @@
     </message>
     <message>
         <source>Isla&apos;s own palettes</source>
-        <translation>Paletas da própria Isla</translation>
+        <translation>Paletas do próprio Isla</translation>
     </message>
 </context>
 <context>
@@ -783,7 +783,7 @@
     </message>
     <message>
         <source>Isla&apos;s look</source>
-        <translation>Visual da Isla</translation>
+        <translation>Visual do Isla</translation>
     </message>
     <message>
         <source>Redesigned for the island</source>
@@ -990,7 +990,7 @@
     </message>
     <message>
         <source>Leaves Isla; you can show it again in Calendars and accounts.</source>
-        <translation>Sai da Isla; você pode mostrar de novo em Agendas e contas.</translation>
+        <translation>Sai do Isla; você pode mostrar de novo em Agendas e contas.</translation>
     </message>
     <message>
         <source>close</source>
@@ -1226,7 +1226,7 @@
     <name>CalendarAccounts</name>
     <message>
         <source>%1 disconnected from Isla</source>
-        <translation>%1 desconectada da Isla</translation>
+        <translation>%1 desconectada do Isla</translation>
     </message>
     <message>
         <source>%1 is read only (ICS)</source>
@@ -1354,7 +1354,7 @@
     </message>
     <message>
         <source>%1 hidden in Isla</source>
-        <translation>%1 oculta na Isla</translation>
+        <translation>%1 oculta no Isla</translation>
     </message>
 </context>
 <context>
@@ -2993,15 +2993,15 @@
     <name>DisconnectSheet</name>
     <message>
         <source>%1 disconnected from Isla</source>
-        <translation>%1 desconectada da Isla</translation>
+        <translation>%1 desconectada do Isla</translation>
     </message>
     <message>
         <source>Disconnect %1 from Isla?</source>
-        <translation>Desconectar %1 da Isla?</translation>
+        <translation>Desconectar %1 do Isla?</translation>
     </message>
     <message>
         <source>The account stays in GNOME Online Accounts; Isla stops reading and showing its calendars. Its events disappear from here.</source>
-        <translation>A conta continua nas Contas online do GNOME; a Isla deixa de ler e mostrar as agendas dela. Os eventos dela somem daqui.</translation>
+        <translation>A conta continua nas Contas online do GNOME; o Isla deixa de ler e mostrar as agendas dela. Os eventos dela somem daqui.</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -3016,7 +3016,7 @@
     <name>DisplayLinks</name>
     <message>
         <source>Isla&apos;s wallpaper is off</source>
-        <translation>O papel de parede da Isla está desligado</translation>
+        <translation>O papel de parede do Isla está desligado</translation>
     </message>
     <message>
         <source>%1, accent from the wallpaper</source>
@@ -4092,7 +4092,7 @@
     </message>
     <message>
         <source>Show %1 in Isla</source>
-        <translation>Mostrar %1 na Isla</translation>
+        <translation>Mostrar %1 no Isla</translation>
     </message>
     <message>
         <source>Turn on</source>
@@ -4110,7 +4110,7 @@
     </message>
     <message>
         <source>When on, the account&apos;s calendar shows in Isla. You can change it later in Calendars and accounts.</source>
-        <translation>Quando ativada, a agenda da conta aparece na Isla. Você pode mudar isso depois em Agendas e contas.</translation>
+        <translation>Quando ativada, a agenda da conta aparece no Isla. Você pode mudar isso depois em Agendas e contas.</translation>
     </message>
     <message>
         <source>Done</source>
@@ -4272,7 +4272,7 @@
     <name>GamesPage</name>
     <message>
         <source>Isla&apos;s system helper is not running, so Games can&apos;t be changed.</source>
-        <translation>O processo auxiliar da Isla não está em execução; não dá para mudar os Jogos.</translation>
+        <translation>O processo auxiliar do Isla não está em execução; não dá para mudar os Jogos.</translation>
     </message>
 </context>
 <context>
@@ -4330,11 +4330,11 @@
     </message>
     <message>
         <source>Slack in Isla&apos;s look</source>
-        <translation>Slack com a cara da Isla</translation>
+        <translation>Slack com a cara do Isla</translation>
     </message>
     <message>
         <source>Messages arrive as Isla notifications</source>
-        <translation>As mensagens chegam como notificações da Isla</translation>
+        <translation>As mensagens chegam como notificações do Isla</translation>
     </message>
 </context>
 <context>
@@ -4689,7 +4689,7 @@
     </message>
     <message>
         <source>Isla fetches the address every 15 min. Changes made in the browser may take that long to show.</source>
-        <translation>A Isla busca o endereço a cada 15 min. Mudanças feitas no navegador podem levar esse tempo para aparecer.</translation>
+        <translation>O Isla busca o endereço a cada 15 min. Mudanças feitas no navegador podem levar esse tempo para aparecer.</translation>
     </message>
     <message>
         <source>Refresh now</source>
@@ -4970,7 +4970,7 @@
     </message>
     <message>
         <source>Isla uses GNOME&apos;s accounts (Online Accounts). You sign in there once, on Google&apos;s own sign in page, and Isla only reads and writes the calendar.</source>
-        <translation>A Isla usa as contas do GNOME (Contas online). Você faz login lá uma vez, na página do próprio Google, e a Isla só lê e escreve na agenda.</translation>
+        <translation>O Isla usa as contas do GNOME (Contas online). Você faz login lá uma vez, na página do próprio Google, e o Isla só lê e escreve na agenda.</translation>
     </message>
     <message>
         <source>Open Online Accounts</source>
@@ -4982,7 +4982,7 @@
     </message>
     <message>
         <source>Isla never sees your password: it asks GNOME for temporary access and keeps it in memory only.</source>
-        <translation>A Isla nunca vê sua senha: ela pede ao GNOME um acesso temporário e o mantém só na memória.</translation>
+        <translation>O Isla nunca vê sua senha: ele pede ao GNOME um acesso temporário e o mantém só na memória.</translation>
     </message>
 </context>
 <context>
@@ -6221,7 +6221,7 @@
     </message>
     <message>
         <source>Isla’s playback module didn’t load.</source>
-        <translation>O módulo de reprodução da Isla não carregou.</translation>
+        <translation>O módulo de reprodução do Isla não carregou.</translation>
     </message>
     <message>
         <source>Episodes have no lyrics</source>
@@ -6248,7 +6248,7 @@
     </message>
     <message>
         <source>Star</source>
-        <translation>Estrela</translation>
+        <translation>Marcar com estrela</translation>
     </message>
     <message>
         <source>Reply</source>
@@ -7290,7 +7290,7 @@
     </message>
     <message>
         <source>Add your account there (Gmail or Google Workspace) and leave Calendar on. Isla notices on its own when it shows up.</source>
-        <translation>Adicione sua conta lá (Gmail ou Google Workspace) e deixe a Agenda ativada. A Isla percebe sozinha quando ela aparecer.</translation>
+        <translation>Adicione sua conta lá (Gmail ou Google Workspace) e deixe a Agenda ativada. O Isla percebe sozinho quando ela aparecer.</translation>
     </message>
     <message>
         <source>Open Online Accounts</source>
@@ -8247,7 +8247,7 @@
     <name>PickerNote</name>
     <message>
         <source>Isla&apos;s wallpaper is off, so a pick changes nothing. Turn it on with modules.isla.wallpaper.enable.</source>
-        <translation>O papel de parede da Isla está desligado, então escolher não muda nada. Ative com modules.isla.wallpaper.enable.</translation>
+        <translation>O papel de parede do Isla está desligado, então escolher não muda nada. Ative com modules.isla.wallpaper.enable.</translation>
     </message>
     <message>
         <source>Nothing here matches “%1”.</source>
@@ -8705,11 +8705,11 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <name>PremiumCard</name>
     <message>
         <source>Playing from Isla needs Spotify Premium. Browsing and lyrics still work.</source>
-        <translation>Tocar pela Isla exige o Spotify Premium. Navegação e letras continuam funcionando.</translation>
+        <translation>Tocar pelo Isla exige o Spotify Premium. Navegação e letras continuam funcionando.</translation>
     </message>
     <message>
         <source>Playing from Isla needs Spotify Premium</source>
-        <translation>Tocar pela Isla exige o Spotify Premium</translation>
+        <translation>Tocar pelo Isla exige o Spotify Premium</translation>
     </message>
     <message>
         <source>Browsing and lyrics still work.</source>
@@ -10651,15 +10651,15 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
     <message>
         <source>Isla talks to Spotify through an app of your own. Three steps, once.</source>
-        <translation>A Isla fala com o Spotify por um app seu. Três passos, uma vez só.</translation>
+        <translation>O Isla fala com o Spotify por um app seu. Três passos, uma vez só.</translation>
     </message>
     <message>
         <source>Approve Isla on the Spotify page that just opened. This card moves on by itself.</source>
-        <translation>Autorize a Isla na página do Spotify que abriu. Este cartão avança sozinho.</translation>
+        <translation>Autorize o Isla na página do Spotify que abriu. Este cartão avança sozinho.</translation>
     </message>
     <message>
         <source>Sign in once in your browser. Isla stays signed in after that.</source>
-        <translation>Entre uma vez no navegador. Depois a Isla continua conectada.</translation>
+        <translation>Entre uma vez no navegador. Depois o Isla continua conectado.</translation>
     </message>
 </context>
 <context>
@@ -12507,7 +12507,7 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
     <message>
         <source>Add a Google account and leave Calendar on. Isla notices on its own when it shows up.</source>
-        <translation>Adicione uma conta Google e deixe a Agenda ativada. A Isla percebe sozinha quando ela aparecer.</translation>
+        <translation>Adicione uma conta Google e deixe a Agenda ativada. O Isla percebe sozinho quando ela aparecer.</translation>
     </message>
     <message>
         <source>Pick Google in the list</source>
@@ -12552,7 +12552,7 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <name>WallhavenKey</name>
     <message>
         <source>Your key is under Account settings on wallhaven.cc. It lets NSFW results show, and Isla keeps it in the keyring, never in its files.</source>
-        <translation>Sua chave fica nas configurações da conta no wallhaven.cc. Ela libera resultados NSFW, e a Isla a guarda no chaveiro, nunca nos próprios arquivos.</translation>
+        <translation>Sua chave fica nas configurações da conta no wallhaven.cc. Ela libera resultados NSFW, e o Isla a guarda no chaveiro, nunca nos próprios arquivos.</translation>
     </message>
 </context>
 <context>
@@ -12600,7 +12600,7 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
     <message>
         <source>Saved to %1. Isla&apos;s wallpaper is off, so it was not set.</source>
-        <translation>Salvo em %1. O papel de parede da Isla está desligado, então não foi definido.</translation>
+        <translation>Salvo em %1. O papel de parede do Isla está desligado, então não foi definido.</translation>
     </message>
     <message>
         <source>Saved to %1. The monitor it was for is gone, so it was not set.</source>
@@ -12638,7 +12638,7 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
     <message>
         <source>Isla&apos;s wallpaper is off</source>
-        <translation>O papel de parede da Isla está desligado</translation>
+        <translation>O papel de parede do Isla está desligado</translation>
     </message>
     <message>
         <source>Open in Settings</source>
@@ -12974,7 +12974,7 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
     <message>
         <source>Isla&apos;s system helper is not running.</source>
-        <translation>O processo auxiliar da Isla não está em execução.</translation>
+        <translation>O processo auxiliar do Isla não está em execução.</translation>
     </message>
     <message>
         <source>Steam&apos;s libraries can&apos;t be read</source>
@@ -12982,7 +12982,7 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
     <message>
         <source>Isla could not read libraryfolders.vdf. Open this page again to retry.</source>
-        <translation>A Isla não conseguiu ler o libraryfolders.vdf. Abra esta página de novo para tentar.</translation>
+        <translation>O Isla não conseguiu ler o libraryfolders.vdf. Abra esta página de novo para tentar.</translation>
     </message>
     <message>
         <source>Steam isn&apos;t installed</source>
@@ -12990,7 +12990,7 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
     <message>
         <source>Isla finds Wallpaper Engine&apos;s Workshop items in Steam&apos;s libraries. Browsing works already.</source>
-        <translation>A Isla encontra os itens do Workshop do Wallpaper Engine nas bibliotecas da Steam. A busca já funciona.</translation>
+        <translation>O Isla encontra os itens do Workshop do Wallpaper Engine nas bibliotecas da Steam. A busca já funciona.</translation>
     </message>
     <message>
         <source>Wallpaper Engine isn&apos;t installed</source>
@@ -12998,7 +12998,7 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
     <message>
         <source>Install it in Steam and never press Play: Isla plays its Workshop videos itself. Browsing works already.</source>
-        <translation>Instale pela Steam e não precisa clicar em Jogar: a própria Isla toca os vídeos do Workshop. A busca já funciona.</translation>
+        <translation>Instale pela Steam e não precisa clicar em Jogar: o próprio Isla toca os vídeos do Workshop. A busca já funciona.</translation>
     </message>
     <message>
         <source>The Workshop&apos;s library is unavailable</source>
@@ -13212,7 +13212,7 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
     <message>
         <source>Hi! I use Isla, a Linux desktop app that reads my calendar through the GNOME Online Accounts sign in. Could you allow the app &quot;GNOME&quot; in API controls &gt; App access control for the account %1? It only needs the calendar.</source>
-        <translation>Olá! Eu uso a Isla, um app para desktop Linux que lê minha agenda pelo login das Contas online do GNOME. Você poderia liberar o app &quot;GNOME&quot; em Controles de API &gt; Controle de acesso a apps para a conta %1? Ele só precisa da agenda.</translation>
+        <translation>Olá! Eu uso o Isla, um app para desktop Linux que lê minha agenda pelo login das Contas online do GNOME. Você poderia liberar o app &quot;GNOME&quot; em Controles de API &gt; Controle de acesso a apps para a conta %1? Ele só precisa da agenda.</translation>
     </message>
     <message>
         <source>just now</source>
@@ -13435,7 +13435,7 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
     <message>
         <source>Playing from Isla needs Spotify Premium</source>
-        <translation>Tocar pela Isla exige o Spotify Premium</translation>
+        <translation>Tocar pelo Isla exige o Spotify Premium</translation>
     </message>
     <message>
         <source>No device online to play on</source>
@@ -14173,7 +14173,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Mirror, made to match it every night at %1.</source>
-        <translation>Espelho, igualado a ela toda noite às %1.</translation>
+        <translation>Espelho, igualado a esta pasta toda noite às %1.</translation>
     </message>
     <message>
         <source>Copy, new and changed files added every night at %1.</source>
@@ -14181,7 +14181,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Mirror, made to match it when you ask.</source>
-        <translation>Espelho, igualado a ela quando você pedir.</translation>
+        <translation>Espelho, igualado a esta pasta quando você pedir.</translation>
     </message>
     <message>
         <source>Copy, new and changed files added when you ask.</source>
@@ -14382,7 +14382,7 @@ Abra a pasta para revisar antes de executar.</translation>
     <name>feature-list</name>
     <message>
         <source>Isla Files</source>
-        <translation>Arquivos da Isla</translation>
+        <translation>Arquivos do Isla</translation>
     </message>
     <message>
         <source>Folders, the shelf, Quick Look and printing</source>
@@ -14518,7 +14518,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Isla Viewer</source>
-        <translation>Visualizador da Isla</translation>
+        <translation>Visualizador do Isla</translation>
     </message>
     <message>
         <source>Pictures and videos, from a screenshot&apos;s Open or any app</source>
@@ -15174,7 +15174,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Everything Isla does, and how to open it</source>
-        <translation>Tudo que a Isla faz, e como abrir</translation>
+        <translation>Tudo que o Isla faz, e como abrir</translation>
     </message>
     <message>
         <source>features help shortcuts keys ? what guide cheat sheet</source>
@@ -15551,15 +15551,15 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Isla&apos;s system helper refused the change: %1</source>
-        <translation>O processo auxiliar da Isla recusou a mudança: %1</translation>
+        <translation>O processo auxiliar do Isla recusou a mudança: %1</translation>
     </message>
     <message>
         <source>Isla&apos;s system helper is too old for Games. Update Isla, then open this page again.</source>
-        <translation>O processo auxiliar da Isla é antigo demais para os Jogos. Atualize a Isla e abra esta página de novo.</translation>
+        <translation>O processo auxiliar do Isla é antigo demais para os Jogos. Atualize o Isla e abra esta página de novo.</translation>
     </message>
     <message>
         <source>Isla&apos;s system helper is not running, so the change was not saved.</source>
-        <translation>O processo auxiliar da Isla não está em execução, então a mudança não foi salva.</translation>
+        <translation>O processo auxiliar do Isla não está em execução, então a mudança não foi salva.</translation>
     </message>
     <message>
         <source>The change could not be saved: %1</source>
@@ -15670,7 +15670,7 @@ Abra a pasta para revisar antes de executar.</translation>
     <name>helper-text</name>
     <message>
         <source>Sign-in timed out; start again from Isla</source>
-        <translation>O login demorou demais; comece de novo pela Isla</translation>
+        <translation>O login demorou demais; comece de novo pelo Isla</translation>
     </message>
     <message>
         <source>The browser returned an unexpected sign-in state; start again</source>
@@ -17495,7 +17495,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>What Isla can do, and what is new</source>
-        <translation>O que a Isla faz e o que há de novo</translation>
+        <translation>O que o Isla faz e o que há de novo</translation>
     </message>
     <message>
         <source>Plugins</source>
@@ -17503,7 +17503,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Add to Isla, and take away</source>
-        <translation>Adicione ou remova recursos da Isla</translation>
+        <translation>Adicione ou remova recursos do Isla</translation>
     </message>
     <message>
         <source>About</source>
@@ -18755,7 +18755,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Isla&apos;s system helper is not running, so Wallhaven cannot be searched.</source>
-        <translation>O processo auxiliar da Isla não está em execução, então não dá para buscar no Wallhaven.</translation>
+        <translation>O processo auxiliar do Isla não está em execução, então não dá para buscar no Wallhaven.</translation>
     </message>
     <message>
         <source>The search failed. Wait a moment, then search again.</source>
@@ -18947,7 +18947,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>No video track Isla can read</source>
-        <translation>Nenhuma faixa de vídeo que a Isla leia</translation>
+        <translation>Nenhuma faixa de vídeo que o Isla leia</translation>
     </message>
     <message>
         <source>Codec not supported</source>
@@ -18955,7 +18955,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Isla plays H.264, HEVC, VP8, VP9 and AV1</source>
-        <translation>A Isla toca H.264, HEVC, VP8, VP9 e AV1</translation>
+        <translation>O Isla toca H.264, HEVC, VP8, VP9 e AV1</translation>
     </message>
     <message>
         <source>Can&apos;t be played</source>
@@ -19055,7 +19055,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Isla&apos;s system helper is not running, so the Workshop cannot be searched.</source>
-        <translation>O processo auxiliar da Isla não está em execução, então não dá para buscar no Workshop.</translation>
+        <translation>O processo auxiliar do Isla não está em execução, então não dá para buscar no Workshop.</translation>
     </message>
     <message>
         <source>That is not a Steam Web API key: it has 32 digits and letters A to F.</source>
@@ -19063,7 +19063,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Searching the Workshop needs your own key: register one at steamcommunity.com/dev/apikey (any domain name works). Isla keeps it in the keyring, never in its files.</source>
-        <translation>Para buscar no Workshop, você precisa da própria chave: registre em steamcommunity.com/dev/apikey (qualquer domínio serve). A Isla a guarda no chaveiro, nunca nos próprios arquivos.</translation>
+        <translation>Para buscar no Workshop, você precisa da própria chave: registre em steamcommunity.com/dev/apikey (qualquer domínio serve). O Isla a guarda no chaveiro, nunca nos próprios arquivos.</translation>
     </message>
     <message>
         <source>Scene</source>
@@ -19071,7 +19071,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Isla plays Workshop videos only</source>
-        <translation>A Isla só toca vídeos do Workshop</translation>
+        <translation>O Isla só toca vídeos do Workshop</translation>
     </message>
     <message>
         <source>Web wallpaper</source>
@@ -19079,7 +19079,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Isla never runs web pages</source>
-        <translation>A Isla nunca executa páginas web</translation>
+        <translation>O Isla nunca executa páginas web</translation>
     </message>
     <message>
         <source>Application</source>
@@ -19087,7 +19087,7 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Isla never runs programs</source>
-        <translation>A Isla nunca executa programas</translation>
+        <translation>O Isla nunca executa programas</translation>
     </message>
     <message>
         <source>Unknown kind</source>
@@ -19131,11 +19131,11 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
     <message>
         <source>Isla plays mp4, webm and mkv</source>
-        <translation>A Isla toca mp4, webm e mkv</translation>
+        <translation>O Isla toca mp4, webm e mkv</translation>
     </message>
     <message>
         <source>Isla cannot read this item</source>
-        <translation>A Isla não consegue ler este item</translation>
+        <translation>O Isla não consegue ler este item</translation>
     </message>
     <message>
         <source>That password did not work. Try again.</source>

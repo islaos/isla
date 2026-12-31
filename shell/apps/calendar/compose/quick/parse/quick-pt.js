@@ -12,7 +12,7 @@ const ALL_DAY = /\s(?:o )?dia (?:todo|inteiro)(?=\s)/i;
 function dates(names) {
     const month = (word) => {
         const w = Dates.fold(word);
-        return Math.max(names.months.indexOf(w), names.shortMonths.indexOf(w));
+        return Math.max(names.months.indexOf(w), names.shortMonths.indexOf(w)) % 12;
     };
     return [
         {
@@ -49,6 +49,8 @@ function days(names) {
 // "das 14h às 15h30".
 const SPAN = {
     re: /\s(?:das?|de) (\d{1,2})(?:[:h](\d{2}))?h? (?:às|as|até|ate|a) (\d{1,2})(?:[:h](\d{2}))?h?(?=\s)/i,
+    // "de 30 a 40 alunos" is no time.
+    accept: (m) => [m[1], m[3]].every((h) => +h < 24) && [m[2], m[4]].every((min) => +(min || 0) < 60),
     make: (m) => {
         const from = Rules.minutes(m[1], m[2]);
         return { start: [+m[1], +(m[2] || 0)], min: Math.max(15, Rules.minutes(m[3], m[4]) - from) };

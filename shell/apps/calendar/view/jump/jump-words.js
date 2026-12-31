@@ -7,10 +7,8 @@
 const LONG = 0;
 const SHORT = 1;
 
-function names(get) {
-    const out = [];
-    for (let i = 0; i < 12; i++) out.push(get(i));
-    return out;
+function names(count, get) {
+    return Array.from({ length: count }, (_, i) => get(i));
 }
 
 // What was typed, its Portuguese words read as English ones when the language is Portuguese.
@@ -18,21 +16,23 @@ function typed(text) {
     return Dates.loc().name.startsWith("pt") ? Pt.english(text) : text;
 }
 
+// Where `word` is among `count` names: the locale's, then the English ones, as Portuguese reads both.
+function indexIn(word, method, count) {
+    const match = (loc) => {
+        const long = names(count, (i) => Dates.fold(loc[method](i, LONG)));
+        const short = names(count, (i) => Dates.fold(loc[method](i, SHORT)).replace(".", ""));
+        return long.findIndex((n, i) => word === n || word === short[i] || (word.length >= 3 && n.startsWith(word)));
+    };
+    const own = match(Dates.loc());
+    return own >= 0 || !Dates.loc().name.startsWith("pt") ? own : match(Qt.locale("en_US")); // i18n: not text
+}
+
 function weekdayIndex(word) {
-    const loc = Dates.loc();
-    for (let i = 0; i < 7; i++) {
-        const long = Dates.fold(loc.dayName(i, LONG));
-        const short = Dates.fold(loc.dayName(i, SHORT)).replace(".", "");
-        if (word === long || word === short || (word.length >= 3 && long.startsWith(word))) return i;
-    }
-    return -1;
+    return indexIn(word, "dayName", 7); // i18n: not text
 }
 
 function monthIndex(word) {
-    const loc = Dates.loc();
-    const long = names((i) => Dates.fold(loc.monthName(i, LONG)));
-    const short = names((i) => Dates.fold(loc.monthName(i, SHORT)).replace(".", ""));
-    return long.findIndex((m, i) => word === m || word === short[i] || (word.length >= 3 && m.startsWith(word)));
+    return indexIn(word, "monthName", 12); // i18n: not text
 }
 
 function monthFirstLocale() {

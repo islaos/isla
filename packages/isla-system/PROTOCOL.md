@@ -30,13 +30,14 @@ The helper is organised by area (`src/bluez/`, `src/polkit/`,
 `src/login.rs`, `src/locked.rs`, `src/sleep.rs`, `src/power.rs`,
 `src/gamemode.rs`, `src/camera/`, `src/sampler/`, `src/tailscale/`,
 `src/wallhaven/`, `src/workshop/`, `src/games/`, `src/switch/`, `src/audio/`;
+`src/monitors/`;
 `src/web/` holds what Wallhaven and the Workshop share: the curl runner,
 the id map, the keyring calls and the thumbnail queue). Each area handles its own
 commands. Every call to a service runs on its own thread, so stdin is
 never blocked; the sampler (System sampler below), Tailscale, Wallhaven
 and the Workshop (each behind its own fence), Games (fenced like the
-Workshop), the switch listener and the sound cards need no system bus and
-run inside a sandbox too.
+Workshop), the switch listener, the sound cards and Monitors (fake ones
+there) need no system bus and run inside a sandbox too.
 
 ## Bluetooth
 
@@ -1192,6 +1193,59 @@ R = {"appid": "949230", "name": "Cities: Skylines II", "exe": "Cities2",
   the list changed. `gamesWatch` again restarts the watch (and its first
   event); `on: false` stops it at once, never waiting for the thread,
   which sends nothing after.
+
+## Monitors
+
+Each screen's own settings over DDC/CI, on `/dev/i2c-N` at address `0x37`
+(the user needs access to the device, usually the `i2c` group).
+
+```
+{"id": 1, "cmd": "monitorRead", "bus": 21}
+    reply {"controls": [C]}
+{"id": 2, "cmd": "monitorSet", "bus": 21, "control": "overdrive", "value": "weak"}
+    reply {"controls": [C]}   all of them, read again: one write can move others
+    error invalid | notFound | failed
+```
+
+A control `C` is one of
+
+```
+{"id": "brightness", "kind": "range", "value": 50, "min": 0, "max": 100, "step": 1}
+{"id": "crosshair", "kind": "toggle", "value": false}
+{"id": "overdrive", "kind": "choice", "value": "off", "choices": ["off", "weak", "medium", "strong"]}
+```
+
+| `id` | Kind | Choices | Code | Screens |
+|---|---|---|---|---|
+| `brightness`, `contrast` | range | | `10`, `12` | any |
+| `colorPreset` | choice | `srgb`, `k6500`, `k7500`, `k9300`, `user` | `14` | any |
+| `redGain`, `greenGain`, `blueGain` | range | | `16`, `18`, `1A` | any |
+| `gameMode` | choice | `off`, `fps`, `rts`, `racing`, `gamer1`, `gamer2`, `gamer3` | `DC` | AOC |
+| `gamma` | range | | `F8E112` | AOC |
+| `overdrive` | choice | `off`, `weak`, `medium`, `strong` | `F8E151` | AOC |
+| `gameColor`, `shadowControl` | range | | `F8E157`, `F8E158` | AOC |
+| `lowBlue` | choice | `off`, `level1`, `level2`, `level3` | `F8E159` | AOC |
+| `crosshair` | toggle | | `F8E15A` | AOC |
+| `frameCounter` | choice | `off`, `topRight`, `bottomRight`, `bottomLeft`, `topLeft` | `F8E15B` | AOC |
+
+- Only these codes are ever written: never the input, power or a reset.
+- A control the monitor does not answer is left out, so a screen without
+  DDC/CI gives `[]`. A choice whose current value has no word here has
+  `"value": null`.
+- `max` and the number of choices come from the monitor's own maximum.
+- AOC is read from the EDID's manufacturer id.
+- `bus` must be a connected screen's (`notFound` otherwise, and no device is
+  opened): the connector's `ddc` or `i2c-N` link in `/sys/class/drm`, or,
+  for a driver without them (NVIDIA), a bus of the same GPU whose EDID is
+  the connector's.
+- A reply is believed only with its checksum, code and result right (a
+  monitor replays the previous reply for a code it lacks); a read is tried
+  5 times. A write is done only when it reads back, also 5 times, else
+  `failed`.
+- Each bus has its own thread: one operation at a time, in the order they
+  came.
+- Inside a sandbox every bus is an in-memory fake AOC monitor with all the
+  controls; no i2c device is opened.
 
 ## NixOS switch
 

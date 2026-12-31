@@ -23,6 +23,7 @@ Inside an `isla-sandbox` it never touches the machine's system bus, services or 
 - `src/camera/`: Apps holding a camera open themselves (V4L2, as Chrome does without the camera portal), which PipeWire never sees: inotify on the video device nodes wakes one thread on each open and close, and only then is `/proc` scanned for the holders.
 - `src/games/`: Settings > Games: one frame rate limit for every Steam game, per game exceptions and MangoHud's in-game overlay, written as MangoHud's config files; the games Steam installed; the games running now.
 - `src/login/`: logind's session actions on the system bus: suspend, power off, reboot, and logout of the user's display session.
+- `src/monitors/`: Settings > Display: each monitor's own controls over DDC/CI (`/dev/i2c-N`); only the buses of connected screens, and a fake monitor inside a sandbox.
 - `src/power/`: power-profiles-daemon holds on the system bus, kept on one connection for the life of the process: the daemon drops a hold when its holder leaves the bus, so the island's holds end with it.
 - `src/sandbox/`: The sandbox fence: inside an isla-sandbox the helper touches only the sandbox's own system bus and sockets and watches only its own paths, never the machine's.
 - `src/switch/`: The NixOS switch listener: the `switch` script and nix's json log write to a Unix socket, readers update one run, and one emitter thread sends `switch` events at most every 250 ms.

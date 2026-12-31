@@ -5,7 +5,8 @@ The gates, the ratchet, the test levels and the coverage floors.
 CI runs on every pull request. Two checks are required:
 
 - `ci-ok` (`.github/workflows/ci.yml`, also on `main`): succeeds only when
-  `check` and `e2e` did.
+  every other job did: `static` (evaluation, format), `quality`, `check` (the
+  flake checks, the slow ones on a machine each) and `e2e`.
 - `policy` (`.github/workflows/policy.yml`): the PR title, and no gate
   loosened. It runs again when the title or a label changes. It runs the
   base branch's workflow and scripts and only reads the pull request through
@@ -14,11 +15,11 @@ CI runs on every pull request. Two checks are required:
 Pull requests from forks run on GitHub's runners, never on the owner's machine.
 
 Nix builds carry over between runs (`tools/ci/runner/nix-cache.sh`), through a
-cache disk on the owner's runner and GitHub's cache on GitHub's. It holds only
-what the public caches lack. Pull requests read what `main` built and cannot
+cache disk on the owner's runner and GitHub's cache on GitHub's, one per job.
+It holds only what the public caches lack. Pull requests read what `main` built and cannot
 write to it. A check whose inputs did not change is then taken from the cache,
 not run again. On the owner's runner a single job writes the disk (the one
-`vmx watch --cache-job` names), so the other job's builds are not kept there.
+`vmx watch --cache-job` names), so the other jobs' builds are not kept there.
 
 ## Gates
 

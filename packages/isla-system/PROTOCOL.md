@@ -447,12 +447,13 @@ reply {"id": 5, "ok": true, "result": {}}
   milliseconds, clamped to 500..10000; missing means 2000, anything but a
   number is `invalid`.
 - Kinds: `cpu`, `memory`, `disks`, `network`, `gpu`, `sensors`, `load`,
-  `processes`. An unknown kind, an empty or non-array `kinds`: `invalid`,
+  `processes`, `processTable`. An unknown kind, an empty or non-array `kinds`: `invalid`,
   the watch unchanged.
 - The reply is sent by the sampler thread once the watch is applied (NVML
-  loaded if `gpu` is among the kinds for the first time). `gpu` is false
+  loaded if `gpu` or `processTable` is among the kinds for the first
+  time). `gpu` is false
   when NVML is missing, fails to init, has no device, or
-  `ISLA_SYSTEM_GPU=0`, and also while no watch has asked for `gpu` yet;
+  `ISLA_SYSTEM_GPU=0`, and also while no watch has asked for either yet;
   `gpuName` is "" then. `cores` = logical CPUs (cpuN lines in /proc/stat).
 - `unwatch`: sampling stops and the baselines are dropped (the smoothed
   CPU temperature stays, see `cpu.temp`).
@@ -476,10 +477,14 @@ One per tick, with only the watched kinds' fields:
  "memory": {"used": 21045000000, "total": 33300000000, "swapUsed": 0, "swapTotal": 8589934592},
  "disks": [{"mount": "/", "used": 442381631488, "total": 999653638144}],
  "network": {"iface": "enp4s0", "rx": 987654.0, "tx": 51234.0, "hidden": 17},
- "gpu": {"usage": 56, "temp": 61, "memUsed": 3328000000, "memTotal": 8589934592, "power": 118.4},
+ "gpu": {"usage": 56, "temp": 61, "memUsed": 3328000000, "memTotal": 8589934592, "power": 118.4,
+         "powerLimit": 200.0, "clock": 1905, "fan": 42},
  "sensors": {"nvme": 41.0},
+ "fans": [{"name": "fan1", "rpm": 1180}],
  "load": {"one": 1.2, "five": 0.9, "fifteen": 0.7, "uptime": 274380},
- "processes": [{"name": "chrome", "cpu": 9.4, "memory": 3435973836}]}
+ "processes": [{"name": "chrome", "cpu": 9.4, "memory": 3435973836}],
+ "processTable": [{"name": "blender", "pids": 1, "cpu": 9.4, "memory": 4402341478,
+                   "gpu": 56.0, "gpuMemory": 1717986918}]}
 ```
 
 Units: bytes, bytes per second, degrees Celsius, MHz, watts, seconds;
@@ -520,13 +525,18 @@ percentages 0..100. Floats rounded to one decimal.
 - `gpu`: NVML through `dlopen` (`/run/opengl-driver/lib/libnvidia-ml.so.1`,
   then `libnvidia-ml.so.1`). Every function is resolved before
   `nvmlInit_v2`; init once, device 0, kept loaded. A library missing a
-  function is closed uninitialised, and a failure after init calls
+  required function is closed uninitialised, and a failure after init calls
   `nvmlShutdown` and closes it; the answer is kept for the helper's life.
   Each sample: utilization (`usage`), temperature, memory info and power
   usage (mW / 1000); a failing call makes its fields null. `gpu` is null
-  when NVML is unavailable or hidden.
+  when NVML is unavailable or hidden. Optional functions, their field null
+  when missing or failing: `powerLimit` (W, the enforced limit, else the
+  management limit), `clock` (graphics clock, MHz), `fan` (0..100).
 - `sensors.nvme`: the highest `temp1_input` among hwmons named `nvme`;
   null when none.
+- `fans` (kind `sensors`, beside `sensors`): every hwmon `fanN_input`
+  above 0, in hwmon then fan order, as `{"name", "rpm"}`; the name is
+  `fanN_label`, else `fanN`. `[]` when none turns.
 - `load`: `/proc/loadavg` (first three) and `/proc/uptime` (whole seconds).
 - `processes`: from `/proc/[0-9]*/stat`, refreshed at most every 2 s
   whatever the interval and present only in the samples where it was
@@ -541,21 +551,38 @@ percentages 0..100. Floats rounded to one decimal.
   pid and start time, so a reused pid is a new one) counts from its second
   refresh. `memory`: summed RSS. Top 5
   by cpu, then memory; ties by name.
+- `processTable`: the same `/proc` pass, schedule, grouping and `cpu` and
+  `memory` as `processes`, plus `pids` (processes in the group), `gpu` and
+  `gpuMemory`. At most 30 programs: one in turn from the heaviest by `cpu`,
+  by `memory`, by `gpu` (above 0) and by `gpuMemory` until 30, listed by
+  cpu, then memory, then name. `gpuMemory`: bytes of the pids in
+  `nvmlDeviceGetGraphicsRunningProcesses_v3` and
+  `nvmlDeviceGetComputeRunningProcesses_v3` (a pid in both counts once).
+  `gpu`: each pid's mean `smUtil` over the
+  `nvmlDeviceGetProcessUtilization` samples since the last refresh, summed
+  over the group, at most 100; 0 for a pid with memory and no sample. Both
+  null for a program that does not use the GPU, and for all without NVML or
+  with `ISLA_SYSTEM_GPU=0`; `gpu` is null when the card does not answer
+  utilization.
 
 The fixed files (`/proc/stat`, `/proc/meminfo`, `/proc/net/dev`,
 `/proc/loadavg`, `/proc/uptime`, the hwmon and cpufreq inputs) are opened
-once and re-read in place; only `/proc/<pid>/stat` is opened each refresh.
+once and re-read in place (fans too); only `/proc/<pid>/stat` is opened
+each refresh.
 
 ### Fake mode
 
 `ISLA_SYSTEM_FAKE=1`: every kind comes from a synthetic machine whose
 numbers move a little each sample (a deterministic wave), and the host is
 never read: CPU about 13% of 20 cores at 4200 MHz and 54 degrees; GPU
-"NVIDIA GeForce RTX 3060 Ti" at 56%, 61 degrees, 3.1 of 8 GiB, 118 W;
+"NVIDIA GeForce RTX 3060 Ti" at 56%, 61 degrees, 3.1 of 8 GiB, 118 of
+200 W, about 1800 MHz, fan about 42%;
 memory 19.6 of 31 GiB, swap 0 of 8 GiB; disks `/` 412 of 931 GiB and `/home`
 1.3 of 1.8 TiB (the card reads GB and TB); network `enp6s0` about 7.9 Mb/s down and 0.4 Mb/s up, 14
 hidden; NVMe 41 degrees; load 1.2, 0.9, 0.7, up 3 days 4 h; processes
-chrome, slack, zed and spotify. The timing is the real one.
+chrome, slack, zed and spotify; `processTable` 12 programs, on the CPU,
+the GPU or both; fans `fan1` about 1180 and `fan2` about 860 rpm. The
+timing is the real one.
 `ISLA_SYSTEM_GPU=0` hides the GPU in either mode (reply `gpu` false, `gpu`
 null in samples).
 

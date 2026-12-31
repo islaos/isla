@@ -3,7 +3,7 @@
 
 use std::time::Instant;
 
-use serde_json::{Map, Value, json};
+use serde_json::{Map, Value};
 
 use super::cpu::{self, Cpu};
 use super::disks::Disks;
@@ -11,8 +11,11 @@ use super::memory;
 use super::network::{self, Network};
 use super::nvml::Nvml;
 use super::procs::Procs;
-use super::sysfs::{self, Kept, kept};
-use super::{Kinds, World, round1};
+use super::sysfs::{Kept, kept};
+use super::{Kinds, World};
+
+mod processes;
+mod sensors;
 
 #[derive(Default)]
 pub struct Host {
@@ -22,6 +25,7 @@ pub struct Host {
     uptime: Option<Kept>,
     net_dev: Option<Kept>,
     nvme: Option<Vec<Kept>>,
+    fans: Option<Vec<sensors::Fan>>,
     cores: Option<usize>,
     cpu: Cpu,
     disks: Disks,
@@ -43,18 +47,14 @@ impl World for Host {
         self.nvml.as_ref().map(|nvml| nvml.name.clone())
     }
 
-    fn baseline(&mut self, kinds: Kinds, now: Instant) {
-        if kinds.has(Kinds::CPU) || kinds.has(Kinds::PROCESSES) {
-            let Some(stat) = kept(&mut self.stat, "/proc/stat").and_then(Kept::read) else { return };
-            if kinds.has(Kinds::CPU) {
-                self.cpu.baseline(stat);
-            }
-            if kinds.has(Kinds::PROCESSES) {
-                self.procs.reset();
-                self.procs.refresh(cpu::total_jiffies(stat));
-            }
+    fn baseline(&mut self, added: Kinds, old: Kinds, now: Instant) {
+        if added.has(Kinds::CPU)
+            && let Some(stat) = kept(&mut self.stat, "/proc/stat").and_then(Kept::read)
+        {
+            self.cpu.baseline(stat);
         }
-        if kinds.has(Kinds::NETWORK) {
+        self.processes_baseline(added, old);
+        if added.has(Kinds::NETWORK) {
             self.network.reset();
             if let Some(text) = kept(&mut self.net_dev, "/proc/net/dev").and_then(Kept::read) {
                 self.network.update(text, now, &mut network::sys_facts);
@@ -63,16 +63,12 @@ impl World for Host {
     }
 
     fn sample(&mut self, kinds: Kinds, now: Instant, out: &mut Map<String, Value>) {
-        if kinds.has(Kinds::CPU) || kinds.has(Kinds::PROCESSES) {
+        if kinds.has(Kinds::CPU) {
             let stat = kept(&mut self.stat, "/proc/stat").and_then(Kept::read).unwrap_or("");
-            if kinds.has(Kinds::CPU) {
-                out.insert("cpu".into(), self.cpu.sample(stat, now));
-            }
-            if kinds.has(Kinds::PROCESSES)
-                && let Some(processes) = self.procs.refresh(cpu::total_jiffies(stat))
-            {
-                out.insert("processes".into(), processes);
-            }
+            out.insert("cpu".into(), self.cpu.sample(stat, now));
+        }
+        if kinds.has(Kinds::ANY_PROCESSES) {
+            self.processes(kinds, out);
         }
         if kinds.has(Kinds::MEMORY) {
             let text = kept(&mut self.meminfo, "/proc/meminfo").and_then(Kept::read).unwrap_or("");
@@ -90,7 +86,7 @@ impl World for Host {
             out.insert("gpu".into(), self.nvml.as_ref().map_or(Value::Null, Nvml::sample));
         }
         if kinds.has(Kinds::SENSORS) {
-            out.insert("sensors".into(), json!({ "nvme": self.nvme() }));
+            self.sensors(out);
         }
         if kinds.has(Kinds::LOAD) {
             out.insert("load".into(), self.load());
@@ -106,15 +102,6 @@ impl World for Host {
 }
 
 impl Host {
-    /// The hottest NVMe drive.
-    fn nvme(&mut self) -> Option<f64> {
-        let drives = self.nvme.get_or_insert_with(|| {
-            let dirs = sysfs::hwmons("nvme");
-            dirs.iter().filter_map(|dir| Kept::open(dir.join("temp1_input"))).collect()
-        });
-        drives.iter_mut().filter_map(sysfs::celsius).reduce(f64::max).map(round1)
-    }
-
     fn load(&mut self) -> Value {
         let loadavg = kept(&mut self.loadavg, "/proc/loadavg").and_then(Kept::read).unwrap_or("");
         let uptime = kept(&mut self.uptime, "/proc/uptime").and_then(Kept::read).unwrap_or("");

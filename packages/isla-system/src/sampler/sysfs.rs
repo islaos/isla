@@ -79,6 +79,32 @@ pub fn temp_inputs(dir: &Path, keep: impl Fn(&str) -> bool) -> Vec<Kept> {
         .collect()
 }
 
+/// Every hwmon's `fanN_input` files, in order, each with its label or
+/// `fanN`.
+pub fn fan_inputs() -> Vec<(String, Kept)> {
+    let Ok(dir) = fs::read_dir("/sys/class/hwmon") else { return Vec::new() };
+    let mut dirs: Vec<PathBuf> = dir.flatten().map(|entry| entry.path()).collect();
+    dirs.sort();
+    dirs.iter().flat_map(|dir| fans_of(dir)).collect()
+}
+
+fn fans_of(dir: &Path) -> Vec<(String, Kept)> {
+    let Ok(entries) = fs::read_dir(dir) else { return Vec::new() };
+    let mut numbers: Vec<u32> = entries
+        .flatten()
+        .filter_map(|entry| {
+            entry.file_name().to_str()?.strip_prefix("fan")?.strip_suffix("_input")?.parse().ok()
+        })
+        .collect();
+    numbers.sort_unstable();
+    let fan = |n: u32| {
+        let label = fs::read_to_string(dir.join(format!("fan{n}_label"))).unwrap_or_default();
+        let name = if label.trim().is_empty() { format!("fan{n}") } else { label.trim().to_owned() };
+        Some((name, Kept::open(dir.join(format!("fan{n}_input")))?))
+    };
+    numbers.into_iter().filter_map(fan).collect()
+}
+
 /// Millidegrees Celsius to degrees.
 pub fn celsius(kept: &mut Kept) -> Option<f64> {
     kept.number().map(|milli| milli / 1000.0)

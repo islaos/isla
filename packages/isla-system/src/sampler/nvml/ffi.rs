@@ -6,6 +6,9 @@ use std::ffi::{CStr, c_char, c_int, c_uint, c_void};
 pub(super) const LIBRARIES: [&CStr; 2] = [c"/run/opengl-driver/lib/libnvidia-ml.so.1", c"libnvidia-ml.so.1"];
 pub(super) const SUCCESS: c_int = 0;
 pub(super) const TEMPERATURE_GPU: c_int = 0;
+pub(super) const CLOCK_GRAPHICS: c_int = 0;
+pub(super) const ERROR_NOT_FOUND: c_int = 6;
+pub(super) const ERROR_INSUFFICIENT_SIZE: c_int = 7;
 /// NVML_DEVICE_NAME_V2_BUFFER_SIZE.
 pub(super) const NAME_SIZE: usize = 96;
 
@@ -39,7 +42,7 @@ pub(super) type Power = unsafe extern "C" fn(Device, *mut c_uint) -> c_int;
 ///
 /// # Safety
 /// `F` must be the symbol's real function pointer type.
-unsafe fn symbol<F: Copy>(lib: *mut c_void, name: &CStr) -> Option<F> {
+pub(super) unsafe fn symbol<F: Copy>(lib: *mut c_void, name: &CStr) -> Option<F> {
     // SAFETY: a valid handle and C string; a non-null result is the
     // function, of type F by the caller's promise.
     unsafe {

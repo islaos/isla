@@ -6,7 +6,7 @@ import qs.ui
 import qs.ui.motion
 
 // `value` runs `from` to `to`; `picked(value)` asks for another. The
-// spring follows while the pointer drags, or for a moment after a wheel or
+// spring follows while the pointer drags, or for a moment after a
 // key step. `present`, `focused`, adjust() and press() are a keys stop's.
 Item {
     id: row
@@ -87,6 +87,7 @@ Item {
         x: 170
         width: row.width - x - 68
         anchors.verticalCenter: parent.verticalCenter
+        wheels: false
         steps: row.stepped ? row.to - row.from : 0
         value: travel.value
         label: row.spoken

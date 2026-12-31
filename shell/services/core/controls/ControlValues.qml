@@ -1,4 +1,4 @@
-// A monitor's controls by id as it last answered them, under the values asked for and not yet confirmed.
+// A device's controls by id (a monitor, a mouse, a headset) as it last answered them, under the values asked for and not yet confirmed.
 import QtQuick
 
 // `shown` is what the views bind to: the asked value the moment it is set,
@@ -6,7 +6,7 @@ import QtQuick
 QtObject {
     id: store
 
-    // Id -> the control as answered (PROTOCOL.md, "Monitors").
+    // Id -> the control as answered (PROTOCOL.md, "Monitors" and "Peripherals").
     property var reported: ({})
     // Id -> the value asked for.
     property var asked: ({})
@@ -17,10 +17,16 @@ QtObject {
     readonly property var shown: {
         const out = {};
         for (const id in reported)
-            out[id] = asked[id] === undefined ? reported[id] : Object.assign({}, reported[id], {
-                value: asked[id]
-            });
+            out[id] = asked[id] === undefined ? reported[id] : over(reported[id], asked[id]);
         return out;
+    }
+
+    // An equalizer's bands are its `values`, every other kind has a `value`.
+    function over(control, value) {
+        const key = control.kind === "bands" ? "values" : "value";
+        return Object.assign({}, control, {
+            [key]: value
+        });
     }
 
     function ask(id, value) {
@@ -36,7 +42,7 @@ QtObject {
         asked = next;
     }
 
-    // `all`: every control the monitor answers; else the ones to merge.
+    // `all`: every control the device answers; else the ones to merge.
     function take(controls, all) {
         const next = all ? {} : Object.assign({}, reported);
         for (const control of controls)

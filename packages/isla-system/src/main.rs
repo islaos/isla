@@ -11,7 +11,8 @@
 //! Steam Workshop (searches and previews through curl with the user's Steam
 //! Web API key, the items Steam downloaded), Settings > Games (MangoHud's
 //! config files, the Steam games installed and running), the NixOS switch
-//! listener (`switch` events) and the Sound page's cards (pw-dump parsed
+//! listener (`switch` events), Logitech mice and headsets (`peripherals`
+//! events) and the Sound page's cards (pw-dump parsed
 //! here, `audioCards`), each monitor's own controls over DDC/CI
 //! (`monitorRead`, `monitorSet`). JSON requests on stdin, one per line,
 //! replies and events on stdout (PROTOCOL.md). Each area is a module with
@@ -37,7 +38,8 @@
 //! inside the sandbox and reads running games only from its
 //! `ISLA_GAMES_RUNNING` fixture, never the machine's processes. The
 //! sampler and the switch listener need no bus and run anywhere. The camera
-//! watch, inside a sandbox, looks only under its directory.
+//! watch, inside a sandbox, looks only under its directory. Peripherals
+//! there are fakes: no hidraw node is opened.
 
 mod areas;
 mod audio;
@@ -48,6 +50,7 @@ mod games;
 mod locked;
 mod login;
 mod monitors;
+mod peripherals;
 mod polkit;
 mod power;
 mod proto;
@@ -77,6 +80,7 @@ fn main() {
         wallhaven: wallhaven::start(),
         workshop: workshop::start(),
         games: games::start(),
+        peripherals: peripherals::start(),
         bluez: None,
         polkit: None,
         power: None,
@@ -84,19 +88,7 @@ fn main() {
     };
     // The switch listener is the whole process's, bus or not.
     let switch = switch::start();
-    if sandbox::system_allowed() {
-        let system = Connection::system().map_err(|error| eprintln!("isla-system: system bus: {error}")).ok();
-        if let Some(conn) = &system {
-            sleep::start(conn);
-            locked::start(conn);
-        }
-        areas.bluez = bluez::start(default_agent);
-        areas.polkit = if polkit::wanted() { polkit::start() } else { None };
-        areas.power = system.as_ref().map(power::start);
-        areas.system = system;
-    } else {
-        eprintln!("isla-system: in a sandbox without its own system bus: no system actions");
-    }
+    connect_system(&mut areas, default_agent);
     gamemode::start();
     for line in std::io::stdin().lock().lines() {
         let Ok(mut line) = line else { break };
@@ -121,4 +113,21 @@ fn main() {
         switch.close();
     }
     std::process::exit(0);
+}
+
+/// The areas on the system bus; none inside a sandbox without its own.
+fn connect_system(areas: &mut Areas, default_agent: bool) {
+    if !sandbox::system_allowed() {
+        eprintln!("isla-system: in a sandbox without its own system bus: no system actions");
+        return;
+    }
+    let system = Connection::system().map_err(|error| eprintln!("isla-system: system bus: {error}")).ok();
+    if let Some(conn) = &system {
+        sleep::start(conn);
+        locked::start(conn);
+    }
+    areas.bluez = bluez::start(default_agent);
+    areas.polkit = if polkit::wanted() { polkit::start() } else { None };
+    areas.power = system.as_ref().map(power::start);
+    areas.system = system;
 }

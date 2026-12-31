@@ -30,7 +30,7 @@ The helper is organised by area (`src/bluez/`, `src/polkit/`,
 `src/login.rs`, `src/locked.rs`, `src/sleep.rs`, `src/power.rs`,
 `src/gamemode.rs`, `src/camera/`, `src/sampler/`, `src/tailscale/`,
 `src/wallhaven/`, `src/workshop/`, `src/games/`, `src/switch/`, `src/audio/`;
-`src/monitors/`;
+`src/monitors/`, `src/peripherals/`;
 `src/web/` holds what Wallhaven and the Workshop share: the curl runner,
 the id map, the keyring calls and the thumbnail queue). Each area handles its own
 commands. Every call to a service runs on its own thread, so stdin is
@@ -1383,3 +1383,74 @@ shell; `ISLA_PW_DUMP` replaces it, the sandbox's
 The fields keep the island's earlier JavaScript (`cards.js`) semantics;
 `src/audio/tests/` checks them against its recorded outputs on a real
 host's dump (scrubbed) and on edge cases.
+
+## Peripherals
+
+Logitech mice (HID++ 2.0) and Centurion headsets, read and written on
+`/dev/hidraw*` (`src/peripherals/`). The nodes are those of vendor 046d
+whose report descriptor declares HID++ (page 0xff00, report 0x11) or
+Centurion (page 0xffa0, report 0x50 or 0x51); the kernel's per device
+children of a receiver are left out. The seated user needs access to them
+(`modules.isla.peripherals.enable`). A control is listed only when the
+device answers it.
+
+**Sandbox fence:** inside an isla-sandbox no hidraw node is opened: an
+in-memory mouse and headset with every control answer instead. The state
+file must lie under the sandbox's directory.
+
+### Requests
+
+```
+{"id": 1, "cmd": "peripheralsWatch", "on": true}     reply {"watching": true}
+    then at once and on every change: {"event": "peripherals", "devices": [D]}
+{"id": 2, "cmd": "peripheralSet", "device": "mouse-0a1b2c3d", "control": "dpi", "value": 800}
+    reply {"controls": [C]}   all of the device's, read back
+    error notFound | invalid | offline | failed
+```
+
+The device goes in `device`: `id` is the request's own.
+
+```
+D = {"id": "mouse-0a1b2c3d", "kind": "mouse", "name": "PRO X2 SUPERSTRIKE",
+     "online": true, "battery": {"percent": 35, "charging": false}, "controls": [C]}
+C = {"id": "reportRate", "kind": "choice", "value": "hz1000", "choices": [..],
+     "blockedBy": "onboardProfile"}
+```
+
+`id` is opaque and stable (the mouse's unit id, the headset's serial).
+`battery` is null without one. An offline device keeps its last values.
+`C` is a `toggle`, a `range` (`min`, `max`, `step`), a `choice` or `bands`
+(`values`, `min`, `max`, `labels`).
+
+|Control|Kind|Feature|Notes|
+|---|---|---|---|
+|`onboardProfile`|toggle|0x8100|true: the profile in the mouse's memory rules|
+|`dpi`|range|0x2202, 0x2201|a value between two of the sensor's goes to the nearest|
+|`reportRate`|choice|0x8061, 0x8060|`hz125` to `hz8000`, those the device lists|
+|`actuationLeft`, `actuationRight`|range|0x1b0c|analog buttons only, the device's maxima|
+|`rapidTriggerLeft`, `rapidTriggerRight`|range|0x1b0c|from 1|
+|`hapticsLeft`, `hapticsRight`|range|0x1b0c|0 is off|
+|`sidetone`|range|0x0604|in the headset's own steps|
+|`micMute`|toggle|0x0601|never remembered|
+|`micNoiseReduction`|toggle|0x0602||
+|`ecoMode`|toggle|0x0618||
+|`autoSleep`|range|0x0108|minutes, 0 to 255|
+|`equalizer`|bands|0x020d|whole dB per band of the active slot; labels are the centre frequencies|
+
+`dpi` and `reportRate` carry `"blockedBy": "onboardProfile"` while it is
+on; setting them then is `invalid`.
+
+### Remembered values
+
+What `peripheralSet` wrote is kept in `$XDG_STATE_HOME/isla/peripherals.json`
+(else `~/.local/state`) and written again when the device comes back: found
+at start, plugged in, or reconnecting after sleep or power off. Nothing the
+user did not set through Isla is ever written. The helper starts watching the
+devices at start when something is remembered, else at the first request.
+
+### On the wire
+
+Every request carries software id 7 (the kernel uses 1, Solaar 11), and a
+reply counts only with the same device index, feature index, function and
+id. The thread sleeps in `poll`; batteries are read every 5 minutes and on
+the devices' own notices.

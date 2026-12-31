@@ -1,5 +1,6 @@
 // One monitor over DDC/CI: its bus from Ddc's detect, its brightness in percent with the steps and writes behind it, and its other controls.
 import QtQuick
+import qs.services.core.controls
 import qs.services.display.ddc
 import "ddc.js" as Parse
 
@@ -115,10 +116,8 @@ QtObject {
         const steps = early, level = asked;
         early = 0;
         asked = -1;
-        if (level >= 0)
-            set(level);
-        else if (steps !== 0)
-            set(Math.round((value + 5 * steps) / 5) * 5);
+        if (level >= 0 || steps !== 0)
+            set(level >= 0 ? level : Math.round((value + 5 * steps) / 5) * 5);
     }
 
     function writeDone(sent, ok, controls, code) {
@@ -151,7 +150,7 @@ QtObject {
         scannedAt = 0;
     }
 
-    readonly property MonitorControls store: MonitorControls {}
+    readonly property ControlValues store: ControlValues {}
 
     // A detect waiting for the buses starts once the request is answered.
     readonly property MonitorWire wire: MonitorWire {

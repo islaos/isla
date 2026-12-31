@@ -16,7 +16,7 @@ The shell's Rust helpers (`isla-files`, `isla-calendar`, `isla-mail` and `isla-s
 - [`isla-motion/`](isla-motion/README.md): The C++ spring that moves the shell's animations.
 - [`isla-native/`](isla-native/README.md): The C++ QML modules for what runs every frame, one folder each.
 - [`isla-plugin/`](isla-plugin/README.md): The command that installs and manages plugins.
-- [`isla-system/`](isla-system/README.md): The Rust process for system services: Bluetooth pairing, polkit, sampling, Tailscale and more.
+- [`isla-system/`](isla-system/README.md): The Rust process for system services: Bluetooth pairing, polkit, sampling, Tailscale, Logitech devices and more.
 - [`isla-tabs/`](isla-tabs/README.md): The browser extension that tells the island which tabs play, and the host that connects the two.
 - [`isla-wallpaper-player/`](isla-wallpaper-player/README.md): The sandboxed C++ decoder for pictures and videos.
 

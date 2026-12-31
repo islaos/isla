@@ -1,7 +1,7 @@
 // The saved Home layout (hubLayout): read with care, keep what this session cannot show, and the first layout.
 .pragma library
 
-const VERSION = 1;
+const VERSION = 2;
 // Past this a saved row is nonsense; empty rows close anyway.
 const MAX_ROW = 999;
 const FIRST = [
@@ -10,7 +10,11 @@ const FIRST = [
     ["weather", "Wide", 2, 1], // i18n: not text
     ["notifications", "Wide", 0, 2], // i18n: not text
     ["apps", "Wide", 0, 3], // i18n: not text
+    ["devicebattery", "Wide", 0, 4], // i18n: not text
 ];
+// Widgets newer than a saved layout, by the version that added them: an older
+// layout gets them once, at the end; a newer one without them was the user's choice.
+const ADDED = [{ id: "devicebattery", size: "Wide", version: 2 }]; // i18n: not text
 
 function cell(v, max) {
     const n = Math.floor(Number(v));
@@ -23,6 +27,12 @@ function entry(w) {
     return { id: w.id, size: w.size, x: cell(w.x, 3), y: cell(w.y, MAX_ROW) };
 }
 
+function introduce(list, version) {
+    for (const a of ADDED)
+        if (!(version >= a.version) && !list.some((w) => w.id === a.id))
+            list.push({ id: a.id, size: a.size, x: 0, y: MAX_ROW });
+}
+
 // The saved widgets, or null when the value is no layout at all. Unknown ids and sizes stay.
 function parse(raw) {
     // A list read by Quickshell's JsonAdapter fails Array.isArray: take any indexed object.
@@ -31,6 +41,7 @@ function parse(raw) {
     const list = Array.from(widgets)
         .map(entry)
         .filter((w) => w !== null);
+    introduce(list, raw.version);
     return list.filter((w, i) => list.findIndex((o) => o.id === w.id) === i);
 }
 

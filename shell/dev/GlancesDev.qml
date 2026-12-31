@@ -26,11 +26,14 @@ import qs.services.island
 //                  place "<lat> <lon> <name>"  night light's place ("" for none: not known yet)
 //                  clear                     no weather (Clima hidden) until the next real answer
 //   isladevrecorder record <monitor>, saved, failed   fake recorder glances
+//   isladevbattery set <kind> <percent> <charging>, sleep <kind> <asleep>, remove <kind>,
+//                  game <running>, state   the fake devices' battery, and a fake running game
 //   isladevsystem  fake                      invented load, disks and processes in place of this
 //                                            machine's; `clear` lets the helper's samples back
 Scope {
     id: dev
 
+    BatteryDev {}
     CalDev {}
     SystemDev {}
     MediaDev {}

@@ -76,21 +76,35 @@ test("the neighbour in a direction", () => {
 test("a corrupted value is no layout, a bad entry is skipped", () => {
   for (const raw of [null, undefined, 3, "x", {}, { widgets: "x" }]) assert.equal(S.parse(raw), null);
   const list = S.parse({
+    version: 2,
     widgets: [null, { id: 3 }, at("a", "S", -4, 1e12), at("a", "S", 0, 0), at("z", "Huge", "2", null)],
   });
   assert.deepEqual(list, [at("a", "S", 0, 999), at("z", "Huge", 2, 0)]);
-  assert.deepEqual(S.parse({ version: 1, widgets: [] }), []);
+  assert.deepEqual(S.parse({ version: 2, widgets: [] }), []);
 });
 
 test("unknown widgets are kept in the file and skipped on screen", () => {
   const list = [at("a", "S", 0, 0), at("gone/plugin", "S", 1, 0), at("b", "Huge", 2, 0)];
   const { shown, kept } = S.split(list, (w) => w.id === "a");
   assert.equal(shown.length, 1);
-  assert.deepEqual(S.pack(shown, kept), { version: 1, widgets: [list[1], list[2], list[0]] });
+  assert.deepEqual(S.pack(shown, kept), { version: 2, widgets: [list[1], list[2], list[0]] });
   assert.equal(S.pack([at("b", "S", 0, 0)], kept).widgets.length, 2);
 });
 
 test("hidden glances stay out of the first layout", () => {
   const ids = S.first(["weather"]).map((w) => w.id);
-  assert.deepEqual(ids, ["media", "calendar", "notifications", "apps"]);
+  assert.deepEqual(ids, ["media", "calendar", "notifications", "apps", "devicebattery"]);
+});
+
+test("a widget newer than the saved layout joins it once", () => {
+  const old = { version: 1, widgets: [at("a", "S", 0, 0)] };
+  assert.deepEqual(
+    S.parse(old).map((w) => w.id),
+    ["a", "devicebattery"],
+  );
+  const removed = S.pack([at("a", "S", 0, 0)], []);
+  assert.deepEqual(
+    S.parse(removed).map((w) => w.id),
+    ["a"],
+  );
 });

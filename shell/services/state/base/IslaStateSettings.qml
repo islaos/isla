@@ -40,7 +40,7 @@ Singleton {
     // Every static glance in its first-run order (the pill and Home's
     // grid); a saved order lacks the ones added since it was saved, which
     // join right after the glance before them here (Calendar after Home).
-    readonly property var glanceNames: ["home", "calendar", "timer", "media", "lyrics", "weather", "vpn", "tailscale", "focus", "system", "nixos"].concat(PluginRegistry.names)
+    readonly property var glanceNames: ["home", "calendar", "timer", "media", "lyrics", "weather", "vpn", "tailscale", "focus", "system", "nixos", "devicebattery"].concat(PluginRegistry.names)
     // Static glances shown nowhere until put in the pill (the concept's
     // Scratchpad: "a glance tile on the hub if pinned"): edit mode lists
     // them after the rest, and once in the pill they show there and on

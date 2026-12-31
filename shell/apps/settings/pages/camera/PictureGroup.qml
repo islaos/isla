@@ -33,15 +33,15 @@ Group {
     }
 
     Caption {
-        text: qsTr("Picture")
+        text: qsTrId("settings.pictureGroup.picture")
     }
 
     SwitchRow {
         id: mirror
 
         glyph: Theme.glyph.flipHorizontal
-        title: qsTr("Mirror")
-        sub: qsTr("Shows you as a mirror does")
+        title: qsTrId("settings.pictureGroup.mirror")
+        sub: qsTrId("settings.pictureGroup.showsYouAsAMirror")
         checked: FloatingCamera.settings.mirror
         focused: group.focusAt === 0
         onToggled: value => FloatingCamera.set("mirror", value)
@@ -51,7 +51,7 @@ Group {
         id: zoom
 
         key: "zoom"
-        title: qsTr("Zoom")
+        title: qsTrId("settings.pictureGroup.zoom")
         focused: group.focusAt === 1
         format: value => value.toFixed(1) + "×"
     }
@@ -60,7 +60,7 @@ Group {
         id: across
 
         key: "x"
-        title: qsTr("Left to right")
+        title: qsTrId("settings.pictureGroup.leftToRight")
         focused: group.focusAt === 2
         format: value => group.signed(value)
     }
@@ -69,7 +69,7 @@ Group {
         id: down
 
         key: "y"
-        title: qsTr("Top to bottom")
+        title: qsTrId("settings.pictureGroup.topToBottom")
         focused: group.focusAt === 3
         format: value => group.signed(value)
     }
@@ -78,7 +78,7 @@ Group {
         id: brightness
 
         key: "brightness"
-        title: qsTr("Brightness")
+        title: qsTrId("settings.pictureGroup.brightness")
         focused: group.focusAt === 4
         format: value => group.signed(value)
     }
@@ -87,7 +87,7 @@ Group {
         id: contrast
 
         key: "contrast"
-        title: qsTr("Contrast")
+        title: qsTrId("settings.pictureGroup.contrast")
         focused: group.focusAt === 5
         format: value => group.signed(value)
     }
@@ -96,20 +96,20 @@ Group {
         id: saturation
 
         key: "saturation"
-        title: qsTr("Saturation")
+        title: qsTrId("settings.pictureGroup.saturation")
         focused: group.focusAt === 6
         format: value => group.signed(value)
     }
 
     InfoRow {
-        title: qsTr("Reset picture")
-        sub: qsTr("Zoom, framing and color, not the frame")
+        title: qsTrId("settings.pictureGroup.resetPicture")
+        sub: qsTrId("settings.pictureGroup.zoomFramingAndColorNot")
 
         PillButton {
             id: reset
 
             small: true
-            text: qsTr("Reset")
+            text: qsTrId("settings.pictureGroup.reset")
             focused: group.focusAt === 7
             onClicked: FloatingCamera.resetPicture()
         }

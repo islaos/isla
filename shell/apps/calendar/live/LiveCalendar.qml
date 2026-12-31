@@ -88,7 +88,7 @@ Singleton {
     }
 
     function snooze(id, minutes) {
-        CalendarStore.saved(qsTr("I'll remind you at %1").arg(Dates.hm(fold(id, minutes))));
+        CalendarStore.saved(qsTrId("calendar.liveCalendar.illRemindYouAt").arg(Dates.hm(fold(id, minutes))));
     }
 
     function decline(id, note) {

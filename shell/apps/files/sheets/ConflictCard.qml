@@ -43,7 +43,7 @@ Rectangle {
         }
         Text {
             width: parent.width
-            text: card.entry ? Fill.fill(qsTr("%1, modified %2"), [card.entry.dir ? qsTr("Folder") : Files.formatSize(card.entry.size), Files.formatDate(card.entry.mtime)]) : ""
+            text: card.entry ? Fill.fill(qsTrId("files.conflictCard.modified"), [card.entry.dir ? qsTrId("files.conflictCard.folder") : Files.formatSize(card.entry.size), Files.formatDate(card.entry.mtime)]) : ""
             elide: Text.ElideRight
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)

@@ -21,7 +21,7 @@ QtObject {
     // `draft`: {mode, source, to, cc, bcc, subject, text}.
     function send(draft, cb) {
         if (Demo.active)
-            return cb && cb(false, qsTr("Not sent: demo mode is on"));
+            return cb && cb(false, qsTrId("mail.mailOut.notSentDemoModeIs"));
         core.request("send", Object.assign({
             account: store.account
         }, draft), (ok, r, message) => {
@@ -53,7 +53,7 @@ QtObject {
             if (ok)
                 AppLaunch.run([out.opener, result]);
             else
-                store.toast(qsTr("Couldn't open the attachment: %1").arg(result), null);
+                store.toast(qsTrId("mail.mailOut.couldntOpenTheAttachment").arg(result), null);
         });
     }
 

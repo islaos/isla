@@ -10,7 +10,7 @@ Singleton {
 
     property var translator: null
     // [value, label] pairs for the settings; empty without the module.
-    readonly property var options: translator ? [["system", qsTr("System")]].concat(translator.available.map(code => [code, translator.nameOf(code)])) : []
+    readonly property var options: translator ? [["system", qsTrId("i18n.i18n.system")]].concat(translator.available.map(code => [code, translator.nameOf(code)])) : []
 
     // The language on screen: "pt_BR"; "en" without the module.
     readonly property string code: translator?.active || "en" // i18n: not text

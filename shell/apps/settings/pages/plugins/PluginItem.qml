@@ -31,8 +31,8 @@ Group {
     }
 
     function about() {
-        const by = entry.author ? Sentence.fill(qsTr("%1 by %2"), [entry.version, entry.author]) : entry.version;
-        const from = entry.source === "nix" ? qsTr("%1, from Nix").arg(by) : by;
+        const by = entry.author ? Sentence.fill(qsTrId("settings.pluginItem.by"), [entry.version, entry.author]) : entry.version;
+        const from = entry.source === "nix" ? qsTrId("settings.pluginItem.fromNix").arg(by) : by;
         // i18n: not text
         return [from, own("description", entry.description)].filter(t => t).join(". ");
     }
@@ -40,9 +40,9 @@ Group {
     // Isla's own reasons in the chosen language; the rest comes as it is.
     function reason(text) {
         if (text === "the helper keeps exiting") // i18n: not text
-            return qsTr("the helper keeps exiting"); // i18n: not text
+            return qsTrId("settings.pluginItem.theHelperKeepsExiting"); // i18n: not text
         if (text === "the helper did not say ready within 3 s") // i18n: not text
-            return qsTr("the helper did not say ready within 3 s"); // i18n: not text
+            return qsTrId("settings.pluginItem.theHelperDidNotSay"); // i18n: not text
         return text;
     }
 
@@ -54,7 +54,7 @@ Group {
         glyph: Theme.glyph.puzzle
         // i18n: not text
         title: item.own("name", item.entry?.name)
-        sub: !item.entry ? "" : item.failure !== "" ? qsTr("Failed: %1").arg(item.reason(item.failure)) : item.about()
+        sub: !item.entry ? "" : item.failure !== "" ? qsTrId("settings.pluginItem.failed").arg(item.reason(item.failure)) : item.about()
         subColor: item.failure !== "" ? Theme.danger : Theme.inkDim
         checked: item.entry?.enabled ?? false
         // A broken one can still be turned off.
@@ -70,7 +70,7 @@ Group {
 
     Hint {
         // i18n: not text
-        text: !item.entry ? "" : qsTr("Permissions: %1").arg(item.entry.permissions.map((p, i) => item.own("permissions." + i, p)).join(", ") || qsTr("none declared"))
+        text: !item.entry ? "" : qsTrId("settings.pluginItem.permissions").arg(item.entry.permissions.map((p, i) => item.own("permissions." + i, p)).join(", ") || qsTrId("settings.pluginItem.noneDeclared"))
     }
 
     Repeater {

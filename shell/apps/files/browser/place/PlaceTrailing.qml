@@ -55,7 +55,7 @@ Item {
         visible: trailing.place.mounted === true && (trailing.place.canEject === true || trailing.place.removable === true) && (trailing.place.kind === "drive" || trailing.place.kind === "mount")
         diameter: 24
         glyph: FileIcons.eject
-        label: qsTr("Eject %1").arg(trailing.place.name)
+        label: qsTrId("files.placeTrailing.eject").arg(trailing.place.name)
         z: 1
         onClicked: trailing.desk.ops.eject(trailing.place)
     }

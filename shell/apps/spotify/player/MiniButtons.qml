@@ -23,7 +23,7 @@ Row {
         diameter: 32
         dim: true
         toggled: buttons.lyricsMode
-        label: qsTr("Lyrics")
+        label: qsTrId("spotify.miniButtons.lyrics")
         glyph: Icons.microphone
         onClicked: buttons.toggleLyrics()
     }
@@ -32,7 +32,7 @@ Row {
         diameter: 34
         glyphSize: 17
         dim: true
-        label: qsTr("Previous")
+        label: qsTrId("spotify.miniButtons.previous")
         glyph: Icons.previous
         onClicked: Spotify.previous()
     }
@@ -42,7 +42,7 @@ Row {
         glyphSize: 18
         solid: true
         glyphOffset: Spotify.isPlaying ? 0 : 2
-        label: Spotify.isPlaying ? qsTr("Pause") : qsTr("Play")
+        label: Spotify.isPlaying ? qsTrId("spotify.miniButtons.pause") : qsTrId("spotify.miniButtons.play")
         glyph: Spotify.isPlaying ? Icons.pause : Icons.play
         onClicked: Spotify.togglePlay()
     }
@@ -51,7 +51,7 @@ Row {
         diameter: 34
         glyphSize: 17
         dim: true
-        label: qsTr("Next")
+        label: qsTrId("spotify.miniButtons.next")
         glyph: Icons.next
         onClicked: Spotify.next()
     }

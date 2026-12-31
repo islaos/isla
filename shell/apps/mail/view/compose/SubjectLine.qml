@@ -14,7 +14,7 @@ Item {
 
     Text {
         anchors.verticalCenter: parent.verticalCenter
-        text: qsTr("Subject")
+        text: qsTrId("mail.subjectLine.subject")
         textFormat: Text.PlainText
         font.family: Theme.font
         font.pixelSize: Theme.fs(12.5)
@@ -34,7 +34,7 @@ Item {
         selectionColor: Theme.accent
         selectedTextColor: Theme.inkOnAccent
         renderType: Theme.textRendering
-        Accessible.name: qsTr("Subject")
+        Accessible.name: qsTrId("mail.subjectLine.subject")
         onTextEdited: line.edited(text)
         Keys.onPressed: event => {
             if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && (event.modifiers & Qt.ControlModifier)) {

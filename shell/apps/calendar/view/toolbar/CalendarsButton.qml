@@ -25,7 +25,7 @@ Rectangle {
     scale: mouse.pressed ? 0.94 : 1
 
     Accessible.role: Accessible.Button
-    Accessible.name: qsTr("Calendars and accounts")
+    Accessible.name: qsTrId("calendar.calendarsButton.calendarsAndAccounts")
 
     Glyph {
         anchors.centerIn: parent

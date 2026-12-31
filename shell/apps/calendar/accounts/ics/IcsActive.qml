@@ -21,11 +21,11 @@ Column {
     StepHead {
         width: parent.width
         glyph: Icons.rss
-        title: qsTr("%1 is read only (ICS)").arg(active.account.label)
+        title: qsTrId("calendar.icsActive.isReadOnlyIcs").arg(active.account.label)
         sub: {
             const at = active.account.syncedAt ? active.account.syncedAt.getTime() : 0;
             const age = Rules.ago(at, Clock.now.getTime());
-            return age !== "" ? qsTr("Secret address · updated %1").arg(age) : qsTr("Secret address");
+            return age !== "" ? qsTrId("calendar.icsActive.secretAddressUpdated").arg(age) : qsTrId("calendar.icsActive.secretAddress");
         }
     }
     Grid {
@@ -38,19 +38,19 @@ Column {
             model: [
                 {
                     on: true,
-                    text: qsTr("See events and details")
+                    text: qsTrId("calendar.icsActive.seeEventsAndDetails")
                 },
                 {
                     on: true,
-                    text: qsTr("Join meetings with a Meet link")
+                    text: qsTrId("calendar.icsActive.joinMeetingsWithAMeet")
                 },
                 {
                     on: false,
-                    text: qsTr("Reply to invites")
+                    text: qsTrId("calendar.icsActive.replyToInvites")
                 },
                 {
                     on: false,
-                    text: qsTr("Create or edit events in this account")
+                    text: qsTrId("calendar.icsActive.createOrEditEventsIn")
                 }
             ]
 
@@ -84,19 +84,19 @@ Column {
     NoteBox {
         width: parent.width
         glyph: Icons.refresh
-        text: qsTr("Isla fetches the address every 15 min. Changes made in the browser may take that long to show.")
+        text: qsTrId("calendar.icsActive.islaFetchesTheAddressEvery")
     }
     Row {
         spacing: 8
 
         ActionButton {
             glyph: Icons.refresh
-            text: qsTr("Refresh now")
+            text: qsTrId("calendar.icsActive.refreshNow")
             onClicked: CalendarStore.refresh()
         }
         ActionButton {
             ghost: true
-            text: qsTr("Change address")
+            text: qsTrId("calendar.icsActive.changeAddress")
             onClicked: active.change()
         }
     }

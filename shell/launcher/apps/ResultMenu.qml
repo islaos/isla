@@ -6,8 +6,8 @@ import qs.ui
 QtObject {
     // The ContextMenu items for `result`; `open` is what Enter does.
     function items(result, open) {
-        const plain = qsTr("Open", "open the selected result");
-        const word = result.system ? plain : result.app && result.app.desktopEntry === "" ? qsTr("Open in the island") : result.open ? qsTr("Switch to window") : plain;
+        const plain = qsTrId("launcher.resultMenu.open");
+        const word = result.system ? plain : result.app && result.app.desktopEntry === "" ? qsTrId("launcher.resultMenu.openInTheIsland") : result.open ? qsTrId("launcher.resultMenu.switchToWindow") : plain;
         const list = [
             {
                 header: result.name
@@ -22,7 +22,7 @@ QtObject {
         ];
         if (result.app && !IslaState.hubAppList.includes(result.app))
             list.push({
-                text: qsTr("Pin to the hub"),
+                text: qsTrId("launcher.resultMenu.pinToTheHub"),
                 glyph: Theme.glyph.pin,
                 action: () => IslaState.setHubApp(result.app.name, true)
             });

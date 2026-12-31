@@ -1,0 +1,15 @@
+{
+  "display.nightLight.at": "At %1",
+  "display.nightLight.atSunset": "At sunset",
+  "display.nightLight.off": "Off",
+  "display.nightLight.on": "On",
+  "display.nightLight.onUntil": "On until %1",
+  "display.nightLight.turnsOnAt": "Turns on at %1",
+  "display.nightLight.turnsOnAtSunset": "Turns on at sunset, %1",
+  "display.nightLight.until": "Until %1",
+  "display.screens.fourthMonitor": "Fourth monitor",
+  "display.screens.mainMonitor": "Main monitor",
+  "display.screens.otherMonitor": "Other monitor",
+  "display.screens.secondMonitor": "Second monitor",
+  "display.screens.thirdMonitor": "Third monitor"
+}

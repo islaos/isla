@@ -91,8 +91,8 @@ Singleton {
     // the usual asker), else a plain line.
     function detail(channel) {
         if (channel === "")
-            return qsTr("Pick what the app may show: a screen, a window or a region.");
-        return qsTr("Slack wants to show it in the huddle in #%1.").arg(channel);
+            return qsTrId("share.sharePicker.pickWhatTheAppMay");
+        return qsTrId("share.sharePicker.slackWantsToShowIt").arg(channel);
     }
 
     // Parses XDPH_WINDOW_SHARING_LIST: per window

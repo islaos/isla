@@ -65,7 +65,7 @@ Item {
             visible: textBody.answer.truncated === true
             height: visible ? implicitHeight : 0
             // No app opens a Drive file, so it only says how much shows.
-            text: (String(textBody.file.path).startsWith("drive:") ? qsTr("Showing the first %1.") : qsTr("Showing the first %1. Open the file to see the rest.")).arg(Files.formatSize(textBody.answer.text.length))
+            text: (String(textBody.file.path).startsWith("drive:") ? qsTrId("files.textBody.showingTheFirst") : qsTrId("files.textBody.showingTheFirstOpenThe")).arg(Files.formatSize(textBody.answer.text.length))
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
@@ -88,7 +88,7 @@ Item {
         sourceComponent: GlyphCard {
             file: textBody.file
             meta: textBody.meta
-            note: textBody.answer.error !== "" ? textBody.answer.error : qsTr("This file is not text")
+            note: textBody.answer.error !== "" ? textBody.answer.error : qsTrId("files.textBody.thisFileIsNotText")
         }
     }
 }

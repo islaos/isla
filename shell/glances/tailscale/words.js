@@ -4,7 +4,7 @@
 // `t` is the Tailscale singleton (qs.services.tailscale).
 
 function peers(n) {
-    return qsTr("%n peer(s)", "", n);
+    return qsTrId("glances.words.nPeerS", n);
 }
 
 // A state that is not running, in words; "" while it is.
@@ -13,19 +13,19 @@ function stateWord(t) {
         case "running":
             return "";
         case "stopped":
-            return qsTr("Off", "tailscale");
+            return qsTrId("glances.words.offTailscale");
         case "needsLogin":
-            return qsTr("Needs login");
+            return qsTrId("glances.words.needsLogin");
         case "needsMachineAuth":
-            return qsTr("Needs approval");
+            return qsTrId("glances.words.needsApproval");
         case "otherUser":
-            return qsTr("In use by another user");
+            return qsTrId("glances.words.inUseByAnotherUser");
         case "unavailable":
-            return qsTr("Not running");
+            return qsTrId("glances.words.notRunning");
         case "unknown":
             return "";
         default:
-            return qsTr("Starting");
+            return qsTrId("glances.words.starting");
     }
 }
 
@@ -33,25 +33,25 @@ function stateWord(t) {
 function short(t) {
     if (!t.on) return stateWord(t);
     return t.exitNode
-        ? qsTr("via %1, %n peer(s)", "", t.online).arg(t.exitNode.name)
-        : qsTr("exit node off, %n peer(s)", "", t.online);
+        ? qsTrId("glances.words.viaNPeerS", t.online).arg(t.exitNode.name)
+        : qsTrId("glances.words.exitNodeOffNPeer", t.online);
 }
 
 // The bubble: "4 peers", "via homelab", or the state.
 function mini(t) {
     if (!t.on) return stateWord(t) || "Tailscale"; // i18n: not text
-    return t.exitNode ? qsTr("via %1").arg(t.exitNode.name) : peers(t.online);
+    return t.exitNode ? qsTrId("glances.words.via").arg(t.exitNode.name) : peers(t.online);
 }
 
 // The card head's line: the tailnet while on, else the state.
 function sub(t) {
-    if (t.on) return t.tailnet !== "" ? t.tailnet : qsTr("Connected");
+    if (t.on) return t.tailnet !== "" ? t.tailnet : qsTrId("glances.words.connected");
     return stateWord(t) || "\u00a0";
 }
 
 // The power row's line.
 function powerLine(t) {
-    if (t.busy === "running") return t.on ? qsTr("Turning off") : qsTr("Turning on");
+    if (t.busy === "running") return t.on ? qsTrId("glances.words.turningOff") : qsTrId("glances.words.turningOn");
     if (t.on && t.device) return t.device.ip !== "" ? t.device.name + ", " + t.device.ip : t.device.name;
     return stateWord(t) || "\u00a0";
 }
@@ -60,13 +60,13 @@ function powerLine(t) {
 function blocked(t) {
     switch (t.state) {
         case "needsLogin":
-            return qsTr("Log in with tailscale login in a terminal.");
+            return qsTrId("glances.words.logInWithTailscaleLogin");
         case "needsMachineAuth":
-            return qsTr("An admin of the tailnet has to approve this device.");
+            return qsTrId("glances.words.anAdminOfTheTailnet");
         case "otherUser":
-            return qsTr("Another user of this computer runs Tailscale.");
+            return qsTrId("glances.words.anotherUserOfThisComputer");
         case "unavailable":
-            return qsTr("tailscaled is not running.");
+            return qsTrId("glances.words.tailscaledIsNotRunning");
         default:
             return "";
     }
@@ -74,10 +74,10 @@ function blocked(t) {
 
 // A peer's line: "linux, 100.64.0.2", or "Offline".
 function peerLine(p) {
-    if (!p.online) return qsTr("Offline");
+    if (!p.online) return qsTrId("glances.words.offline");
     return p.ip !== "" ? (p.os !== "" ? p.os + ", " + p.ip : p.ip) : p.os;
 }
 
 function operatorHint() {
-    return qsTr("Needs operator: run %1").arg("sudo tailscale set --operator=$USER"); // i18n: not text
+    return qsTrId("glances.words.needsOperatorRun").arg("sudo tailscale set --operator=$USER"); // i18n: not text
 }

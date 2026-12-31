@@ -17,22 +17,22 @@ PanePopover {
     PickMenu {
         rows: popover.event ? [
             {
-                "text": qsTr("Open in browser"),
+                "text": qsTrId("calendar.moreMenu.openInBrowser"),
                 "glyph": G.openNew,
                 "hint": "Google Calendar" // i18n: not text
                 ,
                 "action": () => CalendarStore.openInBrowser(popover.event.id)
             },
             {
-                "text": qsTr("Copy event link"),
+                "text": qsTrId("calendar.moreMenu.copyEventLink"),
                 "glyph": G.link,
                 "action": () => {
                     Quickshell.clipboardText = popover.event.htmlLink;
-                    popover.view.toast(qsTr("Event link copied"));
+                    popover.view.toast(qsTrId("calendar.moreMenu.eventLinkCopied"));
                 }
             },
             popover.event.readOnly ? null : {
-                "text": qsTr("Duplicate"),
+                "text": qsTrId("calendar.moreMenu.duplicate"),
                 "glyph": G.copy,
                 "action": () => popover.view.compose("form", DraftOut.duplicate(popover.event))
             }].filter(Boolean) : []

@@ -153,6 +153,6 @@ LauncherBody {
 
         width: parent.width
         visible: body.empty
-        text: qsTr("Nothing matches \u201c%1\u201d. Start with = to calculate, : for emoji or > for the clipboard.").arg(body.query)
+        text: qsTrId("launcher.appsBody.nothingMatchesStartWithTo").arg(body.query)
     }
 }

@@ -71,8 +71,8 @@ Item {
         y: 34
         pressable: false
         glyph: Theme.glyph.volumeMedium
-        buttonLabel: qsTr("Volume")
-        sliderLabel: qsTr("%1 volume").arg(Audio.appName(app.stream))
+        buttonLabel: qsTrId("control.appStream.volume")
+        sliderLabel: qsTrId("control.appStream.volume2").arg(Audio.appName(app.stream))
         value: app.level
         valueText: Math.round(app.level * 100) + "%"
         focusedPart: app.focusIndex === 0 ? "slider" : ""

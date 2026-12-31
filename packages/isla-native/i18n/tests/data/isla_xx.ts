@@ -2,12 +2,9 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt_BR">
 <context>
-    <name>Probe</name>
-    <message><source>Hello</source><translation>Ola</translation></message>
-    <message numerus="yes"><source>%n file(s)</source><translation><numerusform>%n arquivo</numerusform><numerusform>%n arquivos</numerusform></translation></message>
-</context>
-<context>
-    <name>words</name>
-    <message><source>Bye</source><translation>Tchau</translation></message>
+    <name></name>
+    <message id="probe.hello"><source></source><translation>Ola</translation></message>
+    <message id="words.bye"><source></source><translation>Tchau</translation></message>
+    <message id="probe.files" numerus="yes"><source></source><translation><numerusform>%n arquivo</numerusform><numerusform>%n arquivos</numerusform></translation></message>
 </context>
 </TS>

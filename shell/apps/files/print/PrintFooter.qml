@@ -19,7 +19,7 @@ Item {
         anchors.right: buttons.left
         anchors.rightMargin: 12
         anchors.verticalCenter: parent.verticalCenter
-        text: footer.controller.error !== "" ? footer.controller.error : (footer.controller.hold ? qsTr("Jobs are held in the queue") : "")
+        text: footer.controller.error !== "" ? footer.controller.error : (footer.controller.hold ? qsTrId("files.printFooter.jobsAreHeldInThe") : "")
         wrapMode: Text.WordWrap
         maximumLineCount: 2
         elide: Text.ElideRight
@@ -39,7 +39,7 @@ Item {
 
         PickButton {
             size: 38
-            text: qsTr("Close")
+            text: qsTrId("files.printFooter.close")
             onClicked: footer.closeClicked()
         }
 
@@ -47,7 +47,7 @@ Item {
             size: 38
             accent: true
             glyph: FileIcons.printer
-            text: footer.controller.files.length > 1 ? qsTr("Print %1").arg(footer.controller.files.length) : qsTr("Print")
+            text: footer.controller.files.length > 1 ? qsTrId("files.printFooter.print").arg(footer.controller.files.length) : qsTrId("files.printFooter.print2")
             available: footer.controller.canPrint
             onClicked: footer.controller.submit()
         }

@@ -24,7 +24,7 @@ Item {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("Scan")
+            text: qsTrId("files.scanSettings.scan")
             font.family: Theme.font
             font.pixelSize: Theme.fs(19)
             font.weight: Font.Bold
@@ -40,13 +40,13 @@ Item {
             CircleButton {
                 diameter: 32
                 glyph: FileIcons.refresh
-                label: qsTr("Look for scanners again")
+                label: qsTrId("files.scanSettings.lookForScannersAgain")
                 onClicked: settings.controller.refresh()
             }
             CircleButton {
                 diameter: 32
                 glyph: FileIcons.close
-                label: qsTr("Close")
+                label: qsTrId("files.scanSettings.close")
                 onClicked: settings.closeRequested()
             }
         }
@@ -67,7 +67,7 @@ Item {
             spacing: 14
 
             ScanLabel {
-                text: qsTr("Scanner")
+                text: qsTrId("files.scanSettings.scanner")
             }
 
             ScannerList {
@@ -91,7 +91,7 @@ Item {
 
         PickButton {
             size: 38
-            text: qsTr("Preview")
+            text: qsTrId("files.scanSettings.preview")
             available: settings.controller.caps !== null && !settings.controller.busy
             onClicked: settings.controller.start(true)
         }
@@ -99,7 +99,7 @@ Item {
             size: 38
             accent: true
             glyph: FileIcons.scan
-            text: settings.controller.pages.length > 0 ? qsTr("Scan page %1").arg(settings.controller.pages.length + 1) : qsTr("Scan")
+            text: settings.controller.pages.length > 0 ? qsTrId("files.scanSettings.scanPage").arg(settings.controller.pages.length + 1) : qsTrId("files.scanSettings.scan")
             available: settings.controller.caps !== null && !settings.controller.busy
             onClicked: settings.controller.start(false)
         }

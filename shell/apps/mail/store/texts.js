@@ -12,75 +12,62 @@ const ROLE_NAMES = {
     all: "All mail", // i18n: not text
 };
 const TITLES = {
-    inbox: () => qsTr("Inbox"),
-    starred: () => qsTr("Starred"),
-    important: () => qsTr("Important"),
-    sent: () => qsTr("Sent"),
-    drafts: () => qsTr("Drafts"),
-    spam: () => qsTr("Spam"),
-    trash: () => qsTr("Trash"),
-    all: () => qsTr("All mail"),
+    inbox: () => qsTrId("mail.texts.inbox"),
+    starred: () => qsTrId("mail.texts.starred"),
+    important: () => qsTrId("mail.texts.important"),
+    sent: () => qsTrId("mail.texts.sent"),
+    drafts: () => qsTrId("mail.texts.drafts"),
+    spam: () => qsTrId("mail.texts.spam"),
+    trash: () => qsTrId("mail.texts.trash"),
+    all: () => qsTrId("mail.texts.allMail"),
 };
 
 const ERRORS = {
-    reauth: () => qsTr("Sign in again in Online Accounts"),
-    mailOff: () => qsTr("Mail is off for this account in Online Accounts"),
-    offline: () => qsTr("You're offline"),
-    notFound: () => qsTr("It's no longer there"),
-    invalid: () => qsTr("Gmail didn't accept it"),
-    imap: () => qsTr("Gmail didn't answer"),
-    smtp: () => qsTr("Gmail didn't take the message"),
-    goa: () => qsTr("Online Accounts didn't answer"),
+    reauth: () => qsTrId("mail.texts.signInAgainInOnline"),
+    mailOff: () => qsTrId("mail.texts.mailIsOffForThis"),
+    offline: () => qsTrId("mail.texts.youreOffline"),
+    notFound: () => qsTrId("mail.texts.itsNoLongerThere"),
+    invalid: () => qsTrId("mail.texts.gmailDidntAcceptIt"),
+    imap: () => qsTrId("mail.texts.gmailDidntAnswer"),
+    smtp: () => qsTrId("mail.texts.gmailDidntTakeTheMessage"),
+    goa: () => qsTrId("mail.texts.onlineAccountsDidntAnswer"),
 };
 
 // The toast of each triage op: the done line, for one conversation and for several, and the failure's.
 const DONE = {
-    archive: (n) => (n > 1 ? qsTr("%n conversations: archived", "", n) : qsTr("Archived", "toast after the act")),
-    unarchive: (n) =>
-        n > 1 ? qsTr("%n conversations: moved to Inbox", "", n) : qsTr("Moved to Inbox", "toast after the act"),
-    trash: (n) =>
-        n > 1 ? qsTr("%n conversations: moved to Trash", "", n) : qsTr("Moved to Trash", "toast after the act"),
-    untrash: (n) =>
-        n > 1 ? qsTr("%n conversations: moved out of Trash", "", n) : qsTr("Moved out of Trash", "toast after the act"),
-    spam: (n) =>
-        n > 1 ? qsTr("%n conversations: marked as spam", "", n) : qsTr("Marked as spam", "toast after the act"),
-    notSpam: (n) =>
-        n > 1 ? qsTr("%n conversations: marked as not spam", "", n) : qsTr("Marked as not spam", "toast after the act"),
-    read: (n) =>
-        n > 1 ? qsTr("%n conversations: marked as read", "", n) : qsTr("Marked as read", "toast after the act"),
-    unread: (n) =>
-        n > 1 ? qsTr("%n conversations: marked as unread", "", n) : qsTr("Marked as unread", "toast after the act"),
-    star: (n) => (n > 1 ? qsTr("%n conversations: starred", "", n) : qsTr("Starred", "toast after the act")),
-    unstar: (n) =>
-        n > 1 ? qsTr("%n conversations: star removed", "", n) : qsTr("Star removed", "toast after the act"),
+    archive: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsArchived", n) : qsTrId("mail.texts.archived")),
+    unarchive: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsMovedToInbox", n) : qsTrId("mail.texts.movedToInbox")),
+    trash: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsMovedToTrash", n) : qsTrId("mail.texts.movedToTrash")),
+    untrash: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsMovedOutOf", n) : qsTrId("mail.texts.movedOutOfTrash")),
+    spam: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsMarkedAsSpam", n) : qsTrId("mail.texts.markedAsSpam")),
+    notSpam: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsMarkedAsNot", n) : qsTrId("mail.texts.markedAsNotSpam")),
+    read: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsMarkedAsRead", n) : qsTrId("mail.texts.markedAsRead")),
+    unread: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsMarkedAsUnread", n) : qsTrId("mail.texts.markedAsUnread")),
+    star: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsStarred", n) : qsTrId("mail.texts.starredToastAfterAct")),
+    unstar: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsStarRemoved", n) : qsTrId("mail.texts.starRemoved")),
     important: (n) =>
-        n > 1
-            ? qsTr("%n conversations: marked as important", "", n)
-            : qsTr("Marked as important", "toast after the act"),
+        n > 1 ? qsTrId("mail.texts.nConversationsMarkedAsImportant", n) : qsTrId("mail.texts.markedAsImportant"),
     notImportant: (n) =>
-        n > 1
-            ? qsTr("%n conversations: marked as not important", "", n)
-            : qsTr("Marked as not important", "toast after the act"),
-    label: (n) => (n > 1 ? qsTr("%n conversations: label added", "", n) : qsTr("Label added", "toast after the act")),
-    unlabel: (n) =>
-        n > 1 ? qsTr("%n conversations: label removed", "", n) : qsTr("Label removed", "toast after the act"),
+        n > 1 ? qsTrId("mail.texts.nConversationsMarkedAsNotImportant", n) : qsTrId("mail.texts.markedAsNotImportant"),
+    label: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsLabelAdded", n) : qsTrId("mail.texts.labelAdded")),
+    unlabel: (n) => (n > 1 ? qsTrId("mail.texts.nConversationsLabelRemoved", n) : qsTrId("mail.texts.labelRemoved")),
 };
 
 const FAILED = {
-    archive: () => qsTr("Couldn't archive"),
-    unarchive: () => qsTr("Couldn't move to Inbox"),
-    trash: () => qsTr("Couldn't move to Trash"),
-    untrash: () => qsTr("Couldn't move out of Trash"),
-    spam: () => qsTr("Couldn't mark as spam"),
-    notSpam: () => qsTr("Couldn't mark as not spam"),
-    read: () => qsTr("Couldn't mark as read"),
-    unread: () => qsTr("Couldn't mark as unread"),
-    star: () => qsTr("Couldn't star"),
-    unstar: () => qsTr("Couldn't remove the star"),
-    important: () => qsTr("Couldn't mark as important"),
-    notImportant: () => qsTr("Couldn't mark as not important"),
-    label: () => qsTr("Couldn't add the label"),
-    unlabel: () => qsTr("Couldn't remove the label"),
+    archive: () => qsTrId("mail.texts.couldntArchive"),
+    unarchive: () => qsTrId("mail.texts.couldntMoveToInbox"),
+    trash: () => qsTrId("mail.texts.couldntMoveToTrash"),
+    untrash: () => qsTrId("mail.texts.couldntMoveOutOfTrash"),
+    spam: () => qsTrId("mail.texts.couldntMarkAsSpam"),
+    notSpam: () => qsTrId("mail.texts.couldntMarkAsNotSpam"),
+    read: () => qsTrId("mail.texts.couldntMarkAsRead"),
+    unread: () => qsTrId("mail.texts.couldntMarkAsUnread"),
+    star: () => qsTrId("mail.texts.couldntStar"),
+    unstar: () => qsTrId("mail.texts.couldntRemoveTheStar"),
+    important: () => qsTrId("mail.texts.couldntMarkAsImportant"),
+    notImportant: () => qsTrId("mail.texts.couldntMarkAsNotImportant"),
+    label: () => qsTrId("mail.texts.couldntAddTheLabel"),
+    unlabel: () => qsTrId("mail.texts.couldntRemoveTheLabel"),
 };
 
 // Boxes with their names in the island's terms; labels keep their own.
@@ -95,13 +82,13 @@ function title(box) {
 
 // `code` and the helper's message as one line for a toast or a callback.
 function error(code, message) {
-    return ERRORS[code] ? ERRORS[code]() : message || qsTr("Something went wrong");
+    return ERRORS[code] ? ERRORS[code]() : message || qsTrId("mail.texts.somethingWentWrong");
 }
 
 function done(op, count) {
-    return DONE[op] ? DONE[op](count) : qsTr("Done");
+    return DONE[op] ? DONE[op](count) : qsTrId("mail.texts.done");
 }
 
 function failed(op) {
-    return FAILED[op] ? FAILED[op]() : qsTr("Couldn't %1").arg(op);
+    return FAILED[op] ? FAILED[op]() : qsTrId("mail.texts.couldnt").arg(op);
 }

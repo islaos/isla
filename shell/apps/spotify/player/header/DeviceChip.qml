@@ -74,8 +74,8 @@ Item {
         }
         activeFocusOnTab: false
         Accessible.role: Accessible.Button
-        Accessible.name: qsTr("Choose a device")
-        Accessible.description: slot.device ? slot.device.name : qsTr("No device")
+        Accessible.name: qsTrId("spotify.deviceChip.chooseADevice")
+        Accessible.description: slot.device ? slot.device.name : qsTrId("spotify.deviceChip.noDevice")
         Accessible.onPressAction: slot.clicked()
         Keys.onReturnPressed: slot.clicked()
         Keys.onSpacePressed: slot.clicked()

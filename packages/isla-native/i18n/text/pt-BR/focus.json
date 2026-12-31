@@ -1,0 +1,16 @@
+{
+  "focus.focusGuard.isBlocked": "%1 está bloqueado",
+  "focus.focusGuard.isBlockedUntil": "%1 está bloqueado até %2",
+  "focus.messages.15MinutesIsOneMore": "15 minutos são mais uma candidatura enviada.",
+  "focus.messages.15MinutesOfEnglishIs": "15 minutos de inglês são uma aula inteira.",
+  "focus.messages.boredIsFineBoredIs": "Tédio faz bem. É dele que saem as ideias.",
+  "focus.messages.nothingNewHappenedThereIn": "Nada de novo aconteceu lá na última hora.",
+  "focus.messages.oneApplicationTodayBeatsTen": "Uma candidatura hoje vale mais que dez algum dia.",
+  "focus.messages.shortBreaksRestYouFeeds": "Pausas curtas descansam. Feeds, não.",
+  "focus.messages.stillWantItInA": "Ainda quer daqui a um minuto? Então é seu.",
+  "focus.messages.tenPagesOfTheBook": "Dez páginas do livro estão esperando.",
+  "focus.messages.theCourseDoesNotFinish": "O curso não se termina sozinho.",
+  "focus.messages.theNextCallGoesBetter": "A próxima chamada vai melhor com a cabeça leve.",
+  "focus.messages.thisScrollWillNotBe": "Hoje à noite você não vai lembrar dessa rolagem. Do trabalho, vai.",
+  "focus.messages.youSetThisBlockOn": "Você criou esse bloqueio num dia bom. Confie naquele dia."
+}

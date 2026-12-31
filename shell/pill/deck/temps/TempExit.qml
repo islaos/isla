@@ -21,7 +21,7 @@ QtObject {
         else if (n) {
             Pending.add(n);
             drop(key, "keep");
-            temps.deck.say(qsTr("Saved to Pending, %1").arg(Pending.count));
+            temps.deck.say(qsTrId("pill.tempExit.savedToPending").arg(Pending.count));
         } else
             drop(key, "away");
     }
@@ -82,7 +82,7 @@ QtObject {
             drop(key, how);
             return;
         }
-        deck.say(how === "dismiss" ? qsTr("Dismissed") : qsTr("Gone"));
+        deck.say(how === "dismiss" ? qsTrId("pill.tempExit.dismissed") : qsTrId("pill.tempExit.gone"));
         temps.local();
         deck.go(deck.indexOf(originOf(key)));
     }

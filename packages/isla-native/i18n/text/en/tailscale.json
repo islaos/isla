@@ -1,0 +1,5 @@
+{
+  "tailscale.tailscaleState.tailscaleDidNotAnswerTry": "Tailscale did not answer. Try again.",
+  "tailscale.tailscaleState.tailscaleIsNotRunning": "Tailscale is not running.",
+  "tailscale.tailscaleState.tailscaleRefused": "Tailscale refused: %1"
+}

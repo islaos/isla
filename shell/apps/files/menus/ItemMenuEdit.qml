@@ -17,28 +17,28 @@ QtObject {
         const list = unpack || write ? [basics.separator()] : [];
         if (unpack)
             list.push({
-                "text": qsTr("Extract here"),
+                "text": qsTrId("files.itemMenuEdit.extractHere"),
                 "glyph": FileIcons.kinds.archive,
                 "action": () => root.desk.ops.extract(paths, "smart")
             }, {
-                "text": qsTr("Extract to folder"),
+                "text": qsTrId("files.itemMenuEdit.extractToFolder"),
                 "glyph": FileIcons.newFolder,
                 "action": () => root.desk.ops.extract(paths, "folder")
             });
         if (write)
             list.push({
-                "text": qsTr("Compress"),
+                "text": qsTrId("files.itemMenuEdit.compress"),
                 "glyph": FileIcons.kinds.archive,
                 "sub": () => [
                         {
-                            "text": qsTr("Zip archive"),
+                            "text": qsTrId("files.itemMenuEdit.zipArchive"),
                             "glyph": FileIcons.kinds.archive,
                             // i18n: not text
                             "shortcut": ".zip",
                             "action": () => root.desk.ops.compress(paths, "zip")
                         },
                         {
-                            "text": qsTr("Tar archive"),
+                            "text": qsTrId("files.itemMenuEdit.tarArchive"),
                             "glyph": FileIcons.kinds.archive,
                             // i18n: not text
                             "shortcut": ".tar.gz",
@@ -52,14 +52,14 @@ QtObject {
     function clipItems(one, files, paths, edits) {
         const list = [basics.separator(),
             {
-                "text": qsTr("Copy"),
+                "text": qsTrId("files.itemMenuEdit.copy"),
                 "glyph": FileIcons.copy,
                 // i18n: not text
                 "shortcut": "Ctrl C",
                 "action": () => root.desk.ops.copySelection(false)
             },
             {
-                "text": qsTr("Cut"),
+                "text": qsTrId("files.itemMenuEdit.cut"),
                 "glyph": FileIcons.cut,
                 // i18n: not text
                 "shortcut": "Ctrl X",
@@ -69,12 +69,12 @@ QtObject {
         ];
         if (one && one.dir && Files.clip.paths.length && edits)
             list.push({
-                "text": qsTr("Paste into folder"),
+                "text": qsTrId("files.itemMenuEdit.pasteIntoFolder"),
                 "glyph": FileIcons.paste,
                 "action": () => root.desk.ops.paste(one.path)
             });
         list.push(basics.copyPathItem(paths), {
-            "text": qsTr("Add to shelf"),
+            "text": qsTrId("files.itemMenuEdit.addToShelf"),
             "glyph": FileIcons.shelf,
             // i18n: not text
             "shortcut": "Ctrl D",
@@ -85,7 +85,7 @@ QtObject {
             list.push(sidebar);
         if (files.length)
             list.push({
-                "text": qsTr("Print"),
+                "text": qsTrId("files.itemMenuEdit.print"),
                 "glyph": FileIcons.printer,
                 // i18n: not text
                 "shortcut": "Ctrl P",
@@ -98,14 +98,14 @@ QtObject {
         const list = [basics.separator()];
         if (one && edits)
             list.push({
-                "text": qsTr("Rename"),
+                "text": qsTrId("files.itemMenuEdit.rename"),
                 "glyph": FileIcons.rename,
                 "shortcut": "F2",
                 "action": () => root.desk.rename.start()
             });
         if (edits)
             list.push({
-                "text": qsTr("Move to Trash"),
+                "text": qsTrId("files.itemMenuEdit.moveToTrash"),
                 "glyph": FileIcons.trash,
                 // i18n: not text
                 "shortcut": "Del",

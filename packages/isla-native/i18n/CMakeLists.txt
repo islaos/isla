@@ -1,5 +1,6 @@
-# Isla.I18n: the shell's translation catalogs (catalogs/*.ts, built in) and the QML type that loads one.
+# Isla.I18n: the shell's translation catalogs (text/<language>/*.json, built in) and the QML type that loads one.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 qt_add_qml_module(islai18n
     URI Isla.I18n
@@ -11,9 +12,17 @@ qt_add_qml_module(islai18n
 target_include_directories(islai18n PRIVATE src)
 target_link_libraries(islai18n PRIVATE Qt6::Core Qt6::Qml)
 
-# A new language is a new catalogs/isla_<code>.ts; nothing lists them.
-file(GLOB islaCatalogs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/catalogs/isla_*.ts")
-qt_add_lrelease(islai18n TS_FILES ${islaCatalogs} QM_FILES_OUTPUT_VARIABLE islaQm)
+# A new language is a new text/<code>/ folder; nothing lists them.
+file(GLOB islaTexts CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/text/*/*.json")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${islaTexts} build_catalogs.py)
+set(islaCatalogDir "${CMAKE_CURRENT_BINARY_DIR}/catalogs")
+execute_process(
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/build_catalogs.py"
+        "${CMAKE_CURRENT_SOURCE_DIR}/text" "${islaCatalogDir}"
+    COMMAND_ERROR_IS_FATAL ANY
+)
+file(GLOB islaCatalogs "${islaCatalogDir}/isla_*.ts")
+qt_add_lrelease(islai18n TS_FILES ${islaCatalogs} OPTIONS -idbased QM_FILES_OUTPUT_VARIABLE islaQm)
 foreach(qm IN LISTS islaQm)
     get_filename_component(name "${qm}" NAME)
     set_source_files_properties("${qm}" PROPERTIES QT_RESOURCE_ALIAS "${name}")

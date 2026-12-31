@@ -25,19 +25,19 @@ QtObject {
                 });
         menu.popup(x, y, [
             {
-                "header": qsTr("Sort by")
+                "header": qsTrId("files.viewMenus.sortBy")
             },
-            by("name", qsTr("Name")), by("modified", qsTr("Modified")), by("size", qsTr("Size")), by("kind", qsTr("Kind")),
+            by("name", qsTrId("files.viewMenus.name")), by("modified", qsTrId("files.viewMenus.modified")), by("size", qsTrId("files.viewMenus.size")), by("kind", qsTrId("files.viewMenus.kind")),
             {
                 "separator": true
             },
             {
-                "text": qsTr("Ascending"),
+                "text": qsTrId("files.viewMenus.ascending"),
                 "checked": !desc,
                 "action": () => IslaState.setFilesPref("filesSortDesc", false)
             },
             {
-                "text": qsTr("Descending"),
+                "text": qsTrId("files.viewMenus.descending"),
                 "checked": desc,
                 "action": () => IslaState.setFilesPref("filesSortDesc", true)
             },
@@ -57,7 +57,7 @@ QtObject {
                 "separator": true
             },
             {
-                "text": qsTr("Larger previews"),
+                "text": qsTrId("files.viewMenus.largerPreviews"),
                 "glyph": FileIcons.plus,
                 "shortcut": "Ctrl +" // i18n: not text
                 ,
@@ -65,7 +65,7 @@ QtObject {
                 "action": () => zoom.step("in")
             },
             {
-                "text": qsTr("Smaller previews"),
+                "text": qsTrId("files.viewMenus.smallerPreviews"),
                 "glyph": FileIcons.minus,
                 "shortcut": "Ctrl -" // i18n: not text
                 ,
@@ -82,17 +82,17 @@ QtObject {
         const pick = desk.pick;
         const items = [
             {
-                "header": qsTr("Show")
+                "header": qsTrId("files.viewMenus.show")
             }
         ];
         pick.spec.filters.forEach((filter, i) => items.push({
-                "text": filter.name || qsTr("Filter %1").arg(i + 1),
+                "text": filter.name || qsTrId("files.viewMenus.filter").arg(i + 1),
                 "checked": pick.filter === i,
                 "action": () => pick.filter = i
             }));
         if (pick.spec.filter < 0)
             items.push({
-                "text": qsTr("All files"),
+                "text": qsTrId("files.viewMenus.allFiles"),
                 "checked": pick.filter < 0,
                 "action": () => pick.filter = -1
             });

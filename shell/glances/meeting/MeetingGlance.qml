@@ -16,7 +16,7 @@ GlanceDef {
     readonly property bool alert: LiveMeeting.alert
 
     name: "meeting" // i18n: not text
-    label: qsTr("Meeting")
+    label: qsTrId("glances.meetingGlance.meeting")
     glyph: CalGlyph.video
     liveRank: 20
     // SPEC 6.2: with the calendar as a bubble the escalation lives there.

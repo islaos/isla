@@ -14,7 +14,7 @@ DeskOpsMake {
         if (paths.length === 0)
             return;
         Files.shelfAdd(paths);
-        toast(qsTr("Added %n item(s) to the shelf", "", paths.length));
+        toast(qsTrId("files.deskOps.addedNItemSTo", paths.length));
     }
 
     // Adds the folder at `path` to the sidebar (the GTK bookmarks), or
@@ -24,7 +24,7 @@ DeskOpsMake {
             "path": path
         }, (ok, result) => {
             if (!ok)
-                root.toast((add ? qsTr("Could not add to the sidebar: %1") : qsTr("Could not remove from the sidebar: %1")).arg(result));
+                root.toast((add ? qsTrId("files.deskOps.couldNotAddToThe") : qsTrId("files.deskOps.couldNotRemoveFromThe")).arg(result));
         });
     }
 
@@ -47,7 +47,7 @@ DeskOpsMake {
             "device": place.device,
             "eject": true
         }, (ok, result) => {
-            root.toast(ok ? qsTr("%1 can be removed").arg(place.name) : Fill.fill(qsTr("Could not eject %1: %2"), [place.name, result]));
+            root.toast(ok ? qsTrId("files.deskOps.canBeRemoved").arg(place.name) : Fill.fill(qsTrId("files.deskOps.couldNotEject"), [place.name, result]));
         });
     }
 }

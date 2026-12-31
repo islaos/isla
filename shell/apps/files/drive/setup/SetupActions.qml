@@ -18,7 +18,7 @@ QtObject {
 
     // Asks for another folder in Drive.
     function change() {
-        sheet.picker.pick(sheet.remote, Files.parentOf("/" + sheet.dest).slice(1), qsTr("Put %1 here").arg(sheet.name), (pickedRemote, dir) => {
+        sheet.picker.pick(sheet.remote, Files.parentOf("/" + sheet.dest).slice(1), qsTrId("files.setupActions.putHere").arg(sheet.name), (pickedRemote, dir) => {
             actions.sheet.remote = pickedRemote;
             actions.sheet.dest = (dir ? dir + "/" : "") + actions.sheet.name;
             actions.sheet.picked = true;
@@ -55,7 +55,7 @@ QtObject {
         Files.drive.save(draft, (ok, saved) => {
             actions.sheet.saving = false;
             if (!ok) {
-                actions.sheet.fail(qsTr("Could not save the backup: %1").arg(saved));
+                actions.sheet.fail(qsTrId("files.setupActions.couldNotSaveTheBackup").arg(saved));
                 return;
             }
             actions.sheet.open = false;

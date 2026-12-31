@@ -15,7 +15,7 @@ Item {
 
     Text {
         anchors.verticalCenter: parent.verticalCenter
-        text: qsTr("Info")
+        text: qsTrId("viewer.infoHead.info")
         font.family: Theme.font
         font.pixelSize: Theme.fs(15)
         font.weight: Font.Bold
@@ -27,7 +27,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.close
         quiet: true
-        tipTitle: qsTr("Close Info")
+        tipTitle: qsTrId("viewer.infoHead.closeInfo")
         tipKey: "I"
         tips: head.frame.tips
         onClicked: head.frame.infoOpen = false

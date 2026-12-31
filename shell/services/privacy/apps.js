@@ -4,14 +4,14 @@
 
 // The app names itself (PipeWire's application.name, a process's comm),
 // so its name is untrusted.
-const UNNAMED = QT_TR_NOOP("An app");
+const UNNAMED = QT_TRID_NOOP("privacy.apps.anApp");
 
 function safe(raw) {
-    return Clean.safe(raw, qsTr(UNNAMED));
+    return Clean.safe(raw, qsTrId(UNNAMED));
 }
 
 // For "{app} is using the camera": the name cannot reorder the words
 // around it.
 function isolate(raw) {
-    return Clean.isolate(raw, qsTr(UNNAMED));
+    return Clean.isolate(raw, qsTrId(UNNAMED));
 }

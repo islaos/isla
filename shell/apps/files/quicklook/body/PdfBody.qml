@@ -90,7 +90,7 @@ Item {
         sourceComponent: GlyphCard {
             file: pdfBody.file
             meta: pdfBody.meta
-            note: qsTr("This PDF can't be opened")
+            note: qsTrId("files.pdfBody.thisPdfCantBeOpened")
         }
     }
 }

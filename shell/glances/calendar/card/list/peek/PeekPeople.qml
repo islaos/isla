@@ -34,7 +34,7 @@ Item {
             size: 12.5
             color: Theme.inkDim
             textFormat: Text.StyledText
-            text: qsTr("%n accepted", "", root.confirmed) + (root.waiting > 0 ? "<font color=\"" + Theme.inkFaint + "\"> · " + qsTr("%n no reply", "", root.waiting) + "</font>" : "") // i18n: not text
+            text: qsTrId("glances.peekPeople.nAccepted", root.confirmed) + (root.waiting > 0 ? "<font color=\"" + Theme.inkFaint + "\"> · " + qsTrId("glances.peekPeople.nNoReply", root.waiting) + "</font>" : "") // i18n: not text
         }
     }
 }

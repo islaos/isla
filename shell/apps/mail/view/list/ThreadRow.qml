@@ -62,7 +62,7 @@ Rectangle {
         x: row.wide ? who.x + who.width + 14 : 18
         y: row.wide ? who.y : 30
         width: row.wide ? Math.min(Math.ceil(subjectWidth.advanceWidth) + 2, row.width - x - right.width - 24) : row.width - x - star.width - 16
-        text: row.t.subject || qsTr("(no subject)")
+        text: row.t.subject || qsTrId("mail.threadRow.noSubject")
         textFormat: Text.PlainText
         elide: Text.ElideRight
         font.family: Theme.font

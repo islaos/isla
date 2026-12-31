@@ -48,9 +48,9 @@ Singleton {
         case WifiSecurityType.Owe:
             return "OWE"; // i18n: not text
         case WifiSecurityType.Open:
-            return qsTr("Open");
+            return qsTrId("network.networks.open");
         default:
-            return qsTr("Secured");
+            return qsTrId("network.networks.secured");
         }
     }
 

@@ -17,10 +17,10 @@ function rsvpSummary(e) {
         t = count(e, "tentative"),
         d = count(e, "declined"),
         q = count(e, "needsAction");
-    if (a) bits.push(qsTr("%n accepted", "", a));
-    if (t) bits.push(qsTr("%n maybe", "", t));
-    if (d) bits.push(qsTr("%n declined", "", d));
-    if (q) bits.push(qsTr("%n no reply", "", q));
+    if (a) bits.push(qsTrId("glances.people.nAccepted", a));
+    if (t) bits.push(qsTrId("glances.people.nMaybe", t));
+    if (d) bits.push(qsTrId("glances.people.nDeclined", d));
+    if (q) bits.push(qsTrId("glances.people.nNoReply", q));
     return bits.join(" · ");
 }
 

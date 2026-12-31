@@ -9,7 +9,7 @@ QtObject {
     function items(pick, paste, copy, forget) {
         return [
             {
-                text: qsTr("Paste"),
+                text: qsTrId("launcher.clipMenu.paste"),
                 glyph: Theme.glyph.clipboard,
                 // i18n: not text
                 shortcut: "Enter",
@@ -19,7 +19,7 @@ QtObject {
                 }
             },
             {
-                text: qsTr("Copy again"),
+                text: qsTrId("launcher.clipMenu.copyAgain"),
                 glyph: Theme.glyph.copy,
                 action: () => {
                     pick();
@@ -30,7 +30,7 @@ QtObject {
                 separator: true
             },
             {
-                text: qsTr("Forget"),
+                text: qsTrId("launcher.clipMenu.forget"),
                 glyph: Theme.glyph.deleteOutline,
                 danger: true,
                 // i18n: not text

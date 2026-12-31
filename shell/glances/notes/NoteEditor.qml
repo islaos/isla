@@ -114,7 +114,7 @@ Rectangle {
             selectionColor: Theme.accent
             selectedTextColor: Theme.inkOnAccent
             renderType: Theme.textRendering
-            Accessible.name: qsTr("Scratchpad")
+            Accessible.name: qsTrId("glances.noteEditor.scratchpad")
             onTextChanged: {
                 const v = box.current();
                 if (box.filling || v === box.taken)

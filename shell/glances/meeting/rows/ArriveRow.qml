@@ -57,7 +57,7 @@ Reveal {
                     anchors.horizontalCenter: parent.horizontalCenter
                     size: 9
                     color: Theme.inkFaint
-                    text: qsTr("min")
+                    text: qsTrId("glances.arriveRow.min")
                 }
             }
         }
@@ -79,14 +79,14 @@ Reveal {
                 tnum: true
                 color: Theme.inkDim
                 elide: Text.ElideRight
-                text: Fill.fill(qsTr("starts in %1 · Google Meet · %2"), [Fmt.clock(arrive.lead), qsTr("%n people", "", arrive.event && arrive.event.attendees ? arrive.event.attendees.length : 0)])
+                text: Fill.fill(qsTrId("glances.arriveRow.startsInGoogleMeet"), [Fmt.clock(arrive.lead), qsTrId("glances.arriveRow.nPeople", arrive.event && arrive.event.attendees ? arrive.event.attendees.length : 0)])
             }
         }
 
         CalButton {
             size: "sm"
             look: "accent"
-            text: qsTr("Join")
+            text: qsTrId("glances.arriveRow.join")
             onClicked: Calendar.join(arrive.event.id)
         }
     }

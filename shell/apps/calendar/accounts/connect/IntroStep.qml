@@ -16,11 +16,11 @@ Column {
         width: parent.width
         glyph: Icons.calAccount
         tone: "accent"
-        title: qsTr("Connect your Google Calendar")
+        title: qsTrId("calendar.introStep.connectYourGoogleCalendar")
     }
     BodyText {
         width: parent.width
-        text: qsTr("Isla uses GNOME's accounts (Online Accounts). You sign in there once, on Google's own sign in page, and Isla only reads and writes the calendar.")
+        text: qsTrId("calendar.introStep.islaUsesGnomesAccountsOnline")
     }
     Column {
         width: parent.width
@@ -30,7 +30,7 @@ Column {
             width: parent.width
             accent: true
             glyph: Icons.openInNew
-            text: qsTr("Open Online Accounts")
+            text: qsTrId("calendar.introStep.openOnlineAccounts")
             keyCap: "Enter" // i18n: not text
             onClicked: intro.openGoa()
         }
@@ -38,7 +38,7 @@ Column {
             width: parent.width
             ghost: true
             glyph: Icons.magnify
-            text: qsTr("Already connected, look for accounts")
+            text: qsTrId("calendar.introStep.alreadyConnectedLookForAccounts")
             onClicked: intro.scan()
         }
     }
@@ -60,7 +60,7 @@ Column {
             size: 12
             line: 16
             color: Theme.inkFaint
-            text: qsTr("Isla never sees your password: it asks GNOME for temporary access and keeps it in memory only.")
+            text: qsTrId("calendar.introStep.islaNeverSeesYourPassword")
         }
     }
 }

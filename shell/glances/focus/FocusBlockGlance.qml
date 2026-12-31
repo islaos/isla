@@ -12,7 +12,7 @@ GlanceDef {
     id: def
 
     name: "focusblock" // i18n: not text
-    label: qsTr("Focus")
+    label: qsTrId("glances.focusBlockGlance.focus")
     glyph: Theme.glyph.focus
     bubbleable: false
     hideable: false
@@ -26,7 +26,7 @@ GlanceDef {
         return {
             glyph: glyph,
             text: "",
-            bold: d.name ? qsTr("%1 is blocked").arg(d.name) : qsTr("This app is blocked")
+            bold: d.name ? qsTrId("glances.focusBlockGlance.isBlocked").arg(d.name) : qsTrId("glances.focusBlockGlance.thisAppIsBlocked")
         };
     }
 
@@ -44,9 +44,9 @@ GlanceDef {
             return [];
         return [
             {
-                label: qsTr("Unlock"),
+                label: qsTrId("glances.focusBlockGlance.unlock"),
                 glyph: Theme.glyph.timerSand,
-                hint: qsTr("after 60 s"),
+                hint: qsTrId("glances.focusBlockGlance.after60S"),
                 run: deck => {
                     FocusUnlock.start();
                     def.openCard(deck, entry);

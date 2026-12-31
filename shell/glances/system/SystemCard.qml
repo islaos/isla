@@ -42,7 +42,7 @@ GlanceCard {
             ControlHead {
                 width: parent.width
                 glyph: Theme.glyph.chip
-                title: qsTr("System")
+                title: qsTrId("glances.systemCard.system")
                 back: card.fromPanel
                 backLabel: card.backLabel
                 // A no-break space until the first sample: the line keeps
@@ -91,7 +91,7 @@ GlanceCard {
 
         Control.PillButton {
             small: true
-            text: qsTr("Open btop")
+            text: qsTrId("glances.systemCard.openBtop")
             onClicked: {
                 SystemActions.openBtop();
                 if (card.inBubble)

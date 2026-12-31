@@ -21,8 +21,8 @@ function isGmail(email) {
 
 // The default name of an account of a kind: "Work", "Personal" or none.
 function baseName(a) {
-    if (a.kind === "workspace") return qsTr("Work");
-    return isGmail(a.email) ? qsTr("Personal") : "";
+    if (a.kind === "workspace") return qsTrId("calendar.shape.work");
+    return isGmail(a.email) ? qsTrId("calendar.shape.personal") : "";
 }
 
 // The label and glyph of an account: Isla's own choice, else the default for its kind.

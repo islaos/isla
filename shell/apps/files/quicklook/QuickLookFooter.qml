@@ -20,30 +20,30 @@ Row {
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
         keys: ["Space"] // i18n: not text
-        label: qsTr("Close")
+        label: qsTrId("files.quickLookFooter.close")
     }
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
         visible: footer.count > 1
         keys: footer.navKeys
-        label: qsTr("Previous, next")
+        label: qsTrId("files.quickLookFooter.previousNext")
     }
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
         visible: footer.bodyItem !== null && footer.bodyItem.scrollable === true
         keys: ["Page Down"] // i18n: not text
-        label: qsTr("Scroll")
+        label: qsTrId("files.quickLookFooter.scroll")
     }
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
         visible: footer.bodyItem !== null && footer.bodyItem.toggle !== undefined && footer.bodyItem.ready === true
         keys: ["K"]
-        label: qsTr("Pause")
+        label: qsTrId("files.quickLookFooter.pause")
     }
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
         visible: footer.opens
         keys: ["Enter"] // i18n: not text
-        label: qsTr("Open")
+        label: qsTrId("files.quickLookFooter.open")
     }
 }

@@ -24,7 +24,7 @@ Item {
         const selection = desk.selection;
         const n = entries.length;
         if (selection.count === 0)
-            return desk.folder.loading && n === 0 ? "" : (desk.folder.isDrive ? driveSummary() : qsTr("%n item(s)", "", n));
+            return desk.folder.loading && n === 0 ? "" : (desk.folder.isDrive ? driveSummary() : qsTrId("files.statusLine.nItemS", n));
         let bytes = 0;
         let dirs = 0;
         for (const e of entries)
@@ -34,18 +34,18 @@ Item {
                 else
                     bytes += e.size;
             }
-        return qsTr("%n selected", "", selection.count) + (selection.count > dirs ? ", " + Files.formatSize(bytes) : "");
+        return qsTrId("files.statusLine.nSelected", selection.count) + (selection.count > dirs ? ", " + Files.formatSize(bytes) : "");
     }
 
     function driveSummary() {
         const folder = desk.folder;
         if (folder.driveError === "signedOut")
-            return qsTr("Signed out");
+            return qsTrId("files.statusLine.signedOut");
         if (folder.driveError === "offline")
-            return qsTr("Offline");
+            return qsTrId("files.statusLine.offline");
         const n = folder.entries.length;
         const dirs = folder.entries.every(e => e.dir);
-        return (dirs ? qsTr("%n folder(s) in %1", "", n) : qsTr("%n item(s) in %1", "", n)).arg(folder.driveLabel);
+        return (dirs ? qsTrId("files.statusLine.nFolderSIn", n) : qsTrId("files.statusLine.nItemSIn", n)).arg(folder.driveLabel);
     }
 
     height: 30
@@ -71,19 +71,19 @@ Item {
         const search = {
             // i18n: not text
             "keys": ["Ctrl", "F"],
-            "text": qsTr("Search")
+            "text": qsTrId("files.statusLine.search")
         };
         if (desk.rename.path !== "")
             return [
                 {
                     // i18n: not text
                     "keys": ["Enter"],
-                    "text": qsTr("Keep")
+                    "text": qsTrId("files.statusLine.keep")
                 },
                 {
                     // i18n: not text
                     "keys": ["Esc"],
-                    "text": qsTr("Cancel")
+                    "text": qsTrId("files.statusLine.cancel")
                 }
             ];
         if (folder.isDrive)
@@ -91,13 +91,13 @@ Item {
                 {
                     // i18n: not text
                     "keys": ["Space"],
-                    "text": qsTr("Quick Look"),
+                    "text": qsTrId("files.statusLine.quickLook"),
                     "hidden": !driveFile
                 },
                 {
                     // i18n: not text
                     "keys": ["Enter"],
-                    "text": driveFile ? qsTr("Preview") : qsTr("Open")
+                    "text": driveFile ? qsTrId("files.statusLine.preview") : qsTrId("files.statusLine.open")
                 }
             ].filter(h => !h.hidden);
         if (folder.isTrash && n > 0)
@@ -105,12 +105,12 @@ Item {
                 {
                     // i18n: not text
                     "keys": ["Enter"],
-                    "text": qsTr("Restore")
+                    "text": qsTrId("files.statusLine.restore")
                 },
                 {
                     // i18n: not text
                     "keys": ["Shift", "Del"],
-                    "text": qsTr("Delete forever")
+                    "text": qsTrId("files.statusLine.deleteForever")
                 }
             ];
         if (n > 1)
@@ -118,22 +118,22 @@ Item {
                 {
                     // i18n: not text
                     "keys": ["Enter"],
-                    "text": qsTr("Open")
+                    "text": qsTrId("files.statusLine.open")
                 },
                 {
                     // i18n: not text
                     "keys": ["Ctrl", "C"],
-                    "text": qsTr("Copy")
+                    "text": qsTrId("files.statusLine.copy")
                 },
                 {
                     // i18n: not text
                     "keys": ["Del"],
-                    "text": qsTr("Trash")
+                    "text": qsTrId("files.statusLine.trash")
                 },
                 {
                     // i18n: not text
                     "keys": ["Esc"],
-                    "text": qsTr("Clear")
+                    "text": qsTrId("files.statusLine.clear")
                 }
             ];
         if (n === 1)
@@ -141,30 +141,30 @@ Item {
                 {
                     // i18n: not text
                     "keys": ["Space"],
-                    "text": qsTr("Look")
+                    "text": qsTrId("files.statusLine.look")
                 },
                 {
                     // i18n: not text
                     "keys": ["Enter"],
-                    "text": qsTr("Open")
+                    "text": qsTrId("files.statusLine.open")
                 }
             ].concat(folder.isPacked || folder.isRecent ? [] : [
                 {
                     // i18n: not text
                     "keys": ["F2"],
-                    "text": qsTr("Rename")
+                    "text": qsTrId("files.statusLine.rename")
                 },
                 {
                     // i18n: not text
                     "keys": ["Del"],
-                    "text": qsTr("Trash")
+                    "text": qsTrId("files.statusLine.trash")
                 }
             ]);
         return desk.ops.canMakeFolder() ? [search,
             {
                 // i18n: not text
                 "keys": ["Ctrl", "Shift", "N"],
-                "text": qsTr("New folder")
+                "text": qsTrId("files.statusLine.newFolder")
             },
             ...view] : [search, ...view];
     }

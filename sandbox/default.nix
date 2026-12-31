@@ -46,6 +46,10 @@
   # converted by Isla's own QtWebEngine), which the sandbox's web views use
   # whatever the live service has (lib/start/env.sh, write_env).
   web-dictionaries,
+  linkFarm,
+  # The checkout's texts (Isla.I18n), for the same reason: the shell holds only
+  # their keys.
+  isla-native,
 }:
 let
   # dbusmock and what its templates (fakes/templates) and the fake driver
@@ -55,6 +59,10 @@ let
     ps.dbus-python
     ps.pygobject3
   ]);
+
+  texts = linkFarm "isla-sandbox-texts" {
+    "Isla/I18n" = "${isla-native}/lib/qt-6/qml/Isla/I18n";
+  };
 
   # The virtual pointer and keyboard that keep the seat's capabilities.
   input = stdenv.mkDerivation {
@@ -141,6 +149,7 @@ writeShellApplication {
   ];
   text = ''
     export ISLA_SANDBOX_DICTIONARIES=${web-dictionaries}/share/qtwebengine_dictionaries
+    export ISLA_SANDBOX_TEXTS=${texts}
     export ISLA_SANDBOX_GST_PLUGINS=${gst_all_1.gstreamer.out}/lib/gstreamer-1.0:${gst_all_1.gst-plugins-base}/lib/gstreamer-1.0:${pipewire}/lib/gstreamer-1.0
     export ISLA_SANDBOX_LIBVA=${intel-media-driver}/lib/dri
     exec ${runtimeShell} ${scripts}/share/isla-sandbox/isla-sandbox.sh "$@"

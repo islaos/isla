@@ -17,7 +17,7 @@ Item {
         focused: list.host.focusIndex === 0
         onActivated: list.host.openScreen()
         onExpand: list.host.openScreen()
-        onCleared: ToastBus.show(list.host.screenName, qsTr("History cleared"), qsTr("Undo"), NotificationCenter.clearing.undo)
+        onCleared: ToastBus.show(list.host.screenName, qsTrId("panel.noteList.historyCleared"), qsTrId("panel.noteList.undo"), NotificationCenter.clearing.undo)
     }
 
     NoteEmpty {

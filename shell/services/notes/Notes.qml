@@ -103,7 +103,7 @@ Singleton {
     function failed(why) {
         writing = false;
         dirty = true;
-        trouble = () => qsTr("Could not save the note (%1). It stays here until a save works.").arg(why);
+        trouble = () => qsTrId("notes.notes.couldNotSaveTheNote").arg(why);
     }
 
     // The island stopping with a draft or a save still running: written
@@ -140,7 +140,7 @@ Singleton {
         onLoadFailed: error => {
             if (error !== FileViewError.FileNotFound) {
                 root.ready = false;
-                root.trouble = () => qsTr("Could not read %2 (%1). Check the file, then open the Scratchpad again.").arg(FileViewError.toString(error)).arg(root.file);
+                root.trouble = () => qsTrId("notes.notes.couldNotReadCheckThe").arg(FileViewError.toString(error)).arg(root.file);
                 return;
             }
             root.trouble = null;

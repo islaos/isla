@@ -11,7 +11,7 @@ Rectangle {
     id: bar
 
     // What it waits for, for screen readers ("Connecting", "Scanning").
-    property string label: qsTr("Connecting")
+    property string label: qsTrId("control.loadingBar.connecting")
 
     implicitHeight: 4
     radius: 2

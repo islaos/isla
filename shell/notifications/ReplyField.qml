@@ -18,7 +18,7 @@ Item {
     id: field
 
     property var notification: null
-    property string placeholder: qsTr("Reply")
+    property string placeholder: qsTrId("notifications.replyField.reply")
     // Size multiplier: the sizes in the comment above are at 1.
     property real k: 1
     readonly property int maxLines: 4
@@ -100,9 +100,9 @@ Item {
         anchors.rightMargin: text === "" ? 0 : Math.round(8 * field.k)
         anchors.verticalCenter: sendButton.verticalCenter
         text: ({
-                sending: qsTr("Sending"),
-                sent: qsTr("Sent"),
-                failed: qsTr("Not sent")
+                sending: qsTrId("notifications.replyField.sending"),
+                sent: qsTrId("notifications.replyField.sent"),
+                failed: qsTrId("notifications.replyField.notSent")
             })[field.status] ?? ""
         font.family: Theme.font
         font.pixelSize: Theme.fs(12 * field.k)
@@ -120,7 +120,7 @@ Item {
         anchors.bottomMargin: Math.round((field.lineBox - diameter) / 2)
         diameter: Math.round(26 * field.k)
         glyphSize: Math.round(14 * field.k)
-        label: field.status === "failed" ? qsTr("Try again") : qsTr("Send reply")
+        label: field.status === "failed" ? qsTrId("notifications.replyField.tryAgain") : qsTrId("notifications.replyField.sendReply")
         on: field.ready || field.status === "sent"
         available: field.ready || field.status !== "editing"
         glyph: ({

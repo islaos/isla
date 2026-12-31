@@ -23,7 +23,7 @@ Item {
 
         PillButton {
             // A request that failed before any password only closes.
-            text: Polkit.failed ? qsTr("Close") : qsTr("Cancel")
+            text: Polkit.failed ? qsTrId("polkit.polkitButtons.close") : qsTrId("polkit.polkitButtons.cancel")
             available: !Polkit.busy
             focused: buttons.focusKey === "cancel"
             onClicked: Polkit.cancel()
@@ -39,12 +39,12 @@ Item {
                 id: sizer
 
                 visible: false
-                text: qsTr("Authenticate")
+                text: qsTrId("polkit.polkitButtons.authenticate")
             }
 
             PillButton {
                 anchors.fill: parent
-                text: Polkit.busy ? "" : qsTr("Authenticate")
+                text: Polkit.busy ? "" : qsTrId("polkit.polkitButtons.authenticate")
                 primary: true
                 // Only while the helper asks: a password typed earlier
                 // waits in the field.
@@ -57,7 +57,7 @@ Item {
                 anchors.centerIn: parent
                 width: parent.width - 32
                 visible: Polkit.busy
-                label: qsTr("Checking")
+                label: qsTrId("polkit.polkitButtons.checking")
             }
         }
     }

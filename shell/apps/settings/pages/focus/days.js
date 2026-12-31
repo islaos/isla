@@ -4,5 +4,5 @@
 
 // "Fri, 8 Jan 2027" for the date `d`; `iso` as it is when there is no date.
 function label(d, iso) {
-    return d === null ? iso : Lang.chosen().toString(d, qsTr("ddd, d MMM yyyy"));
+    return d === null ? iso : Lang.chosen().toString(d, qsTrId("settings.days.dddDMmmYyyy"));
 }

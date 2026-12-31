@@ -57,7 +57,7 @@ Item {
                     color: alarm.modelData.on ? Theme.accent : Theme.fillPress
 
                     Accessible.role: Accessible.CheckBox
-                    Accessible.name: qsTr("Alarm at %1").arg(alarm.modelData.time)
+                    Accessible.name: qsTrId("glances.alarmBody.alarmAt").arg(alarm.modelData.time)
                     Accessible.checked: alarm.modelData.on
 
                     Rectangle {
@@ -90,7 +90,7 @@ Item {
         anchors.centerIn: parent
         size: 13.5
         color: Theme.inkDim
-        text: qsTr("No alarms")
+        text: qsTrId("glances.alarmBody.noAlarms")
         visible: TimerService.alarms.length === 0
     }
 }

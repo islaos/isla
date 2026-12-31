@@ -71,7 +71,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         implicitHeight: 32
         fontSize: 12
-        text: qsTr("Change")
+        text: qsTrId("files.destBox.change")
         available: box.changeable
         onClicked: box.change()
     }

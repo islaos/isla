@@ -27,7 +27,7 @@ QtObject {
             if (!result.stored && wh.filters.nsfw)
                 wh.filters.nsfw = false;
             cb("");
-            wh.notice(result.stored ? qsTr("API key kept in the keyring") : qsTr("API key removed"));
+            wh.notice(result.stored ? qsTrId("wallhaven.wallhavenKeyring.apiKeyKeptInThe") : qsTrId("wallhaven.wallhavenKeyring.apiKeyRemoved"));
             wh.search();
         });
     }

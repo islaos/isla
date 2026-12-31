@@ -30,7 +30,7 @@ Rectangle {
 
         x: 11 + glyph.implicitWidth + 6
         anchors.verticalCenter: parent.verticalCenter
-        text: qsTr("Done")
+        text: qsTrId("pill.editDone.done")
         color: Theme.inkOnAccent
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)

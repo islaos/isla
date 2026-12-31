@@ -18,10 +18,10 @@ function read(text) {
 // "2 h ago", "6 days ago", from seconds since the epoch and now (ms).
 function ago(seconds, now) {
     const m = Math.max(0, Math.round((now / 1000 - seconds) / 60));
-    if (m < 60) return m <= 1 ? qsTr("just now") : qsTr("%1 min ago").arg(m);
+    if (m < 60) return m <= 1 ? qsTrId("settings.about.justNow") : qsTrId("settings.about.minAgo").arg(m);
     const h = Math.round(m / 60);
-    if (h < 48) return qsTr("%1 h ago").arg(h);
-    return qsTr("%n day(s) ago", "", Math.round(h / 24));
+    if (h < 48) return qsTrId("settings.about.hAgo").arg(h);
+    return qsTrId("settings.about.nDaySAgo", Math.round(h / 24));
 }
 
 // nixos-version's "25.11.20251020.abc1234 (Xantusia)": the nixpkgs date.
@@ -52,27 +52,30 @@ function gpu(entry) {
 }
 
 function generation(f, now) {
-    if (!f.generation) return qsTr("Not a NixOS system profile");
+    if (!f.generation) return qsTrId("settings.about.notANixosSystemProfile");
     if (!f.switched) return f.generation;
-    return Sentence.fill(qsTr("%1, switched %2"), [f.generation, ago(Number(f.switched), now)]);
+    return Sentence.fill(qsTrId("settings.about.switched"), [f.generation, ago(Number(f.switched), now)]);
 }
 
 // nixos-version's date is nixpkgs' commit, the flake.lock input the system
 // was built from: the row says what it is.
 function nixpkgs(f, now, day) {
     const date = nixpkgsDate(f.nixos);
-    if (!date) return qsTr("No date from nixos-version");
-    return Sentence.fill(qsTr("From %1, %2"), [day(date), ago(date.getTime() / 1000, now)]);
+    if (!date) return qsTrId("settings.about.noDateFromNixosVersion");
+    return Sentence.fill(qsTrId("settings.about.from"), [day(date), ago(date.getTime() / 1000, now)]);
 }
 
 // [{ title, sub }] for the page, `now` in ms, `day` formats a Date.
 function rows(f, now, day) {
     return [
-        { title: qsTr("NixOS generation"), sub: generation(f, now) },
+        { title: qsTrId("settings.about.nixosGeneration"), sub: generation(f, now) },
         { title: "nixpkgs", sub: nixpkgs(f, now, day) }, // i18n: not text
-        { title: "Hyprland", sub: hyprland(f.hyprland ?? "") || qsTr("Not found") }, // i18n: not text
-        { title: "Isla", sub: f.isla || qsTr("Unknown revision") }, // i18n: not text
-        { title: "Quickshell", sub: quickshell(f.quickshell) || qsTr("Unknown") }, // i18n: not text
-        { title: qsTr("GPU driver"), sub: f.gpu.length > 0 ? f.gpu.map(gpu).join("; ") : qsTr("Not found") },
+        { title: "Hyprland", sub: hyprland(f.hyprland ?? "") || qsTrId("settings.about.notFound") }, // i18n: not text
+        { title: "Isla", sub: f.isla || qsTrId("settings.about.unknownRevision") }, // i18n: not text
+        { title: "Quickshell", sub: quickshell(f.quickshell) || qsTrId("settings.about.unknown") }, // i18n: not text
+        {
+            title: qsTrId("settings.about.gpuDriver"),
+            sub: f.gpu.length > 0 ? f.gpu.map(gpu).join("; ") : qsTrId("settings.about.notFound"),
+        },
     ];
 }

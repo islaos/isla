@@ -16,11 +16,11 @@ ControlPage {
     id: page
 
     //: Page title: energy settings, not a power switch
-    title: qsTr("Power")
-    sub: KeepAwake.on ? qsTr("%1, kept awake").arg(Power.name(Power.mode)) : Power.name(Power.mode)
+    title: qsTrId("control.powerPage.power")
+    sub: KeepAwake.on ? qsTrId("control.powerPage.keptAwake").arg(Power.name(Power.mode)) : Power.name(Power.mode)
     trailing: Component {
         RoundButton {
-            label: qsTr("Control center")
+            label: qsTrId("control.powerPage.controlCenter")
             glyph: Theme.glyph.tune
             onClicked: page.view.front()
         }

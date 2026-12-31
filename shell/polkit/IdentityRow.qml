@@ -20,7 +20,7 @@ Column {
     spacing: 8
 
     Text {
-        text: qsTr("Authenticate as")
+        text: qsTrId("polkit.identityRow.authenticateAs")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold

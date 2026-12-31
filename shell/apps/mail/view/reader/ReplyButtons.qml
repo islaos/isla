@@ -14,19 +14,19 @@ Row {
 
     PillButton {
         glyph: G.reply
-        text: qsTr("Reply")
+        text: qsTrId("mail.replyButtons.reply")
         key: "R"
         onClicked: root.mail.replies.reply("reply")
     }
     PillButton {
         glyph: G.replyAll
-        text: qsTr("Reply all")
+        text: qsTrId("mail.replyButtons.replyAll")
         key: "A"
         onClicked: root.mail.replies.reply("replyAll")
     }
     PillButton {
         glyph: G.forward
-        text: qsTr("Forward")
+        text: qsTrId("mail.replyButtons.forward")
         key: "F"
         onClicked: root.mail.replies.reply("forward")
     }

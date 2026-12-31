@@ -33,7 +33,7 @@ Column {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: list.controller.searching ? qsTr("Looking for scanners") : qsTr("No scanner found on the network")
+            text: list.controller.searching ? qsTrId("files.scannerList.lookingForScanners") : qsTrId("files.scannerList.noScannerFoundOnThe")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim

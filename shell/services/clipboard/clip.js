@@ -75,23 +75,25 @@ function parse(text) {
 function ago(at, now, locale) {
     if (!at) return "";
     const min = Math.floor((now - at) / 60000);
-    if (min < 1) return qsTr("now", "copied less than a minute ago");
-    if (min < 60) return qsTr("%1 min ago").arg(min);
-    if (min < 1440) return qsTr("%1 h ago").arg(Math.floor(min / 60));
+    if (min < 1) return qsTrId("clipboard.clip.now");
+    if (min < 60) return qsTrId("clipboard.clip.minAgo").arg(min);
+    if (min < 1440) return qsTrId("clipboard.clip.hAgo").arg(Math.floor(min / 60));
     return locale.toString(new Date(at), locale.dateFormat(1));
 }
 
 // The row's line: "Pinned, 2 min ago".
 function line(item, now, locale) {
-    return [item.pinned ? qsTr("Pinned") : "", ago(item.at, now, locale)].filter((s) => s !== "").join(", ");
+    return [item.pinned ? qsTrId("clipboard.clip.pinned") : "", ago(item.at, now, locale)]
+        .filter((s) => s !== "")
+        .join(", ");
 }
 
 // The row's first line: the copy itself; an image or binary data is named
 // in the chosen language (the item keeps the English).
 function title(item) {
-    if (item.kind === "binary") return qsTr("Binary data");
+    if (item.kind === "binary") return qsTrId("clipboard.clip.binaryData");
     const image = item.kind === "image" ? /^Image, (\d+) x (\d+) (\w+)$/.exec(item.title) : null;
-    return image ? qsTr("Image, %1").arg(image[1] + " x " + image[2] + " " + image[3]) : item.title;
+    return image ? qsTrId("clipboard.clip.image").arg(image[1] + " x " + image[2] + " " + image[3]) : item.title;
 }
 
 // Matches every word of the query, in any order, accents or not.

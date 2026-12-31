@@ -20,15 +20,15 @@ const videos = {
     mov: "video/quicktime",
 };
 const labels = {
-    "image/png": () => qsTr("PNG image"),
-    "image/jpeg": () => qsTr("JPEG image"),
-    "image/webp": () => qsTr("WebP image"),
-    "image/gif": () => qsTr("GIF image"),
-    "image/avif": () => qsTr("AVIF image"),
-    "video/mp4": () => qsTr("MP4 video"),
-    "video/webm": () => qsTr("WebM video"),
-    "video/x-matroska": () => qsTr("MKV video"),
-    "video/quicktime": () => qsTr("MOV video"),
+    "image/png": () => qsTrId("viewer.media.pngImage"),
+    "image/jpeg": () => qsTrId("viewer.media.jpegImage"),
+    "image/webp": () => qsTrId("viewer.media.webpImage"),
+    "image/gif": () => qsTrId("viewer.media.gifImage"),
+    "image/avif": () => qsTrId("viewer.media.avifImage"),
+    "video/mp4": () => qsTrId("viewer.media.mp4Video"),
+    "video/webm": () => qsTrId("viewer.media.webmVideo"),
+    "video/x-matroska": () => qsTrId("viewer.media.mkvVideo"),
+    "video/quicktime": () => qsTrId("viewer.media.movVideo"),
 };
 
 function extension(path) {
@@ -82,7 +82,7 @@ function two(n) {
 
 // An entry's modification time (seconds) as Info shows it.
 function modified(mtime) {
-    return Locale.chosen().toString(new Date(mtime * 1000), qsTr("d MMM yyyy, HH:mm"));
+    return Locale.chosen().toString(new Date(mtime * 1000), qsTrId("viewer.media.dMmmYyyyHhMm"));
 }
 
 // "00:27", "01:12", "1:02:03".

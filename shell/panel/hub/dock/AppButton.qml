@@ -32,7 +32,7 @@ Item {
     height: button.diameter
 
     Accessible.role: Accessible.Button
-    Accessible.name: qsTr("Open %1").arg(modelData.name) + (modelData.unread > 0 ? ", " + qsTr("%n unread", "", modelData.unread) : "") + (modelData.shortcut ? " (" + modelData.shortcut + ")" : "")
+    Accessible.name: qsTrId("panel.appButton.open").arg(modelData.name) + (modelData.unread > 0 ? ", " + qsTrId("panel.appButton.nUnread", modelData.unread) : "") + (modelData.shortcut ? " (" + modelData.shortcut + ")" : "")
 
     Rectangle {
         anchors.fill: parent

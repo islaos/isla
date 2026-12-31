@@ -21,11 +21,11 @@ function short(f, u) {
         case "unlocking":
             return clock(u.left);
         case "on":
-            return qsTr("until %1").arg(f.windowEnd);
+            return qsTrId("glances.words.until").arg(f.windowEnd);
         case "paused":
-            return qsTr("paused %1").arg(clock(f.pauseLeft));
+            return qsTrId("glances.words.paused").arg(clock(f.pauseLeft));
     }
-    return qsTr("Off", "focus");
+    return qsTrId("glances.words.off");
 }
 
 // "3 sites and 1 app blocked", "Nothing blocked yet".
@@ -33,9 +33,12 @@ function blocked(f) {
     const sites = f.sites.length;
     const apps = f.apps.length;
     if (sites && apps)
-        return Fill.fill(qsTr("%1 and %2 blocked"), [qsTr("%n site(s)", "", sites), qsTr("%n app(s)", "", apps)]);
-    if (sites) return qsTr("%n site(s) blocked", "", sites);
-    return apps ? qsTr("%n app(s) blocked", "", apps) : qsTr("Nothing blocked yet");
+        return Fill.fill(qsTrId("glances.words.andBlocked"), [
+            qsTrId("glances.words.nSiteS", sites),
+            qsTrId("glances.words.nAppS", apps),
+        ]);
+    if (sites) return qsTrId("glances.words.nSiteSBlocked", sites);
+    return apps ? qsTrId("glances.words.nAppSBlocked", apps) : qsTrId("glances.words.nothingBlockedYet");
 }
 
 // The blocked sites and apps by name, the first few: "x.com, reddit.com,
@@ -43,19 +46,19 @@ function blocked(f) {
 function names(f) {
     const all = f.sites.concat(f.apps.map((a) => a.name));
     if (all.length <= 4) return all.join(", ");
-    return qsTr("%1 and %n more", "", all.length - 3).arg(all.slice(0, 3).join(", "));
+    return qsTrId("glances.words.andNMore", all.length - 3).arg(all.slice(0, 3).join(", "));
 }
 
 function title(f, u) {
     switch (state(f, u)) {
         case "unlocking":
-            return qsTr("Unlocking in %1").arg(clock(u.left));
+            return qsTrId("glances.words.unlockingIn").arg(clock(u.left));
         case "on":
-            return qsTr("Focus until %1").arg(f.windowEnd);
+            return qsTrId("glances.words.focusUntil").arg(f.windowEnd);
         case "paused":
-            return qsTr("Paused, %1 left").arg(clock(f.pauseLeft));
+            return qsTrId("glances.words.pausedLeft").arg(clock(f.pauseLeft));
     }
-    return qsTr("Focus is off");
+    return qsTrId("glances.words.focusIsOff");
 }
 
 // The next moment the block goes up from `now` (a Date), or null when no

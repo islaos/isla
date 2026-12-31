@@ -21,7 +21,7 @@ Item {
     // input.
     property string nixKey
     property bool byNix: IslaState.nixSets(nixKey)
-    readonly property string line: byNix ? qsTr("Set in the Nix configuration") : sub
+    readonly property string line: byNix ? qsTrId("control.infoRow.setInTheNixConfiguration") : sub
     default property alias trailing: trail.data
     // Puts the control on a line of its own when it would cut the title
     // (a longer language).

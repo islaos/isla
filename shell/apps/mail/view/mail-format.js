@@ -19,7 +19,7 @@ function name(p) {
 
 // The name the lists and heads show: the helper calls the account itself "me".
 function sender(p) {
-    return p && p.name === "me" ? qsTr("me", "the account itself, as a sender") : name(p);
+    return p && p.name === "me" ? qsTrId("mail.mailFormat.me") : name(p);
 }
 
 // The first word of the name, for lists of several people ("Ana, Bruno").
@@ -59,7 +59,7 @@ function people(list) {
 // Recipients for a header line: "Ana Lima, bruno@example.com".
 function recipients(list) {
     return (list || [])
-        .map((p) => (p.name === "me" ? qsTr("me", "the account itself, as a recipient") : name(p)))
+        .map((p) => (p.name === "me" ? qsTrId("mail.mailFormat.meAccountItselfAs") : name(p)))
         .join(", ");
 }
 
@@ -82,7 +82,7 @@ function hm(date) {
 function listDate(ms, now) {
     const d = new Date(ms);
     if (sameDay(d, now)) return hm(d);
-    if (d.getFullYear() === now.getFullYear()) return loc().toString(d, qsTr("MMM d"));
+    if (d.getFullYear() === now.getFullYear()) return loc().toString(d, qsTrId("mail.mailFormat.mmmD"));
     return loc().toString(d, loc().dateFormat(SHORT));
 }
 
@@ -91,7 +91,9 @@ function messageDate(ms, now) {
     const d = new Date(ms);
     const day = loc().toString(
         d,
-        d.getFullYear() === now.getFullYear() ? qsTr("ddd, MMM d") : qsTr("ddd, MMM d, yyyy")
+        d.getFullYear() === now.getFullYear()
+            ? qsTrId("mail.mailFormat.dddMmmD")
+            : qsTrId("mail.mailFormat.dddMmmDYyyy")
     );
     return day + ", " + hm(d);
 }
@@ -99,7 +101,7 @@ function messageDate(ms, now) {
 // A list row as a screen reader says it.
 function spoken(t, unread, now) {
     const said = [people(t.people), t.subject, listDate(t.date, now)];
-    return unread ? Fill.fill(qsTr("Unread, %1, %2, %3"), said) : said.join(", ");
+    return unread ? Fill.fill(qsTrId("mail.mailFormat.unread"), said) : said.join(", ");
 }
 
 // "840 KB", "2.4 MB".

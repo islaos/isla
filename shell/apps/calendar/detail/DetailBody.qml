@@ -57,7 +57,7 @@ Column {
                 ghost: true
                 accentText: true
                 glyph: G.openNew
-                text: qsTr("Open in Maps")
+                text: qsTrId("calendar.detailBody.openInMaps")
                 onClicked: CalendarStore.openMaps(column.host.eventId)
             }
         }
@@ -83,7 +83,7 @@ Column {
         InfoLine {
             width: parent.width
             glyph: G.target
-            text: qsTr("Focus time · shows as busy")
+            text: qsTrId("calendar.detailBody.focusTimeShowsAsBusy")
         }
     }
     Rise {

@@ -49,8 +49,8 @@ Singleton {
     readonly property string untilText: Qt.formatTime(new Date(until), "HH:mm") // i18n: not text
     readonly property string nextText: Qt.formatTime(new Date(nextOn), "HH:mm") // i18n: not text
     // The Display page's line and the tile's (translated; IPC: status-line.js).
-    readonly property string stateLine: active ? (until > 0 ? qsTr("On until %1").arg(untilText) : qsTr("On")) : nextOn <= 0 ? qsTr("Off") : schedule === "sun" ? qsTr("Turns on at sunset, %1").arg(nextText) : qsTr("Turns on at %1").arg(nextText)
-    readonly property string tileState: active ? (until > 0 ? qsTr("Until %1").arg(untilText) : qsTr("On")) : nextOn <= 0 ? qsTr("Off") : schedule === "sun" ? qsTr("At sunset") : qsTr("At %1").arg(nextText)
+    readonly property string stateLine: active ? (until > 0 ? qsTrId("display.nightLight.onUntil").arg(untilText) : qsTrId("display.nightLight.on")) : nextOn <= 0 ? qsTrId("display.nightLight.off") : schedule === "sun" ? qsTrId("display.nightLight.turnsOnAtSunset").arg(nextText) : qsTrId("display.nightLight.turnsOnAt").arg(nextText)
+    readonly property string tileState: active ? (until > 0 ? qsTrId("display.nightLight.until").arg(untilText) : qsTrId("display.nightLight.on")) : nextOn <= 0 ? qsTrId("display.nightLight.off") : schedule === "sun" ? qsTrId("display.nightLight.atSunset") : qsTrId("display.nightLight.at").arg(nextText)
 
     // Private: the next change, ms since the epoch (0: none).
     property real deadline: 0

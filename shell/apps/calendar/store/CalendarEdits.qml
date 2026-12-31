@@ -32,12 +32,12 @@ QtObject {
         if (draft.meet !== undefined)
             args.meet = !!draft.meet;
         const what = {
-            instance: e.recurring ? qsTr("Only this event changed") : qsTr("Event changed"),
-            following: qsTr("This and following events changed"),
-            all: qsTr("All events changed")
+            instance: e.recurring ? qsTrId("calendar.calendarEdits.onlyThisEventChanged") : qsTrId("calendar.calendarEdits.eventChanged"),
+            following: qsTrId("calendar.calendarEdits.thisAndFollowingEventsChanged"),
+            all: qsTrId("calendar.calendarEdits.allEventsChanged")
         }[args.scope];
         host.send("update", args, cb, r => {
-            store.saved(args.notify ? qsTr("%1 · guests notified").arg(what) : what);
+            store.saved(args.notify ? qsTrId("calendar.calendarEdits.guestsNotified").arg(what) : what);
             return host.land(r.event);
         });
     }
@@ -59,7 +59,7 @@ QtObject {
             event: e.id,
             destination: cal.id
         }, cb, r => {
-            store.saved(qsTr("Moved to %1").arg(Wr.calLabel(cal, store.account(cal.accountId))));
+            store.saved(qsTrId("calendar.calendarEdits.movedTo").arg(Wr.calLabel(cal, store.account(cal.accountId))));
             return host.land(r.event);
         });
     }
@@ -83,8 +83,8 @@ QtObject {
         }, cb, r => {
             for (const x of gone)
                 model.drop(x.id, x.accountId);
-            const what = gone.length > 1 ? qsTr("%n event(s) deleted", "", gone.length) : qsTr("Event deleted");
-            store.saved(notify ? qsTr("%1 · guests notified").arg(what) : what);
+            const what = gone.length > 1 ? qsTrId("calendar.calendarEdits.nEventSDeleted", gone.length) : qsTrId("calendar.calendarEdits.eventDeleted");
+            store.saved(notify ? qsTrId("calendar.calendarEdits.guestsNotified").arg(what) : what);
             return {
                 undo: r.undo
             };

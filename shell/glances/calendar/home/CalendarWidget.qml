@@ -23,7 +23,7 @@ SizedWidget {
             glyph: widget.next ? "" : CalGlyph.calToday
             value: widget.next ? Fmt.hm(widget.next.start) : widget.quiet
             figure: widget.next ? String(widget.next.start.getDate()) : ""
-            title: widget.next ? "" : qsTr("Calendar")
+            title: widget.next ? "" : qsTrId("glances.calendarWidget.calendar")
         }
     }
 
@@ -43,7 +43,7 @@ SizedWidget {
                 anchors.fill: parent
                 anchors.leftMargin: widget.next ? 11 : 0
                 title: widget.next ? widget.next.title : widget.quiet
-                sub: widget.next ? Fmt.hm(widget.next.start) + ", " + Fmt.rel(widget.next.start.getTime() - AgendaClock.now) : qsTr("Calendar")
+                sub: widget.next ? Fmt.hm(widget.next.start) + ", " + Fmt.rel(widget.next.start.getTime() - AgendaClock.now) : qsTrId("glances.calendarWidget.calendar")
             }
         }
     }

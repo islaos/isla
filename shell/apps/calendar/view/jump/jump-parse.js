@@ -16,16 +16,21 @@ function fixed(t, today) {
         const date = Calc.addDays(today, days[t]);
         return { date, how: Calc.rel(date, today) };
     }
-    if (t === "day after tomorrow") return { date: Calc.addDays(today, 2), how: qsTr("day after tomorrow") }; // i18n: not text
+    // i18n: not text
+    if (t === "day after tomorrow")
+        return { date: Calc.addDays(today, 2), how: qsTrId("calendar.jumpParse.dayAfterTomorrow") };
     // i18n: not text
     if (t === "next week")
         return {
             date: Calc.addDays(today, 7 - ((today.getDay() - Dates.FIRST_DAY + 7) % 7)),
-            how: qsTr("start of next week"),
+            how: qsTrId("calendar.jumpParse.startOfNextWeek"),
         };
     // i18n: not text
     if (t === "next month")
-        return { date: new Date(today.getFullYear(), today.getMonth() + 1, 1), how: qsTr("start of next month") };
+        return {
+            date: new Date(today.getFullYear(), today.getMonth() + 1, 1),
+            how: qsTrId("calendar.jumpParse.startOfNextMonth"),
+        };
     return null;
 }
 
@@ -47,10 +52,7 @@ function relative(t, today) {
     const n = +m[1];
     const unit = m[2] || "days";
     const u = UNITS[unit];
-    return {
-        date: u === "m" ? Calc.addMonths(today, -n) : Calc.addDays(today, -n * u),
-        how: Calc.unitsAgo(n, unit),
-    };
+    return { date: u === "m" ? Calc.addMonths(today, -n) : Calc.addDays(today, -n * u), how: Calc.unitsAgo(n, unit) };
 }
 
 function named(t, today) {
@@ -65,7 +67,7 @@ function named(t, today) {
     const mi = Words.monthIndex(m[2]);
     if (mi < 0 || m[1]) return null;
     const y = mi < today.getMonth() ? today.getFullYear() + 1 : today.getFullYear();
-    return { date: new Date(y, mi, 1), how: qsTr("start of the month") };
+    return { date: new Date(y, mi, 1), how: qsTrId("calendar.jumpParse.startOfTheMonth") };
 }
 
 // A target on day `day` of month `mi`: the given year, else this year, next year when the month has passed.
@@ -107,7 +109,7 @@ function slashed(t, today) {
 
 // The field's hint, in the locale's date order.
 function hint() {
-    return qsTr("15, friday, %1, next week, +2 weeks").arg(Words.monthFirstLocale() ? "11/20" : "20/11");
+    return qsTrId("calendar.jumpParse.15FridayNextWeek2").arg(Words.monthFirstLocale() ? "11/20" : "20/11");
 }
 
 // Where to go for `text` relative to `now`: { date, how } or null.

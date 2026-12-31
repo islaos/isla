@@ -31,7 +31,7 @@ Row {
         wrapMode: Text.WordWrap
         maximumLineCount: 3
         elide: Text.ElideMiddle
-        text: result.controller.error !== "" ? result.controller.error : (result.controller.saved.length === 1 ? qsTr("Saved %1").arg(Files.tilde(result.controller.saved[0])) : qsTr("Saved %n page(s) into %1", "", result.controller.saved.length).arg(Files.tilde(result.controller.folder)))
+        text: result.controller.error !== "" ? result.controller.error : (result.controller.saved.length === 1 ? qsTrId("files.scanResult.saved").arg(Files.tilde(result.controller.saved[0])) : qsTrId("files.scanResult.savedNPageSInto", result.controller.saved.length).arg(Files.tilde(result.controller.folder)))
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: result.controller.error !== "" ? Theme.danger : Theme.ink
@@ -47,7 +47,7 @@ Row {
         visible: result.controller.error === "" && result.controller.saved.length > 0
         size: 32
         glyph: FileIcons.folderOpen
-        text: qsTr("Open folder")
+        text: qsTrId("files.scanResult.openFolder")
         onClicked: result.openFolder(Files.parentOf(result.controller.saved[0]))
     }
 }

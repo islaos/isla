@@ -1,0 +1,4 @@
+{
+  "session.countdownButtons.cancel": "Cancel",
+  "session.unsavedRow.bBHasUnsavedChanges": "<b>%1</b> has unsaved changes in %2"
+}

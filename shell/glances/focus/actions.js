@@ -6,7 +6,7 @@
 // `f` is Focus, `u` FocusUnlock, `g` Theme.glyph, `settings` opens the
 // Settings app's Focus on a deck.
 function head(f, u, g) {
-    return Object.assign({ glyph: g.focus }, Emphasis.split(qsTr("Focus *%1*"), [Words.short(f, u)]));
+    return Object.assign({ glyph: g.focus }, Emphasis.split(qsTrId("glances.actions.focus"), [Words.short(f, u)]));
 }
 
 // Opens the card where the menu is: on the island, or grown from its bubble.
@@ -18,19 +18,19 @@ function openCard(deck, e) {
 function stateRow(f, u, g) {
     switch (Words.state(f, u)) {
         case "unlocking":
-            return { label: qsTr("Keep focusing"), glyph: g.close, run: () => u.cancel() };
+            return { label: qsTrId("glances.actions.keepFocusing"), glyph: g.close, run: () => u.cancel() };
         case "on":
             return {
-                label: qsTr("Unlock"),
+                label: qsTrId("glances.actions.unlock"),
                 glyph: g.timerSand,
-                hint: qsTr("after 60 s"),
+                hint: qsTrId("glances.actions.after60S"),
                 run: (deck, e) => {
                     u.start();
                     openCard(deck, e);
                 },
             };
         case "paused":
-            return { label: qsTr("Block now"), glyph: g.focus, run: () => f.resume() };
+            return { label: qsTrId("glances.actions.blockNow"), glyph: g.focus, run: () => f.resume() };
     }
     return null;
 }
@@ -39,6 +39,6 @@ function rows(f, u, g, settings) {
     const out = [];
     const row = stateRow(f, u, g);
     if (row) out.push(row);
-    out.push({ label: qsTr("Edit Focus"), glyph: g.settings, run: (deck) => settings(deck) });
+    out.push({ label: qsTrId("glances.actions.editFocus"), glyph: g.settings, run: (deck) => settings(deck) });
     return out;
 }

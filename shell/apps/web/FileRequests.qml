@@ -46,7 +46,7 @@ Scope {
             else
                 return [];
         }
-        return globs.length > 0 ? [qsTr("Supported files (%1)").arg([...new Set(globs)].join(" ")), qsTr("All files (*)")] : [];
+        return globs.length > 0 ? [qsTrId("web.fileRequests.supportedFiles").arg([...new Set(globs)].join(" ")), qsTrId("web.fileRequests.allFiles")] : [];
     }
 
     // The Files pick (Files.pickLocal) for a save or folder upload. A save's
@@ -58,8 +58,8 @@ Scope {
         return {
             "mode": save ? "save" : "open",
             "directory": !save,
-            "title": save ? qsTr("Save File") : qsTr("Upload a Folder"),
-            "acceptLabel": save ? "" : qsTr("Upload"),
+            "title": save ? qsTrId("web.fileRequests.saveFile") : qsTrId("web.fileRequests.uploadAFolder"),
+            "acceptLabel": save ? "" : qsTrId("web.fileRequests.upload"),
             "name": slash >= 0 ? suggested.slice(slash + 1) : suggested,
             "folder": slash > 0 ? suggested.slice(0, slash) : "",
             "screen": screen,

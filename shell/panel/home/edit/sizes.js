@@ -5,10 +5,10 @@ function name(size) {
     // i18n: not text
     if (size === "Wide")
         // i18n: not text
-        return qsTr("Wide", "widget size");
+        return qsTrId("panel.sizes.wide");
     // i18n: not text
     if (size === "Large")
         // i18n: not text
-        return qsTr("Large", "widget size");
+        return qsTrId("panel.sizes.large");
     return size;
 }

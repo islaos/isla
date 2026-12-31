@@ -35,12 +35,18 @@ function deviceGlyph(node, input) {
 // audio", "USB", "Bluetooth"), or "Virtual device" for a null sink.
 function deviceDetail(node, input) {
     if (!node) return "";
-    if (prop(node, "factory.name") === "support.null-audio-sink") return qsTr("Virtual device");
+    if (prop(node, "factory.name") === "support.null-audio-sink") return qsTrId("audio.audio.virtualDevice");
     if (prop(node, "device.api") === "bluez5") return "Bluetooth"; // i18n: not text
     const w = words(node);
     const bus = prop(node, "device.bus");
-    const port = /hdmi/.test(w) ? "HDMI" : /analog/.test(w) ? (input ? qsTr("Line in") : qsTr("Line out")) : ""; // i18n: not text
-    const where = bus === "usb" ? "USB" : bus === "pci" ? qsTr("onboard audio") : ""; // i18n: not text
+    const port = /hdmi/.test(w)
+        ? "HDMI" // i18n: not text
+        : /analog/.test(w)
+          ? input
+              ? qsTrId("audio.audio.lineIn")
+              : qsTrId("audio.audio.lineOut")
+          : ""; // i18n: not text
+    const where = bus === "usb" ? "USB" : bus === "pci" ? qsTrId("audio.audio.onboardAudio") : ""; // i18n: not text
     return [port, where].filter((s) => s !== "").join(", ");
 }
 

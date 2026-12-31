@@ -42,7 +42,7 @@ Activity {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("Demo mode")
+                text: qsTrId("osd.demoOsdView.demoMode")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold
@@ -51,7 +51,7 @@ Activity {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: Demo.active ? qsTr("On") : qsTr("Off")
+                text: Demo.active ? qsTrId("osd.demoOsdView.on") : qsTrId("osd.demoOsdView.off")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold

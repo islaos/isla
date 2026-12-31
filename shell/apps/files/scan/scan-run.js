@@ -6,7 +6,7 @@ function finished(ctrl, event) {
     if (event.state === "scanning") return;
     ctrl.job = 0;
     if (event.state === "failed") {
-        ctrl.error = event.error || qsTr("The scan failed");
+        ctrl.error = event.error || qsTrId("files.scanRun.theScanFailed");
         return;
     }
     if (ctrl.previewing) {

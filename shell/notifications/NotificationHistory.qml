@@ -96,7 +96,7 @@ Item {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: IslaState.dnd ? qsTr("New notifications wait here quietly.") : qsTr("You are all caught up.")
+            text: IslaState.dnd ? qsTrId("notifications.notificationHistory.newNotificationsWaitHereQuietly") : qsTrId("notifications.notificationHistory.youAreAllCaughtUp")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkFaint

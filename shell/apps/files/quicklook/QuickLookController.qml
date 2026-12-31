@@ -129,7 +129,7 @@ QtObject {
     function cardNote() {
         if (failure !== "")
             return failure;
-        return current && !current.dir ? qsTr("No preview for this kind of file") : "";
+        return current && !current.dir ? qsTrId("files.quickLookController.noPreviewForThisKind") : "";
     }
 
     // Google's own documents have no size to show.

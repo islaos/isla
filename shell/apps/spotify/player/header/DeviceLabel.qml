@@ -23,7 +23,7 @@ Row {
     }
     Text {
         anchors.verticalCenter: parent.verticalCenter
-        text: row.owner.device === null ? qsTr("No device") : row.owner.remote ? qsTr("Playing on %1").arg(row.owner.device.name) : row.owner.device.name
+        text: row.owner.device === null ? qsTrId("spotify.deviceLabel.noDevice") : row.owner.remote ? qsTrId("spotify.deviceLabel.playingOn").arg(row.owner.device.name) : row.owner.device.name
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: row.owner.inkColor()

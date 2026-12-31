@@ -14,7 +14,7 @@ Text {
     wrapMode: Text.WordWrap
     lineHeight: 1.5
     textFormat: Text.PlainText
-    text: !picker.owner ? qsTr("Isla's wallpaper is off, so a pick changes nothing. Turn it on with modules.isla.wallpaper.enable.") : picker.all.length > 0 && picker.count === 0 ? Fill.fill(qsTr("Nothing here matches “%1”."), [picker.query]) : picker.workshop || picker.shading || picker.all.length > 0 ? "" : picker.playingVideos ? Fill.fill(qsTr("Put videos (mp4, webm, mkv) in %1 to choose them here."), [Wallpaper.dirLabel]) : Fill.fill(qsTr("Put images in %1 to choose them here."), [Wallpaper.dirLabel])
+    text: !picker.owner ? qsTrId("wallpaper.pickerNote.islasWallpaperIsOffSo") : picker.all.length > 0 && picker.count === 0 ? Fill.fill(qsTrId("wallpaper.pickerNote.nothingHereMatches"), [picker.query]) : picker.workshop || picker.shading || picker.all.length > 0 ? "" : picker.playingVideos ? Fill.fill(qsTrId("wallpaper.pickerNote.putVideosMp4WebmMkv"), [Wallpaper.dirLabel]) : Fill.fill(qsTrId("wallpaper.pickerNote.putImagesInToChoose"), [Wallpaper.dirLabel])
     font.family: Theme.font
     font.pixelSize: Theme.fs(13)
     color: Theme.inkDim

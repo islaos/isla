@@ -86,7 +86,7 @@ Row {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 // i18n: not text
-                text: Words.of(trail.row, "action") || (trail.row.play ? qsTr("Play") : qsTr("Open"))
+                text: Words.of(trail.row, "action") || (trail.row.play ? qsTrId("spotify.rowTrail.play") : qsTrId("spotify.rowTrail.open"))
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: trail.lit ? Theme.ink : Theme.inkDim
@@ -106,7 +106,7 @@ Row {
         visible: trail.removable
         glyphSize: 15
         glyph: Icons.close
-        label: qsTr("Remove from the queue")
+        label: qsTrId("spotify.rowTrail.removeFromTheQueue")
         opacity: trail.revealed ? 1 : 0
         onClicked: trail.removed()
 
@@ -123,7 +123,7 @@ Row {
         visible: trail.openable
         glyph: Icons.open
         // i18n: not text
-        label: qsTr("Open %1").arg(Words.of(trail.row, "title"))
+        label: qsTrId("spotify.rowTrail.open2").arg(Words.of(trail.row, "title"))
         restColor: trail.lit ? Theme.inkDim : Theme.inkFaint
         emphasized: trail.selected
         onClicked: trail.opened()

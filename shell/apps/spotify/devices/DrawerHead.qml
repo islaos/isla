@@ -9,7 +9,7 @@ Item {
     Text {
         x: 8
         anchors.verticalCenter: parent.verticalCenter
-        text: qsTr("Play on")
+        text: qsTrId("spotify.drawerHead.playOn")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold

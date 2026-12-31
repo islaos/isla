@@ -82,8 +82,8 @@ Rectangle {
 
     WellMessage {
         anchors.centerIn: parent
-        title: !ViewerKit.ok ? qsTr("Isla Viewer's module didn't load.") : well.status === "error" ? Media.errorWords(well.media.error, well.media.limit, Viewer.video)[0] : ""
-        line: !ViewerKit.ok ? qsTr("Isla.Viewer is missing from the shell's QML import path") : well.status === "error" ? Media.errorWords(well.media.error, well.media.limit, Viewer.video)[1] : ""
+        title: !ViewerKit.ok ? qsTrId("viewer.mediaWell.islaViewersModuleDidntLoad") : well.status === "error" ? Media.errorWords(well.media.error, well.media.limit, Viewer.video)[0] : ""
+        line: !ViewerKit.ok ? qsTrId("viewer.mediaWell.islaViewerIsMissingFrom") : well.status === "error" ? Media.errorWords(well.media.error, well.media.limit, Viewer.video)[1] : ""
     }
 
     CornerRing {
@@ -98,7 +98,7 @@ Rectangle {
         shown: hover.hovered && Viewer.entries.length > 1
         available: Viewer.index > 0
         glyph: Theme.glyph.chevronLeft
-        tipTitle: qsTr("Previous")
+        tipTitle: qsTrId("viewer.mediaWell.previous")
         tipKey: "Left" // i18n: not text
         tips: well.frame.tips
         onClicked: Viewer.prev()
@@ -109,7 +109,7 @@ Rectangle {
         shown: hover.hovered && Viewer.entries.length > 1
         available: Viewer.index < Viewer.entries.length - 1
         glyph: Theme.glyph.chevronRight
-        tipTitle: qsTr("Next")
+        tipTitle: qsTrId("viewer.mediaWell.next")
         tipKey: "Right" // i18n: not text
         tips: well.frame.tips
         onClicked: Viewer.next()

@@ -66,7 +66,7 @@ Item {
         height: tiles.three ? tiles.firstRow : tiles.secondRow
         compact: tiles.three
         glyph: Theme.glyph.memory
-        name: qsTr("Memory")
+        name: qsTrId("glances.cardTiles.memory")
         value: Format.size(Sampler.memory?.used)
         valueChars: 7.5
         caption: Format.memoryCaption(Sampler.memory)
@@ -87,7 +87,7 @@ Item {
         height: tiles.three ? tiles.firstRow : tiles.secondRow
         compact: tiles.three
         glyph: Theme.glyph.harddisk
-        name: qsTr("Disks")
+        name: qsTrId("glances.cardTiles.disks")
         value: Sampler.disks && Sampler.disks.length > 0 ? Format.percent(100 * Sampler.disks[0].used / Sampler.disks[0].total) : ""
         loading: Sampler.disks === null
         captioned: false

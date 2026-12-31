@@ -12,7 +12,7 @@ import qs.services.state
 // failure it dismisses it.
 GlanceDef {
     name: "recordnote" // i18n: not text
-    label: qsTr("Screen recorder")
+    label: qsTrId("glances.recordNoteGlance.screenRecorder")
     glyph: Theme.glyph.recordCircle
     bubbleable: false
     hideable: false
@@ -30,7 +30,7 @@ GlanceDef {
         return {
             glyph: Theme.glyph.recordCircle,
             text: "",
-            bold: file(entry) !== "" ? (entry.data.early ? qsTr("Recording stopped early") : qsTr("Recording saved")) : label
+            bold: file(entry) !== "" ? (entry.data.early ? qsTrId("glances.recordNoteGlance.recordingStoppedEarly") : qsTrId("glances.recordNoteGlance.recordingSaved")) : label
         };
     }
 
@@ -40,12 +40,12 @@ GlanceDef {
             return [];
         return [
             {
-                label: Files.appOff ? qsTr("Show in folder") : qsTr("Show in Files"),
+                label: Files.appOff ? qsTrId("glances.recordNoteGlance.showInFolder") : qsTrId("glances.recordNoteGlance.showInFiles"),
                 glyph: Theme.glyph.folder,
                 run: () => Files.show("items", [f])
             },
             {
-                label: qsTr("Copy path"),
+                label: qsTrId("glances.recordNoteGlance.copyPath"),
                 glyph: Theme.glyph.copy,
                 run: () => Clipboard.copyText(f)
             }

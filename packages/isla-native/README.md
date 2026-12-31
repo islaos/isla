@@ -12,6 +12,7 @@ The package build runs no tests. They run in the flake check `isla-native`.
 
 ## Modules
 
+- [`i18n/`](i18n/README.md): `Isla.I18n`: the shell's texts and the QML type that shows them in the chosen language.
 - [`viewer/`](viewer/README.md): The QML module that shows Isla Viewer's pictures and videos.
 - [`wallpaper/`](wallpaper/README.md): The QML module for moving wallpapers: built-in shaders, videos and posters.
 
@@ -20,7 +21,6 @@ The package build runs no tests. They run in the flake check `isla-native`.
 - `emoji/`: `Isla.Emoji`, the launcher's emoji search, parsed off the GUI thread.
 - `fade/`: `Isla.Fade`, the theme's color crossfade.
 - `graph/`: `Isla.Graph`, the System glance's live graphs, drawn as scene graph geometry and never on a Canvas.
-- `i18n/`: `Isla.I18n`, the translation catalogs and the type that installs one ([`docs/i18n`](../../docs/i18n/README.md)).
 - `ink/`: `Isla.Ink`, Annotate's strokes, the selection over the frozen screen (also Capture's) and the PNG export.
 - `playback/`: `Isla.Playback`, Spotify's playback clock, lyric timeline and the items they move each frame.
 - `probe/`: `Isla.Probe`, dev only: lists the pointer handlers an item holds.

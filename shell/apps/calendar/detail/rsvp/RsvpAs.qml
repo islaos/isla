@@ -30,7 +30,7 @@ Item {
         anchors.right: trail.left
         anchors.rightMargin: 6
         anchors.verticalCenter: parent.verticalCenter
-        text: Fill.fill(answer.host.ask ? qsTr("Reply as %1") : qsTr("Replied as %1"), ["<font color=\"" + Theme.inkDim + "\">" + (answer.host.account ? answer.host.account.email : "") + "</font>"]) // i18n: not text
+        text: Fill.fill(answer.host.ask ? qsTrId("calendar.rsvpAs.replyAs") : qsTrId("calendar.rsvpAs.repliedAs"), ["<font color=\"" + Theme.inkDim + "\">" + (answer.host.account ? answer.host.account.email : "") + "</font>"]) // i18n: not text
         textFormat: Text.StyledText
         elide: Text.ElideRight
         font.family: Theme.font
@@ -64,7 +64,7 @@ Item {
             dim: true
             glyph: G.dots
             glyphSize: 15
-            label: qsTr("More reply options")
+            label: qsTrId("calendar.rsvpAs.moreReplyOptions")
             onClicked: answer.host.menu(asMore)
         }
     }

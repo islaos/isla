@@ -105,7 +105,7 @@ Item {
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Shader")
+                        text: qsTrId("wallpaper.shaderTile.shader")
                         font.family: Theme.font
                         font.pixelSize: Theme.fs(11)
                         font.weight: Font.Bold

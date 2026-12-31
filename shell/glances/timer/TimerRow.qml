@@ -38,12 +38,12 @@ GlanceRow {
         Label {
             anchors.verticalCenter: parent.verticalCenter
             bold: true
-            text: qsTr("Timer")
+            text: qsTrId("glances.timerRow.timer")
         }
         Label {
             anchors.verticalCenter: parent.verticalCenter
             color: Theme.inkDim
-            text: qsTr("5 \u00b7 10 \u00b7 25 min")
+            text: qsTrId("glances.timerRow.51025Min")
         }
     }
 
@@ -97,13 +97,13 @@ GlanceRow {
 
             Label {
                 bold: true
-                text: qsTr("%1 done").arg(TimerService.label)
+                text: qsTrId("glances.timerRow.done").arg(TimerService.label)
             }
             Label {
                 size: 12
                 tnum: true
                 color: Theme.inkDim
-                text: qsTr("%1 finished at %2").arg(Fmt.clock(TimerService.duration / 1000)).arg(Fmt.hm(TimerService.doneAt))
+                text: qsTrId("glances.timerRow.finishedAt").arg(Fmt.clock(TimerService.duration / 1000)).arg(Fmt.hm(TimerService.doneAt))
             }
         }
         Row {
@@ -114,12 +114,12 @@ GlanceRow {
             PillButton {
                 size: "sm"
                 accent: true
-                text: qsTr("Stop")
+                text: qsTrId("glances.timerRow.stop")
                 onClicked: TimerService.stopAlarm()
             }
             PillButton {
                 size: "sm"
-                text: qsTr("+1 min")
+                text: qsTrId("glances.timerRow.1Min")
                 onClicked: TimerService.addMinute()
             }
         }

@@ -35,7 +35,8 @@ function current(cal, now) {
 
 function tomorrowLine(cal) {
     const t = timed(cal.tomorrow)[0];
-    return t ? Fill.fill(qsTr("tomorrow %1 %2"), [Fmt.hm(t.start), Fmt.short(t.title)]) : qsTr("tomorrow is free");
+    if (!t) return qsTrId("glances.glance.tomorrowIsFree");
+    return Fill.fill(qsTrId("glances.glance.tomorrow"), [Fmt.hm(t.start), Fmt.short(t.title)]);
 }
 
 function nextModel(nx, today, now) {
@@ -45,8 +46,8 @@ function nextModel(nx, today, now) {
         mode: "next",
         color: nx.color,
         title: Fmt.short(nx.title),
-        when: lead <= 3 * 3600000 ? Fmt.rel(lead) : qsTr("at %1").arg(Fmt.hm(nx.start)),
-        rest: left ? qsTr("+%n today", "", left) : qsTr("last today"),
+        when: lead <= 3 * 3600000 ? Fmt.rel(lead) : qsTrId("glances.glance.at").arg(Fmt.hm(nx.start)),
+        rest: left ? qsTrId("glances.glance.nToday", left) : qsTrId("glances.glance.lastToday"),
         event: nx,
         invite: !!nx.invite,
     };
@@ -54,37 +55,39 @@ function nextModel(nx, today, now) {
 
 function restModel(cal, now) {
     const ad = cal.today.filter((e) => untimed(e) && live(e));
+    const more = ad.length - 1;
     if (ad.length)
         return {
             mode: "allday",
             glyph: ad[0].calendarGlyph || "",
             glyphColor: ad[0].color,
             title: ad[0].title,
-            when: qsTr("all day"),
-            rest: ad.length > 1 ? qsTr("+%n · no times", "", ad.length - 1) : qsTr("no times today"),
+            when: qsTrId("glances.glance.allDay"),
+            rest: more ? qsTrId("glances.glance.nNoTimes", more) : qsTrId("glances.glance.noTimesToday"),
             event: ad[0],
         };
     const had = cal.today.some((e) => !untimed(e));
     return {
         mode: "empty",
         hollow: true,
-        title: had ? qsTr("Free the rest of the day") : qsTr("Nothing today"),
+        title: had ? qsTrId("glances.glance.freeTheRestOfThe") : qsTrId("glances.glance.nothingToday"),
         rest: tomorrowLine(cal),
     };
 }
 
 // { mode, color, hollow, glyph, glyphColor, title, when, rest, progress, event, invite }
 function glance(cal, now) {
+    const title = qsTrId("glances.glance.calendar");
     if (cal.status === "signedOut")
-        return { mode: "signedOut", glyph: "account", title: qsTr("Calendar"), when: qsTr("Connect account") }; // i18n: not text
+        return { mode: "signedOut", glyph: "account", title, when: qsTrId("glances.glance.connectAccount") }; // i18n: not text
     if (cal.status === "loading")
-        return { mode: "loading", glyph: "sync", title: qsTr("Calendar"), rest: qsTr("syncing…") }; // i18n: not text
+        return { mode: "loading", glyph: "sync", title, rest: qsTrId("glances.glance.syncing") }; // i18n: not text
     const call = inCall(cal, now);
     if (call)
         return {
             mode: "call",
             title: Fmt.short(call.event.title),
-            when: qsTr("in call %1").arg(callElapsed(call, now)),
+            when: qsTrId("glances.glance.inCall").arg(callElapsed(call, now)),
         };
     const cur = current(cal, now);
     if (cur)
@@ -92,8 +95,8 @@ function glance(cal, now) {
             mode: "meeting",
             color: cur.color,
             title: Fmt.short(cur.title),
-            when: qsTr("now"),
-            rest: qsTr("ends %1").arg(Fmt.rel(cur.end.getTime() - now)),
+            when: qsTrId("glances.glance.now"),
+            rest: qsTrId("glances.glance.ends").arg(Fmt.rel(cur.end.getTime() - now)),
             progress: (now - cur.start.getTime()) / (cur.end.getTime() - cur.start.getTime()),
             event: cur,
         };
@@ -115,16 +118,12 @@ function mini(cal, now) {
     const meet = nextMeet(cal, now);
     if (meet) {
         const lead = meet.start.getTime() - now;
-        if (lead <= 10 * MIN)
-            return {
-                dot: meet.color,
-                text: lead > 0 ? Fmt.clock(lead) : qsTr("now"),
-                alert: lead <= 2 * MIN && lead > -3 * MIN,
-            };
+        const text = lead > 0 ? Fmt.clock(lead) : qsTrId("glances.glance.now");
+        if (lead <= 10 * MIN) return { dot: meet.color, text, alert: lead <= 2 * MIN && lead > -3 * MIN };
     }
     const nx = timed(cal.today).find((e) => e.start.getTime() > now);
     if (nx) return { text: Fmt.hm(nx.start) };
     const cur = current(cal, now);
-    if (cur) return { dot: cur.color, text: qsTr("now") };
+    if (cur) return { dot: cur.color, text: qsTrId("glances.glance.now") };
     return { glyph: "check" }; // i18n: not text
 }

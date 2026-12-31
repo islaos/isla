@@ -1,0 +1,10 @@
+{
+  "switcher.switcher.minimized": "Minimized",
+  "switcher.switcher.workspace": "Workspace %1",
+  "@switcher.switcherHead.back": "After Shift+Tab: it selects the window before.",
+  "switcher.switcherHead.back": "back",
+  "@switcher.switcherHead.cancelReleaseAltToSwitch": "After the Esc key.",
+  "switcher.switcherHead.cancelReleaseAltToSwitch": "cancel. Release Alt to switch.",
+  "@switcher.switcherHead.next": "After the Tab key: it selects the next window.",
+  "switcher.switcherHead.next": "next"
+}

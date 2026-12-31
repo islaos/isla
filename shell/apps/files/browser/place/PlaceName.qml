@@ -31,7 +31,7 @@ Column {
     Text {
         width: parent.width
         visible: name.showsSpace
-        text: name.showsSpace ? Fill.fill(qsTr("%1 free of %2"), [Files.formatSize(name.place.free), Files.formatSize(name.place.total)]) : ""
+        text: name.showsSpace ? Fill.fill(qsTrId("files.placeName.freeOf"), [Files.formatSize(name.place.free), Files.formatSize(name.place.total)]) : ""
         elide: Text.ElideRight
         font.family: Theme.font
         font.pixelSize: Theme.fs(11)

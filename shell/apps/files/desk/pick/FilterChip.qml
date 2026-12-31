@@ -15,7 +15,7 @@ Rectangle {
     radius: 17
     color: mouse.containsMouse ? Theme.fillHover : Theme.fill
     Accessible.role: Accessible.Button
-    Accessible.name: qsTr("Filter: %1").arg(name)
+    Accessible.name: qsTrId("files.filterChip.filter").arg(name)
 
     Row {
         id: row

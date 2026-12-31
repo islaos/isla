@@ -29,13 +29,13 @@ Item {
         CalButton {
             size: "sm"
             glyph: CalGlyph.swap
-            text: Fill.fill(qsTr("Both: switch at %1"), [foot.later])
+            text: Fill.fill(qsTrId("glances.choiceFoot.bothSwitchAt"), [foot.later])
             onClicked: foot.both()
         }
         CalButton {
             size: "sm"
             look: "ghost"
-            text: qsTr("Decide later")
+            text: qsTrId("glances.choiceFoot.decideLater")
             onClicked: foot.decideLater()
         }
     }
@@ -49,13 +49,13 @@ Item {
             Layout.fillWidth: true
             size: "md"
             look: "accent"
-            text: foot.dropInvite ? qsTr("Confirm and reply No") : qsTr("Confirm")
+            text: foot.dropInvite ? qsTrId("glances.choiceFoot.confirmAndReplyNo") : qsTrId("glances.choiceFoot.confirm")
             onClicked: foot.confirm()
         }
         CalButton {
             size: "md"
             look: "ghost"
-            text: qsTr("Back")
+            text: qsTrId("glances.choiceFoot.back")
             onClicked: foot.back()
         }
     }

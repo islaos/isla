@@ -64,7 +64,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: 12
         anchors.verticalCenter: avatar.verticalCenter
-        text: card.total > 0 ? qsTr("%1 free").arg(Files.formatSize(card.place.free)) : ""
+        text: card.total > 0 ? qsTrId("files.accountCard.free").arg(Files.formatSize(card.place.free)) : ""
         font.family: Theme.font
         font.pixelSize: Theme.fs(11)
         color: Theme.inkDim
@@ -100,7 +100,7 @@ Rectangle {
         anchors.top: track.bottom
         anchors.topMargin: 8
         width: parent.width - 24
-        text: card.signedOut ? qsTr("Signed out") : (card.short ? qsTr("Not enough space for this folder") : (card.place.used !== undefined ? qsTr("Drive uses %1").arg(Files.formatSize(card.place.used)) : ""))
+        text: card.signedOut ? qsTrId("files.accountCard.signedOut") : (card.short ? qsTrId("files.accountCard.notEnoughSpaceForThis") : (card.place.used !== undefined ? qsTrId("files.accountCard.driveUses").arg(Files.formatSize(card.place.used)) : ""))
         elide: Text.ElideRight
         font.family: Theme.font
         font.pixelSize: Theme.fs(11)

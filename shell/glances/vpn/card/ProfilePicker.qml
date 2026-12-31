@@ -75,7 +75,7 @@ Column {
             anchors.centerIn: parent
             size: 13
             color: Theme.inkDim
-            text: qsTr("No Pritunl profiles")
+            text: qsTrId("glances.profilePicker.noPritunlProfiles")
             visible: Vpn.profiles.length === 0
         }
 

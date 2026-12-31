@@ -48,12 +48,12 @@ QtObject {
     // What is wrong with `name` as a file to save here, "" when nothing.
     function nameProblem(name) {
         if (name === "")
-            return qsTr("Type a name");
+            return qsTrId("files.deskPickSave.typeAName");
         if (name.indexOf("/") >= 0)
-            return qsTr("A name cannot contain “/”");
+            return qsTrId("files.deskPickSave.aNameCannotContain");
         if (name === "." || name === "..")
-            return qsTr("Not a valid name");
-        return pick.canWrite() ? "" : qsTr("Choose a folder to save in");
+            return qsTrId("files.deskPickSave.notAValidName");
+        return pick.canWrite() ? "" : qsTrId("files.deskPickSave.chooseAFolderToSave");
     }
 
     // Saves as `text` in this folder: a bad name is refused in the bar,
@@ -82,7 +82,7 @@ QtObject {
                 root.pick.history.navigate(target);
                 root.setName(asked.name, true);
             } else {
-                root.pick.confirm.ask(qsTr("Replace “%1”?").arg(name), qsTr("A file with this name already exists in “%1”. Replacing it overwrites what it holds.").arg(Files.baseName(dir)), qsTr("Replace"), () => root.pick.finish([target]), target);
+                root.pick.confirm.ask(qsTrId("files.deskPickSave.replace").arg(name), qsTrId("files.deskPickSave.aFileWithThisName").arg(Files.baseName(dir)), qsTrId("files.deskPickSave.replace2"), () => root.pick.finish([target]), target);
             }
         });
     }

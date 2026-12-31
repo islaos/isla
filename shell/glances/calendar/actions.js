@@ -15,18 +15,23 @@ function next(cal, now) {
 
 // `g` holds the glyph strings (CalGlyph), `cal` the Calendar provider.
 function head(cal, g, now) {
-    if (cal.status === "signedOut") return { glyph: g.calAccount, text: qsTr("No account connected") };
+    if (cal.status === "signedOut") return { glyph: g.calAccount, text: qsTrId("glances.actions.noAccountConnected") };
     const nx = next(cal, now);
     if (nx && nx.start.getTime() - now < 12 * 3600000) {
         const lead = nx.start.getTime() - now;
         return {
             glyph: g.calToday,
-            text: (lead > 0 ? qsTr("Next:") : qsTr("Now:")) + " ",
+            text: (lead > 0 ? qsTrId("glances.actions.next") : qsTrId("glances.actions.now")) + " ",
             bold: Fmt.hm(nx.start),
             tail: " " + Fmt.short(nx.title) + (lead > 0 ? " · " + Fmt.rel(lead) : ""),
         };
     }
-    return { glyph: g.calToday, text: "", bold: Fmt.dateShort(new Date(now)), tail: " · " + qsTr("nothing scheduled") };
+    return {
+        glyph: g.calToday,
+        text: "",
+        bold: Fmt.dateShort(new Date(now)),
+        tail: " · " + qsTrId("glances.actions.nothingScheduled"),
+    };
 }
 
 function eventRows(cal, g, nx, now) {
@@ -35,30 +40,30 @@ function eventRows(cal, g, nx, now) {
     const meet = Fmt.isMeet(nx);
     if (meet) {
         rows.push({
-            label: qsTr("Join: %1").arg(Fmt.short(nx.title)),
+            label: qsTrId("glances.actions.join").arg(Fmt.short(nx.title)),
             glyph: g.video,
             hint: cal.joinKeys,
             on: true,
             run: () => cal.join(nx.id),
         });
-        rows.push({ label: qsTr("Copy Meet link"), glyph: g.copy, run: () => cal.copyLink(nx.id) });
+        rows.push({ label: qsTrId("glances.actions.copyMeetLink"), glyph: g.copy, run: () => cal.copyLink(nx.id) });
     }
     if (meet && lead > 0 && lead < 60 * MIN)
         rows.push({
-            label: qsTr("Snooze reminder"),
+            label: qsTrId("glances.actions.snoozeReminder"),
             glyph: g.alarmSnooze,
             hint: Fmt.dur(5),
             run: () => cal.snooze(nx.id, 5),
         });
     if (nx.location && !meet)
         rows.push({
-            label: qsTr("Open in Maps"),
+            label: qsTrId("glances.actions.openInMaps"),
             glyph: g.mapMarker,
             hint: nx.location.split(",")[0],
             run: () => cal.openMaps(nx.id),
         });
     rows.push({
-        label: qsTr("Open in browser"),
+        label: qsTrId("glances.actions.openInBrowser"),
         glyph: g.openInNew,
         hint: "Google Calendar", // i18n: not text
         run: () => cal.openInBrowser(nx.id),
@@ -71,7 +76,7 @@ function rows(cal, g, now) {
     if (cal.status === "signedOut")
         return [
             {
-                label: qsTr("Connect Google account"),
+                label: qsTrId("glances.actions.connectGoogleAccount"),
                 glyph: g.accountPlus,
                 on: true,
                 run: (deck, entry) => deck.open(entry),
@@ -79,7 +84,12 @@ function rows(cal, g, now) {
         ];
     const nx = next(cal, now);
     const list = nx && nx.start.getTime() - now < 12 * 3600000 ? eventRows(cal, g, nx, now) : [];
-    list.push({ label: qsTr("New event"), glyph: g.calPlus, hint: "N", run: () => cal.newEvent() });
-    list.push({ label: qsTr("Open calendar"), glyph: g.calMonth, hint: cal.openKeys, run: () => cal.openApp() });
+    list.push({ label: qsTrId("glances.actions.newEvent"), glyph: g.calPlus, hint: "N", run: () => cal.newEvent() });
+    list.push({
+        label: qsTrId("glances.actions.openCalendar"),
+        glyph: g.calMonth,
+        hint: cal.openKeys,
+        run: () => cal.openApp(),
+    });
     return list;
 }

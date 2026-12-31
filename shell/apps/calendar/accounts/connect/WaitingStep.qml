@@ -23,11 +23,11 @@ Column {
         glyph: Icons.loading
         tone: "accent"
         spin: true
-        title: qsTr("Waiting for Online Accounts…")
+        title: qsTrId("calendar.waitingStep.waitingForOnlineAccounts")
     }
     BodyText {
         width: parent.width
-        text: waiting.account ? Fill.fill(qsTr("Sign in to %1 (%2) again in the window that opened. The card comes back on its own when it works."), [waiting.account.label, waiting.account.email]) : qsTr("Add a Google account and leave Calendar on. Isla notices on its own when it shows up.")
+        text: waiting.account ? Fill.fill(qsTrId("calendar.waitingStep.signInToAgainIn"), [waiting.account.label, waiting.account.email]) : qsTrId("calendar.waitingStep.addAGoogleAccountAnd")
     }
     Column {
         width: parent.width
@@ -35,7 +35,7 @@ Column {
         spacing: 6
 
         Repeater {
-            model: [qsTr("Pick Google in the list"), qsTr("Sign in with your account"), qsTr("Keep Calendar checked and allow")]
+            model: [qsTrId("calendar.waitingStep.pickGoogleInTheList"), qsTrId("calendar.waitingStep.signInWithYourAccount"), qsTrId("calendar.waitingStep.keepCalendarCheckedAndAllow")]
 
             Row {
                 id: hint
@@ -63,12 +63,12 @@ Column {
 
         ActionButton {
             glyph: Icons.openInNew
-            text: qsTr("Open again")
+            text: qsTrId("calendar.waitingStep.openAgain")
             onClicked: waiting.reopen()
         }
         ActionButton {
             ghost: true
-            text: qsTr("Cancel")
+            text: qsTrId("calendar.waitingStep.cancel")
             keyCap: "Esc" // i18n: not text
             onClicked: waiting.cancel()
         }

@@ -48,8 +48,8 @@ Item {
     function stopBackingUp(backup) {
         const name = Files.baseName(backup.source);
         const label = Files.drive.labelOf(backup.remote);
-        const kept = backup.mode === "packed" ? qsTr("Nothing in Drive changes: its versions stay in %1's packed backups.").arg(label) : Fill.fill(qsTr("Nothing in Drive changes: %1 stays in %2."), [backup.dest, label]);
-        confirm.ask(qsTr("Stop backing up %1?").arg(name), kept, qsTr("Stop backing up"), () => Files.drive.remove(backup.id), backup.source);
+        const kept = backup.mode === "packed" ? qsTrId("files.driveOverlays.nothingInDriveChangesIts").arg(label) : Fill.fill(qsTrId("files.driveOverlays.nothingInDriveChangesStays"), [backup.dest, label]);
+        confirm.ask(qsTrId("files.driveOverlays.stopBackingUp").arg(name), kept, qsTrId("files.driveOverlays.stopBackingUp2"), () => Files.drive.remove(backup.id), backup.source);
     }
 
     // Copies `paths` once to the Drive folder `dest`, or to one picked
@@ -57,13 +57,13 @@ Item {
     function copyTo(paths, dest) {
         if (dest === "") {
             const first = Files.drive.accounts[0];
-            folderPicker.pick(first ? first.device : "", "", qsTr("Copy here"), (remote, dir) => drive.copyTo(paths, Words.drivePath(remote, dir)));
+            folderPicker.pick(first ? first.device : "", "", qsTrId("files.driveOverlays.copyHere"), (remote, dir) => drive.copyTo(paths, Words.drivePath(remote, dir)));
             return;
         }
         const label = Files.drive.labelOf(Words.remoteOf(dest));
         Files.drive.copy(paths, dest, job => {
             if (job.state === "failed")
-                drive.notify(Fill.fill(qsTr("Could not copy to %1: %2"), [label, Words.error(job.error, label)]), null);
+                drive.notify(Fill.fill(qsTrId("files.driveOverlays.couldNotCopyTo"), [label, Words.error(job.error, label)]), null);
         });
     }
 
@@ -75,15 +75,15 @@ Item {
                 return;
             const label = Files.drive.labelOf(backup.remote);
             const packed = backup.mode === "packed";
-            drive.notify(Fill.fill(qsTr("%1 backed up to %2"), [Files.baseName(backup.source), label]), {
-                "text": packed ? qsTr("Browse versions") : qsTr("Show in Drive"),
+            drive.notify(Fill.fill(qsTrId("files.driveOverlays.backedUpTo"), [Files.baseName(backup.source), label]), {
+                "text": packed ? qsTrId("files.driveOverlays.browseVersions") : qsTrId("files.driveOverlays.showInDrive"),
                 "run": () => packed ? drive.desk.menus.driveMenu.browse(backup) : drive.desk.navigate(Words.drivePath(backup.remote, backup.dest))
             });
         }
 
         function onCopied(job, label) {
             if (drive.desk.shown)
-                drive.notify(Fill.fill(qsTr("Copied %1 to %2"), [Words.files(job.totalFiles || job.files), label]), null);
+                drive.notify(Fill.fill(qsTrId("files.driveOverlays.copiedTo"), [Words.files(job.totalFiles || job.files), label]), null);
         }
     }
 

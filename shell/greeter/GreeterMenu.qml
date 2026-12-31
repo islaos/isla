@@ -15,17 +15,17 @@ ContextMenu {
 
     readonly property var choices: [
         {
-            text: qsTr("Sleep"),
+            text: qsTrId("greeter.greeterMenu.sleep"),
             glyph: Theme.glyph.sleep,
             action: () => LockPower.suspend()
         },
         {
-            text: qsTr("Restart"),
+            text: qsTrId("greeter.greeterMenu.restart"),
             glyph: Theme.glyph.restart,
             action: () => LockPower.ask("reboot")
         },
         {
-            text: qsTr("Shut down"),
+            text: qsTrId("greeter.greeterMenu.shutDown"),
             glyph: Theme.glyph.power,
             danger: true,
             action: () => LockPower.ask("poweroff")

@@ -117,7 +117,7 @@ Column {
             anchors.centerIn: parent
             size: 13
             color: Theme.inkDim
-            text: qsTr("No country matches")
+            text: qsTrId("glances.countryPicker.noCountryMatches")
             visible: picker.matches.length === 0
         }
 

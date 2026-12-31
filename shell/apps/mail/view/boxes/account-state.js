@@ -5,36 +5,36 @@
 // { glyph, title, text, fix: "accounts" | "refresh" | "", fixText } or null when the account is fine.
 function of(account) {
     if (!account || account.state === "ok") return null;
-    const email = account.email || qsTr("This account");
+    const email = account.email || qsTrId("mail.accountState.thisAccount");
     if (account.state === "reauth")
         return {
             glyph: G.accountKey,
-            title: qsTr("Sign in again"),
-            text: qsTr("%1 needs you to sign in again in Online Accounts.").arg(email),
+            title: qsTrId("mail.accountState.signInAgain"),
+            text: qsTrId("mail.accountState.needsYouToSignIn").arg(email),
             fix: "accounts",
-            fixText: qsTr("Open Online Accounts"),
+            fixText: qsTrId("mail.accountState.openOnlineAccounts"),
         };
     if (account.state === "mailOff")
         return {
             glyph: G.emailOff,
-            title: qsTr("Mail is off"),
-            text: qsTr("Mail is turned off for %1 in Online Accounts.").arg(email),
+            title: qsTrId("mail.accountState.mailIsOff"),
+            text: qsTrId("mail.accountState.mailIsTurnedOffFor").arg(email),
             fix: "accounts",
-            fixText: qsTr("Open Online Accounts"),
+            fixText: qsTrId("mail.accountState.openOnlineAccounts"),
         };
     if (account.state === "offline")
         return {
             glyph: G.wifiOff,
-            title: qsTr("Offline"),
-            text: qsTr("Showing saved mail. Isla reconnects by itself."),
+            title: qsTrId("mail.accountState.offline"),
+            text: qsTrId("mail.accountState.showingSavedMailIslaReconnects"),
             fix: "refresh",
-            fixText: qsTr("Try again"),
+            fixText: qsTrId("mail.accountState.tryAgain"),
         };
     return {
         glyph: G.alert,
-        title: qsTr("Gmail isn't answering"),
-        text: account.reason || qsTr("Isla couldn't sync %1.").arg(email),
+        title: qsTrId("mail.accountState.gmailIsntAnswering"),
+        text: account.reason || qsTrId("mail.accountState.islaCouldntSync").arg(email),
         fix: "refresh",
-        fixText: qsTr("Try again"),
+        fixText: qsTrId("mail.accountState.tryAgain"),
     };
 }

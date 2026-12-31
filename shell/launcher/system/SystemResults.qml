@@ -59,7 +59,7 @@ QtObject {
                 english: results.tileNames[t.key],
                 //: Search words of a quick toggle.
                 // i18n: not text
-                words: "toggle switch " + qsTr("toggle switch") + " " + t.key,
+                words: "toggle switch " + qsTrId("launcher.systemResults.toggleSwitch") + " " + t.key,
                 tile: t
             }))
 

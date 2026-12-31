@@ -46,7 +46,7 @@ Group {
     }
 
     Caption {
-        text: qsTr("Name")
+        text: qsTrId("control.adapterMore.name")
     }
 
     Item {
@@ -73,7 +73,7 @@ Group {
     }
 
     Caption {
-        text: qsTr("Trusted devices")
+        text: qsTrId("control.adapterMore.trustedDevices")
     }
 
     Repeater {
@@ -87,7 +87,7 @@ Group {
 
             glyph: Theme.glyph[Words.glyphKey(modelData.icon)]
             title: Names.safe(modelData.name)
-            sub: modelData.trusted ? qsTr("Connects without asking") : qsTr("Asks before it connects")
+            sub: modelData.trusted ? qsTrId("control.adapterMore.connectsWithoutAsking") : qsTrId("control.adapterMore.asksBeforeItConnects")
             checked: modelData.trusted
             focused: group.focusIndex === index + 1
             onToggled: value => modelData.trusted = value
@@ -101,7 +101,7 @@ Group {
         topPadding: 8
         bottomPadding: 12
         wrapMode: Text.WordWrap
-        text: qsTr("Devices you pair show here.")
+        text: qsTrId("control.adapterMore.devicesYouPairShowHere")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -113,7 +113,7 @@ Group {
 
         onExited: code => {
             if (code !== 0)
-                group.error = qsTr("Bluetooth did not take that name. Try a shorter one.");
+                group.error = qsTrId("control.adapterMore.bluetoothDidNotTakeThat");
         }
     }
 }

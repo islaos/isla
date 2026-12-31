@@ -20,15 +20,15 @@ Item {
 
         Kit.KeyHint {
             keys: ["Enter"] // i18n: not text
-            text: qsTr("Add")
+            text: qsTrId("calendar.quickFooter.add")
         }
         Kit.KeyHint {
             keys: ["Tab"] // i18n: not text
-            text: qsTr("More options")
+            text: qsTrId("calendar.quickFooter.moreOptions")
         }
         Kit.KeyHint {
             keys: ["Esc"] // i18n: not text
-            text: qsTr("Cancel")
+            text: qsTrId("calendar.quickFooter.cancel")
         }
     }
     Row {
@@ -40,13 +40,13 @@ Item {
             ghost: true
             small: true
             glyph: G.tune
-            text: qsTr("More options")
+            text: qsTrId("calendar.quickFooter.moreOptions")
             onClicked: foot.more()
         }
         PillButton {
             accent: true
             small: true
-            text: qsTr("Add")
+            text: qsTrId("calendar.quickFooter.add")
             opacity: foot.ready ? 1 : 0.45
             onClicked: foot.add()
         }

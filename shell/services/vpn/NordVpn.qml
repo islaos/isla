@@ -40,7 +40,7 @@ Scope {
     readonly property var recent: IslaState.vpnRecent
 
     function name(id) {
-        return id ? Nord.displayName(id) : qsTr("Fastest server");
+        return id ? Nord.displayName(id) : qsTrId("vpn.nordVpn.fastestServer");
     }
 
     function connect(id) {

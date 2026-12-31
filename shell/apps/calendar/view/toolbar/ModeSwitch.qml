@@ -8,7 +8,7 @@ Rectangle {
     id: modes
 
     required property var view
-    readonly property var options: [["agenda", qsTr("Agenda")], ["week", qsTr("Week")], ["month", qsTr("Month")]]
+    readonly property var options: [["agenda", qsTrId("calendar.modeSwitch.agenda")], ["week", qsTrId("calendar.modeSwitch.week")], ["month", qsTrId("calendar.modeSwitch.month")]]
 
     implicitWidth: row.implicitWidth + 6
     implicitHeight: 34

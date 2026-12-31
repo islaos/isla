@@ -20,7 +20,7 @@ QtObject {
     function note(keys) {
         return keys.some(k => IslaState.nixSets(k)) ? [
             {
-                header: qsTr("Set in the Nix configuration")
+                header: qsTrId("capture.captureItems.setInTheNixConfiguration")
             }
         ] : [];
     }
@@ -35,14 +35,14 @@ QtObject {
             });
         return [
             {
-                header: qsTr("Audio")
+                header: qsTrId("capture.captureItems.audio")
             },
-            pick("none", qsTr("No sound"), Theme.glyph.volumeOff), pick("mic", qsTr("Microphone"), Theme.glyph.microphone), pick("system", qsTr("System audio"), Theme.glyph.volumeHigh), pick("both", qsTr("System audio and microphone"), Theme.glyph.speakerMic, 10),
+            pick("none", qsTrId("capture.captureItems.noSound"), Theme.glyph.volumeOff), pick("mic", qsTrId("capture.captureItems.microphone"), Theme.glyph.microphone), pick("system", qsTrId("capture.captureItems.systemAudio"), Theme.glyph.volumeHigh), pick("both", qsTrId("capture.captureItems.systemAudioAndMicrophone"), Theme.glyph.speakerMic, 10),
             {
-                header: qsTr("System audio is what the speakers play.")
+                header: qsTrId("capture.captureItems.systemAudioIsWhatThe")
             },
             {
-                header: qsTr("The record keys use this too.")
+                header: qsTrId("capture.captureItems.theRecordKeysUseThis")
             }
         ].concat(note(["recordAudio"]));
     }
@@ -58,7 +58,7 @@ QtObject {
 
     function pointerItem(key) {
         return keyed(key, {
-            text: qsTr("Show the pointer"),
+            text: qsTrId("capture.captureItems.showThePointer"),
             glyph: Theme.glyph.pointer,
             checked: Capture.pointer,
             action: () => Capture.setPref(key, !Capture.pointer)
@@ -67,7 +67,7 @@ QtObject {
 
     function folderItem(key) {
         return keyed(key, {
-            text: qsTr("Save to %1").arg(Capture.folderLabel),
+            text: qsTrId("capture.captureItems.saveTo").arg(Capture.folderLabel),
             glyph: Theme.glyph.folder,
             sub: () => Folders.keys(Capture.folderKind).map(k => ({
                             text: Folders.label(Capture.folderKind, k),
@@ -84,7 +84,7 @@ QtObject {
                 separator: true
             },
             {
-                text: qsTr("Last: %1").arg(last.split("/").pop().replace(/\.[^.]+$/, "")),
+                text: qsTrId("capture.captureItems.last").arg(last.split("/").pop().replace(/\.[^.]+$/, "")),
                 glyph: recording ? Theme.glyph.recordCircle : Theme.glyph.image,
                 action: Capture.openLast
             }
@@ -97,9 +97,9 @@ QtObject {
         const folder = recording ? "recordFolder" : "captureFolder";
         return [
             {
-                header: qsTr("Delay")
+                header: qsTrId("capture.captureItems.delay")
             },
-            delayItem(0, qsTr("Off")), delayItem(3, qsTr("3 seconds")), delayItem(10, qsTr("10 seconds")),
+            delayItem(0, qsTrId("capture.captureItems.off")), delayItem(3, qsTrId("capture.captureItems.3Seconds")), delayItem(10, qsTrId("capture.captureItems.10Seconds")),
             {
                 separator: true
             },

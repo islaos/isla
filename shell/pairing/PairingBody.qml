@@ -70,7 +70,7 @@ Item {
             visible: body.words.entry > 0
             length: body.words.entry
             armed: body.armed
-            placeholder: body.words.entry === 6 ? qsTr("6 digits") : qsTr("PIN")
+            placeholder: body.words.entry === 6 ? qsTrId("pairing.pairingBody.6Digits") : qsTrId("pairing.pairingBody.pin")
             onSubmitted: body.submitted()
             onEscaped: body.declined()
             onEarly: body.early()

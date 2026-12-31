@@ -84,7 +84,7 @@ function pagedResult(rows, prefix, total, empty) {
 // The page of a paged kind at item `offset`: cb({ rows, total, error }).
 function loadAt(env, kind, arg, offset, cb) {
     const src = source(kind, arg, env.me);
-    if (!src) return Join.fail(cb, qsTr("This list doesn\u2019t page."));
+    if (!src) return Join.fail(cb, qsTrId("spotify.lists.thisListDoesntPage"));
     Join.get(
         env.api,
         { path: src.path, query: Object.assign({ limit: PAGE, offset: offset }, src.query || {}) },

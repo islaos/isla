@@ -70,22 +70,21 @@ function monthTitle(date) {
     return Dates.monthTitle(date);
 }
 
+// "6 Oct".
+const dayMonth = (date) => locale().toString(date, qsTrId("calendar.calendarDays.dMmm"));
+
 // "5 to 11 Oct 2026", or "28 Sep to 4 Oct 2026" across months.
 function weekRange(date) {
-    const wk = weekOf(date);
-    const a = wk[0];
-    const b = wk[6];
-    const end = locale().toString(b, qsTr("d MMM yyyy"));
-    if (a.getMonth() === b.getMonth()) return qsTr("%1 to %2").arg(a.getDate()).arg(end);
-    return qsTr("%1 to %2")
-        .arg(locale().toString(a, qsTr("d MMM")))
-        .arg(end);
+    const { 0: a, 6: b } = weekOf(date);
+    const end = locale().toString(b, qsTrId("calendar.calendarDays.dMmmYyyy"));
+    const start = a.getMonth() === b.getMonth() ? a.getDate() : dayMonth(a);
+    return qsTrId("calendar.calendarDays.to").arg(start).arg(end);
 }
 
 // "Tuesday, October 6" (the year when it is not this one).
 function dateLong(date, now) {
     if (!now || date.getFullYear() === now.getFullYear()) return Dates.dateLong(date);
-    return Dates.cap(locale().toString(date, qsTr("dddd, MMMM d, yyyy")));
+    return Dates.cap(locale().toString(date, qsTrId("calendar.calendarDays.ddddMmmmDYyyy")));
 }
 
 function daysBetween(from, to) {
@@ -95,19 +94,21 @@ function daysBetween(from, to) {
 // "Today", "Tomorrow", "Yesterday" or "".
 function relDay(date, now) {
     const n = daysBetween(now, date);
-    return n === 0 ? qsTr("Today") : n === 1 ? qsTr("Tomorrow") : n === -1 ? qsTr("Yesterday") : "";
+    if (n === 0) return qsTrId("calendar.calendarDays.today");
+    if (n === 1) return qsTrId("calendar.calendarDays.tomorrow");
+    return n === -1 ? qsTrId("calendar.calendarDays.yesterday") : "";
 }
 
 // A day header: { bold: "Today", rest: "· Tuesday, October 6" } or { bold: "Thursday, October 8", rest: "" }.
 function dayHead(date, now) {
     const rel = relDay(date, now);
     if (!rel) return { bold: dateLong(date, now), rest: "" };
-    return { bold: rel, rest: "· " + locale().toString(date, qsTr("dddd, MMMM d")) };
+    return { bold: rel, rest: "· " + locale().toString(date, qsTrId("calendar.calendarDays.ddddMmmmD")) };
 }
 
 // The toolbar's range title: "From 6 Oct" (agenda), the week range or the month.
 function chipTitle(mode, day) {
-    if (mode === "agenda") return qsTr("From %1").arg(locale().toString(day, qsTr("d MMM")));
+    if (mode === "agenda") return qsTrId("calendar.calendarDays.from").arg(dayMonth(day));
     return mode === "week" ? weekRange(day) : monthTitle(day);
 }
 

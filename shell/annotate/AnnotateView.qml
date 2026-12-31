@@ -131,7 +131,7 @@ Activity {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("Annotate is unavailable")
+                text: qsTrId("annotate.annotateView.annotateIsUnavailable")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold

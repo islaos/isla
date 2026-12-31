@@ -87,7 +87,7 @@ Item {
         target = menu.target;
         focusIndex = menu.how === "key" ? 0 : -1;
         if (def)
-            deck.say(Fill.fill(qsTr("%1 actions, %n item(s)", "", rows.length), [def.label]));
+            deck.say(Fill.fill(qsTrId("pill.quickActions.actionsNItemS", rows.length), [def.label]));
         Qt.callLater(() => body.card.forceActiveFocus());
     }
 

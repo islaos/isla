@@ -47,7 +47,7 @@ QtObject {
             if (started !== trash.era)
                 return;
             if (job.state !== "done") {
-                trash.failed(entry, job.error || qsTr("The file was not moved to Trash"));
+                trash.failed(entry, job.error || qsTrId("viewer.viewerTrash.theFileWasNotMoved"));
                 return;
             }
             trash.last = {

@@ -18,7 +18,7 @@ Item {
     property bool hint: false
 
     readonly property bool zoomed: port !== null && port.zoomed
-    readonly property string text: hint ? qsTr("Scroll to zoom, drag to move, 0 to fit") : Viewer.toastText
+    readonly property string text: hint ? qsTrId("viewer.viewerToast.scrollToZoomDragTo") : Viewer.toastText
     readonly property bool undo: !hint && Viewer.toastUndo
     readonly property bool shown: timer.running && text !== ""
 
@@ -113,7 +113,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: toast.undo
             glyph: Theme.glyph.undo
-            text: qsTr("Undo")
+            text: qsTrId("viewer.viewerToast.undo")
             hint: "Ctrl+Z" // i18n: not text
             onClicked: Viewer.undo()
         }

@@ -27,8 +27,8 @@ Scope {
                 commands.say(err, true);
                 return;
             }
-            const saved = episode ? qsTr("Saved to Your Episodes") : qsTr("Saved to Liked Songs");
-            const removed = episode ? qsTr("Removed from Your Episodes") : qsTr("Removed from Liked Songs");
+            const saved = episode ? qsTrId("spotify.likeToggle.savedToYourEpisodes") : qsTrId("spotify.likeToggle.savedToLikedSongs");
+            const removed = episode ? qsTrId("spotify.likeToggle.removedFromYourEpisodes") : qsTrId("spotify.likeToggle.removedFromLikedSongs");
             const glyph = episode ? (want ? "bookmark" : "bookmarkOutline") : (want ? "heart" : "heartOutline");
             commands.say(want ? saved : removed, want ? "ok" : "info", glyph, 2400);
         });

@@ -87,7 +87,7 @@ Rectangle {
         HeroLine {
             visible: hero.event.invite
             glyph: G.email
-            text: qsTr("Invite from %1, no reply yet").arg(Copy.host(hero.event))
+            text: qsTrId("calendar.detailHero.inviteFromNoReplyYet").arg(Copy.host(hero.event))
             accent: true
         }
     }

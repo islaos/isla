@@ -43,7 +43,7 @@ Singleton {
             data = null;
         }
         if (!data) {
-            error = qsTr("Could not reach the place search. Check the connection and try again.");
+            error = qsTrId("location.places.couldNotReachThePlace");
             return;
         }
         results = (data.results ?? []).map(r => ({
@@ -53,7 +53,7 @@ Singleton {
                     longitude: r.longitude
                 }));
         if (results.length === 0)
-            error = qsTr("No place called %1. Try the nearest city.").arg(query);
+            error = qsTrId("location.places.noPlaceCalledTryThe").arg(query);
     }
 
     function reset() {

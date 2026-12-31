@@ -72,12 +72,12 @@ Singleton {
                 until: until
             },
             dwell: 5000,
-            spoken: Fill.fill(qsTr("%1 is blocked until %2"), [app.name, until])
+            spoken: Fill.fill(qsTrId("focus.focusGuard.isBlockedUntil"), [app.name, until])
         }, {
             key: "focusblock",
             glyph: Theme.glyph.focus,
             icon: "",
-            title: qsTr("%1 is blocked").arg(app.name),
+            title: qsTrId("focus.focusGuard.isBlocked").arg(app.name),
             open: () => deck.open({
                     key: "focus",
                     id: "focus",

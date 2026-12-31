@@ -82,7 +82,7 @@ Block {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width
                     visible: tile.loading
-                    label: qsTr("Loading")
+                    label: qsTrId("glances.tileFrame.loading")
                 }
             }
 

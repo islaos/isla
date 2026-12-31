@@ -5,7 +5,7 @@ target_include_directories(translatortest PRIVATE ../src)
 target_link_libraries(translatortest PRIVATE Qt6::Core Qt6::Qml Qt6::Test)
 add_dependencies(translatortest islai18n)
 
-qt_add_lrelease(translatortest TS_FILES data/isla_xx.ts QM_FILES_OUTPUT_VARIABLE testQm)
+qt_add_lrelease(translatortest TS_FILES data/isla_en.ts data/isla_xx.ts OPTIONS -idbased QM_FILES_OUTPUT_VARIABLE testQm)
 target_compile_definitions(translatortest PRIVATE
     ISLA_I18N_BUILD_QML="${CMAKE_BINARY_DIR}"
     ISLA_I18N_DATA="${CMAKE_CURRENT_SOURCE_DIR}/data"

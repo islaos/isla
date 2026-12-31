@@ -9,7 +9,7 @@ import qs.services.system
 // IslaState.trackPeek is on. Never an ear, never kept in Pending.
 GlanceDef {
     name: "peek" // i18n: not text
-    label: qsTr("Track")
+    label: qsTrId("glances.peekGlance.track")
     glyph: Theme.glyph.music
     bubbleable: false
     hideable: false
@@ -29,20 +29,20 @@ GlanceDef {
     function actions(entry) {
         const rows = [
             {
-                label: Media.playing ? qsTr("Pause") : qsTr("Play"),
+                label: Media.playing ? qsTrId("glances.peekGlance.pause") : qsTrId("glances.peekGlance.play"),
                 glyph: Media.playing ? Theme.glyph.pause : Theme.glyph.play,
                 keep: true,
                 run: () => Media.togglePlaying()
             },
             {
-                label: qsTr("Next"),
+                label: qsTrId("glances.peekGlance.next"),
                 glyph: Theme.glyph.next,
                 run: () => Media.next()
             }
         ];
         if (Media.canLike)
             rows.push({
-                label: Media.liked ? qsTr("Liked") : qsTr("Like"),
+                label: Media.liked ? qsTrId("glances.peekGlance.liked") : qsTrId("glances.peekGlance.like"),
                 glyph: String.fromCodePoint(Media.liked ? 0xF02D1 : 0xF02D5),
                 on: Media.liked,
                 keep: true,

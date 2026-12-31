@@ -1,0 +1,14 @@
+{
+  "camera.cameraNotice.cameraBusy": "Camera busy",
+  "camera.cameraNotice.cameraUnavailable": "Camera unavailable",
+  "camera.cameraNotice.closeTheAppUsingIt": "Close the app using it. Trying again.",
+  "camera.cameraNotice.noCamera": "No camera",
+  "camera.cameraNotice.noCameraFound": "No camera found",
+  "camera.cameraNotice.plugOneInAndIt": "Plug one in and it shows here.",
+  "camera.cameraNotice.starting": "Starting",
+  "camera.cameraNotice.startingCamera": "Starting camera",
+  "camera.cameraPill.cameraSettings": "Camera settings",
+  "camera.cameraPill.closeCamera": "Close camera",
+  "camera.cameraPill.mirrorPicture": "Mirror picture",
+  "camera.cameraPill.nextShape": "Next shape"
+}

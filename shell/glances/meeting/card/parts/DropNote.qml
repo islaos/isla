@@ -30,13 +30,13 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             size: 12
             color: Theme.danger
-            text: drop.invite ? qsTr("Reply No") : qsTr("Can't go")
+            text: drop.invite ? qsTrId("glances.dropNote.replyNo") : qsTrId("glances.dropNote.cantGo")
         }
         CalText {
             anchors.verticalCenter: parent.verticalCenter
             size: 12
             color: Theme.inkFaint
-            text: qsTr("· note")
+            text: qsTrId("glances.dropNote.note")
         }
     }
     Flow {

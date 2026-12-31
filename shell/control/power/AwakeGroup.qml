@@ -41,7 +41,7 @@ Group {
     SwitchRow {
         glyph: Theme.glyph.coffee
         glyphColor: KeepAwake.on ? Theme.accent : Theme.ink
-        title: qsTr("Keep awake")
+        title: qsTrId("control.awakeGroup.keepAwake")
         sub: KeepAwake.on ? Words.awakeLine(left.minutes) : Words.awakeOffLine(Session.islaLocker !== "" ? IdleSettings.lockAfter : 0)
         checked: KeepAwake.on
         focused: group.focusIndex === 0
@@ -57,7 +57,7 @@ Group {
             x: 12
             anchors.verticalCenter: parent.verticalCenter
             //: Header of a row of durations: "keep awake for"
-            text: qsTr("For")
+            text: qsTrId("control.awakeGroup.for")
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
@@ -72,8 +72,8 @@ Group {
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
             activeFocusOnTab: false
-            label: qsTr("Keep awake for")
-            options: [[30, qsTr("30 min")], [60, qsTr("%1 h").arg(1)], [120, qsTr("%1 h").arg(2)], [0, qsTr("Until I turn it off")]]
+            label: qsTrId("control.awakeGroup.keepAwakeFor")
+            options: [[30, qsTrId("control.awakeGroup.30Min")], [60, qsTrId("control.awakeGroup.h").arg(1)], [120, qsTrId("control.awakeGroup.h").arg(2)], [0, qsTrId("control.awakeGroup.untilITurnItOff")]]
             current: KeepAwake.minutes
             focused: group.focusIndex === 1
             onPicked: value => KeepAwake.choose(value)

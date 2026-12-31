@@ -22,11 +22,11 @@ Group {
     signal exceptionWanted(var game)
 
     Caption {
-        text: qsTr("Running now")
+        text: qsTrId("settings.runningGroup.runningNow")
     }
 
     Hint {
-        text: Games.running.length === 0 ? qsTr("No game is running. Games launched from Steam show here while they run.") : ""
+        text: Games.running.length === 0 ? qsTrId("settings.runningGroup.noGameIsRunningGames") : ""
     }
 
     Repeater {
@@ -47,7 +47,7 @@ Group {
 
             PillButton {
                 small: true
-                text: row.excepted ? qsTr("Edit exception") : qsTr("Add exception")
+                text: row.excepted ? qsTrId("settings.runningGroup.editException") : qsTrId("settings.runningGroup.addException")
                 focused: group.focusAt === row.index
                 onClicked: group.exceptionWanted(row.modelData)
             }

@@ -15,7 +15,7 @@ Column {
 
     Text {
         width: head.width
-        text: head.thread.subject || qsTr("(no subject)")
+        text: head.thread.subject || qsTrId("mail.readerHead.noSubject")
         wrapMode: Text.Wrap
         maximumLineCount: 3
         elide: Text.ElideRight
@@ -51,7 +51,7 @@ Column {
                     id: label
 
                     anchors.centerIn: parent
-                    text: chip.modelData === "Important" && chip.index === 0 && head.thread.important ? qsTr("Important") : chip.modelData // i18n: not text
+                    text: chip.modelData === "Important" && chip.index === 0 && head.thread.important ? qsTrId("mail.readerHead.important") : chip.modelData // i18n: not text
                     textFormat: Text.PlainText
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(11.5)
@@ -65,7 +65,7 @@ Column {
             verticalAlignment: Text.AlignVCenter
             visible: head.count > 1
             leftPadding: head.chips.length ? 4 : 0
-            text: qsTr("%n messages", "", head.count)
+            text: qsTrId("mail.readerHead.nMessages", head.count)
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)

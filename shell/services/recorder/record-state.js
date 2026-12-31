@@ -3,14 +3,14 @@
 .import "../text/names.js" as Names
 
 // The shell's own reasons: kept in English in the note, translated when shown.
-const NO_REGION = QT_TR_NOOP("Could not select a region");
-const NO_MONITOR = QT_TR_NOOP("No monitor to record");
-const NOT_STARTED = QT_TR_NOOP("Could not start recording");
-const ENDED = QT_TR_NOOP("The recording ended");
+const NO_REGION = QT_TRID_NOOP("recorder.recordState.couldNotSelectARegion");
+const NO_MONITOR = QT_TRID_NOOP("recorder.recordState.noMonitorToRecord");
+const NOT_STARTED = QT_TRID_NOOP("recorder.recordState.couldNotStartRecording");
+const ENDED = QT_TRID_NOOP("recorder.recordState.theRecordingEnded");
 
 // The recorder's own last line stays as it came.
 function said(error) {
-    return [NO_REGION, NO_MONITOR, NOT_STARTED, ENDED].includes(error) ? qsTr(error) : error;
+    return [NO_REGION, NO_MONITOR, NOT_STARTED, ENDED].includes(error) ? qsTrId(error) : error;
 }
 
 function parse(text) {
@@ -36,12 +36,14 @@ function infoOf(s, audios) {
 // "DP-2, with system audio", "Region on DP-2, with mic".
 function line(info) {
     const where = info.region
-        ? qsTr("Region on %1").replace("%1", () => Names.isolate(info.monitor, qsTr("a monitor")))
-        : Names.safe(info.monitor, qsTr("Monitor"));
+        ? qsTrId("recorder.recordState.regionOn").replace("%1", () =>
+              Names.isolate(info.monitor, qsTrId("recorder.recordState.aMonitor"))
+          )
+        : Names.safe(info.monitor, qsTrId("recorder.recordState.monitor"));
     const sentences = {
-        mic: qsTr("%1, with mic"),
-        system: qsTr("%1, with system audio"),
-        both: qsTr("%1, with system audio and mic"),
+        mic: qsTrId("recorder.recordState.withMic"),
+        system: qsTrId("recorder.recordState.withSystemAudio"),
+        both: qsTrId("recorder.recordState.withSystemAudioAndMic"),
     };
     return (sentences[info.audio] ?? "%1").replace("%1", () => where);
 }

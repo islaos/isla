@@ -91,7 +91,7 @@ Rectangle {
                 dim: true
                 tint: block.copied ? Theme.success : Theme.inkDim
                 glyph: block.copied ? CalGlyph.check : CalGlyph.copy
-                label: qsTr("Copy link")
+                label: qsTrId("glances.roomBlock.copyLink")
                 onClicked: {
                     Calendar.copyLink(block.event.id);
                     block.copied = true;
@@ -117,7 +117,7 @@ Rectangle {
                 size: 11.5
                 color: Theme.inkFaint
                 elide: Text.ElideRight
-                text: qsTr("Opens in the browser as %1").arg(block.event ? block.event.account || "" : "")
+                text: qsTrId("glances.roomBlock.opensInTheBrowserAs").arg(block.event ? block.event.account || "" : "")
             }
         }
     }

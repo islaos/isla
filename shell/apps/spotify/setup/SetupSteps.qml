@@ -11,15 +11,15 @@ Column {
     Repeater {
         model: [
             {
-                text: qsTr("Create an app in the Spotify dashboard with <b>Web API</b> ticked."),
+                text: qsTrId("spotify.setupSteps.createAnAppInThe"),
                 code: ""
             },
             {
-                text: qsTr("Add the redirect URI below to the app."),
+                text: qsTrId("spotify.setupSteps.addTheRedirectUriBelow"),
                 code: ""
             },
             {
-                text: qsTr("Save its client ID in the file below as"),
+                text: qsTrId("spotify.setupSteps.saveItsClientIdIn"),
                 code: "{\"client_id\": \"\u2026\"}" // i18n: not text
             }
         ]

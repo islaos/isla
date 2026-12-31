@@ -25,7 +25,7 @@ GlanceCard {
     readonly property string where: home !== "" && Notes.file.startsWith(home + "/") ? "~" + Notes.file.slice(home.length) : Notes.file
     // "Saved as you type" only while that is true: a failed save says it
     // is not saved, an unreadable file that it could not be read.
-    readonly property string headLine: Notes.error === "" ? qsTr("Saved as you type") : Notes.dirty ? qsTr("Not saved") : qsTr("Could not read the note")
+    readonly property string headLine: Notes.error === "" ? qsTrId("glances.notesCard.savedAsYouType") : Notes.dirty ? qsTrId("glances.notesCard.notSaved") : qsTrId("glances.notesCard.couldNotReadTheNote")
 
     implicitWidth: 440
     implicitHeight: column.implicitHeight + 16 + 12
@@ -53,7 +53,7 @@ GlanceCard {
             ControlHead {
                 width: parent.width
                 glyph: Theme.glyph.noteText
-                title: qsTr("Scratchpad")
+                title: qsTrId("glances.notesCard.scratchpad")
                 sub: card.headLine + ", " + card.where
                 back: card.fromPanel
                 backLabel: card.backLabel
@@ -96,10 +96,10 @@ GlanceCard {
 
         Control.RoundButton {
             glyph: Theme.glyph.copy
-            label: qsTr("Copy all")
+            label: qsTrId("glances.notesCard.copyAll")
             onClicked: {
                 Notes.flush();
-                Clipboard.copyText(Notes.text, () => toast.show(qsTr("Copied")));
+                Clipboard.copyText(Notes.text, () => toast.show(qsTrId("glances.notesCard.copied")));
             }
         }
     }

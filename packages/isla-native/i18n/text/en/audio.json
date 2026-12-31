@@ -1,0 +1,9 @@
+{
+  "audio.audio.lineIn": "Line in",
+  "audio.audio.lineOut": "Line out",
+  "audio.audio.onboardAudio": "onboard audio",
+  "audio.audio.virtualDevice": "Virtual device",
+  "audio.cards.noProfile": "No profile",
+  "audio.cards.pipewireDidNotTakeThat": "PipeWire did not take that profile.",
+  "audio.cards.soundCardsAreUnavailable": "Sound cards are unavailable."
+}

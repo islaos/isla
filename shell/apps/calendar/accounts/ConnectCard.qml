@@ -118,7 +118,7 @@ CardFrame {
         visible: card.step === "scan"
         glyph: Icons.loading
         spin: true
-        title: qsTr("Looking for Google accounts…")
+        title: qsTrId("calendar.connectCard.lookingForGoogleAccounts")
     }
     WaitingStep {
         width: parent.width

@@ -40,7 +40,7 @@ Item {
             clickable: false
             outline: true
             glyph: bar.ics ? G.rss : G.lock
-            text: bar.ics ? qsTr("Read only (ICS)") : qsTr("Read only")
+            text: bar.ics ? qsTrId("calendar.heroActions.readOnlyIcs") : qsTrId("calendar.heroActions.readOnly")
         }
     }
     Row {
@@ -55,7 +55,7 @@ Item {
             dim: true
             glyph: G.pencil
             glyphSize: 15
-            label: qsTr("Edit (E)")
+            label: qsTrId("calendar.heroActions.editE")
             onClicked: bar.view.edit()
         }
         CircleButton {
@@ -64,7 +64,7 @@ Item {
             dim: true
             glyph: G.trash
             glyphSize: 15
-            label: qsTr("Delete (Del)")
+            label: qsTrId("calendar.heroActions.deleteDel")
             onClicked: bar.view.remove()
         }
         CircleButton {
@@ -74,7 +74,7 @@ Item {
             dim: true
             glyph: G.dots
             glyphSize: 15
-            label: qsTr("More actions")
+            label: qsTrId("calendar.heroActions.moreActions")
             onClicked: bar.more(moreButton)
         }
         CircleButton {
@@ -83,7 +83,7 @@ Item {
             dim: true
             glyph: G.close
             glyphSize: 15
-            label: qsTr("Close (Esc)")
+            label: qsTrId("calendar.heroActions.closeEsc")
             onClicked: bar.view.closePane()
         }
     }

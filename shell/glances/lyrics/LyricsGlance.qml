@@ -9,7 +9,7 @@ import qs.services.system
 // cards hold while on screen). Its quick actions are the bubble ones.
 GlanceDef {
     name: "lyrics" // i18n: not text
-    label: qsTr("Lyrics")
+    label: qsTrId("glances.lyricsGlance.lyrics")
     glyph: Theme.glyph.formatQuoteOpen
     available: Media.lyricsAvailable
     row: Component {

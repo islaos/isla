@@ -31,7 +31,7 @@ function setDefault(panel, store, accountId) {
     panel.defMenu = false;
     store.setDefault(accountId);
     const a = store.account(accountId);
-    if (panel.inApp && a) panel.view.toast(qsTr("New events go to %1").arg(a.label));
+    if (panel.inApp && a) panel.view.toast(qsTrId("calendar.panelActions.newEventsGoTo").arg(a.label));
 }
 
 function menuAction(panel, store, a, what) {

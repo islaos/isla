@@ -46,7 +46,7 @@ Rectangle {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
-            text: glassArea.controller.url === "" ? qsTr("Pick a scanner") : qsTr("Put the page on the glass, then Preview to see it or Scan to keep it")
+            text: glassArea.controller.url === "" ? qsTrId("files.scanGlass.pickAScanner") : qsTrId("files.scanGlass.putThePageOnThe")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
@@ -76,7 +76,7 @@ Rectangle {
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: glassArea.controller.saving ? qsTr("Saving") : (glassArea.controller.previewing ? qsTr("Previewing") : qsTr("Scanning page %1").arg(glassArea.controller.pages.length + 1))
+                text: glassArea.controller.saving ? qsTrId("files.scanGlass.saving") : (glassArea.controller.previewing ? qsTrId("files.scanGlass.previewing") : qsTrId("files.scanGlass.scanningPage").arg(glassArea.controller.pages.length + 1))
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold
@@ -101,7 +101,7 @@ Rectangle {
             id: glassLabel
 
             anchors.centerIn: parent
-            text: glassArea.controller.shownPage >= 0 ? qsTr("Page %1").arg(glassArea.controller.shownPage + 1) : qsTr("Preview")
+            text: glassArea.controller.shownPage >= 0 ? qsTrId("files.scanGlass.page").arg(glassArea.controller.shownPage + 1) : qsTrId("files.scanGlass.preview")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.weight: Font.Bold

@@ -42,7 +42,7 @@ Item {
             hover.idle.endFlash();
             hover.idle.hoverWoke = true;
             d.home.set("expanded");
-            d.say(qsTr("Expanded pill"));
+            d.say(qsTrId("pill.idleHover.expandedPill"));
         }
     }
 

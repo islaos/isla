@@ -46,13 +46,13 @@ Item {
     // The hint, as styled text: the sunset one ends in the link.
     readonly property string hintText: {
         if (mode === "manual")
-            return qsTr("Stays as you set it until you turn it off.");
-        const link = " <a href=\"location\">" + qsTr("Change location") + "</a>"; // i18n: not text
+            return qsTrId("control.scheduleDetail.staysAsYouSetIt");
+        const link = " <a href=\"location\">" + qsTrId("control.scheduleDetail.changeLocation") + "</a>"; // i18n: not text
         if (!NightLight.hasPlace)
-            return qsTr("Sunset to sunrise needs your location, which is not known yet.") + link;
+            return qsTrId("control.scheduleDetail.sunsetToSunriseNeedsYour") + link;
         if (!night)
-            return qsTr("The sun does not set or rise here today.") + link;
-        const times = NightLight.place !== "" ? qsTr("Sunset %1, sunrise %2 in %3, eased over 30 min.") : qsTr("Sunset %1, sunrise %2, eased over 30 min.");
+            return qsTrId("control.scheduleDetail.theSunDoesNotSet") + link;
+        const times = NightLight.place !== "" ? qsTrId("control.scheduleDetail.sunsetSunriseInEasedOver") : qsTrId("control.scheduleDetail.sunsetSunriseEasedOver30");
         const hint = times.arg(hm(night[0])).arg(hm(night[1]));
         return (NightLight.place !== "" ? hint.arg(escaped(NightLight.place)) : hint) + link;
     }
@@ -124,7 +124,7 @@ Item {
         TimeField {
             id: from
 
-            label: qsTr("From")
+            label: qsTrId("control.scheduleDetail.from")
             value: NightLight.from
             focused: detail.focusIndex === 0
             onPicked: hm => NightLight.setTime("from", hm)
@@ -133,7 +133,7 @@ Item {
         TimeField {
             id: to
 
-            label: qsTr("To")
+            label: qsTrId("control.scheduleDetail.to")
             value: NightLight.to
             focused: detail.focusIndex === 1
             onPicked: hm => NightLight.setTime("to", hm)

@@ -38,7 +38,7 @@ Item {
         anchors.left: box.right
         anchors.leftMargin: 10
         anchors.verticalCenter: parent.verticalCenter
-        text: qsTr("Do this for every conflict in this job")
+        text: qsTrId("files.conflictApplyAll.doThisForEveryConflict")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.ink

@@ -32,7 +32,7 @@ Flow {
         size: 26
         glyph: G.calBlank
         dashed: !chips.parsed || !chips.parsed.day
-        text: chips.parsed && chips.parsed.day ? chips.dayText(chips.parsed.day) : qsTr("day")
+        text: chips.parsed && chips.parsed.day ? chips.dayText(chips.parsed.day) : qsTrId("calendar.quickChips.day")
         clickable: dashed
         onClicked: chips.missing()
     }
@@ -41,7 +41,7 @@ Flow {
         glyph: G.clock
         numeric: true
         dashed: !chips.parsed || (!chips.parsed.allDay && !chips.parsed.start)
-        text: !chips.parsed ? qsTr("time") : chips.parsed.allDay ? qsTr("All day") : chips.parsed.start ? Dates.hm(new Date(2000, 0, 1, chips.parsed.start[0], chips.parsed.start[1])) + " · " + Dates.dur(chips.parsed.min) : qsTr("time")
+        text: !chips.parsed ? qsTrId("calendar.quickChips.time") : chips.parsed.allDay ? qsTrId("calendar.quickChips.allDay") : chips.parsed.start ? Dates.hm(new Date(2000, 0, 1, chips.parsed.start[0], chips.parsed.start[1])) + " · " + Dates.dur(chips.parsed.min) : qsTrId("calendar.quickChips.time")
         clickable: dashed
         onClicked: chips.missing()
     }
@@ -53,7 +53,7 @@ Flow {
         dot: chips.calendar ? chips.calendar.color : "transparent"
         text: chips.calendar ? chips.calendar.name : ""
         mark: chips.marks && chips.account ? chips.account.glyph : ""
-        tag: chips.calendarIsDefault ? qsTr("default") : ""
+        tag: chips.calendarIsDefault ? qsTrId("calendar.quickChips.default") : ""
         onClicked: chips.pickCalendar(calChip)
     }
     Chip {

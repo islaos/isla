@@ -24,7 +24,7 @@ Item {
     visible: opacity > 0.01
     enabled: shown
     Accessible.role: Accessible.Button
-    Accessible.name: qsTr("Back to the current line")
+    Accessible.name: qsTrId("spotify.followChip.backToTheCurrentLine")
 
     Behavior on y {
         NumberAnimation {
@@ -74,7 +74,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("Back to the current line")
+            text: qsTrId("spotify.followChip.backToTheCurrentLine")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.ink

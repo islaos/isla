@@ -20,7 +20,7 @@ Guides by subject: how to work on Isla, how it is built, and the decisions behin
 - [Areas and CI](areas/README.md): core, site and storybook.
 - [Plugins](plugins/README.md): writing, installing and configuring one, the
   [helper protocol](plugins/protocol.md) and the [design](plugins/design.md).
-- [Translating](i18n/README.md): catalogs, marking text and the text gate.
+- [Translating](i18n/README.md): the text files, adding a language and the text gate.
 
 ## Features
 

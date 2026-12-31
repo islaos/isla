@@ -13,11 +13,11 @@ Column {
     StepHead {
         width: parent.width
         glyph: Icons.accountAlert
-        title: qsTr("No Google account in Online Accounts")
+        title: qsTrId("calendar.noneStep.noGoogleAccountInOnline")
     }
     BodyText {
         width: parent.width
-        text: qsTr("Add your account there (Gmail or Google Workspace) and leave Calendar on. Isla notices on its own when it shows up.")
+        text: qsTrId("calendar.noneStep.addYourAccountThereGmail")
     }
     Row {
         spacing: 8
@@ -25,13 +25,13 @@ Column {
         ActionButton {
             accent: true
             glyph: Icons.openInNew
-            text: qsTr("Open Online Accounts")
+            text: qsTrId("calendar.noneStep.openOnlineAccounts")
             keyCap: "Enter" // i18n: not text
             onClicked: none.openGoa()
         }
         ActionButton {
             ghost: true
-            text: qsTr("Look again")
+            text: qsTrId("calendar.noneStep.lookAgain")
             onClicked: none.scan()
         }
     }

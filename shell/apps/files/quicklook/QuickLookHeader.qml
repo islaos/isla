@@ -72,7 +72,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: header.controller.current !== null && !header.controller.onDrive
             accent: true
-            text: header.controller.appName !== "" ? qsTr("Open in %1").arg(header.controller.appName) : qsTr("Open")
+            text: header.controller.appName !== "" ? qsTrId("files.quickLookHeader.openIn").arg(header.controller.appName) : qsTrId("files.quickLookHeader.open")
             onClicked: header.openClicked()
         }
 
@@ -80,7 +80,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 34
             glyph: FileIcons.close
-            label: qsTr("Close")
+            label: qsTrId("files.quickLookHeader.close")
             onClicked: header.closeClicked()
         }
     }

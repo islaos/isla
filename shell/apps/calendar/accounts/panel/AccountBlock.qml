@@ -93,7 +93,7 @@ Rectangle {
                 glyph: Icons.calMultiple
                 glyphColor: Theme.accent
                 face: Theme.accentTint
-                text: qsTr("<font color=\"%1\"><b>Calendars merged.</b></font> %2's events join the same list, with a subtle account icon.").arg(Theme.ink).arg(block.account.label)
+                text: qsTrId("calendar.accountBlock.fontColorBCalendarsMerged").arg(Theme.ink).arg(block.account.label)
             }
         }
     }
@@ -109,23 +109,23 @@ Rectangle {
         items: [
             {
                 glyph: Icons.star,
-                text: qsTr("Set as default for new events"),
+                text: qsTrId("calendar.accountBlock.setAsDefaultForNew"),
                 checked: block.account.isDefault
             },
             {
                 glyph: Icons.login,
-                text: qsTr("Sign in again")
+                text: qsTrId("calendar.accountBlock.signInAgain")
             },
             {
                 glyph: Icons.openInNew,
-                text: qsTr("Open Online Accounts")
+                text: qsTrId("calendar.accountBlock.openOnlineAccounts")
             },
             {
                 separator: true
             },
             {
                 glyph: Icons.accountRemove,
-                text: qsTr("Disconnect from Isla"),
+                text: qsTrId("calendar.accountBlock.disconnectFromIsla"),
                 danger: true
             }
         ]

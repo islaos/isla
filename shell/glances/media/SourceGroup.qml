@@ -13,7 +13,7 @@ Group {
     signal opened
 
     Caption {
-        text: qsTr("Playing now")
+        text: qsTrId("glances.sourceGroup.playingNow")
     }
 
     Repeater {

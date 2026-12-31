@@ -50,17 +50,17 @@ Column {
 
             FooterButton {
                 glyph: Theme.glyph.sleep
-                label: qsTr("Sleep")
+                label: qsTrId("lock.lockFooter.sleep")
                 onClicked: LockPower.suspend()
             }
             FooterButton {
                 glyph: Theme.glyph.restart
-                label: qsTr("Restart")
+                label: qsTrId("lock.lockFooter.restart")
                 onClicked: LockPower.ask("reboot")
             }
             FooterButton {
                 glyph: Theme.glyph.power
-                label: qsTr("Shut down")
+                label: qsTrId("lock.lockFooter.shutDown")
                 onClicked: LockPower.ask("poweroff")
             }
         }

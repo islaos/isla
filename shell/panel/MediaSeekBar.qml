@@ -118,6 +118,6 @@ Item {
         onReleased: event => bar.seek(at(event.x))
 
         Accessible.role: Accessible.Slider
-        Accessible.name: qsTr("Playback position")
+        Accessible.name: qsTrId("panel.mediaSeekBar.playbackPosition")
     }
 }

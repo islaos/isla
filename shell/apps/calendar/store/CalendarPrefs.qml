@@ -17,7 +17,7 @@ QtObject {
         pref("default", accountId);
         const a = store.account(accountId);
         if (a)
-            store.saved(qsTr("New events go to %1").arg(a.label));
+            store.saved(qsTrId("calendar.calendarPrefs.newEventsGoTo").arg(a.label));
     }
 
     function setHidden(accountId, hidden) {
@@ -27,7 +27,7 @@ QtObject {
         pref("hidden", ids);
         const a = store.account(accountId);
         if (a && hidden)
-            store.saved(qsTr("%1 hidden in Isla").arg(a.label));
+            store.saved(qsTrId("calendar.calendarPrefs.hiddenInIsla").arg(a.label));
     }
 
     function setCalendarVisible(calendarId, visible) {

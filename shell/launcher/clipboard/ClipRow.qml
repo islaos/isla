@@ -83,13 +83,13 @@ Item {
 
         ClipButton {
             glyph: Theme.glyph.keptOpen
-            label: row.entry.pinned ? qsTr("Unpin") : qsTr("Pin", "keep a clipboard item")
+            label: row.entry.pinned ? qsTrId("launcher.clipRow.unpin") : qsTrId("launcher.clipRow.pin")
             lit: row.entry.pinned
             onClicked: Clipboard.togglePin(row.entry)
         }
         ClipButton {
             glyph: Theme.glyph.deleteOutline
-            label: qsTr("Delete")
+            label: qsTrId("launcher.clipRow.delete")
             onClicked: Clipboard.remove(row.entry)
         }
     }

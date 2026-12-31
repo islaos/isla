@@ -55,7 +55,7 @@ Loader {
             leftPadding: 30 + slot.agenda.clock.column
             topPadding: 6
             bottomPadding: 10
-            text: Days.sameDay(slot.modelData.day, slot.rowNow) ? qsTr("Nothing scheduled today") : qsTr("Nothing scheduled")
+            text: Days.sameDay(slot.modelData.day, slot.rowNow) ? qsTrId("calendar.agendaSlot.nothingScheduledToday") : qsTrId("calendar.agendaSlot.nothingScheduled")
             font.family: Theme.font
             font.pointSize: Theme.pt(12.5)
             color: Theme.inkFaint

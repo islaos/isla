@@ -36,7 +36,7 @@ Item {
             tnum: true
             color: Theme.inkDim
             visible: !body.done
-            text: body.running ? qsTr("ends at %1").arg(Fmt.hm(new Date(Date.now() + TimerService.remaining))) : qsTr("paused")
+            text: body.running ? qsTrId("glances.timerRun.endsAt").arg(Fmt.hm(new Date(Date.now() + TimerService.remaining))) : qsTrId("glances.timerRun.paused")
         }
         Column {
             spacing: 3
@@ -45,13 +45,13 @@ Item {
             Label {
                 size: 19
                 bold: true
-                text: qsTr("%1 done").arg(TimerService.label)
+                text: qsTrId("glances.timerRun.done").arg(TimerService.label)
             }
             Label {
                 size: 12.5
                 tnum: true
                 color: Theme.inkDim
-                text: qsTr("%1 finished at %2").arg(Fmt.clock(TimerService.duration / 1000)).arg(Fmt.hm(TimerService.doneAt))
+                text: qsTrId("glances.timerRun.finishedAt").arg(Fmt.clock(TimerService.duration / 1000)).arg(Fmt.hm(TimerService.doneAt))
             }
         }
         Row {
@@ -63,7 +63,7 @@ Item {
                 size: "lg"
                 round: true
                 accent: true
-                label: body.running ? qsTr("Pause") : qsTr("Resume")
+                label: body.running ? qsTrId("glances.timerRun.pause") : qsTrId("glances.timerRun.resume")
                 glyph: String.fromCodePoint(body.running ? 0xF03E4 : 0xF040A)
                 onClicked: TimerService.togglePause()
             }
@@ -71,14 +71,14 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 size: "pill"
                 glyph: String.fromCodePoint(0xF0415)
-                text: qsTr("+1 min")
+                text: qsTrId("glances.timerRun.1Min")
                 onClicked: TimerService.addMinute()
             }
             PillButton {
                 anchors.verticalCenter: parent.verticalCenter
                 size: "lg"
                 round: true
-                label: qsTr("Reset")
+                label: qsTrId("glances.timerRun.reset")
                 glyph: String.fromCodePoint(0xF0709)
                 onClicked: TimerService.reset()
             }
@@ -91,13 +91,13 @@ Item {
                 size: "pill"
                 accent: true
                 glyph: String.fromCodePoint(0xF04DB)
-                text: qsTr("Stop")
+                text: qsTrId("glances.timerRun.stop")
                 onClicked: TimerService.stopAlarm()
             }
             PillButton {
                 size: "pill"
                 glyph: String.fromCodePoint(0xF0415)
-                text: qsTr("+1 min")
+                text: qsTrId("glances.timerRun.1Min")
                 onClicked: TimerService.addMinute()
             }
         }

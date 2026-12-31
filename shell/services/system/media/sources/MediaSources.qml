@@ -26,7 +26,7 @@ Singleton {
     }
 
     function titleOf(source) {
-        return Demo.hidesMusic ? qsTr("Now playing") : source.title;
+        return Demo.hidesMusic ? qsTrId("system.mediaSources.nowPlaying") : source.title;
     }
 
     // Goes to what the island shows as playing; false when it is nowhere.

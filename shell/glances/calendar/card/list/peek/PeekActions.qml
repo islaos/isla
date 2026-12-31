@@ -26,14 +26,14 @@ Item {
             size: "sm"
             look: root.soon ? "accent" : ""
             glyph: CalGlyph.video
-            text: qsTr("Join")
+            text: qsTrId("glances.peekActions.join")
             onClicked: Calendar.join(root.event.id)
         }
         CalButton {
             visible: Fmt.isMeet(root.event)
             size: "sm"
             glyph: CalGlyph.copy
-            text: qsTr("Copy link")
+            text: qsTrId("glances.peekActions.copyLink")
             onClicked: Calendar.copyLink(root.event.id)
         }
         Item {
@@ -44,7 +44,7 @@ Item {
             size: "sm"
             look: "ghost"
             pad: 9
-            text: qsTr("Details")
+            text: qsTrId("glances.peekActions.details")
             tail: CalGlyph.chevronRight
             onClicked: Calendar.openEvent(root.event.id)
         }

@@ -78,7 +78,7 @@ Column {
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
             small: true
-            text: qsTr("Remove")
+            text: qsTrId("settings.exceptionCard.remove")
             focused: card.focusAt === 1
             onClicked: card.removed()
         }
@@ -89,8 +89,8 @@ Column {
 
         x: 12
         width: parent.width - 24
-        none: qsTr("No limit")
-        label: Fill.fill(qsTr("%1 frame rate limit"), [card.modelData.name])
+        none: qsTrId("settings.exceptionCard.noLimit")
+        label: Fill.fill(qsTrId("settings.exceptionCard.frameRateLimit"), [card.modelData.name])
         value: card.modelData.limit
         focused: card.focusAt === 0
         onPicked: l => card.limitPicked(l)

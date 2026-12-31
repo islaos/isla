@@ -57,7 +57,7 @@ Group {
             x: 12
             height: 32
             verticalAlignment: Text.AlignVCenter
-            text: qsTr("Other devices")
+            text: qsTrId("control.othersGroup.otherDevices")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.weight: Font.Bold
@@ -71,7 +71,7 @@ Group {
             visible: !group.bt.scanning
             small: true
             glyph: Theme.glyph.reload
-            text: qsTr("Scan")
+            text: qsTrId("control.othersGroup.scan")
             focused: group.focusKey === "scan"
             onClicked: group.bt.scan()
         }
@@ -86,12 +86,12 @@ Group {
             LoadingBar {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 40
-                label: qsTr("Scanning")
+                label: qsTrId("control.othersGroup.scanning")
                 visible: group.bt.scanning
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("Scanning")
+                text: qsTrId("control.othersGroup.scanning")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.accent
@@ -109,7 +109,7 @@ Group {
         wrapMode: Text.WordWrap
         lineHeight: Math.round(20 * Theme.text)
         lineHeightMode: Text.FixedHeight
-        text: group.scanned ? qsTr("Nothing found. Put the device in pairing mode, then Scan again.") : qsTr("Scan to find devices in pairing mode.")
+        text: group.scanned ? qsTrId("control.othersGroup.nothingFoundPutTheDevice") : qsTrId("control.othersGroup.scanToFindDevicesIn")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -127,9 +127,9 @@ Group {
 
             glyph: Theme.glyph[Words.glyphKey(modelData.icon)]
             title: Names.safe(modelData.name)
-            sub: pairing ? qsTr("Pairing") : qsTr("Not paired")
+            sub: pairing ? qsTrId("control.othersGroup.pairing") : qsTrId("control.othersGroup.notPaired")
             subColor: pairing ? Theme.accent : Theme.inkDim
-            trailText: pairing ? "" : qsTr("Pair")
+            trailText: pairing ? "" : qsTrId("control.othersGroup.pair")
             focused: group.focusKey === "pair:" + modelData.dbusPath
             onClicked: group.bt.pair(modelData)
         }

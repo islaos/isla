@@ -14,7 +14,7 @@ import "../../services/i18n/emphasis.js" as Emphasis
 // Slack, where the message is typed).
 GlanceDef {
     name: "ring" // i18n: not text
-    label: qsTr("Call")
+    label: qsTrId("glances.ringGlance.call")
     glyph: LiveStyle.phone
     bubbleable: false
     hideable: false
@@ -28,7 +28,7 @@ GlanceDef {
     }
 
     function menuHead(entry) {
-        const sentence = Calls.inviteChannel !== "" ? qsTr("*%1*, huddle in %2") : qsTr("*%1*, huddle in Slack");
+        const sentence = Calls.inviteChannel !== "" ? qsTrId("glances.ringGlance.huddleIn") : qsTrId("glances.ringGlance.huddleInSlack");
         return Object.assign({
             glyph: LiveStyle.inTalk
         }, Emphasis.split(sentence, [Calls.caller, Calls.inviteChannel]));
@@ -37,17 +37,17 @@ GlanceDef {
     function actions(entry) {
         return [
             {
-                label: qsTr("Answer"),
+                label: qsTrId("glances.ringGlance.answer"),
                 glyph: LiveStyle.phone,
                 run: (deck, e) => SlackCalls.action("join")
             },
             {
-                label: qsTr("Decline"),
+                label: qsTrId("glances.ringGlance.decline"),
                 glyph: LiveStyle.hangup,
                 run: (deck, e) => SlackCalls.action("decline")
             },
             {
-                label: qsTr("Reply with a message"),
+                label: qsTrId("glances.ringGlance.replyWithAMessage"),
                 glyph: LiveStyle.reply,
                 run: (deck, e) => {
                     SlackCalls.action("decline");

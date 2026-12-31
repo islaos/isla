@@ -18,37 +18,37 @@ Flow {
     readonly property var modules: [
         {
             id: "date",
-            label: qsTr("Date"),
+            label: qsTrId("settings.moduleChips.date"),
             glyph: String.fromCodePoint(0xF00ED)
         },
         {
             id: "clock",
-            label: qsTr("Clock"),
+            label: qsTrId("settings.moduleChips.clock"),
             glyph: String.fromCodePoint(0xF0150)
         },
         {
             id: "media",
-            label: qsTr("Media"),
+            label: qsTrId("settings.moduleChips.media"),
             glyph: String.fromCodePoint(0xF075A)
         },
         {
             id: "event",
-            label: qsTr("Next event"),
+            label: qsTrId("settings.moduleChips.nextEvent"),
             glyph: String.fromCodePoint(0xF00F6)
         },
         {
             id: "weather",
-            label: qsTr("Weather"),
+            label: qsTrId("settings.moduleChips.weather"),
             glyph: String.fromCodePoint(0xF0590)
         },
         {
             id: "workspaces",
-            label: qsTr("Workspaces"),
+            label: qsTrId("settings.moduleChips.workspaces"),
             glyph: String.fromCodePoint(0xF0379)
         },
         {
             id: "status",
-            label: qsTr("Network and sound"),
+            label: qsTrId("settings.moduleChips.networkAndSound"),
             glyph: String.fromCodePoint(0xF05A9)
         }
     ].concat(PluginRegistry.glances.filter(g => g.expanded !== null).map(g => ({

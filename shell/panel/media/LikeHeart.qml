@@ -13,7 +13,7 @@ Item {
     height: 19
 
     Accessible.role: Accessible.Button
-    Accessible.name: Media.liked ? qsTr("Remove from Liked Songs") : qsTr("Save to Liked Songs")
+    Accessible.name: Media.liked ? qsTrId("panel.likeHeart.removeFromLikedSongs") : qsTrId("panel.likeHeart.saveToLikedSongs")
 
     Glyph {
         anchors.centerIn: parent

@@ -7,25 +7,30 @@
 // kinds show a code to type on the device and only offer Cancel.
 function copy(kind, name, service) {
     const fill = (sentence) => Sentence.fill(sentence, [name, service]);
-    const pair = fill(qsTr("Pair with %1?"));
-    const titled = fill(qsTr("Pair with %1"));
+    const pair = fill(qsTrId("pairing.pairing.pairWith"));
+    const titled = fill(qsTrId("pairing.pairing.pairWith2"));
     switch (kind) {
         case "confirm":
-            return card(pair, qsTr("Check that it shows the same code. If you did not start this, decline."), true, 0);
+            return card(pair, qsTrId("pairing.pairing.checkThatItShowsThe"), true, 0);
         case "authorize":
-            return card(pair, qsTr("It asks to pair without a code."), false, 0);
+            return card(pair, qsTrId("pairing.pairing.itAsksToPairWithout"), false, 0);
         case "service":
-            return card(fill(qsTr("Allow %1 to connect?")), fill(qsTr("It asks to use %2.")), false, 0);
+            return card(
+                fill(qsTrId("pairing.pairing.allowToConnect")),
+                fill(qsTrId("pairing.pairing.itAsksToUse")),
+                false,
+                0
+            );
         case "pinCode":
-            return card(pair, fill(qsTr("Type the PIN %1 shows.")), false, 16);
+            return card(pair, fill(qsTrId("pairing.pairing.typeThePinShows")), false, 16);
         case "passkey":
-            return card(pair, fill(qsTr("Type the 6 digit code %1 shows.")), false, 6);
+            return card(pair, fill(qsTrId("pairing.pairing.typeThe6DigitCode")), false, 6);
         case "displayPasskey":
-            return shown(titled, fill(qsTr("Type this code on %1, then press Enter on it.")));
+            return shown(titled, fill(qsTrId("pairing.pairing.typeThisCodeOnThen")));
         case "displayPinCode":
-            return shown(titled, fill(qsTr("Type this PIN on %1, then press Enter on it.")));
+            return shown(titled, fill(qsTrId("pairing.pairing.typeThisPinOnThen")));
     }
-    return card(pair, qsTr("It asks to pair."), false, 0);
+    return card(pair, qsTrId("pairing.pairing.itAsksToPair"), false, 0);
 }
 
 function card(title, text, code, entry) {
@@ -35,8 +40,8 @@ function card(title, text, code, entry) {
         code: code,
         entry: entry,
         display: false,
-        accept: code ? qsTr("Pair") : qsTr("Accept"),
-        timeout: qsTr("Declines by itself in %1 s."),
+        accept: code ? qsTrId("pairing.pairing.pair") : qsTrId("pairing.pairing.accept"),
+        timeout: qsTrId("pairing.pairing.declinesByItselfInS"),
     };
 }
 
@@ -48,7 +53,7 @@ function shown(title, text) {
         entry: 0,
         display: true,
         accept: "",
-        timeout: qsTr("Cancels by itself in %1 s."),
+        timeout: qsTrId("pairing.pairing.cancelsByItselfInS"),
     };
 }
 

@@ -66,7 +66,7 @@ Column {
             color: Theme.fill
 
             Accessible.role: Accessible.List
-            Accessible.name: qsTr("%1 profiles").arg(row.card.description)
+            Accessible.name: qsTrId("control.cardRow.profiles").arg(row.card.description)
 
             Column {
                 id: column

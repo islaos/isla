@@ -66,12 +66,12 @@ Group {
 
     ChoiceRow {
         glyph: group.failure ? Theme.glyph.fileAlert : !group.any ? Theme.glyph.image : group.reason === "" ? Theme.glyph.play : Theme.glyph.pause
-        title: group.failure ? group.failure[0] : group.any ? Words.title(group.reason) : qsTr("A still wallpaper")
-        sub: group.failure ? group.failure[1] : group.any ? Words.sub(group.reason, group.rates, group.videos ? group.part : "", group.unlimited) : group.videos ? qsTr("Pick a video to set it") : qsTr("Pick a shader to set it")
+        title: group.failure ? group.failure[0] : group.any ? Words.title(group.reason) : qsTrId("wallpaper.playbackGroup.aStillWallpaper")
+        sub: group.failure ? group.failure[1] : group.any ? Words.sub(group.reason, group.rates, group.videos ? group.part : "", group.unlimited) : group.videos ? qsTrId("wallpaper.playbackGroup.pickAVideoToSet") : qsTrId("wallpaper.playbackGroup.pickAShaderToSet")
 
         PillButton {
             small: true
-            text: group.held ? qsTr("Play") : qsTr("Pause")
+            text: group.held ? qsTrId("wallpaper.playbackGroup.play") : qsTrId("wallpaper.playbackGroup.pause")
             glyph: group.held ? Theme.glyph.play : Theme.glyph.pause
             available: group.any
             focused: group.focusIndex === 0
@@ -82,16 +82,16 @@ Group {
     ChoiceRow {
         visible: !group.videos
         glyph: Theme.glyph.wave
-        title: qsTr("Frame rate")
+        title: qsTrId("wallpaper.playbackGroup.frameRate")
         nixKey: "wallpaperShaderRate" // i18n: not text
-        sub: qsTr("The higher, the more power it uses")
+        sub: qsTrId("wallpaper.playbackGroup.theHigherTheMorePower")
 
         Segmented {
             id: rate
 
-            label: qsTr("Frame rate")
+            label: qsTrId("wallpaper.playbackGroup.frameRate")
             focused: group.focusIndex === 1 && !group.videos
-            options: [[24, "24"], [30, "30"], [60, "60"], ["display", qsTr("Display")]]
+            options: [[24, "24"], [30, "30"], [60, "60"], ["display", qsTrId("wallpaper.playbackGroup.display")]]
             current: Wallpaper.shaderRate
             onPicked: value => Wallpaper.setShaderRate(value)
         }
@@ -100,14 +100,14 @@ Group {
     ChoiceRow {
         visible: !group.videos
         glyph: Theme.glyph.motionPlay
-        title: qsTr("Speed")
+        title: qsTrId("wallpaper.playbackGroup.speed")
         nixKey: "wallpaperShaderSpeed" // i18n: not text
-        sub: qsTr("How fast the shaders move")
+        sub: qsTrId("wallpaper.playbackGroup.howFastTheShadersMove")
 
         Segmented {
             id: speed
 
-            label: qsTr("Speed")
+            label: qsTrId("wallpaper.playbackGroup.speed")
             focused: group.focusIndex === 2 && !group.videos
             options: [[1, "1x"], [2, "2x"], [4, "4x"], [8, "8x"]]
             current: Wallpaper.shaderSpeed
@@ -118,16 +118,16 @@ Group {
     ChoiceRow {
         visible: group.videos
         glyph: Theme.glyph.movieCog
-        title: qsTr("Decoder")
+        title: qsTrId("wallpaper.playbackGroup.decoder")
         nixKey: "wallpaperVideoDecoder" // i18n: not text
         sub: Words.decoder(Videos.decoder, group.part)
 
         Segmented {
             id: decoder
 
-            label: qsTr("Decoder")
+            label: qsTrId("wallpaper.playbackGroup.decoder")
             focused: group.focusIndex === 1 && group.videos
-            options: [["auto", qsTr("Automatic")], ["gpu", qsTr("Graphics card")], ["cpu", qsTr("Processor")]]
+            options: [["auto", qsTrId("wallpaper.playbackGroup.automatic")], ["gpu", qsTrId("wallpaper.playbackGroup.graphicsCard")], ["cpu", qsTrId("wallpaper.playbackGroup.processor")]]
             current: Videos.decoder
             onPicked: value => Videos.setDecoder(value)
         }
@@ -138,9 +138,9 @@ Group {
 
         visible: group.videos
         glyph: Theme.glyph.wave
-        title: qsTr("Limit to 30 fps")
+        title: qsTrId("wallpaper.playbackGroup.limitTo30Fps")
         nixKey: "wallpaperVideoCap" // i18n: not text
-        sub: qsTr("60 fps videos play at half the rate, for less power")
+        sub: qsTrId("wallpaper.playbackGroup.60FpsVideosPlayAt")
         checked: Videos.cap30
         focused: group.focusIndex === 2 && group.videos
         onToggled: value => Videos.setCap30(value)
@@ -150,9 +150,9 @@ Group {
         id: behind
 
         glyph: Theme.glyph.windowMaximize
-        title: qsTr("Pause behind windows")
+        title: qsTrId("wallpaper.playbackGroup.pauseBehindWindows")
         nixKey: "wallpaperPauseBehindWindows" // i18n: not text
-        sub: qsTr("Windows filling the monitor, maximized or fullscreen")
+        sub: qsTrId("wallpaper.playbackGroup.windowsFillingTheMonitorMaximized")
         checked: IslaState.saved.wallpaperPauseBehindWindows
         focused: group.focusIndex === group.behindIndex
         onToggled: value => Wallpaper.setPauseBehindWindows(value)

@@ -9,21 +9,21 @@ Row {
     KeyHint {
         anchors.verticalCenter: parent.verticalCenter
         keys: ["Up", "Down"] // i18n: not text
-        text: qsTr("Move")
+        text: qsTrId("files.searchHints.move")
     }
     KeyHint {
         anchors.verticalCenter: parent.verticalCenter
         keys: ["Space"] // i18n: not text
-        text: qsTr("Quick Look")
+        text: qsTrId("files.searchHints.quickLook")
     }
     KeyHint {
         anchors.verticalCenter: parent.verticalCenter
         keys: ["Ctrl", "Enter"] // i18n: not text
-        text: qsTr("Show in folder")
+        text: qsTrId("files.searchHints.showInFolder")
     }
     KeyHint {
         anchors.verticalCenter: parent.verticalCenter
         keys: ["/"]
-        text: qsTr("Type a path like ~/Doc")
+        text: qsTrId("files.searchHints.typeAPathLikeDoc")
     }
 }

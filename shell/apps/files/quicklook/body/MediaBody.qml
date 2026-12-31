@@ -55,7 +55,7 @@ Item {
         sourceComponent: GlyphCard {
             file: mediaBody.file
             meta: mediaBody.meta
-            note: mediaBody.audio ? qsTr("Audio can't be previewed yet") : qsTr("Video preview needs Isla Viewer's player")
+            note: mediaBody.audio ? qsTrId("files.mediaBody.audioCantBePreviewedYet") : qsTrId("files.mediaBody.videoPreviewNeedsIslaViewers")
         }
     }
 }

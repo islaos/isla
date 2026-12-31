@@ -21,7 +21,7 @@ Rectangle {
     color: mouse.containsMouse || active ? Theme.fillHover : "transparent"
 
     Accessible.role: Accessible.Button
-    Accessible.name: qsTr("Color of %1").arg(name)
+    Accessible.name: qsTrId("calendar.colorSwatch.colorOf").arg(name)
     Accessible.onPressAction: swatch.pick()
 
     Rectangle {

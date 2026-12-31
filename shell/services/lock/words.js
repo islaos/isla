@@ -5,9 +5,9 @@
 // fprintd's cue), else the failure, else Caps Lock.
 function line(failure, capsLock, message) {
     if (message !== "") return message;
-    if (failure === "wrong") return qsTr("That password did not work. Try again.");
-    if (failure === "error") return qsTr("Could not check the password. Try again.");
-    return capsLock ? qsTr("Caps Lock is on") : qsTr("Caps Lock is off");
+    if (failure === "wrong") return qsTrId("lock.words.thatPasswordDidNotWork");
+    if (failure === "error") return qsTrId("lock.words.couldNotCheckThePassword");
+    return capsLock ? qsTrId("lock.words.capsLockIsOn") : qsTrId("lock.words.capsLockIsOff");
 }
 
 // "danger", "warning" or "faint": the line's colour.
@@ -20,5 +20,5 @@ function tone(failure, capsLock, message, messageIsError) {
 // "3 notifications hidden"; empty with none.
 function hidden(n) {
     if (n <= 0) return "";
-    return qsTr("%n notification(s) hidden", "", n);
+    return qsTrId("lock.words.nNotificationSHidden", n);
 }

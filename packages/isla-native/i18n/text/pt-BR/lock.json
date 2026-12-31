@@ -1,0 +1,22 @@
+{
+  "lock.lockCountdown.cancel": "Cancelar",
+  "lock.lockFooter.restart": "Reiniciar",
+  "lock.lockFooter.shutDown": "Desligar",
+  "lock.lockFooter.sleep": "Suspender",
+  "lock.lockPower.logindRefused": "o logind recusou",
+  "lock.mediaGroup.next": "Próxima",
+  "lock.mediaGroup.pause": "Pausar",
+  "lock.mediaGroup.play": "Tocar",
+  "lock.mediaGroup.previous": "Anterior",
+  "lock.passwordField.password": "Senha",
+  "lock.passwordField.unlock": "Desbloquear",
+  "lock.passwordField.unlocking": "Desbloqueando",
+  "lock.words.capsLockIsOff": "Caps Lock desativado",
+  "lock.words.capsLockIsOn": "Caps Lock ativado",
+  "lock.words.couldNotCheckThePassword": "Não foi possível verificar a senha. Tente de novo.",
+  "lock.words.nNotificationSHidden": {
+    "one": "%n notificação oculta",
+    "other": "%n notificações ocultas"
+  },
+  "lock.words.thatPasswordDidNotWork": "A senha não funcionou. Tente de novo."
+}

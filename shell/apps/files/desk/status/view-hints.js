@@ -3,7 +3,11 @@
 
 function viewHints(grid, zoomable) {
     const ctrl = "Ctrl"; // i18n: not text
-    const hints = [grid ? { keys: [ctrl, "2"], text: qsTr("List") } : { keys: [ctrl, "1"], text: qsTr("Grid") }];
-    if (zoomable) hints.push({ keys: [ctrl, "+"], text: qsTr("Zoom") });
+    const hints = [
+        grid
+            ? { keys: [ctrl, "2"], text: qsTrId("files.viewHints.list") }
+            : { keys: [ctrl, "1"], text: qsTrId("files.viewHints.grid") },
+    ];
+    if (zoomable) hints.push({ keys: [ctrl, "+"], text: qsTrId("files.viewHints.zoom") });
     return hints;
 }

@@ -9,7 +9,7 @@ import "actions.js" as Actions
 // it once the timer leaves "done". Never bubbled, never in edit mode.
 GlanceDef {
     name: "timerdone" // i18n: not text
-    label: qsTr("Timer")
+    label: qsTrId("glances.timerDoneGlance.timer")
     glyph: String.fromCodePoint(0xF009E)
     bubbleable: false
     hideable: false

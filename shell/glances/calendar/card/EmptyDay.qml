@@ -51,13 +51,13 @@ Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             size: 16
             bold: true
-            text: qsTr("Free day")
+            text: qsTrId("glances.emptyDay.freeDay")
         }
         CalText {
             anchors.horizontalCenter: parent.horizontalCenter
             size: 13
             color: Theme.inkDim
-            text: qsTr("Nothing scheduled this %1.").arg(Fmt.weekday(new Date(AgendaClock.now)))
+            text: qsTrId("glances.emptyDay.nothingScheduledThis").arg(Fmt.weekday(new Date(AgendaClock.now)))
         }
         Item {
             visible: free.next !== null
@@ -80,7 +80,7 @@ Rectangle {
                     CalText {
                         size: 12
                         color: Theme.inkFaint
-                        text: qsTr("Tomorrow")
+                        text: qsTrId("glances.emptyDay.tomorrow")
                     }
                     CalText {
                         size: 13
@@ -112,13 +112,13 @@ Rectangle {
             visible: free.next === null
             size: 13
             color: Theme.inkFaint
-            text: qsTr("Tomorrow is free too")
+            text: qsTrId("glances.emptyDay.tomorrowIsFreeToo")
         }
         CalButton {
             anchors.horizontalCenter: parent.horizontalCenter
             look: "accent"
             glyph: CalGlyph.calPlus
-            text: qsTr("New event")
+            text: qsTrId("glances.emptyDay.newEvent")
             keyCap: "N"
             onClicked: Calendar.newEvent()
         }

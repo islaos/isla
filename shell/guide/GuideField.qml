@@ -98,12 +98,12 @@ Rectangle {
         Keys.onPressed: event => field.press(event)
 
         Accessible.role: Accessible.EditableText
-        Accessible.name: qsTr("Search features")
+        Accessible.name: qsTrId("guide.guideField.searchFeatures")
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: qsTr("Type to search")
+            text: qsTrId("guide.guideField.typeToSearch")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering

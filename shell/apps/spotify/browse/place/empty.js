@@ -4,63 +4,63 @@
 const COPY = {
     home: {
         glyph: "history",
-        title: QT_TR_NOOP("Nothing here yet"),
-        text: QT_TR_NOOP("Play something in Spotify and Home fills up from your history."),
+        title: QT_TRID_NOOP("spotify.empty.nothingHereYet"),
+        text: QT_TRID_NOOP("spotify.empty.playSomethingInSpotifyAnd"),
     },
     search: {
         glyph: "noResults",
-        title: QT_TR_NOOP("No results for \u201c%1\u201d"),
-        text: QT_TR_NOOP("Check the spelling, or try an artist or album name."),
+        title: QT_TRID_NOOP("spotify.empty.noResultsFor"),
+        text: QT_TRID_NOOP("spotify.empty.checkTheSpellingOrTry"),
     },
     playlists: {
         glyph: "playlist",
-        title: QT_TR_NOOP("No playlists yet"),
-        text: QT_TR_NOOP("Playlists you make or follow in Spotify show up here."),
+        title: QT_TRID_NOOP("spotify.empty.noPlaylistsYet"),
+        text: QT_TRID_NOOP("spotify.empty.playlistsYouMakeOrFollow"),
     },
     albums: {
         glyph: "album",
-        title: QT_TR_NOOP("No saved albums yet"),
-        text: QT_TR_NOOP("Albums you save in Spotify show up here."),
+        title: QT_TRID_NOOP("spotify.empty.noSavedAlbumsYet"),
+        text: QT_TRID_NOOP("spotify.empty.albumsYouSaveInSpotify"),
     },
     artists: {
         glyph: "artist",
-        title: QT_TR_NOOP("You don\u2019t follow any artists yet"),
-        text: QT_TR_NOOP("Artists you follow in Spotify show up here."),
+        title: QT_TRID_NOOP("spotify.empty.youDontFollowAnyArtists"),
+        text: QT_TRID_NOOP("spotify.empty.artistsYouFollowInSpotify"),
     },
     liked: {
         glyph: "heartOutline",
-        title: QT_TR_NOOP("No liked songs yet"),
-        text: QT_TR_NOOP("Tap the heart next to a title and the song shows up here."),
+        title: QT_TRID_NOOP("spotify.empty.noLikedSongsYet"),
+        text: QT_TRID_NOOP("spotify.empty.tapTheHeartNextTo"),
     },
     recent: {
         glyph: "history",
-        title: QT_TR_NOOP("Nothing played yet"),
-        text: QT_TR_NOOP("What you play in Spotify shows up here, from any device."),
+        title: QT_TRID_NOOP("spotify.empty.nothingPlayedYet"),
+        text: QT_TRID_NOOP("spotify.empty.whatYouPlayInSpotify"),
     },
     queue: {
         glyph: "queue",
-        title: QT_TR_NOOP("The queue is empty"),
-        text: QT_TR_NOOP("Play something, or press Shift Enter on a song to queue it."),
+        title: QT_TRID_NOOP("spotify.empty.theQueueIsEmpty"),
+        text: QT_TRID_NOOP("spotify.empty.playSomethingOrPressShift"),
     },
     playlist: {
         glyph: "playlist",
-        title: QT_TR_NOOP("This playlist is empty"),
-        text: QT_TR_NOOP("Add songs to it in Spotify."),
+        title: QT_TRID_NOOP("spotify.empty.thisPlaylistIsEmpty"),
+        text: QT_TRID_NOOP("spotify.empty.addSongsToItIn"),
     },
     album: {
         glyph: "album",
-        title: QT_TR_NOOP("This album has no playable songs"),
-        text: QT_TR_NOOP("Spotify may not offer it in your country."),
+        title: QT_TRID_NOOP("spotify.empty.thisAlbumHasNoPlayable"),
+        text: QT_TRID_NOOP("spotify.empty.spotifyMayNotOfferIt"),
     },
     artist: {
         glyph: "artist",
-        title: QT_TR_NOOP("No albums from this artist"),
-        text: QT_TR_NOOP("Try playing the artist from search instead."),
+        title: QT_TRID_NOOP("spotify.empty.noAlbumsFromThisArtist"),
+        text: QT_TRID_NOOP("spotify.empty.tryPlayingTheArtistFrom"),
     },
     show: {
         glyph: "podcast",
-        title: QT_TR_NOOP("No episodes yet"),
-        text: QT_TR_NOOP("New episodes of this podcast show up here."),
+        title: QT_TRID_NOOP("spotify.empty.noEpisodesYet"),
+        text: QT_TRID_NOOP("spotify.empty.newEpisodesOfThisPodcast"),
     },
 };
 
@@ -70,6 +70,6 @@ function emptyOf(page, query) {
     if (!page || (page.kind === "playlist" && !page.empty)) return null;
     const copy = COPY[page.kind];
     if (!copy) return null;
-    const title = page.kind === "search" ? qsTr(copy.title).arg(query) : qsTr(copy.title);
-    return { glyph: copy.glyph, title: title, text: qsTr(copy.text) };
+    const title = page.kind === "search" ? qsTrId(copy.title).arg(query) : qsTrId(copy.title);
+    return { glyph: copy.glyph, title: title, text: qsTrId(copy.text) };
 }

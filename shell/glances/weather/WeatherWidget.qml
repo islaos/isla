@@ -12,13 +12,13 @@ import "../../services/i18n/fill.js" as Fill
 SizedWidget {
     id: widget
 
-    readonly property string range: isNaN(Weather.max) ? "" : Fill.fill(qsTr("H %1° L %2°"), [Math.round(Weather.max), Math.round(Weather.min)])
+    readonly property string range: isNaN(Weather.max) ? "" : Fill.fill(qsTrId("glances.weatherWidget.hL"), [Math.round(Weather.max), Math.round(Weather.min)])
 
     smallForm: Component {
         TileStat {
             glyph: Weather.glyph
             value: Weather.temperatureLabel
-            title: qsTr("Weather")
+            title: qsTrId("glances.weatherWidget.weather")
         }
     }
 

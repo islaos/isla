@@ -7,7 +7,7 @@
 function done(form, store, ok, result) {
     form.busy = false;
     if (ok) Targets.selectWhenReady(store, form.view, result.id);
-    else form.error = result && result.message ? result.message : qsTr("Could not save right now.");
+    else form.error = result && result.message ? result.message : qsTrId("calendar.saving.couldNotSaveRightNow");
 }
 
 function run(form, store) {

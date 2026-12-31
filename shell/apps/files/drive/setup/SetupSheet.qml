@@ -93,13 +93,13 @@ Sheet {
 
     SheetHead {
         glyph: FileIcons.backup
-        title: qsTr("Back up %1").arg(sheet.name)
-        sub: probe.size ? Words.files(probe.size.files) + ", " + Files.formatSize(probe.size.size) : qsTr("Measuring\u2026")
+        title: qsTrId("files.setupSheet.backUp").arg(sheet.name)
+        sub: probe.size ? Words.files(probe.size.files) + ", " + Files.formatSize(probe.size.size) : qsTrId("files.setupSheet.measuring")
         about: sheet.source
     }
 
     FieldLabel {
-        text: qsTr("Google account")
+        text: qsTrId("files.setupSheet.googleAccount")
     }
     AccountFlow {
         width: parent.width
@@ -110,19 +110,19 @@ Sheet {
 
     FieldLabel {
         visible: sheet.mode !== "packed"
-        text: qsTr("Folder in Drive")
+        text: qsTrId("files.setupSheet.folderInDrive")
     }
     DestBox {
         width: parent.width
         visible: sheet.mode !== "packed"
         dest: sheet.dest
-        note: probe.exists === null ? "" : (probe.exists ? qsTr("Already in %1") : qsTr("New in %1")).arg(sheet.label)
+        note: probe.exists === null ? "" : (probe.exists ? qsTrId("files.setupSheet.alreadyIn") : qsTrId("files.setupSheet.newIn")).arg(sheet.label)
         changeable: sheet.remote !== ""
         onChange: actions.change()
     }
 
     FieldLabel {
-        text: qsTr("Keep")
+        text: qsTrId("files.setupSheet.keep")
     }
     ModeRow {
         width: parent.width
@@ -132,7 +132,7 @@ Sheet {
     }
 
     FieldLabel {
-        text: qsTr("When")
+        text: qsTrId("files.setupSheet.when")
     }
     WhenRow {
         daily: sheet.daily

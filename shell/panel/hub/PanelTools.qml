@@ -32,7 +32,7 @@ Item {
     property real tipSpan: width
 
     readonly property int count: buttons.length
-    readonly property var buttons: Buttons.list(n => IslaState.keyText(n), Theme.glyph, qsTr("Edit Home"))
+    readonly property var buttons: Buttons.list(n => IslaState.keyText(n), Theme.glyph, qsTrId("panel.panelTools.editHome"))
 
     signal editRequested
 

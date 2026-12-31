@@ -26,7 +26,7 @@ Column {
 
             width: parent.width
             glyph: String.fromCodePoint(0xF1296)
-            title: qsTr("Notifications")
+            title: qsTrId("notifications.notificationsColumn.notifications")
             sub: column.view.subLine()
             back: column.view.fromPanel
             backLabel: column.view.backLabel
@@ -37,7 +37,7 @@ Column {
     ScreenSection {
         shown: column.view.shown && !column.view.cleared
         delay: 90
-        text: qsTr("Pending")
+        text: qsTrId("notifications.notificationsColumn.pending")
     }
 
     Reveal {
@@ -68,7 +68,7 @@ Column {
             model: column.view.pendingShown
             now: column.view.now
             replying: column.view.replying
-            empty: qsTr("All read")
+            empty: qsTrId("notifications.notificationsColumn.allRead")
             onOpenRequested: n => column.view.openRow(n)
             onReplyRequested: n => column.view.replying = n
             onReplyClosed: n => column.view.closeReply(n)
@@ -78,7 +78,7 @@ Column {
     ScreenSection {
         shown: column.view.shown && column.view.older.length > 0
         delay: 130
-        text: qsTr("Earlier")
+        text: qsTrId("notifications.notificationsColumn.earlier")
     }
 
     Reveal {

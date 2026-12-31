@@ -23,9 +23,9 @@ function reminderBody(e, now) {
 
 // Invite body: "Thu, Oct 8 · 12:00 to 13:30 · Renata Ayres invited voce@trabalho.example".
 function inviteBody(e) {
-    const org = e.organizer && e.organizer.name ? e.organizer.name : qsTr("Someone");
+    const org = e.organizer && e.organizer.name ? e.organizer.name : qsTrId("calendar.notices.someone");
     const parts = [Dates.dateShort(e.start), Dates.hm(e.start), Dates.hm(e.end), org, e.invitedAs];
-    return Fill.fill(qsTr("%1 · %2 to %3 · %4 invited %5"), parts);
+    return Fill.fill(qsTrId("calendar.notices.toInvited"), parts);
 }
 
 // The banner's 40 px picture: the glyph in the calendar colour on the
@@ -62,7 +62,7 @@ function command(ic, actions, summary, body) {
         "--app-name=Calendar", // i18n: not text
         "--hint=string:desktop-entry:isla-calendar",
         "--icon=" + ic.path,
-        "--action=default=" + qsTr("Open"),
+        "--action=default=" + qsTrId("calendar.notices.open"),
     ];
     for (const [key, label] of actions) args.push("--action=" + key + "=" + label);
     return [
@@ -77,7 +77,10 @@ function command(ic, actions, summary, body) {
 
 // The reminder banner's two buttons: Maps (or Open) and Snooze.
 function reminderActions(e) {
-    return [e.location ? ["maps", qsTr("Open in Maps")] : ["open", qsTr("Open")], ["snooze", qsTr("Snooze 10 min")]]; // i18n: not text
+    return [
+        e.location ? ["maps", qsTrId("calendar.notices.openInMaps")] : ["open", qsTrId("calendar.notices.open")],
+        ["snooze", qsTrId("calendar.notices.snooze10Min")],
+    ]; // i18n: not text
 }
 
 // Marks in `fired` the reminders of `soon` due in (covered, now]; { due: [events], next: the next time one is due or 0 }.

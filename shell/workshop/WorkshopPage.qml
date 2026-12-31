@@ -31,7 +31,7 @@ ControlPage {
 
     cardWidth: 640
     title: "Steam Workshop" // i18n: not text
-    sub: Workshop.keyed ? qsTr("Wallpaper Engine videos rated for everyone") : qsTr("Needs your Steam Web API key")
+    sub: Workshop.keyed ? qsTrId("workshop.workshopPage.wallpaperEngineVideosRatedFor") : qsTrId("workshop.workshopPage.needsYourSteamWebApi")
     glyph: Theme.glyph.steam
     trailing: Component {
         WorkshopKeyButton {

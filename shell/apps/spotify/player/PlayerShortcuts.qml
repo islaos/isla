@@ -26,7 +26,7 @@ Row {
 
         diameter: 36
         dim: true
-        label: qsTr("Search")
+        label: qsTrId("spotify.playerShortcuts.search")
         glyph: Icons.search
         keyHint: "/"
         showKeys: shortcuts.showKeys
@@ -37,7 +37,7 @@ Row {
 
         diameter: 36
         dim: true
-        label: qsTr("Queue")
+        label: qsTrId("spotify.playerShortcuts.queue")
         glyph: Icons.queue
         keyHint: "Tab" // i18n: not text
         showKeys: shortcuts.showKeys
@@ -50,7 +50,7 @@ Row {
         diameter: 36
         dim: true
         faint: shortcuts.lyricsMissing
-        label: qsTr("Lyrics")
+        label: qsTrId("spotify.playerShortcuts.lyrics")
         glyph: Icons.microphone
         keyHint: "Ctrl Y" // i18n: not text
         showKeys: shortcuts.showKeys

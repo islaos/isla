@@ -37,7 +37,7 @@ Singleton {
 
     function post(accountId, message) {
         const ic = icon();
-        const args = ["notify-send", "--app-name=Mail", "--hint=string:desktop-entry:isla-mail", "--icon=" + ic.path, "--action=default=" + qsTr("Open"), "--action=open=" + qsTr("Open"), "--action=archive=" + qsTr("Archive"), "--action=read=" + qsTr("Mark as read")]; // i18n: not text
+        const args = ["notify-send", "--app-name=Mail", "--hint=string:desktop-entry:isla-mail", "--icon=" + ic.path, "--action=default=" + qsTrId("mail.mailNotices.open"), "--action=open=" + qsTrId("mail.mailNotices.open"), "--action=archive=" + qsTrId("mail.mailNotices.archive"), "--action=read=" + qsTrId("mail.mailNotices.markAsRead")]; // i18n: not text
         sender.createObject(root, {
             accountId: accountId,
             threadId: message.thread,

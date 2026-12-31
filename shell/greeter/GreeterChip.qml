@@ -19,7 +19,7 @@ Item {
     Keys.onSpacePressed: LockKeyboard.next()
 
     Accessible.role: Accessible.Button
-    Accessible.name: qsTr("Keyboard layout %1").arg(LockKeyboard.layoutCode)
+    Accessible.name: qsTrId("greeter.greeterChip.keyboardLayout").arg(LockKeyboard.layoutCode)
     Accessible.onPressAction: LockKeyboard.next()
 
     Rectangle {

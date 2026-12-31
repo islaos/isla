@@ -15,12 +15,12 @@ function plain(text) {
 // The sender's name, else the address.
 function summary(message) {
     const from = message.from || {};
-    return plain(from.name || from.email) || qsTr("New mail");
+    return plain(from.name || from.email) || qsTrId("mail.notices.newMail");
 }
 
 // "Subject · snippet", as the calendar's banners join their parts.
 function body(message) {
-    const subject = plain(message.subject) || qsTr("(no subject)");
+    const subject = plain(message.subject) || qsTrId("mail.notices.noSubject");
     const snippet = plain(message.snippet);
     return snippet ? subject + " · " + snippet : subject;
 }

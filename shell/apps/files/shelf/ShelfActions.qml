@@ -25,7 +25,7 @@ Column {
         height: 40
         primary: true
         glyph: FileIcons.move
-        text: actions.folderVeiled ? qsTr("Move %1 here").arg(actions.count) : Fill.fill(qsTr("Move %1 to %2"), [actions.count, actions.folderName])
+        text: actions.folderVeiled ? qsTrId("files.shelfActions.moveHere").arg(actions.count) : Fill.fill(qsTrId("files.shelfActions.moveTo"), [actions.count, actions.folderName])
         available: actions.canDrop
         onClicked: actions.desk.ops.dropShelf(false)
     }
@@ -36,17 +36,17 @@ Column {
         DeskButton {
             width: (parent.width - 8) / 2
             glyph: FileIcons.copy
-            text: qsTr("Copy here")
+            text: qsTrId("files.shelfActions.copyHere")
             available: actions.canDrop
             onClicked: actions.desk.ops.dropShelf(true)
         }
         DeskButton {
             width: (parent.width - 8) / 2
             glyph: FileIcons.share
-            text: qsTr("Send")
+            text: qsTrId("files.shelfActions.send")
             onClicked: {
                 Files.setClip(Files.shelf.map(item => item.path), false);
-                actions.desk.toast(qsTr("Copied %n file(s), paste in any app", "", actions.count));
+                actions.desk.toast(qsTrId("files.shelfActions.copiedNFileSPaste", actions.count));
             }
         }
     }
@@ -58,7 +58,7 @@ Column {
             width: (parent.width - 8) / 2
             quiet: true
             glyph: FileIcons.printer
-            text: qsTr("Print")
+            text: qsTrId("files.shelfActions.print")
             fontSize: 12
             available: Files.shelf.some(item => !item.dir)
             onClicked: actions.desk.printPaths(Files.shelf.filter(item => !item.dir).map(item => item.path))
@@ -66,7 +66,7 @@ Column {
         DeskButton {
             width: (parent.width - 8) / 2
             quiet: true
-            text: qsTr("Clear shelf")
+            text: qsTrId("files.shelfActions.clearShelf")
             fontSize: 12
             onClicked: Files.shelfClear()
         }

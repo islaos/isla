@@ -50,7 +50,9 @@ in
     inherit (isla) qt6 quickshell isla-motion;
   };
   web-dictionaries = isla.pkgs.callPackage ../packages/web-dictionaries { inherit (isla) qt6; };
-  isla-sandbox = pkgs.callPackage ../sandbox { inherit (self.packages.${system}) web-dictionaries; };
+  isla-sandbox = pkgs.callPackage ../sandbox {
+    inherit (self.packages.${system}) isla-native web-dictionaries;
+  };
   # The landing page as deployed, see site/README.md.
   site = pkgs.callPackage ../packages/isla-site { };
   # Isla's component reference as static files, see storybook/README.md.

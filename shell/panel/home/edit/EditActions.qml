@@ -19,7 +19,7 @@ Item {
             id: add
 
             glyph: String.fromCodePoint(0xF0415)
-            text: qsTr("Add widget")
+            text: qsTrId("panel.editActions.addWidget")
             onClicked: actions.bar.press(actions.base)
 
             HubRing {
@@ -32,8 +32,8 @@ Item {
             id: reset
 
             glyph: String.fromCodePoint(0xF054C)
-            text: qsTr("Reset")
-            label: qsTr("Reset layout")
+            text: qsTrId("panel.editActions.reset")
+            label: qsTrId("panel.editActions.resetLayout")
             onClicked: actions.bar.press(actions.base + 1)
 
             HubRing {
@@ -48,7 +48,7 @@ Item {
 
         anchors.right: parent.right
         glyph: Theme.glyph.check
-        text: qsTr("Done")
+        text: qsTrId("panel.editActions.done")
         accent: true
         onClicked: actions.bar.press(actions.base + 2)
 

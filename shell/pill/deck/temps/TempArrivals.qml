@@ -54,7 +54,7 @@ QtObject {
             id: "peek",
             kind: "temp",
             data: data ?? null,
-            spoken: qsTr("Playing %1").arg(data ? data.title : Media.title)
+            spoken: qsTrId("pill.tempArrivals.playing").arg(data ? data.title : Media.title)
         });
     }
 
@@ -71,12 +71,12 @@ QtObject {
             id: "timerdone",
             kind: "temp",
             data: null,
-            spoken: qsTr("Timer done")
+            spoken: qsTrId("pill.tempArrivals.timerDone")
         }, {
             key: "timerdone",
             glyph: Theme.glyph.bell,
             icon: "",
-            title: qsTr("Timer"),
+            title: qsTrId("pill.tempArrivals.timer"),
             open: () => deck.open({
                     key: "timer",
                     id: "timer",

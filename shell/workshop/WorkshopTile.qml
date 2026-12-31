@@ -30,7 +30,7 @@ Item {
     signal applied
 
     Accessible.role: Accessible.RadioButton
-    Accessible.name: subscribed ? Fill.fill(qsTr("%1, subscribed"), [title]) : title
+    Accessible.name: subscribed ? Fill.fill(qsTrId("workshop.workshopTile.subscribed"), [title]) : title
     Accessible.checkable: true
     Accessible.checked: selected
     Accessible.onPressAction: picked()

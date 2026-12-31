@@ -81,7 +81,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         diameter: 26
         glyph: FileIcons.close
-        label: qsTr("Cancel")
+        label: qsTrId("files.jobLine.cancel")
         visible: line.active
         onClicked: Files.request("cancel", {
             "job": line.job.job

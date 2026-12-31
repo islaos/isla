@@ -12,13 +12,13 @@ Item {
     readonly property var current: MailStore.view || {}
     readonly property var box: (MailStore.boxes || []).find(b => b.id === current.box) || null
     readonly property var categoryNames: ({
-            primary: qsTr("Primary"),
-            promotions: qsTr("Promotions"),
-            social: qsTr("Social"),
-            updates: qsTr("Updates"),
-            forums: qsTr("Forums")
+            primary: qsTrId("mail.listHead.primary"),
+            promotions: qsTrId("mail.listHead.promotions"),
+            social: qsTrId("mail.listHead.social"),
+            updates: qsTrId("mail.listHead.updates"),
+            forums: qsTrId("mail.listHead.forums")
         })
-    readonly property string title: current.query ? qsTr("Search results") : current.category ? categoryNames[current.category] || current.category : box ? Texts.title(box) : ""
+    readonly property string title: current.query ? qsTrId("mail.listHead.searchResults") : current.category ? categoryNames[current.category] || current.category : box ? Texts.title(box) : ""
     readonly property int unread: current.query ? 0 : current.category ? (MailStore.categories || {})[current.category] || 0 : box && ["inbox", "spam", "label"].includes(box.role) ? box.unread || 0 : 0
     readonly property bool updating: MailStore.cached || (MailStore.loading && (MailStore.threads || []).length > 0)
 
@@ -42,7 +42,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: head.unread > 0
-            text: qsTr("%n unread", "", head.unread)
+            text: qsTrId("mail.listHead.nUnread", head.unread)
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -78,7 +78,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: head.updating
             rightPadding: 4
-            text: qsTr("Updating")
+            text: qsTrId("mail.listHead.updating")
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -91,7 +91,7 @@ Item {
             quiet: true
             glyph: G.refresh
             glyphSize: 15
-            label: qsTr("Refresh")
+            label: qsTrId("mail.listHead.refresh")
             onClicked: MailStore.refresh()
         }
     }

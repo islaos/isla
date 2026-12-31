@@ -53,7 +53,7 @@ Scope {
             list.refresh(() => {
                 list.transferringId = "";
                 if (ok)
-                    list.commands.say(qsTr("Playing on %1").arg(target.name), "ok", "castConnected", 2600);
+                    list.commands.say(qsTrId("spotify.deviceList.playingOn").arg(target.name), "ok", "castConnected", 2600);
             });
         });
     }

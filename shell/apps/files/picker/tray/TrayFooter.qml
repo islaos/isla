@@ -19,28 +19,28 @@ Item {
         PickHint {
             factor: footer.factor
             keys: ["Left", "Right"] // i18n: not text
-            label: qsTr("Move")
+            label: qsTrId("files.trayFooter.move")
         }
         PickHint {
             factor: footer.factor
             keys: ["Space"] // i18n: not text
-            label: qsTr("Select")
+            label: qsTrId("files.trayFooter.select")
         }
         PickHint {
             factor: footer.factor
             keys: ["P"]
-            label: qsTr("Preview")
+            label: qsTrId("files.trayFooter.preview")
         }
         PickHint {
             factor: footer.factor
             keys: ["Up"] // i18n: not text
-            label: qsTr("Back")
+            label: qsTrId("files.trayFooter.back")
             visible: footer.controller.stack.length > 0
         }
         PickHint {
             factor: footer.factor
             keys: ["Tab"] // i18n: not text
-            label: qsTr("Places")
+            label: qsTrId("files.trayFooter.places")
             visible: footer.controller.stack.length === 0
         }
     }
@@ -58,14 +58,14 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             factor: footer.factor
             keys: ["Esc"] // i18n: not text
-            label: qsTr("Cancel")
+            label: qsTrId("files.trayFooter.cancel")
         }
 
         PickButton {
             size: Math.round(40 * footer.factor)
             accent: true
             glyph: FileIcons.attach
-            text: footer.controller.selected.length > 0 ? qsTr("Attach %1").arg(footer.controller.selected.length) : qsTr("Attach")
+            text: footer.controller.selected.length > 0 ? qsTrId("files.trayFooter.attach").arg(footer.controller.selected.length) : qsTrId("files.trayFooter.attach2")
             available: footer.controller.selected.length > 0 || (footer.controller.entries[footer.controller.cursor] !== undefined && !footer.controller.entries[footer.controller.cursor].dir)
             onClicked: footer.controller.attach()
         }

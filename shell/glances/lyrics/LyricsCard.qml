@@ -23,7 +23,7 @@ CardBody {
             useArt: true
             art: Media.art
             title: Media.title
-            sub: Media.artist ? Fill.fill(qsTr("%1, synced lyrics"), [Media.artist]) : qsTr("synced lyrics")
+            sub: Media.artist ? Fill.fill(qsTrId("glances.lyricsCard.syncedLyrics"), [Media.artist]) : qsTrId("glances.lyricsCard.syncedLyrics2")
             back: card.fromPanel
             onFold: card.closeRequested()
         }

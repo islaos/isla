@@ -33,11 +33,11 @@ Singleton {
     }
 
     function summary(n) {
-        return masks(n) ? n.appName || qsTr("Notification") : n.summary || n.appName;
+        return masks(n) ? n.appName || qsTrId("demo.demoNotices.notification") : n.summary || n.appName;
     }
 
     function body(n) {
-        return masks(n) ? qsTr("New message") : n.body;
+        return masks(n) ? qsTrId("demo.demoNotices.newMessage") : n.body;
     }
 
     // A fake's words: a name as it is, a sentence as a function so it follows the language.

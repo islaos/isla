@@ -17,11 +17,11 @@ import qs.services.state
 ControlPage {
     id: page
 
-    title: qsTr("Sound")
-    sub: Audio.output ? Audio.name(Audio.output) : qsTr("No output")
+    title: qsTrId("control.soundPage.sound")
+    sub: Audio.output ? Audio.name(Audio.output) : qsTrId("control.soundPage.noOutput")
     trailing: Component {
         RoundButton {
-            label: qsTr("Control center")
+            label: qsTrId("control.soundPage.controlCenter")
             glyph: Theme.glyph.tune
             onClicked: page.view.front()
         }
@@ -72,7 +72,7 @@ ControlPage {
         delay: 160
 
         Caption {
-            text: qsTr("Apps")
+            text: qsTrId("control.soundPage.apps")
         }
 
         Repeater {
@@ -100,7 +100,7 @@ ControlPage {
             wrapMode: Text.WordWrap
             lineHeight: Math.round(20 * Theme.text)
             lineHeightMode: Text.FixedHeight
-            text: qsTr("Apps that play sound show here.")
+            text: qsTrId("control.soundPage.appsThatPlaySoundShow")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
@@ -112,7 +112,7 @@ ControlPage {
 
             view: page.view
             section: "sound"
-            sub: qsTr("Card profiles, sample rate")
+            sub: qsTrId("control.soundPage.cardProfilesSampleRate")
             focused: page.view.keys.indexIn("more") === 0
         }
     }

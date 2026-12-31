@@ -124,7 +124,7 @@ Sheet {
 
     Text {
         visible: !sheet.again
-        text: qsTr("Name in Files")
+        text: qsTrId("files.connectSheet.nameInFiles")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkDim

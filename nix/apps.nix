@@ -1,4 +1,4 @@
-# Isla's `nix run` apps for one system: sandbox, quality, i18n-update, ui-check,
+# Isla's `nix run` apps for one system: sandbox, quality, ui-check,
 # storybook-check.
 { self, lib }:
 system: pkgs:
@@ -22,16 +22,6 @@ import ./ui-env.nix { inherit self lib; } system pkgs
     type = "app";
     program = lib.getExe self.packages.${system}.quality;
     meta.description = "Run Isla's quality gates against the baseline";
-  };
-  # `nix run .#i18n-update`: refreshes the catalogs from the sources, docs/i18n/README.md.
-  i18n-update = {
-    type = "app";
-    program = "${pkgs.writeShellScript "i18n-update" ''
-      export LUPDATE=${lib.getExe' pkgs.qt6.qttools "lupdate"}
-      cd "$(${lib.getExe pkgs.git} rev-parse --show-toplevel)"
-      exec ${lib.getExe pkgs.bash} tools/i18n/lupdate.sh packages/isla-native/i18n/catalogs
-    ''}";
-    meta.description = "Refresh the translation catalogs from the shell's sources";
   };
   # `nix run .#islaos-vm`: islaOS in a QEMU VM, docs/islaos/islaos.md.
   islaos-vm = {

@@ -4,11 +4,11 @@
 function label(note) {
     switch (note) {
         case "5 min late": // i18n: not text
-            return qsTr("5 min late");
+            return qsTrId("glances.notes.5MinLate");
         case "In another meeting": // i18n: not text
-            return qsTr("In another meeting");
+            return qsTrId("glances.notes.inAnotherMeeting");
         case "I'll watch the recording": // i18n: not text
-            return qsTr("I'll watch the recording");
+            return qsTrId("glances.notes.illWatchTheRecording");
     }
     return note;
 }

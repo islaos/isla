@@ -13,7 +13,7 @@ Item {
     DeskButton {
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
-        text: qsTr("Cancel")
+        text: qsTrId("files.conflictActions.cancel")
         quiet: true
         onClicked: bar.answered("cancel")
     }
@@ -23,15 +23,15 @@ Item {
         spacing: 8
 
         DeskButton {
-            text: qsTr("Skip")
+            text: qsTrId("files.conflictActions.skip")
             onClicked: bar.answered("skip")
         }
         DeskButton {
-            text: qsTr("Keep both")
+            text: qsTrId("files.conflictActions.keepBoth")
             onClicked: bar.answered("rename")
         }
         DeskButton {
-            text: qsTr("Replace")
+            text: qsTrId("files.conflictActions.replace")
             primary: true
             onClicked: bar.answered("replace")
         }

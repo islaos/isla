@@ -16,7 +16,7 @@ Reveal {
         width: parent.width
         height: 26.1
         verticalAlignment: Text.AlignVCenter
-        text: qsTr("Share your screen")
+        text: qsTrId("share.shareHeading.shareYourScreen")
         font.family: Theme.font
         font.pixelSize: Theme.fs(18)
         font.weight: Font.Bold

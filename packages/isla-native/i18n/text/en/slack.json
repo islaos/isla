@@ -1,0 +1,11 @@
+{
+  "slack.missedHuddle.in": "in #%1",
+  "slack.missedHuddle.missedHuddle": "Missed huddle",
+  "slack.missedHuddle.open": "Open",
+  "slack.teamButton.nMentions": {
+    "one": "%1, %n mention",
+    "other": "%1, %n mentions"
+  },
+  "slack.teamButton.unread": "%1, unread",
+  "slack.teamButton.workspace": "Workspace"
+}

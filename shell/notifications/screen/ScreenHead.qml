@@ -13,7 +13,7 @@ Item {
     property string title
     property string sub
     property bool back: false
-    property string backLabel: qsTr("Back")
+    property string backLabel: qsTrId("notifications.screenHead.back")
 
     signal backRequested
 

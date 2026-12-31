@@ -59,7 +59,8 @@ private slots:
         std::unique_ptr<QObject> probe(component.create());
         QVERIFY2(probe, qPrintable(component.errorString()));
         QObject *translator = probe->property("translator").value<QObject *>();
-        QCOMPARE(probe->property("plain"), "Hello");
+        QTRY_COMPARE(probe->property("plain"), "Hello");
+        QCOMPARE(probe->property("plural"), "2 files");
 
         translator->setProperty("language", "xx");
         QTRY_COMPARE(probe->property("plain"), "Ola");

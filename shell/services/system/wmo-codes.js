@@ -34,14 +34,14 @@ const nightGlyphs = {
 };
 
 const conditions = table([
-    [[0], QT_TR_NOOP("Clear")],
-    [[1], QT_TR_NOOP("Mostly clear")],
-    [[2], QT_TR_NOOP("Partly cloudy")],
-    [[3], QT_TR_NOOP("Overcast")],
-    [[45, 48], QT_TR_NOOP("Fog")],
-    [span(51, 57), QT_TR_NOOP("Drizzle")],
-    [span(61, 67).concat(span(80, 82)), QT_TR_NOOP("Rain")],
-    [span(71, 77).concat([85, 86]), QT_TR_NOOP("Snow")],
+    [[0], QT_TRID_NOOP("system.wmoCodes.clear")],
+    [[1], QT_TRID_NOOP("system.wmoCodes.mostlyClear")],
+    [[2], QT_TRID_NOOP("system.wmoCodes.partlyCloudy")],
+    [[3], QT_TRID_NOOP("system.wmoCodes.overcast")],
+    [[45, 48], QT_TRID_NOOP("system.wmoCodes.fog")],
+    [span(51, 57), QT_TRID_NOOP("system.wmoCodes.drizzle")],
+    [span(61, 67).concat(span(80, 82)), QT_TRID_NOOP("system.wmoCodes.rain")],
+    [span(71, 77).concat([85, 86]), QT_TRID_NOOP("system.wmoCodes.snow")],
 ]);
 
 // The Theme.glyph key for `code`, its night variant when not `isDay`.
@@ -52,11 +52,11 @@ function glyphKey(code, isDay) {
 
 // The English condition name for `code`, empty when unknown.
 function english(code) {
-    return conditions[code] || (code >= 95 ? QT_TR_NOOP("Thunderstorm") : "");
+    return conditions[code] || (code >= 95 ? QT_TRID_NOOP("system.wmoCodes.thunderstorm") : "");
 }
 
 // The same in the interface's language.
 function condition(code) {
     const name = english(code);
-    return name && qsTr(name);
+    return name && qsTrId(name);
 }

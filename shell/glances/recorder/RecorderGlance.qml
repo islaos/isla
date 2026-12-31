@@ -11,7 +11,7 @@ import qs.services.state
 // opens its quick actions, whose one row stops and saves.
 GlanceDef {
     name: "recorder" // i18n: not text
-    label: qsTr("Screen recorder")
+    label: qsTrId("glances.recorderGlance.screenRecorder")
     glyph: Theme.glyph.recordCircle
     available: Recorder.recording
     liveRank: Recorder.recording ? 25 : 0
@@ -25,7 +25,7 @@ GlanceDef {
     function menuHead(entry) {
         return Object.assign({
             glyph: Theme.glyph.recordCircle
-        }, Emphasis.split(qsTr("Recording *%1*"), [Recorder.line]));
+        }, Emphasis.split(qsTrId("glances.recorderGlance.recording"), [Recorder.line]));
     }
 
     function actions(entry) {
@@ -33,7 +33,7 @@ GlanceDef {
             return [];
         return [
             {
-                label: qsTr("Stop and save"),
+                label: qsTrId("glances.recorderGlance.stopAndSave"),
                 glyph: Theme.glyph.stop,
                 run: () => Recorder.stop()
             }

@@ -16,9 +16,9 @@ Rectangle {
 
     property bool video: false
 
-    readonly property var common: [[["Left", "Right"], qsTr("Previous, next file")], [["Home", "End"], qsTr("First, last file")], [["Ctrl+C"], qsTr("Copy")], [["F"], Files.appOff ? qsTr("Show in folder") : qsTr("Show in Isla Files")], [["Delete"], qsTr("Move to Trash")], [["Ctrl+Z"], qsTr("Undo Move to Trash")], [["I"], qsTr("Info")], [["S"], qsTr("Pin the folder strip")], [["Esc"], qsTr("Close")]] // i18n: not text
-    readonly property var pictures: [[["+", "-"], qsTr("Zoom in, out")], [["0", "1"], qsTr("Fit, 100%")], [["Page Up", "Page Down"], qsTr("Previous, next file while zoomed")], [[qsTr("Arrows")], qsTr("Move around while zoomed")], [["E"], qsTr("Edit in Annotate")]] // i18n: not text
-    readonly property var videos: [[["Space", "K"], qsTr("Play or pause")], [["J", "L"], qsTr("Back, forward 5 s")], [["Up", "Down"], qsTr("Volume")], [["M"], qsTr("Mute")], [["R"], qsTr("Loop")], [["[", "]"], qsTr("Slower, faster")]] // i18n: not text
+    readonly property var common: [[["Left", "Right"], qsTrId("viewer.keysHelp.previousNextFile")], [["Home", "End"], qsTrId("viewer.keysHelp.firstLastFile")], [["Ctrl+C"], qsTrId("viewer.keysHelp.copy")], [["F"], Files.appOff ? qsTrId("viewer.keysHelp.showInFolder") : qsTrId("viewer.keysHelp.showInIslaFiles")], [["Delete"], qsTrId("viewer.keysHelp.moveToTrash")], [["Ctrl+Z"], qsTrId("viewer.keysHelp.undoMoveToTrash")], [["I"], qsTrId("viewer.keysHelp.info")], [["S"], qsTrId("viewer.keysHelp.pinTheFolderStrip")], [["Esc"], qsTrId("viewer.keysHelp.close")]] // i18n: not text
+    readonly property var pictures: [[["+", "-"], qsTrId("viewer.keysHelp.zoomInOut")], [["0", "1"], qsTrId("viewer.keysHelp.fit100")], [["Page Up", "Page Down"], qsTrId("viewer.keysHelp.previousNextFileWhileZoomed")], [[qsTrId("viewer.keysHelp.arrows")], qsTrId("viewer.keysHelp.moveAroundWhileZoomed")], [["E"], qsTrId("viewer.keysHelp.editInAnnotate")]] // i18n: not text
+    readonly property var videos: [[["Space", "K"], qsTrId("viewer.keysHelp.playOrPause")], [["J", "L"], qsTrId("viewer.keysHelp.backForward5S")], [["Up", "Down"], qsTrId("viewer.keysHelp.volume")], [["M"], qsTrId("viewer.keysHelp.mute")], [["R"], qsTrId("viewer.keysHelp.loop")], [["[", "]"], qsTrId("viewer.keysHelp.slowerFaster")]] // i18n: not text
 
     width: columns.implicitWidth + 32
     height: columns.implicitHeight + 32
@@ -26,7 +26,7 @@ Rectangle {
     color: Theme.overlay
 
     Accessible.role: Accessible.Dialog
-    Accessible.name: qsTr("Keyboard shortcuts")
+    Accessible.name: qsTrId("viewer.keysHelp.keyboardShortcuts")
 
     RectangularShadow {
         anchors.fill: parent
@@ -101,11 +101,11 @@ Rectangle {
         spacing: 24
 
         Group {
-            title: qsTr("All files")
+            title: qsTrId("viewer.keysHelp.allFiles")
             rows: help.common
         }
         Group {
-            title: help.video ? qsTr("Videos") : qsTr("Pictures")
+            title: help.video ? qsTrId("viewer.keysHelp.videos") : qsTrId("viewer.keysHelp.pictures")
             rows: help.video ? help.videos : help.pictures
         }
     }

@@ -9,5 +9,5 @@ TileStat {
 
     glyph: IslaState.dnd ? Theme.glyph.bellOff : Theme.glyph.bell
     value: String(count)
-    title: qsTr("New", "notifications")
+    title: qsTrId("panel.noteCount.new")
 }

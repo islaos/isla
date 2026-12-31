@@ -19,10 +19,10 @@ Item {
     height: iconSize + 6
     Accessible.role: Accessible.Button
     Accessible.name: {
-        const who = Demo.active ? qsTr("Workspace") : modelData.name;
+        const who = Demo.active ? qsTrId("slack.teamButton.workspace") : modelData.name;
         if (modelData.mentions > 0)
-            return qsTr("%1, %n mentions", "", modelData.mentions).arg(who);
-        return modelData.unread ? qsTr("%1, unread").arg(who) : who;
+            return qsTrId("slack.teamButton.nMentions", modelData.mentions).arg(who);
+        return modelData.unread ? qsTrId("slack.teamButton.unread").arg(who) : who;
     }
 
     // The open workspace: a ring around its icon.

@@ -18,7 +18,7 @@ Item {
     PillButton {
         small: true
         glyph: G.calToday
-        text: qsTr("Today")
+        text: qsTrId("calendar.jumpFooter.today")
         key: "T"
         onClicked: footer.host.go(Clock.now)
     }
@@ -29,11 +29,11 @@ Item {
 
         KeyHint {
             keys: ["Enter"] // i18n: not text
-            text: qsTr("go")
+            text: qsTrId("calendar.jumpFooter.go")
         }
         KeyHint {
             keys: ["Esc"] // i18n: not text
-            text: qsTr("close")
+            text: qsTrId("calendar.jumpFooter.close")
         }
     }
 }

@@ -13,16 +13,16 @@ Item {
     readonly property string message: {
         switch (kind) {
         case "blocked":
-            return qsTr("The admin blocked app access.");
+            return qsTrId("calendar.stateLine.theAdminBlockedAppAccess");
         case "reauth":
-            return qsTr("Access expired. Showing what was already saved.");
+            return qsTrId("calendar.stateLine.accessExpiredShowingWhatWas");
         case "ics":
-            return qsTr("Secret address · updates every 15 min · no replies or new events");
+            return qsTrId("calendar.stateLine.secretAddressUpdatesEvery15");
         case "calendarOff":
-            return qsTr("Calendar is off in Online Accounts.");
+            return qsTrId("calendar.stateLine.calendarIsOffInOnline");
         case "apiDisabled":
         case "error":
-            return account.reason || qsTr("Could not sync.");
+            return account.reason || qsTrId("calendar.stateLine.couldNotSync");
         default:
             return "";
         }
@@ -63,7 +63,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         visible: stateLine.kind === "blocked"
         small: true
-        text: qsTr("See options")
+        text: qsTrId("calendar.stateLine.seeOptions")
         onClicked: stateLine.options()
     }
 }

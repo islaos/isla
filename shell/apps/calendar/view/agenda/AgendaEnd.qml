@@ -15,7 +15,7 @@ Item {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("Further ahead:")
+            text: qsTrId("calendar.agendaEnd.furtherAhead")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
@@ -27,7 +27,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: qsTr("to go to a date")
+            text: qsTrId("calendar.agendaEnd.toGoToADate")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint

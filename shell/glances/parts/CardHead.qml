@@ -108,7 +108,7 @@ Item {
             diameter: 28
             glyphSize: 16
             dim: true
-            label: head.back ? BackLabel.of(head) : qsTr("Close")
+            label: head.back ? BackLabel.of(head) : qsTrId("glances.cardHead.close")
             // nf-md-chevron_left / chevron_up
             glyph: String.fromCodePoint(head.back ? 0xF0141 : 0xF0143)
             onClicked: head.fold()

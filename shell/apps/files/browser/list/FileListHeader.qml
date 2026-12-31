@@ -21,11 +21,11 @@ Item {
 
     function dateLabel() {
         if (header.desk.folder.isTrash)
-            return qsTr("Deleted");
+            return qsTrId("files.fileListHeader.deleted");
         if (header.desk.folder.isRecent)
             //: Column header: when a recent file was last used.
-            return qsTr("Used");
-        return qsTr("Modified");
+            return qsTrId("files.fileListHeader.used");
+        return qsTrId("files.fileListHeader.modified");
     }
 
     // A new key and its direction go in one write, so they change once
@@ -51,11 +51,11 @@ Item {
         model: [
             {
                 "key": "name",
-                "text": qsTr("Name")
+                "text": qsTrId("files.fileListHeader.name")
             },
             {
                 "key": "size",
-                "text": qsTr("Size")
+                "text": qsTrId("files.fileListHeader.size")
             },
             {
                 "key": "modified",

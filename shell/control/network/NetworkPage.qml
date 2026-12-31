@@ -17,11 +17,11 @@ import qs.services.system
 ControlPage {
     id: page
 
-    title: qsTr("Network")
+    title: qsTrId("control.networkPage.network")
     sub: SystemStatus.networkCaption
     trailing: Component {
         RoundButton {
-            label: qsTr("Control center")
+            label: qsTrId("control.networkPage.controlCenter")
             glyph: Theme.glyph.tune
             onClicked: page.view.front()
         }

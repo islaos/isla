@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { qt } from "../texts.mjs";
 
 function load(path, names, scope = {}) {
   const source = readFileSync(new URL(`../../../shell/${path}`, import.meta.url), "utf8");
@@ -9,7 +10,7 @@ function load(path, names, scope = {}) {
   return new Function(...Object.keys(scope), `${body}\nreturn { ${names} };`)(...Object.values(scope));
 }
 
-const Registry = load("services/guide/features.js", "fold", { QT_TR_NOOP: (text) => text, List: { build: () => [] } });
+const Registry = load("services/guide/features.js", "fold", { ...qt(), List: { build: () => [] } });
 const { rank } = load("services/desktop/rank.js", "rank", { Registry });
 const { STOP, english } = load("launcher/system/recorder.js", "STOP, english");
 
@@ -28,7 +29,7 @@ test("the plain recording ranks ahead of its audio variants", () => {
 });
 
 test("the clipboard search ignores accents, typed or not", () => {
-  const { matches } = load("services/clipboard/clip.js", "matches", { Registry, qsTr: (text) => text });
+  const { matches } = load("services/clipboard/clip.js", "matches", { Registry, ...qt() });
   const item = { kind: "text", title: "Reunião amanhã" };
   assert.equal(matches(item, "reuniao amanha"), true);
   assert.equal(matches({ kind: "text", title: "Reuniao" }, "reunião"), true);

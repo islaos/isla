@@ -12,7 +12,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         bare: true
         opacity: Media.canGoPrevious ? 1 : 0.4
-        label: qsTr("Previous")
+        label: qsTrId("glances.boxTransport.previous")
         glyph: Theme.glyph.previous
         onClicked: Media.previous()
     }
@@ -20,7 +20,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         diameter: 40
         glyphSize: 17
-        label: Media.playing ? qsTr("Pause") : qsTr("Play")
+        label: Media.playing ? qsTrId("glances.boxTransport.pause") : qsTrId("glances.boxTransport.play")
         glyph: Media.playing ? Theme.glyph.pause : Theme.glyph.play
         onClicked: Media.togglePlaying()
 
@@ -35,7 +35,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         bare: true
         opacity: Media.canGoNext ? 1 : 0.4
-        label: qsTr("Next")
+        label: qsTrId("glances.boxTransport.next")
         glyph: Theme.glyph.next
         onClicked: Media.next()
     }

@@ -28,8 +28,8 @@ function reader(root, overrides) {
   return (rel) => overrides[rel] ?? readFileSync(join(root, rel), "utf8");
 }
 
-// Qt's translation globals, answering with the English source.
-const QT = { QT_TR_NOOP: (s) => s, qsTr: (s) => s, qsTranslate: (context, s) => s };
+// Qt's translation globals, answering with the key.
+const QT = { QT_TRID_NOOP: (key) => key, qsTrId: (key) => key };
 
 // A `.import "x.js" as Name` line.
 const IMPORT = /^\.import "([^"]+)" as (\w+)\s*$/gm;

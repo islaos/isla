@@ -25,7 +25,7 @@ Scope {
             return;
         }
         auth.justSignedIn = false;
-        commands.say(qsTr("Signed in as %1").arg(library.me.name), "ok", "check", 2600);
+        commands.say(qsTrId("spotify.queueDevices.signedInAs").arg(library.me.name), "ok", "check", 2600);
     }
 
     Connections {

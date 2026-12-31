@@ -74,7 +74,7 @@ Activity {
             anchors.verticalCenter: parent.verticalCenter
             width: 40
             horizontalAlignment: Text.AlignRight
-            text: SystemStatus.muted ? qsTr("Muted") : Math.round(SystemStatus.volume * 100) + "%"
+            text: SystemStatus.muted ? qsTrId("osd.volumeOsdView.muted") : Math.round(SystemStatus.volume * 100) + "%"
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold

@@ -1,0 +1,11 @@
+{
+  "tools.screenColor.copied": "%1 copiado",
+  "tools.screenColor.couldNotPickAColor": "Não foi possível capturar a cor",
+  "tools.screenText.couldNotReadText": "Não foi possível ler o texto",
+  "tools.screenText.nLineSCopied": {
+    "one": "%n linha copiada",
+    "other": "%n linhas copiadas"
+  },
+  "tools.screenText.noTextFound": "Nenhum texto encontrado",
+  "tools.toolRun.anotherScreenToolIsRunning": "Outra ferramenta de tela está em uso"
+}

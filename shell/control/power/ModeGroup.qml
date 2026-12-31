@@ -26,7 +26,7 @@ Group {
     }
 
     Caption {
-        text: qsTr("Power mode")
+        text: qsTrId("control.modeGroup.powerMode")
     }
 
     Row {

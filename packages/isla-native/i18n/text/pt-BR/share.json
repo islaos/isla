@@ -1,0 +1,12 @@
+{
+  "share.regionSection.dragOverAnyScreen": "Arraste sobre qualquer tela",
+  "share.regionSection.region": "Região",
+  "share.regionSection.selectARegion": "Selecionar uma região",
+  "share.shareFoot.cancel": "Cancelar",
+  "share.shareFoot.share": "Compartilhar",
+  "share.shareHeading.shareYourScreen": "Compartilhe sua tela",
+  "share.sharePicker.pickWhatTheAppMay": "Escolha o que o app pode mostrar: uma tela, uma janela ou uma região.",
+  "share.sharePicker.slackWantsToShowIt": "O Slack quer mostrar no huddle em #%1.",
+  "share.sharePickerView.screens": "Telas",
+  "share.sharePickerView.windows": "Janelas"
+}

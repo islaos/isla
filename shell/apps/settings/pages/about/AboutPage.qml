@@ -63,7 +63,7 @@ ControlPage {
                 x: 12
                 height: 32
                 verticalAlignment: Text.AlignVCenter
-                text: qsTr("Versions")
+                text: qsTrId("settings.aboutPage.versions")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 font.weight: Font.Bold
@@ -77,8 +77,8 @@ ControlPage {
                 visible: page.rows.length > 0
                 small: true
                 glyph: Theme.glyph.copy
-                text: qsTr("Copy all")
-                onClicked: Clipboard.copyText(page.asText(), () => page.view.toast(qsTr("Versions copied")))
+                text: qsTrId("settings.aboutPage.copyAll")
+                onClicked: Clipboard.copyText(page.asText(), () => page.view.toast(qsTrId("settings.aboutPage.versionsCopied")))
             }
         }
 
@@ -86,13 +86,13 @@ ControlPage {
             x: 12
             width: parent.width - 24
             visible: page.rows.length === 0 && !page.failed
-            label: qsTr("Reading the versions")
+            label: qsTrId("settings.aboutPage.readingTheVersions")
         }
 
         RetryLine {
             x: 12
             width: parent.width - 24
-            text: page.failed && page.rows.length === 0 ? qsTr("The versions did not load. Check the shell's log, then retry.") : ""
+            text: page.failed && page.rows.length === 0 ? qsTrId("settings.aboutPage.theVersionsDidNotLoad") : ""
             onRetried: page.reload()
         }
 

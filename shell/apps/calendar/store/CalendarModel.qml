@@ -82,7 +82,7 @@ QtObject {
     // Calendar colours are made legible for the active theme: a theme
     // change re-derives them once its crossfade has settled. A language change
     // does too: account names and untitled events are words.
-    readonly property string themeKey: String(Theme.sheet) + String(Theme.ink) + qsTr("en", "locale code for day and month names")
+    readonly property string themeKey: String(Theme.sheet) + String(Theme.ink) + qsTrId("calendar.calendarModel.en")
     onThemeKeyChanged: themeSettled.restart()
     readonly property Timer themeSettled: Timer {
         interval: 400

@@ -18,7 +18,7 @@ Item {
     implicitHeight: 68
 
     readonly property string lyricsState: Spotify.lyrics.state
-    readonly property string badgeText: lyricsState === "word" ? qsTr("Word by word") : lyricsState === "synced" ? qsTr("Synced") : lyricsState === "plain" ? qsTr("Not synced") : ""
+    readonly property string badgeText: lyricsState === "word" ? qsTrId("spotify.lyricsHeader.wordByWord") : lyricsState === "synced" ? qsTrId("spotify.lyricsHeader.synced") : lyricsState === "plain" ? qsTrId("spotify.lyricsHeader.notSynced") : ""
 
     Column {
         x: 76
@@ -61,7 +61,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: opacity > 0.01
             opacity: Spotify.lyricsOffsetMs !== 0 ? 1 : 0
-            text: qsTr("Timing %1 s").arg((Spotify.lyricsOffsetMs > 0 ? "+" : "") + Number(Spotify.lyricsOffsetMs / 1000).toLocaleString(Qt.locale(qsTr("en", "locale code for day and month names")), "f", 2))
+            text: qsTrId("spotify.lyricsHeader.timingS").arg((Spotify.lyricsOffsetMs > 0 ? "+" : "") + Number(Spotify.lyricsOffsetMs / 1000).toLocaleString(Qt.locale(qsTrId("spotify.lyricsHeader.en")), "f", 2))
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.features: {
@@ -88,7 +88,7 @@ Item {
             width: 32
             height: 32
             Accessible.role: Accessible.Button
-            Accessible.name: qsTr("Back to the player (Esc)")
+            Accessible.name: qsTrId("spotify.lyricsHeader.backToThePlayerEsc")
 
             Rectangle {
                 anchors.fill: parent

@@ -20,9 +20,9 @@ Item {
 
     function line(key) {
         if (!today)
-            return qsTr("Not known yet");
+            return qsTrId("settings.sunTimes.notKnownYet");
         if (today.polar)
-            return today.polar === "day" ? qsTr("The sun stays up") : qsTr("The sun stays down");
+            return today.polar === "day" ? qsTrId("settings.sunTimes.theSunStaysUp") : qsTrId("settings.sunTimes.theSunStaysDown");
         return time(today[key]);
     }
 
@@ -30,7 +30,7 @@ Item {
     height: 52
 
     Accessible.role: Accessible.StaticText
-    Accessible.name: Sentence.fill(qsTr("Sunset today %1, sunrise %2"), [line("sunset"), line("sunrise")]) // i18n: not text
+    Accessible.name: Sentence.fill(qsTrId("settings.sunTimes.sunsetTodaySunrise"), [line("sunset"), line("sunrise")]) // i18n: not text
 
     Column {
         x: 12
@@ -38,7 +38,7 @@ Item {
         spacing: 4
 
         Text {
-            text: qsTr("Sunset today")
+            text: qsTrId("settings.sunTimes.sunsetToday")
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
@@ -65,7 +65,7 @@ Item {
 
         Text {
             anchors.right: parent.right
-            text: qsTr("Sunrise")
+            text: qsTrId("settings.sunTimes.sunrise")
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold

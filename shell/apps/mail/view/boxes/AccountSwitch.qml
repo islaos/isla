@@ -64,7 +64,7 @@ Column {
 
         Accessible.role: Accessible.Button
         readonly property string email: account ? account.email : ""
-        Accessible.name: line.head ? (sw.rail ? qsTr("Account %1, switch to the next") : qsTr("Account %1")).arg(email) : qsTr("Switch to %1").arg(email)
+        Accessible.name: line.head ? (sw.rail ? qsTrId("mail.accountSwitch.accountSwitchToTheNext") : qsTrId("mail.accountSwitch.account")).arg(email) : qsTrId("mail.accountSwitch.switchTo").arg(email)
 
         Avatar {
             id: face

@@ -42,10 +42,10 @@ function filterFor(spec, index, foldersOnly) {
 function title(spec) {
     if (spec.title) return spec.title;
     const many = spec.multiple;
-    if (spec.mode === "save") return qsTr("Save File");
-    if (spec.mode === "saveFiles") return qsTr("Save Files");
-    if (spec.directory) return many ? qsTr("Choose Folders") : qsTr("Choose Folder");
-    return many ? qsTr("Open Files") : qsTr("Open File");
+    if (spec.mode === "save") return qsTrId("files.pickSpec.saveFile");
+    if (spec.mode === "saveFiles") return qsTrId("files.pickSpec.saveFiles");
+    if (spec.directory) return many ? qsTrId("files.pickSpec.chooseFolders") : qsTrId("files.pickSpec.chooseFolder");
+    return many ? qsTrId("files.pickSpec.openFiles") : qsTrId("files.pickSpec.openFile");
 }
 
 // The app's label without GTK mnemonics ("_Open"), else the mode's.
@@ -55,13 +55,13 @@ function acceptLabel(spec) {
         .replace(/_/g, "")
         .replace(/\u0001/g, "_");
     if (label !== "") return label;
-    if (spec.mode === "save") return qsTr("Save");
-    if (spec.mode === "saveFiles") return qsTr("Save Here");
-    return spec.directory ? qsTr("Select") : qsTr("Open");
+    if (spec.mode === "save") return qsTrId("files.pickSpec.save");
+    if (spec.mode === "saveFiles") return qsTrId("files.pickSpec.saveHere");
+    return spec.directory ? qsTrId("files.pickSpec.select") : qsTrId("files.pickSpec.open");
 }
 
 // The chosen filter's name, "All files" for none.
 function filterName(spec, index) {
-    if (!spec || index < 0) return qsTr("All files");
-    return spec.filters[index].name || qsTr("Filter %1").arg(index + 1);
+    if (!spec || index < 0) return qsTrId("files.pickSpec.allFiles");
+    return spec.filters[index].name || qsTrId("files.pickSpec.filter").arg(index + 1);
 }

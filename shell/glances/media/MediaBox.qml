@@ -66,7 +66,7 @@ Rectangle {
         onClicked: box.opened()
 
         Accessible.role: Accessible.Button
-        Accessible.name: qsTr("Go to %1").arg(Media.title)
+        Accessible.name: qsTrId("glances.mediaBox.goTo").arg(Media.title)
         Accessible.onPressAction: box.opened()
     }
 

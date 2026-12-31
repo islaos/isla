@@ -1,0 +1,4 @@
+{
+  "location.places.couldNotReachThePlace": "Não foi possível acessar a busca de lugares. Confira a conexão e tente de novo.",
+  "location.places.noPlaceCalledTryThe": "Nenhum lugar chamado %1. Tente a cidade mais próxima."
+}

@@ -56,7 +56,7 @@ Rectangle {
                 color: Theme.inkDim
                 elide: Text.ElideRight
                 textFormat: Text.StyledText
-                text: block.who ? Fill.fill(qsTr("Tell %1 with a note (optional)"), [Markup.tint(block.who, Theme.ink, true)]) : qsTr("Tell the organizer with a note (optional)")
+                text: block.who ? Fill.fill(qsTrId("glances.declineBlock.tellWithANoteOptional"), [Markup.tint(block.who, Theme.ink, true)]) : qsTrId("glances.declineBlock.tellTheOrganizerWithA")
             }
         }
 
@@ -94,7 +94,7 @@ Rectangle {
                 size: 11.5
                 color: Theme.inkFaint
                 elide: Text.ElideRight
-                text: Fill.fill(qsTr("Replies as %1"), [block.event ? block.event.invitedAs || block.event.account || "" : ""])
+                text: Fill.fill(qsTrId("glances.declineBlock.repliesAs"), [block.event ? block.event.invitedAs || block.event.account || "" : ""])
             }
         }
     }

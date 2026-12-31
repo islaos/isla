@@ -79,7 +79,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         visible: jobRow.modelData.job > 0 && !PrintNames.ended(jobRow.jobState)
         size: 30
-        text: qsTr("Cancel job")
+        text: qsTrId("files.jobRow.cancelJob")
         onClicked: jobRow.cancelClicked()
     }
 }

@@ -34,8 +34,8 @@ SheetCard {
 
     glyph: G.trash
     danger: true
-    title: event ? qsTr("Delete \"%1\"?").arg(event.title) : ""
-    text: !event ? "" : !organizer ? qsTr("You were invited by %1. Deleting removes it from your calendar and replies No.").arg(host ? Dates.first(host.name) : qsTr("someone else")) : Fill.fill(recurring ? qsTr("It leaves the %1 calendar of %2.") : qsTr("It leaves the %1 calendar of %2, on every device."), [event.calendar, event.account])
+    title: event ? qsTrId("calendar.deleteSheet.delete").arg(event.title) : ""
+    text: !event ? "" : !organizer ? qsTrId("calendar.deleteSheet.youWereInvitedByDeleting").arg(host ? Dates.first(host.name) : qsTrId("calendar.deleteSheet.someoneElse")) : Fill.fill(recurring ? qsTrId("calendar.deleteSheet.itLeavesTheCalendarOf") : qsTrId("calendar.deleteSheet.itLeavesTheCalendarOfOn"), [event.calendar, event.account])
     onDismissed: view.closeSheet()
     onAccepted: confirm()
 
@@ -55,7 +55,7 @@ SheetCard {
     Text {
         visible: sheet.recurring
         width: parent.width
-        text: sheet.event ? qsTr("This event repeats (%1)").arg(sheet.event.recurrenceText.toLowerCase()) : ""
+        text: sheet.event ? qsTrId("calendar.deleteSheet.thisEventRepeats").arg(sheet.event.recurrenceText.toLowerCase()) : ""
         wrapMode: Text.Wrap
         font.family: Theme.font
         font.pointSize: Theme.pt(11.5)
@@ -80,13 +80,13 @@ SheetCard {
     actions: [
         PillButton {
             ghost: true
-            text: qsTr("Cancel")
+            text: qsTrId("calendar.deleteSheet.cancel")
             onClicked: sheet.view.closeSheet()
         },
         PillButton {
             danger: true
             glyph: G.trash
-            text: qsTr("Delete")
+            text: qsTrId("calendar.deleteSheet.delete2")
             available: !sheet.busy
             onClicked: sheet.confirm()
         }

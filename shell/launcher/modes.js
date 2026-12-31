@@ -3,14 +3,14 @@
 
 // In the order of the field's chips.
 const CHIPS = [
-    { prefix: "=", mode: "calc", glyphName: "calculator", label: QT_TR_NOOP("Calculator") },
-    { prefix: ":", mode: "emoji", glyphName: "emoticon", label: QT_TR_NOOP("Emoji") },
-    { prefix: ">", mode: "clip", glyphName: "clipboard", label: QT_TR_NOOP("Clipboard") },
+    { prefix: "=", mode: "calc", glyphName: "calculator", label: QT_TRID_NOOP("launcher.modes.calculator") },
+    { prefix: ":", mode: "emoji", glyphName: "emoticon", label: QT_TRID_NOOP("launcher.modes.emoji") },
+    { prefix: ">", mode: "clip", glyphName: "clipboard", label: QT_TRID_NOOP("launcher.modes.clipboard") },
 ];
 
 // A chip's label in the chosen language.
 function text(label) {
-    return qsTr(label);
+    return qsTrId(label);
 }
 
 // The chips, for the field (a library's top-level const is not visible

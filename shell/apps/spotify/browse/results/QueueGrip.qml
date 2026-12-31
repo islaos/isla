@@ -23,7 +23,7 @@ Rectangle {
     color: Qt.alpha(Theme.sheet, Theme.dark ? 0.55 : 0.72)
     opacity: revealed || dragging ? 1 : 0
     Accessible.role: Accessible.Button
-    Accessible.name: qsTr("Drag to reorder")
+    Accessible.name: qsTrId("spotify.queueGrip.dragToReorder")
 
     Behavior on opacity {
         NumberAnimation {

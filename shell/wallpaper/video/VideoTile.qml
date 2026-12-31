@@ -44,7 +44,7 @@ Item {
     opacity: available ? 1 : 0.34
 
     Accessible.role: Accessible.RadioButton
-    Accessible.name: video.name + (phase === "failed" ? ", " + why[0] : phase === "checking" ? ", " + qsTr("checking") : "")
+    Accessible.name: video.name + (phase === "failed" ? ", " + why[0] : phase === "checking" ? ", " + qsTrId("wallpaper.videoTile.checking") : "")
     Accessible.checkable: true
     Accessible.checked: selected
     Accessible.onPressAction: if (pickable)
@@ -105,7 +105,7 @@ Item {
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 12
                 visible: tile.phase === "checking"
-                label: qsTr("Checking")
+                label: qsTrId("wallpaper.videoTile.checking2")
             }
 
             FailedNote {

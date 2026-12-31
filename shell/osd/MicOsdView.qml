@@ -91,7 +91,7 @@ Activity {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !osd.level
-                text: osd.none ? qsTr("No microphone") : qsTr("Microphone muted")
+                text: osd.none ? qsTrId("osd.micOsdView.noMicrophone") : qsTrId("osd.micOsdView.microphoneMuted")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold

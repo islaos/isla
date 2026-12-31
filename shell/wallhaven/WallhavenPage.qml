@@ -39,7 +39,7 @@ ControlPage {
     glyph: Theme.glyph.imageSearch
     trailing: Component {
         RoundButton {
-            label: qsTr("API key, kept in the keyring")
+            label: qsTrId("wallhaven.wallhavenPage.apiKeyKeptInThe")
             glyph: Theme.glyph.key
             onClicked: page.toggleKey()
         }

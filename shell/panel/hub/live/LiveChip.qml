@@ -24,7 +24,7 @@ Item {
     Component.onCompleted: strip.setWidth(modelData.key, width)
 
     Accessible.role: Accessible.Button
-    Accessible.name: night ? qsTr("Night light, %1 K, open").arg(NightLight.warmth) : qsTr("%1, open").arg(strip.deck ? strip.deck.labelOf(modelData) : "")
+    Accessible.name: night ? qsTrId("panel.liveChip.nightLightKOpen").arg(NightLight.warmth) : qsTrId("panel.liveChip.open").arg(strip.deck ? strip.deck.labelOf(modelData) : "")
     Accessible.onPressAction: strip.activate(index)
 
     Rectangle {

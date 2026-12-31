@@ -16,7 +16,7 @@ Column {
     opacity: controller.loadingOptions ? 0.5 : 1
 
     PrintSection {
-        title: qsTr("Options")
+        title: qsTrId("files.printOptions.options")
     }
 
     CopiesOption {
@@ -29,7 +29,7 @@ Column {
     }
 
     OptionRow {
-        label: qsTr("Color")
+        label: qsTrId("files.printOptions.color")
         visible: optionsColumn.controller.options !== null && (optionsColumn.controller.options.colors || []).length > 0
 
         PrintSegmented {
@@ -43,7 +43,7 @@ Column {
     }
 
     OptionRow {
-        label: qsTr("Sides")
+        label: qsTrId("files.printOptions.sides")
         visible: optionsColumn.controller.options !== null && (optionsColumn.controller.options.sides || []).length > 1
 
         PrintSegmented {
@@ -61,7 +61,7 @@ Column {
     }
 
     OptionRow {
-        label: qsTr("Quality")
+        label: qsTrId("files.printOptions.quality")
         visible: optionsColumn.controller.options !== null && (optionsColumn.controller.options.qualities || []).length > 1
 
         PrintSegmented {

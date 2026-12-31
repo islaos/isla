@@ -25,7 +25,7 @@ Column {
             width: parent.width - x - open.width - 10
             anchors.verticalCenter: parent.verticalCenter
             line: 17
-            text: qsTr("Open Google Calendar in the browser as %1").arg(steps.email)
+            text: qsTrId("calendar.icsSteps.openGoogleCalendarInThe").arg(steps.email)
         }
         ActionButton {
             id: open
@@ -34,7 +34,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             small: true
             glyph: Icons.openInNew
-            text: qsTr("Open")
+            text: qsTrId("calendar.icsSteps.open")
             onClicked: Qt.openUrlExternally("https://calendar.google.com/calendar/r/settings?authuser=" + encodeURIComponent(steps.email))
         }
     }
@@ -53,7 +53,7 @@ Column {
             width: parent.width - x
             anchors.verticalCenter: parent.verticalCenter
             line: 17
-            text: qsTr("Calendar settings &gt; Integrate calendar &gt; <font color=\"%1\"><b>Secret address in iCal format</b></font>").arg(Theme.ink)
+            text: qsTrId("calendar.icsSteps.calendarSettingsGtIntegrateCalendar").arg(Theme.ink)
         }
     }
     Item {
@@ -68,7 +68,7 @@ Column {
             x: 32
             anchors.verticalCenter: parent.verticalCenter
             line: 17
-            text: qsTr("Copy the address and paste it here")
+            text: qsTrId("calendar.icsSteps.copyTheAddressAndPaste")
         }
     }
 }

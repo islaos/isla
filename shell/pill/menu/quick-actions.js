@@ -17,15 +17,15 @@ function rowsOf(deck, d, e, where) {
     if (where === "bubble")
         list.push({
             glyph: String.fromCodePoint(0xf005d),
-            label: qsTr("Return to island"),
+            label: qsTrId("pill.quickActions.returnToIsland"),
             hint: "Delete", // i18n: not text
             run: (dk, en) => dk.bubbles.merge(en.key),
         });
     else if (d.bubbleable && (typeof b.canBubble !== "function" || b.canBubble(e.key)))
         list.push({
             glyph: String.fromCodePoint(0xf0403),
-            label: qsTr("Pop out as bubble"),
-            hint: qsTr("drag %1").arg("\u2193"),
+            label: qsTrId("pill.quickActions.popOutAsBubble"),
+            hint: qsTrId("pill.quickActions.drag").arg("\u2193"),
             run: (dk, en) => dk.bubbles.detach(en.key),
         });
     return list;

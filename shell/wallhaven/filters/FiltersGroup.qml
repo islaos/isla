@@ -78,8 +78,8 @@ Group {
     }
 
     ChoiceRow {
-        title: qsTr("Size")
-        sub: group.f.sizeMode === "any" ? qsTr("Any size") : group.f.sizeMode === "atleast" ? qsTr("At least %1").arg(group.f.size) : qsTr("Exactly %1").arg(group.f.size)
+        title: qsTrId("wallhaven.filtersGroup.size")
+        sub: group.f.sizeMode === "any" ? qsTrId("wallhaven.filtersGroup.anySize") : group.f.sizeMode === "atleast" ? qsTrId("wallhaven.filtersGroup.atLeast").arg(group.f.size) : qsTrId("wallhaven.filtersGroup.exactly").arg(group.f.size)
 
         Row {
             spacing: 8
@@ -96,9 +96,9 @@ Group {
             Segmented {
                 id: size
 
-                label: qsTr("Size")
+                label: qsTrId("wallhaven.filtersGroup.size")
                 focused: group.focusKey === "size"
-                options: [["any", qsTr("Any")], ["atleast", qsTr("At least")], ["exact", qsTr("Exactly")]]
+                options: [["any", qsTrId("wallhaven.filtersGroup.any")], ["atleast", qsTrId("wallhaven.filtersGroup.atLeast2")], ["exact", qsTrId("wallhaven.filtersGroup.exactly2")]]
                 current: group.f.sizeMode
                 onPicked: value => Wallhaven.change("sizeMode", value)
             }
@@ -112,30 +112,30 @@ Group {
     }
 
     ChoiceRow {
-        title: qsTr("Sort")
+        title: qsTrId("wallhaven.filtersGroup.sort")
 
         Segmented {
             id: sort
 
-            label: qsTr("Sort")
+            label: qsTrId("wallhaven.filtersGroup.sort")
             focused: group.focusKey === "sort"
-            options: [["toplist", qsTr("Top")], ["date_added", qsTr("Latest")], ["random", qsTr("Random")], ["relevance", qsTr("Relevance")], ["views", qsTr("Views")], ["favorites", qsTr("Favorites")], ["hot", qsTr("Hot")]]
+            options: [["toplist", qsTrId("wallhaven.filtersGroup.top")], ["date_added", qsTrId("wallhaven.filtersGroup.latest")], ["random", qsTrId("wallhaven.filtersGroup.random")], ["relevance", qsTrId("wallhaven.filtersGroup.relevance")], ["views", qsTrId("wallhaven.filtersGroup.views")], ["favorites", qsTrId("wallhaven.filtersGroup.favorites")], ["hot", qsTrId("wallhaven.filtersGroup.hot")]]
             current: group.f.sorting
             onPicked: value => Wallhaven.change("sorting", value)
         }
     }
 
     ChoiceRow {
-        title: qsTr("Order")
-        sub: group.f.sorting === "random" ? qsTr("Random has no order") : ""
+        title: qsTrId("wallhaven.filtersGroup.order")
+        sub: group.f.sorting === "random" ? qsTrId("wallhaven.filtersGroup.randomHasNoOrder") : ""
 
         Segmented {
             id: order
 
-            label: qsTr("Order")
+            label: qsTrId("wallhaven.filtersGroup.order")
             focused: group.focusKey === "order"
             available: group.f.sorting !== "random"
-            options: [["desc", qsTr("Descending")], ["asc", qsTr("Ascending")]]
+            options: [["desc", qsTrId("wallhaven.filtersGroup.descending")], ["asc", qsTrId("wallhaven.filtersGroup.ascending")]]
             current: group.f.order
             onPicked: value => Wallhaven.change("order", value)
         }

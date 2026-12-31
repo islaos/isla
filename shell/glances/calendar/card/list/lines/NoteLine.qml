@@ -19,6 +19,6 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         size: 12
         color: Theme.inkFaint
-        text: root.line.day === "today" ? qsTr("Nothing else today") : qsTr("Nothing scheduled")
+        text: root.line.day === "today" ? qsTrId("glances.noteLine.nothingElseToday") : qsTrId("glances.noteLine.nothingScheduled")
     }
 }

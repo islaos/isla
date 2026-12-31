@@ -36,7 +36,7 @@ Item {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("%n guest(s)", "", people.list.length)
+                text: qsTrId("calendar.people.nGuestS", people.list.length)
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold

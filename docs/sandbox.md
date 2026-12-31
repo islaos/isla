@@ -10,6 +10,12 @@ binary and environment as the service, minus the service's NVIDIA pins
 The web views' spell checking dictionaries are the checkout's
 (`QTWEBENGINE_DICTIONARIES_PATH`, from `packages/web-dictionaries`).
 
+The shell's text comes from `Isla.I18n`, built from this checkout by
+`nix run .#isla-sandbox`. The `isla-sandbox` on PATH brings the installed
+texts, and `--env QML_IMPORT_PATH=...` replaces them: a text it does not know
+shows as its key (`control.wifi.title`). After editing a text file, start again
+with `nix run`.
+
 `isla-sandbox` is on PATH wherever the Home Manager module is on. From a checkout of this
 repo (or a worktree) that changes it: `nix run .#isla-sandbox -- <command>`.
 

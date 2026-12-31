@@ -1,0 +1,7 @@
+{
+  "text.names.and": "%1 and %2",
+  "text.names.andNMore": {
+    "one": "%1 and %n more",
+    "other": "%1 and %n more"
+  }
+}

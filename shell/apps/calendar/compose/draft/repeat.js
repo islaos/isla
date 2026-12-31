@@ -5,18 +5,18 @@
 const WEEKDAYS_RULE = "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"; // i18n: not text
 const BYDAY = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"]; // i18n: not text
 const REMINDERS = [
-    [-1, QT_TR_NOOP("No reminder")],
-    [5, QT_TR_NOOP("5 min before")],
-    [10, QT_TR_NOOP("10 min before")],
-    [30, QT_TR_NOOP("30 min before")],
-    [60, QT_TR_NOOP("1 hour before")],
-    [1440, QT_TR_NOOP("1 day before")],
+    [-1, QT_TRID_NOOP("calendar.repeat.noReminder")],
+    [5, QT_TRID_NOOP("calendar.repeat.5MinBefore")],
+    [10, QT_TRID_NOOP("calendar.repeat.10MinBefore")],
+    [30, QT_TRID_NOOP("calendar.repeat.30MinBefore")],
+    [60, QT_TRID_NOOP("calendar.repeat.1HourBefore")],
+    [1440, QT_TRID_NOOP("calendar.repeat.1DayBefore")],
 ];
 
 // "No reminder", "10 min before"...
 function reminderLabel(m) {
     const r = REMINDERS.find((x) => x[0] === m);
-    return r ? qsTr(r[1]) : qsTr("%1 before").arg(Dates.dur(m));
+    return r ? qsTrId(r[1]) : qsTrId("calendar.repeat.before").arg(Dates.dur(m));
 }
 
 // "none" | "weekdays" | "weekly" | "custom" from an RRULE list.
@@ -30,9 +30,9 @@ function recurKind(rules) {
 
 // The repeat row's text.
 function recurText(f) {
-    if (f.recur === "custom") return f.recurText || qsTr("Custom");
-    if (f.recur === "weekly") return qsTr("Every %1").arg(Dates.weekdayName(f.day.getDay()));
-    return f.recur === "weekdays" ? qsTr("Weekdays") : qsTr("Does not repeat");
+    if (f.recur === "custom") return f.recurText || qsTrId("calendar.repeat.custom");
+    if (f.recur === "weekly") return qsTrId("calendar.repeat.every").arg(Dates.weekdayName(f.day.getDay()));
+    return f.recur === "weekdays" ? qsTrId("calendar.repeat.weekdays") : qsTrId("calendar.repeat.doesNotRepeat");
 }
 
 // The RRULE list the form writes for its repeat kind.

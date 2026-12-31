@@ -71,8 +71,8 @@ Column {
             width: parent.width
             active: form.shown && !form.picking && !form.asking
             auth: GreeterAuth
-            actionLabel: qsTr("Sign in")
-            busyText: qsTr("Signing in")
+            actionLabel: qsTrId("greeter.greeterForm.signIn")
+            busyText: qsTrId("greeter.greeterForm.signingIn")
             spin: true
             away: form.picking || form.asking
         }

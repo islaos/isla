@@ -16,8 +16,8 @@ Column {
     id: choice
 
     property int value: 0
-    property string none: qsTr("Off")
-    property string label: qsTr("Frame rate limit")
+    property string none: qsTrId("settings.limitChoice.off")
+    property string label: qsTrId("settings.limitChoice.frameRateLimit")
     property bool focused: false
     property bool fieldFocused: false
     property bool custom: false
@@ -75,7 +75,7 @@ Column {
             width: 132
             digits: true
             unit: "fps" // i18n: not text
-            label: Fill.fill(qsTr("%1, custom rate"), [choice.label])
+            label: Fill.fill(qsTrId("settings.limitChoice.customRate"), [choice.label])
             placeholder: "75"
             text: choice.value > 0 ? String(choice.value) : ""
             focused: choice.fieldFocused
@@ -87,14 +87,14 @@ Column {
         PillButton {
             anchors.verticalCenter: parent.verticalCenter
             small: true
-            text: qsTr("Set")
+            text: qsTrId("settings.limitChoice.set")
             onClicked: choice.keep(field.text)
         }
 
         ErrorLine {
             width: 220
             anchors.verticalCenter: parent.verticalCenter
-            text: field.failed ? qsTr("A whole number from 1 to 1000") : ""
+            text: field.failed ? qsTrId("settings.limitChoice.aWholeNumberFrom1") : ""
         }
     }
 }

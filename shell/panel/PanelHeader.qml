@@ -69,9 +69,9 @@ Column {
     Text {
         width: 220
         elide: Text.ElideRight
-        text: header.statusHovered ? header.statusCaption : weatherHover.hovered && Weather.ready ? (Weather.place ? Fill.fill(qsTr("%1 in %2"), [Weather.condition, Weather.place]) : Weather.condition) :
+        text: header.statusHovered ? header.statusCaption : weatherHover.hovered && Weather.ready ? (Weather.place ? Fill.fill(qsTrId("panel.panelHeader.in"), [Weather.condition, Weather.place]) : Weather.condition) :
         //: A date format: weekday, month, day.
-        I18n.locale.toString(Clock.now, qsTr("dddd, MMMM d"))
+        I18n.locale.toString(Clock.now, qsTrId("panel.panelHeader.ddddMmmmD"))
         textFormat: Text.PlainText
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)

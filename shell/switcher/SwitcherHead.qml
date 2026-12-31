@@ -61,21 +61,21 @@ Item {
         }
         Hint {
             //: After the Tab key: it selects the next window.
-            text: qsTr("next")
+            text: qsTrId("switcher.switcherHead.next")
         }
         Keycap {
             key: "Shift+Tab" // i18n: not text
         }
         Hint {
             //: After Shift+Tab: it selects the window before.
-            text: qsTr("back")
+            text: qsTrId("switcher.switcherHead.back")
         }
         Keycap {
             key: "Esc" // i18n: not text
         }
         Hint {
             //: After the Esc key.
-            text: qsTr("cancel. Release Alt to switch.")
+            text: qsTrId("switcher.switcherHead.cancelReleaseAltToSwitch")
         }
     }
 }

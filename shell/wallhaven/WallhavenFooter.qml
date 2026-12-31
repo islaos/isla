@@ -22,7 +22,7 @@ Reveal {
         width: buttons.x - 12 - x
         elide: Text.ElideRight
         visible: Wallhaven.total > 0
-        text: qsTr("%n wallpaper(s)", "", Wallhaven.total)
+        text: qsTrId("wallhaven.wallhavenFooter.nWallpaperS", Wallhaven.total)
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold
@@ -40,14 +40,14 @@ Reveal {
         spacing: 8
 
         PillButton {
-            text: qsTr("Download")
+            text: qsTrId("wallhaven.wallhavenFooter.download")
             glyph: Theme.glyph.download
             available: foot.page.canAct
             focused: foot.page.view.keys.indexIn("buttons") === 0
             onClicked: foot.page.act(false)
         }
         PillButton {
-            text: qsTr("Set as wallpaper")
+            text: qsTrId("wallhaven.wallhavenFooter.setAsWallpaper")
             primary: true
             available: foot.page.canAct
             focused: foot.page.view.keys.indexIn("buttons") === 1

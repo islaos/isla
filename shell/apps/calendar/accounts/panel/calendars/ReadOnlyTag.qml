@@ -13,7 +13,7 @@ Rectangle {
         id: tagText
 
         anchors.centerIn: parent
-        text: qsTr("read only")
+        text: qsTrId("calendar.readOnlyTag.readOnly")
         font.family: Theme.font
         font.pointSize: Theme.pt(10.5)
         color: Theme.inkFaint

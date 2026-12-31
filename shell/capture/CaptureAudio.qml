@@ -8,10 +8,10 @@ PillButton {
     id: audio
 
     readonly property var audioNames: ({
-            none: qsTr("No sound"),
-            mic: qsTr("Microphone"),
-            system: qsTr("System audio"),
-            both: qsTr("System audio and mic")
+            none: qsTrId("capture.captureAudio.noSound"),
+            mic: qsTrId("capture.captureAudio.microphone"),
+            system: qsTrId("capture.captureAudio.systemAudio"),
+            both: qsTrId("capture.captureAudio.systemAudioAndMic")
         })
     readonly property var audioGlyphs: ({
             none: Theme.glyph.volumeOff,

@@ -40,7 +40,7 @@ ListRow {
                     id: mark
 
                     anchors.centerIn: parent
-                    text: qsTr("New")
+                    text: qsTrId("settings.featureRow.new")
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(11)
                     font.weight: Font.Bold

@@ -45,14 +45,14 @@ ControlPage {
 
     function found() {
         if (Weather.place !== "" && !Weather.manual)
-            return qsTr("Approximate, from your network: %1. The weather glance already uses the same place.").arg(Weather.place);
-        return qsTr("Finding your place from the network.");
+            return qsTrId("settings.locationPage.approximateFromYourNetworkThe").arg(Weather.place);
+        return qsTrId("settings.locationPage.findingYourPlaceFromThe");
     }
 
     function chosen() {
         if (Weather.manual)
-            return qsTr("Set to %1. Type another city to change it.").arg(Weather.place || qsTr("a place"));
-        return qsTr("Type your city and press Enter.");
+            return qsTrId("settings.locationPage.setToTypeAnotherCity").arg(Weather.place || qsTrId("settings.locationPage.aPlace"));
+        return qsTrId("settings.locationPage.typeYourCityAndPress");
     }
 
     onShownChanged: if (!shown)
@@ -64,14 +64,14 @@ ControlPage {
 
         InfoRow {
             glyph: Theme.glyph.mapMarker
-            title: qsTr("Location")
-            sub: qsTr("For the weather and the sunset of night light")
+            title: qsTrId("settings.locationPage.location")
+            sub: qsTrId("settings.locationPage.forTheWeatherAndThe")
 
             Segmented {
                 id: choice
 
-                label: qsTr("Location")
-                options: [["auto", qsTr("Automatic")], ["manual", qsTr("Manual")]]
+                label: qsTrId("settings.locationPage.location")
+                options: [["auto", qsTrId("settings.locationPage.automatic")], ["manual", qsTrId("settings.locationPage.manual")]]
                 current: page.mode
                 focused: page.view.keys.indexIn("mode") === 0
                 onPicked: value => page.pickMode(value)

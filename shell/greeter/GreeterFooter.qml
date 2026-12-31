@@ -24,8 +24,8 @@ Item {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.power
-        label: qsTr("Power")
-        Accessible.description: qsTr("Opens the power menu")
+        label: qsTrId("greeter.greeterFooter.power")
+        Accessible.description: qsTrId("greeter.greeterFooter.opensThePowerMenu")
         onClicked: footer.powerRequested(power)
     }
 }

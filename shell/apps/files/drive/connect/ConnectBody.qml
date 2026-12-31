@@ -10,10 +10,10 @@ Text {
     property string error: ""
 
     text: ({
-            "name": qsTr("Your browser opens Google's sign in page. The account then shows up in the sidebar as a place, and you can back up any folder from its right click menu."),
-            "waiting": qsTr("Your browser opened Google's sign in page. Choose the account and allow Isla to see and add files in your Drive. Isla never sees your password."),
-            "done": qsTr("It is in the sidebar under Google Drive. Back up a folder from its right click menu."),
-            "failed": body.error || qsTr("Google did not answer.")
+            "name": qsTrId("files.connectBody.yourBrowserOpensGooglesSign"),
+            "waiting": qsTrId("files.connectBody.yourBrowserOpenedGooglesSign"),
+            "done": qsTrId("files.connectBody.itIsInTheSidebar"),
+            "failed": body.error || qsTrId("files.connectBody.googleDidNotAnswer")
         })[body.phase]
     wrapMode: Text.Wrap
     font.family: Theme.font

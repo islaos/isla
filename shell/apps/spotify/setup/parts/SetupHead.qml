@@ -24,7 +24,7 @@ Column {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: root.stage === "unconfigured" ? qsTr("Set up Spotify") : root.stage === "authorizing" ? qsTr("Finish in your browser") : qsTr("Connect Spotify")
+            text: root.stage === "unconfigured" ? qsTrId("spotify.setupHead.setUpSpotify") : root.stage === "authorizing" ? qsTrId("spotify.setupHead.finishInYourBrowser") : qsTrId("spotify.setupHead.connectSpotify")
             font.family: Theme.font
             font.pixelSize: Theme.fs(17)
             font.weight: Font.Bold
@@ -38,7 +38,7 @@ Column {
         wrapMode: Text.WordWrap
         lineHeight: Math.round(18 * Theme.text)
         lineHeightMode: Text.FixedHeight
-        text: root.stage === "unconfigured" ? qsTr("Isla talks to Spotify through an app of your own. Three steps, once.") : root.stage === "authorizing" ? qsTr("Approve Isla on the Spotify page that just opened. This card moves on by itself.") : qsTr("Sign in once in your browser. Isla stays signed in after that.")
+        text: root.stage === "unconfigured" ? qsTrId("spotify.setupHead.islaTalksToSpotifyThrough") : root.stage === "authorizing" ? qsTrId("spotify.setupHead.approveIslaOnTheSpotify") : qsTrId("spotify.setupHead.signInOnceInYour")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim

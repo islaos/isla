@@ -19,7 +19,7 @@ Item {
         width: getButton.x - 12 - x
         elide: Text.ElideRight
         visible: Workshop.total > 0
-        text: qsTr("%n wallpaper(s)", "", Workshop.total)
+        text: qsTrId("workshop.workshopFoot.nWallpaperS", Workshop.total)
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold
@@ -34,7 +34,7 @@ Item {
         id: getButton
 
         anchors.right: parent.right
-        text: qsTr("Get in Steam")
+        text: qsTrId("workshop.workshopFoot.getInSteam")
         glyph: Theme.glyph.steam
         primary: true
         available: foot.canGet

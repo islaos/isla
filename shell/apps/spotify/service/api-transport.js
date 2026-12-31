@@ -21,13 +21,13 @@ function splitUrl(base, url) {
 // `secondsLeft` is what remains of a 429 backoff.
 function errorText(status, body, secondsLeft) {
     const e = body && body.error;
-    if (status === 0) return qsTr("Can’t reach Spotify");
-    if (e && e.reason === "PREMIUM_REQUIRED") return qsTr("Playing from Isla needs Spotify Premium"); // i18n: not text
-    if (e && e.reason === "NO_ACTIVE_DEVICE") return qsTr("No device online to play on"); // i18n: not text
+    if (status === 0) return qsTrId("spotify.apiTransport.cantReachSpotify");
+    if (e && e.reason === "PREMIUM_REQUIRED") return qsTrId("spotify.apiTransport.playingFromIslaNeedsSpotify"); // i18n: not text
+    if (e && e.reason === "NO_ACTIVE_DEVICE") return qsTrId("spotify.apiTransport.noDeviceOnlineToPlay"); // i18n: not text
     if (status === 429)
-        return qsTr("Spotify asked to slow down. Back in %1 s.").arg(Math.max(1, Math.ceil(secondsLeft)));
+        return qsTrId("spotify.apiTransport.spotifyAskedToSlowDown").arg(Math.max(1, Math.ceil(secondsLeft)));
     if (e && e.message) return "Spotify: " + e.message; // i18n: not text
-    return qsTr("Spotify answered %1.").arg(status);
+    return qsTrId("spotify.apiTransport.spotifyAnswered").arg(status);
 }
 
 // The Icons name that goes with errorText() in a notice.

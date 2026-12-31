@@ -31,7 +31,7 @@ SizedWidget {
                 diameter: 32
                 visible: NixSwitch.cancellable
                 glyph: Theme.glyph.close
-                label: qsTr("Cancel switch")
+                label: qsTrId("glances.nixosWidget.cancelSwitch")
                 onClicked: NixSwitch.cancel()
             }
         }

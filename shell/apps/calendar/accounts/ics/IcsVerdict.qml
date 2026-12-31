@@ -32,11 +32,11 @@ Item {
         color: root.phase === "bad" || root.phase === "failed" ? Theme.danger : Theme.inkDim
         text: {
             if (root.phase === "ok")
-                return Fill.fill(qsTr("<font color=\"%1\"><b>Valid secret address.</b></font> Read just now: %2 events from %3."), [Theme.ink, root.count, root.label]);
+                return Fill.fill(qsTrId("calendar.icsVerdict.fontColorBValidSecret"), [Theme.ink, root.count, root.label]);
             if (root.phase === "reading")
-                return qsTr("Reading the address…");
+                return qsTrId("calendar.icsVerdict.readingTheAddress");
             if (root.phase === "failed")
-                return root.message !== "" ? qsTr("Could not read this address: %1").arg(root.message) : qsTr("Could not read this address.");
+                return root.message !== "" ? qsTrId("calendar.icsVerdict.couldNotReadThisAddress").arg(root.message) : qsTrId("calendar.icsVerdict.couldNotReadThisAddress2");
             return root.message;
         }
     }

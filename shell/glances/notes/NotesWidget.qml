@@ -20,15 +20,15 @@ SizedWidget {
         TileStat {
             glyph: Theme.glyph.noteText
             glyphColor: Theme.accent
-            value: qsTr("%n line(s)", "", widget.lines.length)
-            title: qsTr("Note")
+            value: qsTrId("glances.notesWidget.nLineS", widget.lines.length)
+            title: qsTrId("glances.notesWidget.note")
         }
     }
 
     wideForm: Component {
         WideLine {
-            title: widget.lines[0] ?? qsTr("Nothing written yet")
-            sub: qsTr("Scratchpad")
+            title: widget.lines[0] ?? qsTrId("glances.notesWidget.nothingWrittenYet")
+            sub: qsTrId("glances.notesWidget.scratchpad")
         }
     }
 
@@ -42,7 +42,7 @@ SizedWidget {
             Label {
                 size: 11
                 color: Theme.inkDim
-                text: qsTr("Scratchpad")
+                text: qsTrId("glances.notesWidget.scratchpad")
             }
 
             Label {
@@ -51,7 +51,7 @@ SizedWidget {
                 elide: Text.ElideRight
                 wrapMode: Text.Wrap
                 size: 13
-                text: widget.lines.length > 0 ? widget.lines.slice(0, 5).join("\n") : qsTr("Nothing written yet")
+                text: widget.lines.length > 0 ? widget.lines.slice(0, 5).join("\n") : qsTrId("glances.notesWidget.nothingWrittenYet")
                 textFormat: Text.PlainText
             }
         }

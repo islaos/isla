@@ -43,14 +43,14 @@ Column {
         x: 12
         width: parent.width - 24
         visible: search.owner.mode === "manual" && Places.searching
-        label: qsTr("Looking up the city")
+        label: qsTrId("settings.citySearch.lookingUpTheCity")
     }
 
     LoadingBar {
         x: 12
         width: parent.width - 24
         visible: search.owner.mode === "auto" && Weather.place === "" && !Weather.manual
-        label: qsTr("Finding your place")
+        label: qsTrId("settings.citySearch.findingYourPlace")
     }
 
     RetryLine {

@@ -30,7 +30,7 @@ Item {
     readonly property bool connected: device.connected
     // Neither connected nor on the way there or back.
     readonly property bool idle: !connected && link !== BluetoothDeviceState.Connecting && link !== BluetoothDeviceState.Disconnecting
-    readonly property string line: link === BluetoothDeviceState.Connecting ? qsTr("Connecting") : link === BluetoothDeviceState.Disconnecting ? qsTr("Disconnecting") : connected ? qsTr("Connected") : qsTr("Paired")
+    readonly property string line: link === BluetoothDeviceState.Connecting ? qsTrId("control.deviceRow.connecting") : link === BluetoothDeviceState.Disconnecting ? qsTrId("control.deviceRow.disconnecting") : connected ? qsTrId("control.deviceRow.connected") : qsTrId("control.deviceRow.paired")
 
     width: parent ? parent.width : 0
     implicitHeight: head.implicitHeight + drop.value
@@ -87,12 +87,12 @@ Item {
             spacing: 8
 
             PillButton {
-                text: qsTr("Forget device")
+                text: qsTrId("control.deviceRow.forgetDevice")
                 focused: row.focusKey === "forget"
                 onClicked: row.bt.forget(row.device)
             }
             PillButton {
-                text: row.connected ? qsTr("Disconnect") : qsTr("Connect")
+                text: row.connected ? qsTrId("control.deviceRow.disconnect") : qsTrId("control.deviceRow.connect")
                 primary: !row.connected
                 focused: row.focusKey === "action"
                 onClicked: row.connected ? row.bt.disconnect(row.device) : row.bt.connect(row.device)

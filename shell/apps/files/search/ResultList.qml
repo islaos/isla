@@ -30,7 +30,7 @@ ListView {
     Text {
         anchors.centerIn: parent
         visible: list.finder.rows.length === 0
-        text: list.finder.pathMode ? qsTr("No folder matches this path") : (list.finder.query.trim() === "" ? qsTr("Nothing opened recently") : (list.finder.done ? qsTr("No files match \u201c%1\u201d").arg(list.finder.query) : qsTr("Searching\u2026")))
+        text: list.finder.pathMode ? qsTrId("files.resultList.noFolderMatchesThisPath") : (list.finder.query.trim() === "" ? qsTrId("files.resultList.nothingOpenedRecently") : (list.finder.done ? qsTrId("files.resultList.noFilesMatch").arg(list.finder.query) : qsTrId("files.resultList.searching")))
         font.family: Theme.font
         font.pixelSize: Theme.fs(14)
         color: Theme.inkFaint

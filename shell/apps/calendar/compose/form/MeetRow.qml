@@ -38,7 +38,7 @@ Item {
 
         Text {
             width: parent.width
-            text: qsTr("Add Google Meet")
+            text: qsTrId("calendar.meetRow.addGoogleMeet")
             elide: Text.ElideRight
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
@@ -48,7 +48,7 @@ Item {
         }
         Text {
             width: parent.width
-            text: row.checked ? (row.existing ? Copy.meetLabel(row.existing) : qsTr("The link is created on save")) : row.existing ? qsTr("The link is removed on save") : qsTr("No video call")
+            text: row.checked ? (row.existing ? Copy.meetLabel(row.existing) : qsTrId("calendar.meetRow.theLinkIsCreatedOn")) : row.existing ? qsTrId("calendar.meetRow.theLinkIsRemovedOn") : qsTrId("calendar.meetRow.noVideoCall")
             elide: Text.ElideRight
             font.family: Theme.font
             font.pointSize: Theme.pt(11.5)
@@ -63,7 +63,7 @@ Item {
         anchors.rightMargin: 8
         anchors.verticalCenter: parent.verticalCenter
         checked: row.checked
-        label: qsTr("Add Google Meet")
+        label: qsTrId("calendar.meetRow.addGoogleMeet")
         onToggled: value => row.toggled(value)
     }
     MouseArea {

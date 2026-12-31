@@ -54,7 +54,7 @@ Rectangle {
             visible: input.activeFocus
         }
         clip: true
-        Accessible.name: qsTr("Search countries")
+        Accessible.name: qsTrId("glances.searchField.searchCountries")
 
         Keys.onPressed: event => {
             if (field.keyHandler && field.keyHandler(event))
@@ -64,7 +64,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: qsTr("Search countries")
+            text: qsTrId("glances.searchField.searchCountries")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering

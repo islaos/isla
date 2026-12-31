@@ -23,11 +23,11 @@ Item {
 
     readonly property bool active: device.isActive
     readonly property bool lit: selected && byKeyboard
-    readonly property string sub: device.isRestricted ? qsTr("Can\u2019t be controlled") : active ? (here ? qsTr("Playing here") : qsTr("Playing now")) : busy ? qsTr("Connecting\u2026") : here ? qsTr("This computer") : ({
-            Smartphone: qsTr("Phone"),
-            Speaker: qsTr("Speaker"),
-            TV: qsTr("TV"),
-            Computer: qsTr("Computer")
+    readonly property string sub: device.isRestricted ? qsTrId("spotify.deviceRow.cantBeControlled") : active ? (here ? qsTrId("spotify.deviceRow.playingHere") : qsTrId("spotify.deviceRow.playingNow")) : busy ? qsTrId("spotify.deviceRow.connecting") : here ? qsTrId("spotify.deviceRow.thisComputer") : ({
+            Smartphone: qsTrId("spotify.deviceRow.phone"),
+            Speaker: qsTrId("spotify.deviceRow.speaker"),
+            TV: qsTrId("spotify.deviceRow.tv"),
+            Computer: qsTrId("spotify.deviceRow.computer")
         })[device.type] || device.type
 
     signal picked
@@ -102,7 +102,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.active && !row.busy
-            text: row.device.supportsVolume ? row.device.volume + "%" : qsTr("Fixed volume")
+            text: row.device.supportsVolume ? row.device.volume + "%" : qsTrId("spotify.deviceRow.fixedVolume")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.features: {

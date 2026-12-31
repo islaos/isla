@@ -127,36 +127,36 @@ Item {
             readonly property var copy: ({
                     instrumental: {
                         glyph: Icons.note,
-                        title: qsTr("Instrumental"),
-                        text: qsTr("This track has no words. Enjoy the music."),
+                        title: qsTrId("spotify.lyricsView.instrumental"),
+                        text: qsTrId("spotify.lyricsView.thisTrackHasNoWords"),
                         action: "",
                         primary: false
                     },
                     missing: {
                         glyph: Icons.lyricsMissing,
-                        title: qsTr("No lyrics for this song"),
-                        text: qsTr("LRCLIB doesn\u2019t have them yet. They may show up later."),
-                        action: qsTr("Try again"),
+                        title: qsTrId("spotify.lyricsView.noLyricsForThisSong"),
+                        text: qsTrId("spotify.lyricsView.lrclibDoesntHaveThemYet"),
+                        action: qsTrId("spotify.lyricsView.tryAgain"),
                         primary: false
                     },
                     offline: {
                         glyph: Icons.lyricsOffline,
-                        title: qsTr("Can\u2019t reach LRCLIB"),
-                        text: qsTr("Lyrics come back when the connection does."),
-                        action: qsTr("Try again"),
+                        title: qsTrId("spotify.lyricsView.cantReachLrclib"),
+                        text: qsTrId("spotify.lyricsView.lyricsComeBackWhenThe"),
+                        action: qsTrId("spotify.lyricsView.tryAgain"),
                         primary: true
                     },
                     unavailable: {
                         glyph: Icons.lyricsMissing,
-                        title: qsTr("Lyrics are unavailable"),
-                        text: qsTr("Isla\u2019s playback module didn\u2019t load."),
+                        title: qsTrId("spotify.lyricsView.lyricsAreUnavailable"),
+                        text: qsTrId("spotify.lyricsView.islasPlaybackModuleDidntLoad"),
                         action: "",
                         primary: false
                     },
                     none: {
                         glyph: Icons.lyricsEpisode,
-                        title: qsTr("Episodes have no lyrics"),
-                        text: qsTr("Lyrics come back with the next song."),
+                        title: qsTrId("spotify.lyricsView.episodesHaveNoLyrics"),
+                        text: qsTrId("spotify.lyricsView.lyricsComeBackWithThe"),
                         action: "",
                         primary: false
                     }

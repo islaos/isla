@@ -43,13 +43,13 @@ Group {
     // The Mute button, and Enter on a microphone row.
     function toggleMic() {
         if (Captures.toggleMute() === "muted")
-            view.toast(qsTr("Microphone muted for every app"));
+            view.toast(qsTrId("control.inUseGroup.microphoneMutedForEveryApp"));
     }
 
     ring: Theme.attentionTint
 
     Caption {
-        text: qsTr("In use")
+        text: qsTrId("control.inUseGroup.inUse")
     }
 
     Repeater {
@@ -66,13 +66,13 @@ Group {
 
             glyph: muted ? Theme.glyph.microphoneOff : Theme.glyph.microphone
             tint: Theme.attention
-            title: qsTr("%1 is using the microphone").arg(Apps.isolate(Audio.appName(modelData)))
-            sub: qsTr("Since %1").arg(Captures.sinceOf(modelData))
+            title: qsTrId("control.inUseGroup.isUsingTheMicrophone").arg(Apps.isolate(Audio.appName(modelData)))
+            sub: qsTrId("control.inUseGroup.since").arg(Captures.sinceOf(modelData))
 
             PillButton {
                 small: true
                 // The button acts on every source in use, so its word does too.
-                text: Captures.allMuted ? qsTr("Unmute") : qsTr("Mute")
+                text: Captures.allMuted ? qsTrId("control.inUseGroup.unmute") : qsTrId("control.inUseGroup.mute")
                 focused: group.focusIndex === mic.index
                 onClicked: group.toggleMic()
             }
@@ -87,8 +87,8 @@ Group {
 
             glyph: Theme.glyph.camera
             tint: Theme.success
-            title: qsTr("%1 is using the camera").arg(Apps.isolate(modelData.app))
-            sub: qsTr("Since %1").arg(InUse.sinceText(modelData.since))
+            title: qsTrId("control.inUseGroup.isUsingTheCamera").arg(Apps.isolate(modelData.app))
+            sub: qsTrId("control.inUseGroup.since").arg(InUse.sinceText(modelData.since))
         }
     }
 
@@ -100,8 +100,8 @@ Group {
 
             glyph: Theme.glyph.monitorShare
             tint: Theme.accent
-            title: qsTr("%1 is sharing your screen").arg(Apps.isolate(modelData.app))
-            sub: qsTr("Since %1").arg(InUse.sinceText(modelData.since))
+            title: qsTrId("control.inUseGroup.isSharingYourScreen").arg(Apps.isolate(modelData.app))
+            sub: qsTrId("control.inUseGroup.since").arg(InUse.sinceText(modelData.since))
         }
     }
 }

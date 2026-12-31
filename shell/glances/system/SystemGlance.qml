@@ -11,7 +11,7 @@ import "format.js" as Format
 GlanceDef {
     // i18n: not text
     name: "system"
-    label: qsTr("System")
+    label: qsTrId("glances.systemGlance.system")
     glyph: Theme.glyph.chip
     available: Sampler.available
     row: Component {
@@ -43,7 +43,7 @@ GlanceDef {
     function actions(entry) {
         return [
             {
-                label: qsTr("Open btop"),
+                label: qsTrId("glances.systemGlance.openBtop"),
                 glyph: Theme.glyph.chip,
                 run: () => SystemActions.openBtop()
             }

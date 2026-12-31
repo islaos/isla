@@ -37,6 +37,6 @@ Item {
         y: 45
         size: 11
         color: Theme.inkDim
-        text: qsTr("Apps")
+        text: qsTrId("panel.appMarks.apps")
     }
 }

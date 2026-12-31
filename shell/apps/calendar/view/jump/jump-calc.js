@@ -18,24 +18,24 @@ function valid(y, m, d) {
 // "today", "tomorrow", "in 3 days", "2 days ago".
 function rel(date, today) {
     const n = Math.round((date - today) / 86400000);
-    if (n === 0) return qsTr("today");
-    if (n === 1) return qsTr("tomorrow");
-    if (n === -1) return qsTr("yesterday");
+    if (n === 0) return qsTrId("calendar.jumpCalc.today");
+    if (n === 1) return qsTrId("calendar.jumpCalc.tomorrow");
+    if (n === -1) return qsTrId("calendar.jumpCalc.yesterday");
     return n > 0 ? inUnits(n, "days") : unitsAgo(-n, "days"); // i18n: not text
 }
 
 // "in 1 week" from the unit as typed ("week" or "weeks").
 function inUnits(n, unit) {
     const u = unit.replace(/s$/, ""); // i18n: not text
-    if (u === "week") return qsTr("in %n week(s)", "", n);
-    if (u === "month") return qsTr("in %n month(s)", "", n);
-    if (u === "year") return qsTr("in %n year(s)", "", n);
-    return qsTr("in %n day(s)", "", n);
+    if (u === "week") return qsTrId("calendar.jumpCalc.inNWeekS", n);
+    if (u === "month") return qsTrId("calendar.jumpCalc.inNMonthS", n);
+    if (u === "year") return qsTrId("calendar.jumpCalc.inNYearS", n);
+    return qsTrId("calendar.jumpCalc.inNDayS", n);
 }
 
 function unitsAgo(n, unit) {
     const u = unit.replace(/s$/, ""); // i18n: not text
-    if (u === "week") return qsTr("%n week(s) ago", "", n);
-    if (u === "month") return qsTr("%n month(s) ago", "", n);
-    return qsTr("%n day(s) ago", "", n);
+    if (u === "week") return qsTrId("calendar.jumpCalc.nWeekSAgo", n);
+    if (u === "month") return qsTrId("calendar.jumpCalc.nMonthSAgo", n);
+    return qsTrId("calendar.jumpCalc.nDaySAgo", n);
 }

@@ -50,7 +50,7 @@ function expand(text, home) {
 
 // Parent folder relative to home, "Documents / Lease", from its ~ form.
 function place(parent) {
-    if (parent === "~") return qsTr("Home");
+    if (parent === "~") return qsTrId("files.searchText.home");
     // Outside home the absolute path reads better as is.
     if (!parent.startsWith("~/")) return parent;
     return parent.slice(2).split("/").join(" / ");

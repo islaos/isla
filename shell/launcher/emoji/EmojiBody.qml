@@ -110,7 +110,7 @@ LauncherBody {
 
             x: parent.width - width - 4
             anchors.verticalCenter: parent.verticalCenter
-            keys: [["Enter", qsTr("pastes")], ["Shift+Enter", qsTr("copies only")]] // i18n: not text
+            keys: [["Enter", qsTrId("launcher.emojiBody.pastes")], ["Shift+Enter", qsTrId("launcher.emojiBody.copiesOnly")]] // i18n: not text
         }
     }
 
@@ -119,6 +119,6 @@ LauncherBody {
 
         width: parent.width
         visible: body.noted
-        text: Emoji.unavailable ? qsTr("Emoji search is unavailable: the Isla.Emoji module is missing.") : Emoji.missing ? qsTr("The emoji list is missing: ISLA_EMOJI_TEST names no file.") : qsTr("No emoji match \u201c%1\u201d.").arg(body.query)
+        text: Emoji.unavailable ? qsTrId("launcher.emojiBody.emojiSearchIsUnavailableThe") : Emoji.missing ? qsTrId("launcher.emojiBody.theEmojiListIsMissing") : qsTrId("launcher.emojiBody.noEmojiMatch").arg(body.query)
     }
 }

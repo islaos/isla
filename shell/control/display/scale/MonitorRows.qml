@@ -41,16 +41,16 @@ Column {
     InfoRow {
         visible: monitor.modelData.lost === "" && !monitor.group.picks(monitor.modelData)
         indent: true
-        title: qsTr("Resolution")
-        sub: qsTr("%1, the only one it reports").arg(monitor.group.current(monitor.modelData.name))
+        title: qsTrId("control.monitorRows.resolution")
+        sub: qsTrId("control.monitorRows.theOnlyOneItReports").arg(monitor.group.current(monitor.modelData.name))
     }
 
     InfoRow {
         indent: true
-        title: qsTr("Scale")
+        title: qsTrId("control.monitorRows.scale")
 
         Segmented {
-            label: qsTr("%1 scale").arg(monitor.modelData.label)
+            label: qsTrId("control.monitorRows.scale2").arg(monitor.modelData.label)
             options: monitor.group.scaleOptions(monitor.modelData.name)
             current: monitor.config ? monitor.group.nearest(options, monitor.config.scale) : 1
             focused: monitor.group.focusOf("scale", monitor.modelData.name)
@@ -61,12 +61,12 @@ Column {
     InfoRow {
         visible: rates.options.length > 1
         indent: true
-        title: qsTr("Refresh rate")
+        title: qsTrId("control.monitorRows.refreshRate")
 
         Segmented {
             id: rates
 
-            label: qsTr("%1 refresh rate").arg(monitor.modelData.label)
+            label: qsTrId("control.monitorRows.refreshRate2").arg(monitor.modelData.label)
             options: monitor.group.rateOptions(monitor.modelData.name)
             current: monitor.config ? Math.round(monitor.config.refreshRate) : 0
             focused: monitor.group.focusOf("rate", monitor.modelData.name)

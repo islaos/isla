@@ -24,12 +24,12 @@ Column {
     function signInNote() {
         const count = waiting.length;
         if (count === 1)
-            return qsTr("Opens Google's sign in page, then backs up %1.").arg(Files.tilde(waiting[0].source));
+            return qsTrId("files.drivePanel.opensGooglesSignInPage").arg(Files.tilde(waiting[0].source));
         if (count === 2)
-            return qsTr("Opens Google's sign in page, then backs up both folders.");
+            return qsTrId("files.drivePanel.opensGooglesSignInPageThen");
         if (count > 2)
-            return qsTr("Opens Google's sign in page, then backs up all %n folders.", "", count);
-        return qsTr("Opens Google's sign in page.");
+            return qsTrId("files.drivePanel.opensGooglesSignInPageThenBacks", count);
+        return qsTrId("files.drivePanel.opensGooglesSignInPage2");
     }
 
     width: Math.min(parent.width - 40, 420)
@@ -53,7 +53,7 @@ Column {
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
-        text: panel.signedOut ? qsTr("%1 is signed out").arg(panel.folder.driveLabel) : qsTr("You are offline")
+        text: panel.signedOut ? qsTrId("files.drivePanel.isSignedOut").arg(panel.folder.driveLabel) : qsTrId("files.drivePanel.youAreOffline")
         font.family: Theme.font
         font.pixelSize: Theme.fs(20)
         font.weight: Font.Bold
@@ -65,7 +65,7 @@ Column {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.Wrap
         lineHeight: 1.3
-        text: panel.signedOut ? qsTr("Google ended Isla's access, after a password change or when access is removed in your Google account. Your files in Drive are safe.") : qsTr("%1 lists again when the internet is back.").arg(panel.folder.driveLabel)
+        text: panel.signedOut ? qsTrId("files.drivePanel.googleEndedIslasAccessAfter") : qsTrId("files.drivePanel.listsAgainWhenTheInternet").arg(panel.folder.driveLabel)
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -83,7 +83,7 @@ Column {
         primary: true
         fontSize: 14
         glyph: panel.signedOut ? FileIcons.login : FileIcons.refresh
-        text: panel.signedOut ? qsTr("Reconnect") : qsTr("Try again")
+        text: panel.signedOut ? qsTrId("files.drivePanel.reconnect") : qsTrId("files.drivePanel.tryAgain")
         onClicked: {
             if (panel.signedOut)
                 panel.desk.overlays.drive.reconnect(panel.folder.driveRemote);

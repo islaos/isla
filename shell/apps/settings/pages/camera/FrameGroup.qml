@@ -19,18 +19,18 @@ Group {
     }
 
     Caption {
-        text: qsTr("Frame")
+        text: qsTrId("settings.frameGroup.frame")
     }
 
     InfoRow {
-        title: qsTr("Shape")
+        title: qsTrId("settings.frameGroup.shape")
         wraps: true
 
         Segmented {
             id: shape
 
-            label: qsTr("Shape")
-            options: [["circle", qsTr("Circle")], ["square", qsTr("Square")], ["standard", "4:3"], ["wide", "16:9"], ["tall", qsTr("Tall")]]
+            label: qsTrId("settings.frameGroup.shape")
+            options: [["circle", qsTrId("settings.frameGroup.circle")], ["square", qsTrId("settings.frameGroup.square")], ["standard", "4:3"], ["wide", "16:9"], ["tall", qsTrId("settings.frameGroup.tall")]]
             current: group.settings.shape
             activeFocusOnTab: false
             focused: group.focusAt === 0
@@ -42,17 +42,17 @@ Group {
         id: corners
 
         key: "corners"
-        title: qsTr("Corners")
+        title: qsTrId("settings.frameGroup.corners")
         available: !group.round
         focused: group.focusAt === 1
-        format: value => group.round ? qsTr("Round") : Math.round(value * 100) + "%"
+        format: value => group.round ? qsTrId("settings.frameGroup.round") : Math.round(value * 100) + "%"
     }
 
     LevelRow {
         id: size
 
         key: "size"
-        title: qsTr("Size")
+        title: qsTrId("settings.frameGroup.size")
         whole: true
         focused: group.focusAt === 2
         // i18n: not text
@@ -60,14 +60,14 @@ Group {
     }
 
     InfoRow {
-        title: qsTr("Border")
+        title: qsTrId("settings.frameGroup.border")
         wraps: true
 
         Segmented {
             id: border
 
-            label: qsTr("Border")
-            options: [["none", qsTr("None")], ["light", qsTr("Light")], ["accent", qsTr("Accent")]]
+            label: qsTrId("settings.frameGroup.border")
+            options: [["none", qsTrId("settings.frameGroup.none")], ["light", qsTrId("settings.frameGroup.light")], ["accent", qsTrId("settings.frameGroup.accent")]]
             current: group.settings.border
             activeFocusOnTab: false
             focused: group.focusAt === 3

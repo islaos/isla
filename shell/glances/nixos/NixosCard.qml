@@ -139,7 +139,7 @@ GlanceCard {
             id: button
 
             small: true
-            text: qsTr("Dismiss")
+            text: qsTrId("glances.nixosCard.dismiss")
             onClicked: NixSwitch.dismiss()
 
             function activate() {

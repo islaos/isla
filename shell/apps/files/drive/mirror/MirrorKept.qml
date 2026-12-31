@@ -18,7 +18,7 @@ Row {
         spacing: 2
 
         Text {
-            text: qsTr("Removed files go to %1").arg("Older versions/" + Qt.formatDate(new Date(), "yyyy-MM-dd")) // i18n: not text
+            text: qsTrId("files.mirrorKept.removedFilesGoTo").arg("Older versions/" + Qt.formatDate(new Date(), "yyyy-MM-dd")) // i18n: not text
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.ink
@@ -26,7 +26,7 @@ Row {
         }
         MirrorLine {
             font.pixelSize: Theme.fs(12)
-            text: qsTr("Changed files are kept there too.")
+            text: qsTrId("files.mirrorKept.changedFilesAreKeptThere")
         }
     }
 }

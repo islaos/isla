@@ -1,6 +1,6 @@
-// translatortest's .js text: qsTr in a library, called from a binding.
+// translatortest's .js text: qsTrId in a library, called from a binding.
 .pragma library
 
 function bye() {
-    return qsTr("Bye");
+    return qsTrId("words.bye");
 }

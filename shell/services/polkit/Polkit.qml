@@ -77,7 +77,7 @@ Singleton {
     }
 
     // The Details block: [label, value, monospace].
-    readonly property var details: current ? [[qsTr("Action"), current.action, true], [qsTr("Program"), current.program || qsTr("Unknown"), true], [qsTr("Process"), Words.process(current.pid, origin), true], [qsTr("Identity"), Words.identity(user), false]] : []
+    readonly property var details: current ? [[qsTrId("polkit.polkit.action"), current.action, true], [qsTrId("polkit.polkit.program"), current.program || qsTrId("polkit.polkit.unknown"), true], [qsTrId("polkit.polkit.process"), Words.process(current.pid, origin), true], [qsTrId("polkit.polkit.identity"), Words.identity(user), false]] : []
 
     function mapDialog(on) {
         windows.mapDialog(on);

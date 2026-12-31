@@ -14,9 +14,12 @@ function when(seconds) {
     const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const t = date.getTime();
     const at = time(seconds);
-    if (t >= start && t < start + 86400000) return qsTr("today at %1").arg(at);
-    if (t >= start + 86400000 && t < start + 2 * 86400000) return qsTr("tomorrow at %1").arg(at);
-    return Fill.fill(qsTr("on %1 at %2"), [Lang.chosen().toString(date, qsTr("MMM d", "date format")), at]);
+    if (t >= start && t < start + 86400000) return qsTrId("files.driveTime.todayAt").arg(at);
+    if (t >= start + 86400000 && t < start + 2 * 86400000) return qsTrId("files.driveTime.tomorrowAt").arg(at);
+    return Fill.fill(qsTrId("files.driveTime.onAt"), [
+        Lang.chosen().toString(date, qsTrId("files.driveTime.mmmD")),
+        at,
+    ]);
 }
 
 function startOfToday() {
@@ -29,16 +32,16 @@ function day(seconds) {
     const date = new Date(seconds * 1000);
     const now = new Date();
     const start = startOfToday();
-    if (date.getTime() >= start) return qsTr("today");
-    if (date.getTime() >= start - 86400000) return qsTr("yesterday");
+    if (date.getTime() >= start) return qsTrId("files.driveTime.today");
+    if (date.getTime() >= start - 86400000) return qsTrId("files.driveTime.yesterday");
     const format =
-        date.getFullYear() === now.getFullYear() ? qsTr("MMM d", "date format") : qsTr("MMM d yyyy", "date format");
+        date.getFullYear() === now.getFullYear() ? qsTrId("files.driveTime.mmmD") : qsTrId("files.driveTime.mmmDYyyy");
     return Lang.chosen().toString(date, format);
 }
 
 // "just now", "at 14:05", "yesterday", "Oct 30".
 function ago(seconds) {
     const passed = Date.now() / 1000 - seconds;
-    if (passed < 120) return qsTr("just now");
-    return seconds * 1000 >= startOfToday() ? qsTr("at %1").arg(time(seconds)) : day(seconds);
+    if (passed < 120) return qsTrId("files.driveTime.justNow");
+    return seconds * 1000 >= startOfToday() ? qsTrId("files.driveTime.at").arg(time(seconds)) : day(seconds);
 }

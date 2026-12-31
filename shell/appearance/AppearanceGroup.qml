@@ -29,16 +29,16 @@ Group {
 
     ChoiceRow {
         glyph: Theme.glyph.themeLightDark
-        title: qsTr("Appearance")
+        title: qsTrId("appearance.appearanceGroup.appearance")
         nixKey: "appearance" // i18n: not text
-        sub: group.owner ? (IslaState.keyText("dark") ? qsTr("%1 switches; GTK and apps follow").arg(IslaState.keyText("dark")) : qsTr("GTK and apps follow")) : qsTr("The island's own mode") // i18n: not text
+        sub: group.owner ? (IslaState.keyText("dark") ? qsTrId("appearance.appearanceGroup.switchesGtkAndAppsFollow").arg(IslaState.keyText("dark")) : qsTrId("appearance.appearanceGroup.gtkAndAppsFollow")) : qsTrId("appearance.appearanceGroup.theIslandsOwnMode") // i18n: not text
 
         Segmented {
             id: appearance
 
             focused: group.focusIndex === 0
-            label: qsTr("Appearance")
-            options: [["auto", qsTr("Automatic")], ["light", qsTr("Light")], ["dark", qsTr("Dark")]]
+            label: qsTrId("appearance.appearanceGroup.appearance")
+            options: [["auto", qsTrId("appearance.appearanceGroup.automatic")], ["light", qsTrId("appearance.appearanceGroup.light")], ["dark", qsTrId("appearance.appearanceGroup.dark")]]
             current: IslaState.appearance
             onPicked: value => group.owner ? ThemePalette.pickAppearance(value) : IslaState.setIslandPref("appearance", value)
         }
@@ -46,18 +46,18 @@ Group {
 
     ChoiceRow {
         glyph: Theme.glyph.palette
-        title: qsTr("Colors from")
+        title: qsTrId("appearance.appearanceGroup.colorsFrom")
         nixKey: "paletteSource" // i18n: not text
         // i18n: not text
-        sub: group.owner ? Lines.source(ThemePalette.source, ThemePalette.builtinOptions.find(o => o[0] === ThemePalette.builtin)?.[1] ?? "Laguna") : qsTr("colors.json, as it is")
+        sub: group.owner ? Lines.source(ThemePalette.source, ThemePalette.builtinOptions.find(o => o[0] === ThemePalette.builtin)?.[1] ?? "Laguna") : qsTrId("appearance.appearanceGroup.colorsJsonAsItIs")
 
         Segmented {
             id: source
 
             focused: group.focusIndex === 1
-            label: qsTr("Colors from")
+            label: qsTrId("appearance.appearanceGroup.colorsFrom")
             available: group.owner
-            options: [["wallpaper", qsTr("Wallpaper")], ["builtin", qsTr("Built-in")], ["custom", qsTr("Custom")]]
+            options: [["wallpaper", qsTrId("appearance.appearanceGroup.wallpaper")], ["builtin", qsTrId("appearance.appearanceGroup.builtIn")], ["custom", qsTrId("appearance.appearanceGroup.custom")]]
             current: group.owner ? ThemePalette.source : ""
             onPicked: value => ThemePalette.set("paletteSource", value)
         }
@@ -81,7 +81,7 @@ Group {
                 visible: !group.owner
                 wrapMode: Text.WordWrap
                 lineHeight: 1.5
-                text: qsTr("Isla's palette writer is off (modules.isla.palette.enable): nothing writes colors.json, so the island reads it as it is.")
+                text: qsTrId("appearance.appearanceGroup.islasPaletteWriterIsOff")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 color: Theme.inkDim
@@ -92,16 +92,16 @@ Group {
 
     ChoiceRow {
         visible: group.owner && ThemePalette.source === "wallpaper"
-        title: qsTr("Scheme")
+        title: qsTrId("appearance.appearanceGroup.scheme")
         nixKey: "paletteScheme" // i18n: not text
-        sub: qsTr("How matugen reads the wallpaper")
+        sub: qsTrId("appearance.appearanceGroup.howMatugenReadsTheWallpaper")
 
         Segmented {
             id: scheme
 
             focused: group.focusIndex === 2
-            label: qsTr("Scheme")
-            options: [["tonal-spot", qsTr("Tonal spot")], ["vibrant", qsTr("Vibrant")], ["monochrome", qsTr("Monochrome")]]
+            label: qsTrId("appearance.appearanceGroup.scheme")
+            options: [["tonal-spot", qsTrId("appearance.appearanceGroup.tonalSpot")], ["vibrant", qsTrId("appearance.appearanceGroup.vibrant")], ["monochrome", qsTrId("appearance.appearanceGroup.monochrome")]]
             current: ThemePalette.scheme
             onPicked: value => ThemePalette.set("paletteScheme", value)
         }
@@ -109,15 +109,15 @@ Group {
 
     ChoiceRow {
         visible: group.owner && ThemePalette.source === "builtin"
-        title: qsTr("Palette")
+        title: qsTrId("appearance.appearanceGroup.palette")
         nixKey: "paletteBuiltin" // i18n: not text
-        sub: qsTr("Isla's own palettes")
+        sub: qsTrId("appearance.appearanceGroup.islasOwnPalettes")
 
         Segmented {
             id: builtins
 
             focused: group.focusIndex === 2
-            label: qsTr("Palette")
+            label: qsTrId("appearance.appearanceGroup.palette")
             options: ThemePalette.builtinOptions
             current: ThemePalette.builtin
             onPicked: value => ThemePalette.set("paletteBuiltin", value)

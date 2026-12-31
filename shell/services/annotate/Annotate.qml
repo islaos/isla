@@ -143,7 +143,7 @@ AnnotateState {
         const dir = path.substring(0, path.lastIndexOf("/"));
         const where = dir === folder ? Folders.label("shot", IslaState.saved.captureFolder) : dir.replace(Quickshell.env("HOME") + "/", ""); // i18n: not text
         Ops.remember(root, path, identity);
-        Clipboard.copyFile(path, ["--type", "image/png"], () => ShotNotice.show(path, dir, kind === "shot" ? qsTr("Screenshot captured") : qsTr("Annotated screenshot"), where));
+        Clipboard.copyFile(path, ["--type", "image/png"], () => ShotNotice.show(path, dir, kind === "shot" ? qsTrId("annotate.annotate.screenshotCaptured") : qsTrId("annotate.annotate.annotatedScreenshot"), where));
         finish();
     }
 
@@ -156,7 +156,7 @@ AnnotateState {
     // `shown` is InkOutput's reason in the chosen language; the writer's own stay as they come.
     function failed(error, shown) {
         console.warn("isla: annotate could not write the image: " + error); // i18n: not text
-        Quickshell.execDetached(["notify-send", "--app-name=Isla", qsTr("The screenshot was not saved"), shown ?? error]);
+        Quickshell.execDetached(["notify-send", "--app-name=Isla", qsTrId("annotate.annotate.theScreenshotWasNotSaved"), shown ?? error]);
         if (phase === "closing")
             finish();
         else

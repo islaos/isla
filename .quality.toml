@@ -108,9 +108,9 @@ rules = ["pages"]
 reason = "golden screenshots, named after the state or story they show"
 
 [[exempt]]
-path = "packages/isla-native/i18n/*.ts"
-rules = ["pages"]
-reason = "Qt translation catalogs, not TypeScript"
+path = "packages/isla-native/i18n/text"
+rules = ["pages", "loose-files", "naming"]
+reason = "one text file per area and language, read as a set by the build"
 
 # Gaps in Quickshell's own qmltypes, not in Isla's code: the types work at
 # runtime, qmllint just cannot see them. Each filter drops matching messages.

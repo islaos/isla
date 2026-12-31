@@ -30,7 +30,7 @@ Rectangle {
         bar.width = 0
 
     Accessible.role: Accessible.ProgressBar
-    Accessible.name: qsTr("Input level")
+    Accessible.name: qsTrId("control.levelMeter.inputLevel")
 
     PwNodePeakMonitor {
         id: monitor

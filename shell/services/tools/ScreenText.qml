@@ -56,7 +56,7 @@ Singleton {
                 kind: "text",
                 failed: true,
                 lines: 0
-            }, qsTr("Could not read text"));
+            }, qsTrId("tools.screenText.couldNotReadText"));
             return;
         }
         const t = Ocr.clean(text);
@@ -66,9 +66,9 @@ Singleton {
             lines: t.lines
         };
         if (t.lines === 0)
-            ToolNotes.show(note, qsTr("No text found"));
+            ToolNotes.show(note, qsTrId("tools.screenText.noTextFound"));
         else
-            Clipboard.copyText(t.text, () => ToolNotes.show(note, qsTr("%n line(s) copied", "", t.lines)), true);
+            Clipboard.copyText(t.text, () => ToolNotes.show(note, qsTrId("tools.screenText.nLineSCopied", t.lines)), true);
     }
 
     Process {

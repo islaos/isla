@@ -32,14 +32,14 @@ Column {
             anchors.left: parent.left
             anchors.bottom: parent.bottom
             ghost: true
-            text: qsTr("Cancel")
+            text: qsTrId("calendar.formFoot.cancel")
             onClicked: foot.cancel()
         }
         PillButton {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             accent: true
-            text: qsTr("Save")
+            text: qsTrId("calendar.formFoot.save")
             keyHint: "Ctrl ↵" // i18n: not text
             available: !foot.busy
             onClicked: foot.save()

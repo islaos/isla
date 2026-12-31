@@ -60,7 +60,7 @@ Row {
 
             AlertText {
                 //: After the name of the window that wants attention.
-                text: qsTr("asks for attention")
+                text: qsTrId("glances.flashForm.asksForAttention")
             }
         }
     }

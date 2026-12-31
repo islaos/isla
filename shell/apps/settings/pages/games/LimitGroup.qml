@@ -34,8 +34,8 @@ Group {
 
     InfoRow {
         glyph: Theme.glyph.gamepad
-        title: qsTr("Frame rate limit")
-        sub: qsTr("Every game launched from Steam, unless it has an exception")
+        title: qsTrId("settings.limitGroup.frameRateLimit")
+        sub: qsTrId("settings.limitGroup.everyGameLaunchedFromSteam")
     }
 
     LimitChoice {
@@ -44,7 +44,7 @@ Group {
         x: 48
         width: parent.width - 60
         bottomPadding: 12
-        none: qsTr("Off")
+        none: qsTrId("settings.limitGroup.off")
         value: group.settings.limit
         focused: group.focusAt === 0
         onPicked: l => Games.set(Rules.withLimit(group.settings, l))
@@ -53,14 +53,14 @@ Group {
 
     InfoRow {
         indent: true
-        title: qsTr("Frame pacing")
-        sub: group.settings.method === "early" ? qsTr("Steadier frame times, a little more input delay") : qsTr("Less input delay, frame times vary a little more")
+        title: qsTrId("settings.limitGroup.framePacing")
+        sub: group.settings.method === "early" ? qsTrId("settings.limitGroup.steadierFrameTimesALittle") : qsTrId("settings.limitGroup.lessInputDelayFrameTimes")
 
         Segmented {
             id: pacing
 
-            label: qsTr("Frame pacing")
-            options: [["early", qsTr("Smooth")], ["late", qsTr("Low latency")]]
+            label: qsTrId("settings.limitGroup.framePacing")
+            options: [["early", qsTrId("settings.limitGroup.smooth")], ["late", qsTrId("settings.limitGroup.lowLatency")]]
             current: group.settings.method
             available: group.settings.limit > 0 || group.settings.exceptions.some(e => e.limit > 0)
             focused: group.focusAt === 1

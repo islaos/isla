@@ -16,12 +16,12 @@ Row {
 
     WhenChip {
         glyph: FileIcons.calendarClock
-        text: qsTr("Every day at %1").arg(row.daily || "03:00")
+        text: qsTrId("files.whenRow.everyDayAt").arg(row.daily || "03:00")
         selected: row.daily !== ""
         onClicked: row.chosen(row.daily || "03:00")
     }
     WhenChip {
-        text: qsTr("Only when I ask")
+        text: qsTrId("files.whenRow.onlyWhenIAsk")
         selected: row.daily === ""
         onClicked: row.chosen("")
     }

@@ -21,12 +21,12 @@ Column {
     readonly property real otherPart: account && total > 0 ? (account.other || 0) / total : 0
 
     function freeText() {
-        return Fill.fill(qsTr("%1 free of %2"), [Files.formatSize(foot.free), Files.formatSize(foot.total)]);
+        return Fill.fill(qsTrId("files.usageFoot.freeOf"), [Files.formatSize(foot.free), Files.formatSize(foot.total)]);
     }
 
     spacing: 7
     Accessible.role: Accessible.StaticText
-    Accessible.name: freeText() + (account ? Fill.fill(qsTr(", Drive %1, Mail and photos %2"), [Files.formatSize(account.used || 0), Files.formatSize(account.other || 0)]) : "")
+    Accessible.name: freeText() + (account ? Fill.fill(qsTrId("files.usageFoot.driveMailAndPhotos"), [Files.formatSize(account.used || 0), Files.formatSize(account.other || 0)]) : "")
 
     Text {
         width: parent.width
@@ -64,7 +64,7 @@ Column {
         spacing: 12
 
         Repeater {
-            model: [["Drive", Theme.accent], [qsTr("Mail and photos"), Theme.warning]] // i18n: not text
+            model: [["Drive", Theme.accent], [qsTrId("files.usageFoot.mailAndPhotos"), Theme.warning]] // i18n: not text
 
             Row {
                 id: legend

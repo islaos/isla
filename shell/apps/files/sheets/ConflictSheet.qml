@@ -35,12 +35,12 @@ Sheet {
     function question() {
         const kind = job ? job.kind : "";
         if (kind === "move")
-            return qsTr("in %1. Replace it with the one you are moving?");
+            return qsTrId("files.conflictSheet.inReplaceItWithThe");
         if (kind === "extract")
-            return qsTr("in %1. Replace it with the one you are extracting?");
+            return qsTrId("files.conflictSheet.inReplaceItWithTheOne");
         if (kind === "compress")
-            return qsTr("in %1. Replace it with the one you are creating?");
-        return qsTr("in %1. Replace it with the one you are copying?");
+            return qsTrId("files.conflictSheet.inReplaceItWithTheOneYou");
+        return qsTrId("files.conflictSheet.inReplaceItWithTheOneYouAre");
     }
 
     cardWidth: 460
@@ -49,7 +49,7 @@ Sheet {
 
     Text {
         width: parent.width
-        text: sheet.target ? qsTr("\u201c%1\u201d already exists").arg(sheet.target.name) : ""
+        text: sheet.target ? qsTrId("files.conflictSheet.alreadyExists").arg(sheet.target.name) : ""
         wrapMode: Text.Wrap
         font.family: Theme.font
         font.pixelSize: Theme.fs(16)
@@ -74,11 +74,11 @@ Sheet {
     Repeater {
         model: [
             {
-                "title": qsTr("Existing"),
+                "title": qsTrId("files.conflictSheet.existing"),
                 "entry": sheet.target
             },
             {
-                "title": qsTr("Replace with"),
+                "title": qsTrId("files.conflictSheet.replaceWith"),
                 "entry": sheet.source
             }
         ]

@@ -88,7 +88,7 @@ Item {
             PillButton {
                 accent: true
                 glyph: G.plus
-                text: qsTr("New")
+                text: qsTrId("calendar.toolbar.new")
                 onClicked: toolbar.view.compose("quick")
             }
         }

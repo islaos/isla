@@ -17,7 +17,7 @@ import "words.js" as Words
 Singleton {
     id: root
 
-    readonly property var sorts: [["trend", qsTr("Trending")], ["popular", qsTr("Most popular")], ["recent", qsTr("Most recent")]]
+    readonly property var sorts: [["trend", qsTrId("workshop.workshop.trending")], ["popular", qsTrId("workshop.workshop.mostPopular")], ["recent", qsTrId("workshop.workshop.mostRecent")]]
     property string query: ""
     property string sort: "trend"
     // {item, title, thumb, broken}
@@ -113,7 +113,7 @@ Singleton {
         if (!/^[0-9]{1,20}$/.test(id))
             return;
         openUrl("steam://url/CommunityFilePage/" + id);
-        notice(qsTr("Opened in Steam. Subscribe there, and it shows under Workshop"));
+        notice(qsTrId("workshop.workshop.openedInSteamSubscribeThere"));
     }
 
     readonly property var setKey: keys.setKey

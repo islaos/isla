@@ -1,0 +1,5 @@
+{
+  "nixos.switchResult.notAuthorizedOrPkexecIs": "Sem autorização, ou o pkexec não está disponível. Nada foi aplicado.",
+  "nixos.switchResult.theActivationRefusedTheNew": "A ativação recusou o novo sistema. Nada foi aplicado.",
+  "nixos.switchResult.theSwitchCouldNotStart": "Não foi possível iniciar o switch."
+}

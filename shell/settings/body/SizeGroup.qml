@@ -17,15 +17,15 @@ SettingsCard {
         IslaState.setIslandPref(key, value);
     }
 
-    label: qsTr("Size and motion")
+    label: qsTrId("settings.sizeGroup.sizeAndMotion")
 
     SettingRow {
         stacked: true
         nixKey: "uiScale" // i18n: not text
-        title: qsTr("Interface size")
+        title: qsTrId("settings.sizeGroup.interfaceSize")
 
         Segmented {
-            label: qsTr("Interface size")
+            label: qsTrId("settings.sizeGroup.interfaceSize")
             options: group.percent([0.9, 1, 1.15, 1.3, 1.5])
             current: IslaState.uiScale
             onPicked: value => group.set("uiScale", value)
@@ -34,10 +34,10 @@ SettingsCard {
     SettingRow {
         stacked: true
         nixKey: "textScale" // i18n: not text
-        title: qsTr("Text size")
+        title: qsTrId("settings.sizeGroup.textSize")
 
         Segmented {
-            label: qsTr("Text size")
+            label: qsTrId("settings.sizeGroup.textSize")
             options: group.percent([0.9, 1, 1.15, 1.3, 1.5])
             current: IslaState.textScale
             onPicked: value => group.set("textScale", value)
@@ -45,32 +45,32 @@ SettingsCard {
     }
     SettingRow {
         nixKey: "noticeScale" // i18n: not text
-        title: qsTr("Notifications")
+        title: qsTrId("settings.sizeGroup.notifications")
 
         Segmented {
-            label: qsTr("Notification size")
-            options: [[1, qsTr("Normal")], [1.2, qsTr("Large")], [1.4, qsTr("Larger")]]
+            label: qsTrId("settings.sizeGroup.notificationSize")
+            options: [[1, qsTrId("settings.sizeGroup.normal")], [1.2, qsTrId("settings.sizeGroup.large")], [1.4, qsTrId("settings.sizeGroup.larger")]]
             current: IslaState.noticeScale
             onPicked: value => group.set("noticeScale", value)
         }
     }
     SettingRow {
         nixKey: "reducedMotion" // i18n: not text
-        title: qsTr("Reduced motion")
-        sub: qsTr("Fades instead of springs, everywhere")
+        title: qsTrId("settings.sizeGroup.reducedMotion")
+        sub: qsTrId("settings.sizeGroup.fadesInsteadOfSpringsEverywhere")
 
         Toggle {
-            label: qsTr("Reduced motion")
+            label: qsTrId("settings.sizeGroup.reducedMotion")
             checked: IslaState.reducedMotion
             onToggled: value => group.set("reducedMotion", value)
         }
     }
     SettingRow {
-        title: qsTr("Demo mode")
-        sub: qsTr("Hides names and messages for screenshots")
+        title: qsTrId("settings.sizeGroup.demoMode")
+        sub: qsTrId("settings.sizeGroup.hidesNamesAndMessagesFor")
 
         Toggle {
-            label: qsTr("Demo mode")
+            label: qsTrId("settings.sizeGroup.demoMode")
             checked: Demo.active
             onToggled: value => Demo.set(value)
         }
@@ -79,10 +79,10 @@ SettingsCard {
         indent: true
         off: !Demo.active
         nixKey: "demoHidesMusic" // i18n: not text
-        title: qsTr("Hide music too")
+        title: qsTrId("settings.sizeGroup.hideMusicToo")
 
         Toggle {
-            label: qsTr("Hide music too")
+            label: qsTrId("settings.sizeGroup.hideMusicToo")
             available: Demo.active
             checked: IslaState.demoHidesMusic
             onToggled: value => group.set("demoHidesMusic", value)

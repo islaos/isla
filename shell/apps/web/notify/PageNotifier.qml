@@ -73,7 +73,7 @@ Scope {
 
     // `quiet` skips the banner (history only).
     function present(notification, quiet) {
-        const command = ["notify-send", "--app-name=" + appName, "--hint=string:desktop-entry:isla-" + appId, "--action=default=" + qsTr("Open")];
+        const command = ["notify-send", "--app-name=" + appName, "--hint=string:desktop-entry:isla-" + appId, "--action=default=" + qsTrId("web.pageNotifier.open")];
         if (quiet)
             command.push("--hint=boolean:x-isla-quiet:true");
         const send = found => {

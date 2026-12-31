@@ -40,7 +40,7 @@ Item {
         visible: latest.host.items.length > 1
         size: "sm"
         text: "+" + (latest.host.items.length - 1)
-        label: qsTr("Show %n more", "", latest.host.items.length - 1)
+        label: qsTrId("panel.noteLatest.showNMore", latest.host.items.length - 1)
         onClicked: latest.host.openScreen()
     }
 }

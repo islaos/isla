@@ -76,7 +76,7 @@ Item {
                         id: tagText
 
                         anchors.centerIn: parent
-                        text: qsTr("Default")
+                        text: qsTrId("calendar.accountHeader.default")
                         font.family: Theme.font
                         font.pointSize: Theme.pt(10.5)
                         font.weight: Font.Bold
@@ -118,7 +118,7 @@ Item {
         quiet: true
         faint: header.account.hidden
         glyph: header.account.hidden ? Icons.eyeOff : Icons.eye
-        label: (header.account.hidden ? qsTr("Show the calendars of %1") : qsTr("Hide the calendars of %1")).arg(header.account.label)
+        label: (header.account.hidden ? qsTrId("calendar.accountHeader.showTheCalendarsOf") : qsTrId("calendar.accountHeader.hideTheCalendarsOf")).arg(header.account.label)
         onClicked: header.eye()
     }
     CircleButton {
@@ -132,7 +132,7 @@ Item {
         quiet: !header.menuOpen
         pinHover: header.menuOpen
         glyph: Icons.dots
-        label: qsTr("More actions for %1").arg(header.account.label)
+        label: qsTrId("calendar.accountHeader.moreActionsFor").arg(header.account.label)
         onClicked: header.menu()
     }
 }

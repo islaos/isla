@@ -31,7 +31,7 @@ Item {
     height: span ? span.h * grid.pitchY - grid.gap : height
 
     Accessible.role: Accessible.Grouping
-    Accessible.name: def && item ? qsTr("%1, %2, column %3, row %4").arg(def.label).arg(Sizes.name(item.size)).arg(item.x + 1).arg(item.y + 1) : ""
+    Accessible.name: def && item ? qsTrId("panel.homeCell.columnRow").arg(def.label).arg(Sizes.name(item.size)).arg(item.x + 1).arg(item.y + 1) : ""
 
     Component.onCompleted: settled = true
 

@@ -6,7 +6,7 @@
 function when(ms) {
     const d = new Date(ms);
     const time = Qt.formatTime(d, "HH:mm"); // i18n: not text
-    if (new Date().toDateString() === d.toDateString()) return qsTr("at %1").arg(time);
-    const day = Locales.chosen().toString(d, qsTr("d MMM", "day and month of a date"));
-    return Fill.fill(qsTr("on %1 at %2"), [day, time]);
+    if (new Date().toDateString() === d.toDateString()) return qsTrId("glances.when.at").arg(time);
+    const day = Locales.chosen().toString(d, qsTrId("glances.when.dMmm"));
+    return Fill.fill(qsTrId("glances.when.onAt"), [day, time]);
 }

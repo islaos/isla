@@ -19,14 +19,14 @@ Reveal {
         spacing: 8
 
         ShareButton {
-            text: qsTr("Cancel")
+            text: qsTrId("share.shareFoot.cancel")
             onClicked: foot.cancelled()
         }
         ShareButton {
             primary: true
             glyph: Theme.glyph.monitorShare
             //: Verb, on the button that starts sharing the screen.
-            text: qsTr("Share")
+            text: qsTrId("share.shareFoot.share")
             onClicked: foot.shared()
         }
     }

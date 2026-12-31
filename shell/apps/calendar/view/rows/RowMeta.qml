@@ -20,13 +20,13 @@ Row {
         const out = [];
         if (now >= ev.start && now < ev.end)
             out.push({
-                text: qsTr("now"),
+                text: qsTrId("calendar.rowMeta.now"),
                 tone: "accent",
                 bold: true
             });
         if (ev.invite)
             out.push({
-                text: qsTr("invite"),
+                text: qsTrId("calendar.rowMeta.invite"),
                 tone: "accent"
             });
         if (ev.meetUrl)
@@ -42,7 +42,7 @@ Row {
         else if (ev.focus)
             out.push({
                 glyph: G.target,
-                text: qsTr("Focus")
+                text: qsTrId("calendar.rowMeta.focus")
             });
         if (ev.room)
             out.push({
@@ -56,7 +56,7 @@ Row {
                 text: "·",
                 tone: "faint"
             }, {
-                text: qsTr("overlap"),
+                text: qsTrId("calendar.rowMeta.overlap"),
                 tone: "warn"
             });
         if (!out.length)

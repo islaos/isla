@@ -33,7 +33,7 @@ TempRow {
             anchors.verticalCenter: parent.verticalCenter
             bold: true
             textFormat: Text.PlainText
-            text: row.note.name ? qsTr("%1 is blocked").arg(row.note.name) : qsTr("This app is blocked")
+            text: row.note.name ? qsTrId("glances.focusBlockRow.isBlocked").arg(row.note.name) : qsTrId("glances.focusBlockRow.thisAppIsBlocked")
         }
 
         Label {
@@ -42,7 +42,7 @@ TempRow {
             size: 12
             tnum: true
             color: Theme.inkDim
-            text: qsTr("until %1").arg(row.note.until)
+            text: qsTrId("glances.focusBlockRow.until").arg(row.note.until)
         }
 
         Item {

@@ -29,7 +29,7 @@ Rectangle {
         anchors.right: button.left
         anchors.rightMargin: 8
         anchors.verticalCenter: parent.verticalCenter
-        text: qsTr("Remote images are hidden")
+        text: qsTrId("mail.imagesBar.remoteImagesAreHidden")
         textFormat: Text.PlainText
         elide: Text.ElideRight
         font.family: Theme.font
@@ -45,7 +45,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         small: true
         glyph: G.image
-        text: qsTr("Show images")
+        text: qsTrId("mail.imagesBar.showImages")
         onClicked: bar.showWanted()
     }
 }

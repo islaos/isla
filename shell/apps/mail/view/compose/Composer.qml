@@ -24,7 +24,7 @@ Rectangle {
 
     function send() {
         if (!ready) {
-            mail.sendError = qsTr("Add someone to send it to.");
+            mail.sendError = qsTrId("mail.composer.addSomeoneToSendIt");
             to.input.forceActiveFocus();
             return;
         }
@@ -74,7 +74,7 @@ Rectangle {
             id: to
 
             width: parent.width
-            label: qsTr("To")
+            label: qsTrId("mail.composer.to")
             people: composer.draft.to || []
             onChanged: people => composer.set("to", people)
             onSendWanted: composer.send()
@@ -82,7 +82,7 @@ Rectangle {
         RecipientField {
             width: parent.width
             visible: composer.copies
-            label: qsTr("Cc")
+            label: qsTrId("mail.composer.cc")
             people: composer.draft.cc || []
             onChanged: people => composer.set("cc", people)
             onSendWanted: composer.send()
@@ -90,7 +90,7 @@ Rectangle {
         RecipientField {
             width: parent.width
             visible: composer.copies
-            label: qsTr("Bcc")
+            label: qsTrId("mail.composer.bcc")
             people: composer.draft.bcc || []
             onChanged: people => composer.set("bcc", people)
             onSendWanted: composer.send()

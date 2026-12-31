@@ -4,9 +4,9 @@
 // Usage: storybook-check.mjs [--update] [--only ID] [--dist DIR] [--jobs N] [--smoke | --shots]
 //   --dist    the built Storybook (default: `nix build .#storybook`, or ISLA_STORYBOOK_DIST)
 //   --update  rewrite the story goldens (tools/ui/goldens/storybook) instead of comparing
-//   --jobs    parallel browser sessions (default 2)
+//   --jobs    parallel browser sessions (default: one per CPU, at most 4)
 import { mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Browser } from "./lib/browser.mjs";
@@ -32,7 +32,7 @@ function distDir(given) {
 
 async function smoke(br, base, id) {
   const s = await br.openStory(base, id);
-  const errors = br.errors();
+  const errors = await br.errors();
   const problems = [];
   if (s.n === 0) problems.push("empty root");
   if (/sb-show-errordisplay/.test(s.c)) problems.push("story threw");
@@ -44,7 +44,7 @@ async function smoke(br, base, id) {
 async function snapshot(br, base, id, o) {
   const shot = join(o.out, `${id}.png`);
   await br.openStory(base, id);
-  if (!br.screenshot(shot)) return ["screenshot failed"];
+  if (!(await br.screenshot(shot))) return ["screenshot failed"];
   const golden = goldenFile("storybook", id);
   const g = checkGolden({ name: id, shot, golden, diffDir: o.out, maxPercent: MAX_PERCENT, update: o.update });
   return g.ok ? [] : [g.note];
@@ -58,7 +58,7 @@ async function pool(items, jobs, fn) {
     const br = new Browser(`isla-sb-${process.pid}-${n}`);
     await br.viewport(...VIEWPORT);
     for (let id = queue.shift(); id; id = queue.shift()) results.push([id, await fn(br, id)]);
-    br.close();
+    await br.close();
   };
   await Promise.all(Array.from({ length: jobs }, (_, n) => worker(n)));
   return results;
@@ -69,7 +69,7 @@ async function main() {
   const dist = distDir(opts.get("--dist"));
   const index = JSON.parse(readFileSync(join(dist, "index.json"), "utf8")).entries;
   const only = opts.get("--only");
-  const jobs = Number(opts.get("--jobs") || 2);
+  const jobs = Number(opts.get("--jobs") || Math.min(4, availableParallelism()));
   const o = { update: flags.has("--update"), out: mkdtempSync(join(tmpdir(), "isla-sb-")) };
   const server = await serve(dist);
   const failures = [];

@@ -1,5 +1,5 @@
 // A thin agent-browser session: open a story, read its state, screenshot it, close.
-import { run, until, sleep } from "./run.mjs";
+import { runAsync, until, sleep } from "./run.mjs";
 
 const BIN = process.env.AGENT_BROWSER_BIN || "agent-browser";
 
@@ -9,7 +9,7 @@ export class Browser {
   }
 
   cmd(...args) {
-    return run(BIN, ["--session", this.name, ...args.map(String)], { timeout: 60000 });
+    return runAsync(BIN, ["--session", this.name, ...args.map(String)], { timeout: 60000 });
   }
 
   /**
@@ -18,9 +18,9 @@ export class Browser {
    */
   async viewport(width, height, { tries = 5, step = 1000 } = {}) {
     let last;
-    const fits = () => {
-      last = this.cmd("set", "viewport", width, height);
-      const page = this.eval("[innerWidth, innerHeight]");
+    const fits = async () => {
+      last = await this.cmd("set", "viewport", width, height);
+      const page = await this.eval("[innerWidth, innerHeight]");
       return page?.[0] === width && page?.[1] === height;
     };
     if (!(await until(fits, tries * step, step)))
@@ -28,8 +28,8 @@ export class Browser {
   }
 
   /** Evaluates JS in the page; `expr` must return a JSON-able value. */
-  eval(expr) {
-    const r = this.cmd("eval", `JSON.stringify(${expr})`);
+  async eval(expr) {
+    const r = await this.cmd("eval", `JSON.stringify(${expr})`);
     try {
       return JSON.parse(JSON.parse(r.out));
     } catch {
@@ -39,13 +39,13 @@ export class Browser {
 
   /** Opens a story's iframe (frozen clock, dark theme) and waits until it rendered or errored. */
   async openStory(base, id, theme = "dark") {
-    this.cmd("errors", "--clear");
+    await this.cmd("errors", "--clear");
     const globals = encodeURIComponent(`islaTheme:${theme};islaTime:0.4`);
-    this.cmd("open", `${base}/iframe.html?id=${id}&viewMode=story&globals=${globals}`);
+    await this.cmd("open", `${base}/iframe.html?id=${id}&viewMode=story&globals=${globals}`);
     const probe = "({n: document.querySelector('#storybook-root')?.children.length ?? 0, c: document.body.className})";
     const state = await until(
-      () => {
-        const s = this.eval(probe);
+      async () => {
+        const s = await this.eval(probe);
         return s && (s.n > 0 || /sb-show-(errordisplay|nopreview)/.test(s.c)) ? s : null;
       },
       8000,
@@ -56,15 +56,15 @@ export class Browser {
   }
 
   /** Uncaught page errors since the last open. */
-  errors() {
-    return this.cmd("errors").out.trim();
+  async errors() {
+    return (await this.cmd("errors")).out;
   }
 
-  screenshot(file) {
-    return this.cmd("screenshot", file).code === 0;
+  async screenshot(file) {
+    return (await this.cmd("screenshot", file)).code === 0;
   }
 
-  close() {
-    this.cmd("close");
+  async close() {
+    await this.cmd("close");
   }
 }

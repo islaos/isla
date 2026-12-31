@@ -1,4 +1,6 @@
 // The tips on a Drive backup's badge: progress, the upload limit and what went wrong.
+.import "drive-time.js" as Time
+.import "drive-words.js" as Words
 .import "../../../services/i18n/fill.js" as Fill
 
 // "12 files of 40 files so far."

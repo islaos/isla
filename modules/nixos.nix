@@ -2,6 +2,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -33,6 +34,9 @@ in
         description = "Users added to the i2c group, so their island can reach the monitors.";
       };
     };
+    # The settings of Logitech mice and headsets (isla-system's
+    # `peripherals`) need their hidraw nodes.
+    peripherals.enable = lib.mkEnableOption "settings for Logitech mice and headsets (hidraw access for the seated user)";
     # isla-lock (the Home Manager module's modules.isla.lock.enable) checks
     # the password through its own PAM service: the host's default auth
     # (pam_unix), as for any screen locker.
@@ -97,6 +101,14 @@ in
         users.users = lib.genAttrs cfg.ddc.users (_: {
           extraGroups = [ config.hardware.i2c.group ];
         });
+      })
+      (lib.mkIf cfg.peripherals.enable {
+        # A file of its own: uaccess must be tagged before 73-seat-late.
+        services.udev.packages = [
+          (pkgs.writeTextDir "lib/udev/rules.d/70-isla-logitech.rules" ''
+            KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="*:046D:*", TAG+="uaccess"
+          '')
+        ];
       })
       (lib.mkIf cfg.lock.enable {
         security.pam.services.isla-lock = { };

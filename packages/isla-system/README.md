@@ -1,8 +1,8 @@
 # isla-system
 
-The Rust process for system services: Bluetooth pairing, polkit, sampling, Tailscale and more.
+The Rust process for system services: Bluetooth pairing, polkit, sampling, Tailscale, Logitech devices and more.
 
-The shell starts one and keeps it running ([`IslaSystem.qml`](../../shell/services/core/IslaSystem.qml)). It reads one JSON request per line and writes replies and events. `src/areas.rs` offers each request to the areas in turn. The sampler, Tailscale and the Workshop watch only while the island asks. Logs never carry a code, a PIN or a password, and each request line is wiped from memory after use.
+The shell starts one and keeps it running ([`IslaSystem.qml`](../../shell/services/core/IslaSystem.qml)). It reads one JSON request per line and writes replies and events. `src/areas.rs` offers each request to the areas in turn. The sampler, Tailscale and the Workshop watch only while the island asks; Logitech devices are also watched when a setting of theirs is remembered. Logs never carry a code, a PIN or a password, and each request line is wiped from memory after use.
 
 Inside an `isla-sandbox` it never touches the machine's system bus, services or Steam. A new area that reaches the host needs the same fence (`src/sandbox/`).
 
@@ -12,6 +12,7 @@ Inside an `isla-sandbox` it never touches the machine's system bus, services or 
 
 ## Modules
 
+- [`src/peripherals/`](src/peripherals/README.md): Logitech mice (HID++ 2.0) and Centurion headsets on `/dev/hidraw*`.
 - [`src/polkit/`](src/polkit/README.md): The polkit authentication agent, whose password dialog the island draws.
 - [`src/sampler/`](src/sampler/README.md): The numbers of the System glance: CPU, memory, disks, network, GPU and top processes.
 - [`src/workshop/`](src/workshop/README.md): Wallpaper Engine's Steam Workshop: searches, previews and the items Steam downloaded.

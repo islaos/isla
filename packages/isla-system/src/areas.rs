@@ -5,7 +5,7 @@ use zbus::blocking::Connection;
 
 use crate::proto::Req;
 use crate::{
-    audio, bluez, camera, games, login, monitors, polkit, power, sampler, tailscale, wallhaven, workshop,
+    audio, bluez, camera, games, login, monitors, peripherals, polkit, power, sampler, tailscale, wallhaven, workshop,
 };
 
 pub struct Areas {
@@ -22,12 +22,20 @@ pub struct Areas {
     /// Settings > Games: MangoHud's files, the Steam games installed and
     /// running; fenced by the config home, the Steam root and a fixture.
     pub games: games::Games,
+    /// Logitech mice and headsets on hidraw: fakes inside a sandbox.
+    pub peripherals: peripherals::Peripherals,
     pub bluez: Option<bluez::Bluez>,
     pub polkit: Option<polkit::Polkit>,
     /// The system connection of the session actions and the power holds,
     /// kept for the whole process: the holds live as long as it does.
     pub system: Option<Connection>,
     pub power: Option<power::Power>,
+}
+
+/// Games, then the areas that drive the user's own devices.
+fn dispatch_hardware(areas: &Areas, req: Req) -> Result<(), Req> {
+    let Err(rest) = areas.games.handle(req) else { return Ok(()) };
+    areas.peripherals.handle(rest)
 }
 
 pub fn dispatch(areas: &Areas, mut req: Req) {
@@ -43,7 +51,7 @@ pub fn dispatch(areas: &Areas, mut req: Req) {
     req = rest;
     let Err(rest) = areas.workshop.handle(req) else { return };
     req = rest;
-    let Err(rest) = areas.games.handle(req) else { return };
+    let Err(rest) = dispatch_hardware(areas, req) else { return };
     req = rest;
     if let Some(bluez) = &areas.bluez {
         let Err(rest) = bluez.handle(req) else { return };

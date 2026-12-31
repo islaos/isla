@@ -987,7 +987,7 @@
     "packages/isla-system/src/games/tests/running.rs:the_game_below_each_reaper_is_picked": 31,
     "packages/isla-system/src/games/tests/settings.rs:each_invalid_field_is_named": 36,
     "packages/isla-system/src/locked.rs:watch": 37,
-    "packages/isla-system/src/main.rs:main": 51,
+    "packages/isla-system/src/main.rs:main": 40,
     "packages/isla-system/src/polkit/agent/mod.rs:begin_authentication": 34,
     "packages/isla-system/src/polkit/flow/converse.rs:converse": 45,
     "packages/isla-system/src/polkit/flow/heard.rs:heard": 33,

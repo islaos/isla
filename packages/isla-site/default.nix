@@ -1,7 +1,7 @@
 # isla-site: the landing page as deployed, bundled by site/build.sh.
 # One css and one js file per area, plus the page, fonts, images and art.
 # Rooted at the repo, not site/: build.sh writes llms.txt's feature
-# registry from the shell's own features.js and Glyphs.qml, so the build (and
+# registry from the shell's own features.js, texts and Glyphs.qml, so the build (and
 # the `site` flake check) fails when the registry stops parsing. framebudget
 # comes from site/package-lock.json through importNpmLock, each tarball
 # fetched by the integrity hash the lockfile pins. Both JSON files are read
@@ -49,6 +49,7 @@ stdenvNoCC.mkDerivation {
       (site + "/llms")
       (root + "/shell/services/guide/features.js")
       (root + "/shell/services/guide/feature-list.js")
+      (root + "/packages/isla-native/i18n/text/en/guide.json")
       (root + "/shell/services/state/Glyphs.qml")
       (root + "/shell/services/state/GlyphsBase.qml")
       (root + "/shell/services/state/GlyphsPages.qml")

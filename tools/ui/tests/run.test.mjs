@@ -1,7 +1,7 @@
 // Unit tests for the UI checks' process helpers (node --test tools/ui/tests).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseArgs, run, runAsync, until } from "../lib/run.mjs";
+import { parseArgs, run, runAsync, shardOf, until } from "../lib/run.mjs";
 
 test("parseArgs splits flags, valued options and bare arguments", () => {
   const { flags, opts, rest } = parseArgs(["--flows", "--only", "a", "b"], ["--only"]);
@@ -30,4 +30,11 @@ test("runAsync answers as run does, and two of them overlap", async () => {
   const quick = runAsync(process.execPath, ["-e", ""]).then(() => order.push("quick"));
   await Promise.all([slow, quick]);
   assert.deepEqual(order, ["quick", "slow"]);
+});
+
+test("shards cover the list once, and a bad one is refused", () => {
+  const list = ["a", "b", "c", "d", "e"];
+  assert.deepEqual(shardOf(list), list);
+  assert.deepEqual([...shardOf(list, "1/2"), ...shardOf(list, "2/2")].sort(), list);
+  for (const bad of ["0/2", "3/2", "1", "a/b", ""]) assert.throws(() => shardOf(list, bad), /--shard/);
 });

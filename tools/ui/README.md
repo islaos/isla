@@ -11,8 +11,9 @@ Headless regression checks that keep the shell and the apps matching the mock
 | `nix flake check` (`ui-tools`) | Unit tests of the PNG and diff helpers | seconds |
 
 Flags: `--update` rewrites goldens (and the mock distances), `--only NAME`,
-`--states`, `--flows`, `--config DIR`; `storybook-check` also takes `--dist`,
-`--jobs` (default: one per CPU, at most 4), `--smoke` and `--shots`. Set `ISLA_SANDBOX` to attach to a
+`--states`, `--flows`, `--shard I/N`, `--config DIR`; `storybook-check` also
+takes `--dist`, `--jobs` (default: one per CPU, at most 4), `--smoke` and
+`--shots`. Set `ISLA_SANDBOX` to attach to a
 running sandbox instead of booting one (not with `--update`: it has its own HOME).
 
 Flows covered: Esc closes one layer at a time; Super tap opens the launcher;

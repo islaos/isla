@@ -6,7 +6,8 @@ CI runs on every pull request. Two checks are required:
 
 - `ci-ok` (`.github/workflows/ci.yml`, also on `main`): succeeds only when
   every other job did: `static` (evaluation, format), `quality`, `check` (the
-  flake checks, the slow ones on a machine each) and `e2e`.
+  flake checks, the slow ones on a machine each), `flows` (the shell flows, in
+  shards) and `storybook`.
 - `policy` (`.github/workflows/policy.yml`): the PR title, and no gate
   loosened. It runs again when the title or a label changes. It runs the
   base branch's workflow and scripts and only reads the pull request through

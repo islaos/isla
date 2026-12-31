@@ -32,6 +32,7 @@ Nothing here ships with Isla. A `fake-*` script replaces a real command or servi
 - `perf/`: Scripts that measure frame rate, GUI thread load, stalls and latency in the sandbox.
 - `plugins/`: Node tests of the plugin host's rules.
 - `polkit/`: Checks Isla's polkit agent against the real `polkitd` on a throwaway bus.
+- `profiles/`: The tests of a device profile's writes and of which one a game gets.
 - `recorder/`: A fake `gpu-screen-recorder`.
 - `themes/`: A contrast report of Isla's themes.
 - `tray/`: Fake tray apps on the sandbox bus.

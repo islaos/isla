@@ -11,13 +11,21 @@ ControlPage {
     readonly property var headset: Peripherals.headset
     readonly property bool online: headset?.online ?? false
 
-    sections: [mic.section, equalizer.presets, equalizer.bands, power.section]
+    sections: [on.section, mic.section, equalizer.presets, equalizer.bands, power.section]
 
     DeviceHead {
         shown: page.shown
         delay: 40
         device: page.headset
         glyph: Theme.glyph.headphones
+    }
+
+    ProfileOnRow {
+        id: on
+
+        view: page.view
+        shown: page.shown
+        delay: 60
     }
 
     // Away, the last values stay, dimmed and dead.

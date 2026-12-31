@@ -19,6 +19,7 @@ import qs.services.camera
 import qs.services.capture
 import qs.services.display
 import qs.services.power
+import qs.services.profiles
 import qs.services.recorder
 import qs.services.tools
 import qs.wallhaven
@@ -30,6 +31,9 @@ Scope {
     // and QML evaluates the newest bindings first, so the texts are in before
     // anything asks for one.
     readonly property string language: I18n.code
+
+    // The automatic profile per game runs without the Settings app.
+    Component.onCompleted: GameProfiles.start()
 
     // The power mode's own IPC target, `isla-power`.
     PowerIpc {}

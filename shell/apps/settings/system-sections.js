@@ -48,6 +48,13 @@ const items = [
         sub: QT_TRID_NOOP("settings.sections.microphoneEqualizerAndPower"),
     },
     {
+        id: "profiles",
+        title: QT_TRID_NOOP("settings.sections.profiles"),
+        glyph: "tune",
+        needs: "profiles",
+        sub: QT_TRID_NOOP("settings.sections.oneClickForMonitorsMouse"),
+    },
+    {
         id: "power",
         title: QT_TRID_NOOP("settings.sections.power"),
         control: "power",

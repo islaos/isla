@@ -26,6 +26,8 @@ Item {
     property color trailColor: Theme.inkDim
     property Component trailing: null
     property bool compact: false
+    // Without a glyph, the text starts at the row's edge instead of under the glyphs.
+    property bool flush: false
     property bool selected: false
     property bool hoverable: true
     property bool focused: false
@@ -63,7 +65,7 @@ Item {
     RowText {
         id: text
 
-        x: 48
+        x: row.flush ? 12 : 48
         anchors.verticalCenter: parent.verticalCenter
         width: (trailRow.width > 0 ? trailRow.x - 8 : row.width - 12) - x
         title: row.title

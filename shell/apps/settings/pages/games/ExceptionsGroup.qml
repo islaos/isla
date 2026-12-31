@@ -25,20 +25,35 @@ Group {
 
     signal leave
 
-    function card(i) {
-        return cards.itemAt(Math.floor(i / 2)) as ExceptionCard;
+    // Each card's stops, which grow while its profile list is open.
+    readonly property var counts: exceptions.map((e, i) => (cards.count > i ? (cards.itemAt(i) as ExceptionCard)?.stops : 0) || 2)
+    readonly property int stops: counts.reduce((sum, n) => sum + n, 0)
+
+    function start(index) {
+        return counts.slice(0, index).reduce((sum, n) => sum + n, 0);
+    }
+
+    // The card holding stop `i` and the stop inside it.
+    function at(i) {
+        let index = 0;
+        while (index < counts.length - 1 && i >= start(index + 1))
+            index++;
+        return [cards.itemAt(index) as ExceptionCard, i - start(index)];
     }
 
     function focusIn(index) {
-        return exceptionAt >= 0 && Math.floor(exceptionAt / 2) === index ? exceptionAt % 2 : -1;
+        const k = exceptionAt - start(index);
+        return exceptionAt >= 0 && k >= 0 && k < counts[index] ? k : -1;
     }
 
     function pressCard(i) {
-        card(i)?.press(i % 2);
+        const [card, k] = at(i);
+        card?.press(k);
     }
 
     function adjustCard(i, dir) {
-        return card(i)?.adjust(i % 2, dir) ?? false;
+        const [card, k] = at(i);
+        return card?.adjust(k, dir) ?? false;
     }
 
     function pressPicker(i) {

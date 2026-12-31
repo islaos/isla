@@ -6,6 +6,10 @@ Each page gets the app's `PageHost` as `view` and is told when it is `shown`. To
 
 <!-- pages:start -->
 
+## Modules
+
+- [`mouse/`](mouse/README.md): The Settings app's Mouse page.
+
 ## Small folders
 
 - `about/`: The versions of what is underneath, read each time it opens.
@@ -21,7 +25,6 @@ Each page gets the app's `PageHost` as `view` and is told when it is `shown`. To
 - `location/`: The place used by the weather and night light, automatic or by city.
 - `lockidle/`: When the screen locks and the monitors turn off.
 - `mail/`: Mail's accounts, banner mode and notification rules.
-- `mouse/`: The Logitech mouse: sensitivity and clicks.
 - `plugins/`: The installed plugins, their switches, permissions and settings.
 - `privacy/`: Clipboard history and the in-use dots.
 - `profiles/`: The saved device profiles: apply, save and delete.

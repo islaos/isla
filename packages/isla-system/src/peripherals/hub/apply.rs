@@ -1,5 +1,7 @@
 //! Writing to a device: what the user asks now, and what they asked before.
 
+use std::time::Duration;
+
 use serde_json::Value;
 
 use super::super::device::Device;
@@ -37,14 +39,42 @@ fn write(
     })
 }
 
+/// A device may answer with the old value while it changes over.
+const SETTLE: Duration = Duration::from_millis(150);
+const LOOKS: usize = 4;
+
+fn holds(device: &Device, control: &str, value: &Value) -> bool {
+    device.control(control).is_some_and(|(_, control)| {
+        let json = control.to_json();
+        json["value"] == *value || json["values"] == *value
+    })
+}
+
+/// Reads the device back until it holds `value`, or keeps its own.
+fn settle(
+    link: &mut dyn Link,
+    noticed: &mut Option<Notice>,
+    device: &mut Device,
+    control: &str,
+    value: &Value,
+) {
+    refresh(link, noticed, device);
+    for _ in 1..LOOKS {
+        if holds(device, control, value) {
+            return;
+        }
+        std::thread::sleep(SETTLE);
+        refresh(link, noticed, device);
+    }
+}
+
 /// Writes back every remembered value the device no longer has, in the
 /// controls' order: the onboard profile comes first and unblocks the rest.
 pub fn restore(link: &mut dyn Link, noticed: &mut Option<Notice>, device: &mut Device, store: &Store) {
     let ids: Vec<&str> = device.controls.iter().map(|(_, c)| c.id).collect();
     for id in ids {
         let Some(value) = store.get(&device.id, id) else { continue };
-        let Some((_, control)) = device.control(id) else { continue };
-        if control.to_json()["value"] == *value || control.to_json()["values"] == *value {
+        if device.control(id).is_none() || holds(device, id, value) {
             continue;
         }
         match write(link, noticed, device, id, value) {
@@ -68,7 +98,7 @@ impl Hub {
             return Err(("offline", "the device does not answer".to_string()));
         }
         write(&mut **link, noticed, device, control, value)?;
-        refresh(&mut **link, noticed, device);
+        settle(&mut **link, noticed, device, control, value);
         let kept = device.control(control).map(|(_, c)| c.to_json());
         // The value as the device took it (dpi snaps to its list).
         let read = kept.and_then(|c| c.get("value").or_else(|| c.get("values")).cloned());

@@ -43,7 +43,10 @@ impl Part for Sidetone {
 
     fn write(&self, session: &mut Session, _: &Control, value: &Value) -> Result<(), Fail> {
         let level = u8::try_from(value.as_i64().unwrap_or(0)).map_err(|_| Fail::Short)?;
-        let params: &[u8] = if self.feature.version > 1 { &[1, 0xff, level] } else { &[1, level] };
+        // The microphone as the headset numbers it: another one is refused.
+        let [_, microphone] = session.get(self.feature.index, 0, &[])?;
+        let params: &[u8] =
+            if self.feature.version > 1 { &[microphone, 0xff, level] } else { &[microphone, level] };
         session.call(self.feature.index, 1, params).map(drop)
     }
 }

@@ -3,6 +3,7 @@ pragma Singleton
 // The registry of every glance kind (GlanceDef), by name; each island's Deck composes its carousel from it.
 import QtQuick
 import Quickshell
+import qs.glances.battery
 import qs.glances.call
 import qs.glances.home
 import qs.glances.kit
@@ -58,7 +59,9 @@ Singleton {
         CallGlance {},
         RingGlance {},
         MeetingGlance {},
-        ToolGlance {}
+        ToolGlance {},
+        BatteryGlance {},
+        LowBatteryGlance {}
     ]
 
     function def(name): GlanceDef {

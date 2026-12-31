@@ -26,7 +26,9 @@ Rectangle {
         timer.stop();
     }
 
-    width: Math.min(row.implicitWidth + 32, parent ? parent.width - 48 : 320)
+    // From the words' own widths: the row's follows this width, so reading
+    // it back would hold both at zero.
+    width: Math.min(label.implicitWidth + (actionText.visible ? actionText.implicitWidth + 12 : 0) + 32, parent ? parent.width - 48 : 320)
     height: 36
     radius: 18
     color: Theme.raisedHigh

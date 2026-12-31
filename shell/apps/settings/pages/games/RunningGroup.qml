@@ -6,6 +6,7 @@ import qs.apps.settings.parts
 import qs.control.display
 import qs.control.parts
 import qs.services.games
+import qs.services.profiles
 import qs.services.state
 import "games.js" as Rules
 
@@ -42,7 +43,9 @@ Group {
             glyph: Theme.glyph.gamepad
             glyphColor: modelData.mangohud ? Theme.ink : Theme.warning
             title: modelData.name
-            sub: Rules.runningLine(group.settings, modelData)
+            readonly property var profile: GameProfiles.profileFor(modelData)
+
+            sub: Rules.runningLine(group.settings, modelData) + (profile ? ". " + qsTrId("settings.gamesPage.namedProfile").arg(profile.name) : "")
             subColor: modelData.mangohud ? Theme.inkDim : Theme.warning
 
             PillButton {

@@ -53,6 +53,7 @@ Prefer events to polling. Where watching costs something, views hold the watch o
 - `polkit/`: Which admin password is being asked for, by whom, and sending the answer.
 - `power/`: The power mode, Game mode, Keep awake, idle settings and session actions.
 - `privacy/`: Which apps use the microphone, a camera or the screen.
+- `profiles/`: Which device profiles are saved, which is on, and which each game gets.
 - `recorder/`: Whether the screen is being recorded, and how a recording starts and ends.
 - `sampler/`: The machine's live CPU, memory, GPU and temperature numbers.
 - `state/`: The open views and saved settings (`IslaState`), and the colors, fonts and glyphs (`Theme`).

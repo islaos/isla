@@ -24,5 +24,6 @@ Each page gets the app's `PageHost` as `view` and is told when it is `shown`. To
 - `mouse/`: The Logitech mouse: sensitivity and clicks.
 - `plugins/`: The installed plugins, their switches, permissions and settings.
 - `privacy/`: Clipboard history and the in-use dots.
+- `profiles/`: The saved device profiles: apply, save and delete.
 
 <!-- pages:end -->

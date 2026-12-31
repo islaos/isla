@@ -13,8 +13,8 @@ import "games.js" as Rules
 // files; Steam starts every game with MangoHud, which reloads them live.
 // The running games are scanned only while this page is on screen.
 // Keyboard stops: each running game's button, the limit (Left and Right,
-// Enter types a Custom rate), the pacing, each exception's limit and
-// Remove, Add game, the picker's search and rows, then the overlay's
+// Enter types a Custom rate), the pacing, the device profile and its link,
+// each exception's limit, Remove and device profile, Add game, the picker's search and rows, then the overlay's
 // switch, preset and position.
 ControlPage {
     id: page
@@ -23,7 +23,7 @@ ControlPage {
     readonly property var exceptions: settings.exceptions
     property bool holding: false
 
-    sections: [view.keys.group("running", Games.running.length, 1, i => page.exceptionFor(Games.running[i])), view.keys.group("limit", 2, 1, i => i === 0 && limit.edit(), (i, dir) => limit.adjust(i, dir)), view.keys.group("exceptions", exceptions.length * 2, 2, i => exceptionsGroup.pressCard(i), (i, dir) => exceptionsGroup.adjustCard(i, dir)), view.keys.group("add", 1, 1, () => exceptionsGroup.pressAdd()), view.keys.group("picker", exceptionsGroup.pickerStops, 1, i => exceptionsGroup.pressPicker(i)), view.keys.group("overlay", 3, 1, i => overlay.press(i), (i, dir) => overlay.adjust(i, dir))]
+    sections: [view.keys.group("running", Games.running.length, 1, i => page.exceptionFor(Games.running[i])), view.keys.group("limit", 2, 1, i => i === 0 && limit.edit(), (i, dir) => limit.adjust(i, dir)), view.keys.group("devices", devices.stops, 1, i => devices.press(i)), view.keys.group("exceptions", exceptionsGroup.stops, 1, i => exceptionsGroup.pressCard(i), (i, dir) => exceptionsGroup.adjustCard(i, dir)), view.keys.group("add", 1, 1, () => exceptionsGroup.pressAdd()), view.keys.group("picker", exceptionsGroup.pickerStops, 1, i => exceptionsGroup.pressPicker(i)), view.keys.group("overlay", 3, 1, i => overlay.press(i), (i, dir) => overlay.adjust(i, dir))]
 
     function watch(on) {
         if (on === holding)
@@ -49,7 +49,7 @@ ControlPage {
         view.keys.forceActiveFocus();
         view.keys.on = true;
         view.keys.sectionName = "exceptions";
-        view.keys.index = i * 2;
+        view.keys.index = exceptionsGroup.start(i);
     }
 
     onShownChanged: watch(shown)
@@ -85,6 +85,15 @@ ControlPage {
         settings: page.settings
         focusAt: page.view.keys.indexIn("limit")
         onLeave: page.view.keys.forceActiveFocus()
+    }
+
+    DevicesGroup {
+        id: devices
+
+        shown: page.shown
+        delay: 140
+        focusAt: page.view.keys.indexIn("devices")
+        onProfilesWanted: page.view.openSettings("profiles")
     }
 
     ExceptionsGroup {

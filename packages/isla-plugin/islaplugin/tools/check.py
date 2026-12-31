@@ -2,6 +2,7 @@
 import re
 from pathlib import Path
 
+from ..i18n import used
 from ..model import manifest, paths
 
 # Comments are dropped first, so a commented import is not one.
@@ -26,10 +27,12 @@ def bad_imports(text):
 def check(folder):
     """Every problem of the plugin in `folder`, one line each."""
     root = Path(folder)
-    _, found = manifest.load(root)
+    data, found = manifest.load(root)
     found += [f"{p}: leaves the folder or is a special file" for p in paths.bad_entries(root)]
+    broken, asked = bool(found), []
     for file in sorted([*root.rglob("*.qml"), *root.rglob("*.js")]):
         if file.is_file() and paths.inside(root, file):
             text = file.read_text(encoding="utf-8", errors="replace")
             found += [f"{file.relative_to(root)}: import {n} is not plugin API" for n in bad_imports(text)]
-    return found
+            asked += [(file.relative_to(root), key) for key in used.keys(COMMENT.sub("", text))]
+    return found if broken else found + used.problems(root, data, asked)

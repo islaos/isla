@@ -1,6 +1,7 @@
 # Every plugin on disk and its state, as the shell and `list` see them.
 from pathlib import Path
 
+from ..i18n import files
 from ..model import manifest, settings
 from . import dirs, state
 
@@ -40,6 +41,11 @@ def describe(name, place, saved):
     data, problems = manifest.load(path)
     if not problems and data["id"] != name:
         problems = [f"the folder is {name!r} but the id is {data['id']!r}"]
+    words = {}
+    try:
+        words = files.listed(path / "i18n")
+    except files.TextError as error:
+        problems = [*problems, f"i18n: {error}"]
     ok = data if not problems else {}
     parts = ok.get("contributes", {})
     entry = {key: str(ok.get(key, "")) for key in ("version", "description", "author", "license")}
@@ -54,6 +60,7 @@ def describe(name, place, saved):
         helper=ok.get("helper", []),
         error="; ".join(problems),
         warning="the user folder overrides the one from Nix" if shadows else "",
+        texts=words,
         settings=settings.values(parts.get("settings", []), saved["settings"].get(name, {})),
     )
     entry.update({k: _resolve(entry["dir"], parts, k) for k in ("glances", "launcher", "ipc")})

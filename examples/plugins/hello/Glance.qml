@@ -7,9 +7,10 @@ import qs.plugin
 PluginGlance {
     id: glance
 
-    property string text: "Say hello"
+    property string said: ""
+    readonly property string text: said || (plugin?.tr("sayHello") ?? "")
 
-    label: "Hello"
+    label: plugin?.tr("manifest.name") ?? ""
     glyph: "\u{F1CB}"
 
     Connections {
@@ -17,7 +18,7 @@ PluginGlance {
 
         function onMessage(message) {
             if (message.event === "greeting")
-                glance.text = message.text;
+                glance.said = message.text;
         }
     }
 
@@ -62,7 +63,7 @@ PluginGlance {
             PluginHead {
                 glyph: glance.glyph
                 title: glance.text
-                sub: "From the hello plugin's helper"
+                sub: glance.plugin?.tr("from") ?? ""
                 onFold: card.closeRequested()
             }
         }
@@ -89,7 +90,7 @@ PluginGlance {
     function actions(entry) {
         return [
             {
-                label: "Greet the world",
+                label: glance.plugin.tr("greetWorld"),
                 glyph: glance.glyph,
                 run: () => glance.plugin.helper.request("greet", {
                         who: "world"

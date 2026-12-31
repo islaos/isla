@@ -16,6 +16,7 @@ const same = [
   "words|No keyring is running, so the key can't be saved.|",
   "words|Not a video|",
   "words|Over 1 GB|",
+  "words|Playing|",
   "words|The next page failed to load. Wait a moment, then try again.|",
   "words|The search failed. Wait a moment, then search again.|",
   "words|Too large to play|",

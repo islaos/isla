@@ -1435,7 +1435,6 @@
     "sandbox/fakes/wallhaven_art.py:render": 9,
     "sandbox/fakes/wallhaven_search.py:search": 8,
     "sandbox/input.c:press_combo": 10,
-    "scripts/quality/linters/adapters.py:qmllint": 8,
     "scripts/quality/rules/index.py:render": 7,
     "scripts/quality/rules/layout.py:purpose": 7,
     "scripts/quality/rules/layout.py:title_line": 7,

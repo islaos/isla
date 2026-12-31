@@ -9,7 +9,7 @@ QtObject {
     required property var desk
 
     // The rows for the selected local `entries`, a separator first; only
-    // qsTr("Connect Google account") while there is no account.
+    // "Connect Google account" while there is no account.
     function items(entries) {
         if (entries.some(e => !e.path.startsWith("/") || Files.drive.isReadOnly(e.path)))
             return [];

@@ -1,4 +1,4 @@
-// The qsTr("Copy") / qsTr("Copied") badge at the right of a copyable fact: a check and a label that pops in once copied.
+// The "Copy" / "Copied" badge at the right of a copyable fact: a check and a label that pops in once copied.
 import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.kit

@@ -27,7 +27,7 @@ function baseName(path) {
     return path.slice(path.lastIndexOf("/") + 1);
 }
 
-// qsTr("Latest"), or a version folder's time ("2026-11-03T14:05:22+01:00") as
+// "Latest", or a version folder's time ("2026-11-03T14:05:22+01:00") as
 // "Nov 3 2026, 14:05"; a name that is no time stays as it is.
 function versionName(name) {
     if (name === "latest") return qsTr("Latest");
@@ -67,7 +67,7 @@ function parentOf(path, root, sourceOf) {
     return path.slice(0, path.lastIndexOf("/"));
 }
 
-// The account (with `glyph`), qsTr("Packed"), the backup's folder name, the
+// The account (with `glyph`), "Packed", the backup's folder name, the
 // version, then each folder below the backed up one.
 function crumbs(path, root, label, glyph, sourceOf) {
     const p = parse(path, root);

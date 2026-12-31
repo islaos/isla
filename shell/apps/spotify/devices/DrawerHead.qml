@@ -1,4 +1,4 @@
-// The head of the device drawer: qsTr("Play on") and the Spotify Connect label.
+// The head of the device drawer: "Play on" and the Spotify Connect label.
 import QtQuick
 import qs.services.state
 import qs.ui

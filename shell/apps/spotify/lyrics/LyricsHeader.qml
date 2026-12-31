@@ -7,7 +7,7 @@ import qs.ui
 
 // 580 x 68. The cover (44 at 20,12) is SpotifyView's flying cover, so its
 // spot stays empty; titles start at x 76. Right to left from x 566: the
-// back button (32), the badge (qsTr("Word by word") accent, qsTr("Synced"), "Not
+// back button (32), the badge ("Word by word" accent, "Synced", "Not
 // synced"), the offset ("Timing +0.50 s", accent, only when set).
 Item {
     id: header

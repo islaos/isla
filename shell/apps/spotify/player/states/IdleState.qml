@@ -4,7 +4,7 @@ import qs.apps.spotify
 import qs.services.state
 import qs.ui
 
-// Centred in the card: a 48 round note, qsTr("Nothing playing"), one line of
+// Centred in the card: a 48 round note, "Nothing playing", one line of
 // help and two small pills, 10 apart (the mock's Idle.jsx).
 Reveal {
     id: idle

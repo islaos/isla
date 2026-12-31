@@ -16,7 +16,7 @@ function parentOf(path) {
     return isDrive(path) && cut > 6 ? path.slice(0, cut) : "";
 }
 
-// The account, qsTr("My Drive") (both the root), then each folder down to
+// The account, "My Drive" (both the root), then each folder down to
 // `path`; the account's crumb carries the Drive glyph.
 function crumbs(path, label, glyph) {
     const root = "drive:" + remoteOf(path);

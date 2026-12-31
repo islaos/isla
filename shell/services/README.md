@@ -48,6 +48,7 @@ Prefer events to polling. Where watching costs something, views hold the watch o
 - `nixos/`: How a NixOS switch is going, and starting one.
 - `notes/`: What the Scratchpad note says.
 - `palette/`: Which system palette and light or dark mode apply, and writing them to other apps.
+- `peripherals/`: Which Logitech mice and headsets are found, their battery and settings, and changing them.
 - `plugins/`: Which plugins are installed, running or failing, and what they add.
 - `polkit/`: Which admin password is being asked for, by whom, and sending the answer.
 - `power/`: The power mode, Game mode, Keep awake, idle settings and session actions.

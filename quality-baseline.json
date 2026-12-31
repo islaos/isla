@@ -634,7 +634,7 @@
     "shell/services/core/CoreProcess.qml": 103,
     "shell/services/demo/fakes.js": 158,
     "shell/services/display/Ddc.qml": 119,
-    "shell/services/display/DdcMonitor.qml": 117,
+    "shell/services/display/DdcMonitor.qml": 116,
     "shell/services/display/Hyprsunset.qml": 112,
     "shell/services/display/NightLight.qml": 123,
     "shell/services/focus/FocusGuard.qml": 101,

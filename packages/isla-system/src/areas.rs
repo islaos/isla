@@ -5,7 +5,8 @@ use zbus::blocking::Connection;
 
 use crate::proto::Req;
 use crate::{
-    audio, bluez, camera, games, login, monitors, peripherals, polkit, power, sampler, tailscale, wallhaven, workshop,
+    audio, bluez, camera, games, login, monitors, peripherals, polkit, power, sampler, tailscale, wallhaven,
+    workshop,
 };
 
 pub struct Areas {

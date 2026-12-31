@@ -44,6 +44,7 @@ GlyphsBase {
     // (headphones and headsets are the earbuds, speakers the wireless one).
     readonly property string keyboard: String.fromCodePoint(0xF030C)
     readonly property string mouse: String.fromCodePoint(0xF037D)
+    readonly property string headphones: String.fromCodePoint(0xF02CE)
     readonly property string controller: String.fromCodePoint(0xF0B83)
     readonly property string tablet: String.fromCodePoint(0xF04F7)
     readonly property string cellphone: String.fromCodePoint(0xF011C)

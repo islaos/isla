@@ -1,20 +1,31 @@
-// A device's battery on its row: a 24 x 12 outline with its cap, filled in the success colour, and the percentage in tabular digits.
+// A device's battery on its row: a 24 x 12 outline with its cap, filled in the success color (warning when low), and the percentage in tabular digits; a bolt while it charges.
 import QtQuick
 import qs.services.state
+import qs.ui
 
 // HANDOFF "Slice 3": outline 1.5 px `inkDim`, radius 4, the fill inset
 // 1.5 px in `success`, a 2 x 4 cap 2 px off its right edge; the value in a
 // box 4.2 digits wide, right aligned, so it never moves its neighbours.
-// `level` is 0 to 1.
+// `level` is 0 to 1; `low` at 15% or under unless it charges.
 Row {
     id: mark
 
     property real level: 0
+    property bool charging: false
+    readonly property bool low: !charging && level <= 0.15
 
     spacing: 8
 
     Accessible.role: Accessible.StaticText
     Accessible.name: qsTrId("control.batteryMark.battery").arg(percent.text)
+
+    Glyph {
+        anchors.verticalCenter: parent.verticalCenter
+        visible: mark.charging
+        size: 13
+        text: Theme.glyph.lightning
+        color: Theme.success
+    }
 
     Item {
         anchors.verticalCenter: parent.verticalCenter
@@ -35,7 +46,7 @@ Row {
                 width: Math.max(0, Math.min(1, mark.level)) * (parent.width - 6)
                 height: parent.height - 6
                 radius: 1
-                color: Theme.success
+                color: mark.low ? Theme.warning : Theme.success
             }
         }
         Rectangle {
@@ -60,7 +71,8 @@ Row {
         font.features: {
             "tnum": 1
         }
-        color: Theme.inkDim
+        font.weight: mark.low ? Font.Bold : Font.Normal
+        color: mark.low ? Theme.warning : Theme.inkDim
         renderType: Theme.textRendering
 
         TextMetrics {

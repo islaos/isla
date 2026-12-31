@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Bluetooth
 import qs.control.parts
+import qs.control.parts.battery
 import qs.services.state
 import qs.ui
 import qs.ui.motion

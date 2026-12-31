@@ -1,14 +1,12 @@
 # Linter adapters: run each external linter and count its findings per file.
 import json
 import os
-import re
-import tempfile
 from collections import Counter
 from pathlib import Path
 
 from core.repo import Repo
-from linters import qml_imports
 from linters.formatters import FORMATTERS
+from linters.qml_lint import qmllint
 from linters.tools import LinterError, args, crates, files_for, json_stream, relative, run_tool
 
 
@@ -39,40 +37,6 @@ def ruff(repo: Repo) -> Counter:
     argv = ["ruff", "check", "--no-cache", "--output-format", "json", *args(repo, "ruff"), *files]
     found = json.loads(run_tool(repo, argv)) if files else []
     return Counter(relative(repo, finding["filename"]) for finding in found)
-
-
-def qmllint(repo: Repo) -> Counter:
-    files = files_for(repo, "qmllint", "qml")
-    if not files:
-        return Counter()
-    filters = qmllint_filters(repo)
-    with tempfile.TemporaryDirectory() as tmp:
-        where = qml_imports.mirror(repo, files, Path(tmp))
-        paths = [a for p in [tmp, *qml_imports.import_paths()] for a in ("-I", p)]
-        argv = ["qmllint", "--json", "-", *paths, *args(repo, "qmllint"), *where.values()]
-        out = run_tool(repo, argv, cwd=Path(tmp))
-    back = {os.path.normpath(v): k for k, v in where.items()}
-    counts: Counter = Counter()
-    for entry in json.loads(out).get("files", []):
-        found = [
-            w
-            for w in entry.get("warnings", [])
-            if w.get("type") != "info" and not any(f.search(w.get("message", "")) for f in filters)
-        ]
-        if found:
-            name = os.path.normpath(os.path.join(tmp, entry["filename"]))
-            counts[back.get(name) or relative(repo, entry["filename"])] += len(found)
-    return counts
-
-
-def qmllint_filters(repo: Repo) -> list[re.Pattern]:
-    """`[[qmllint_filter]]` patterns dropping tool noise, each with a reason."""
-    out = []
-    for entry in repo.config.get("qmllint_filter", []):
-        if "pattern" not in entry or not str(entry.get("reason", "")).strip():
-            raise LinterError(f"qmllint_filter needs `pattern` and a one-line `reason`: {entry}")
-        out.append(re.compile(entry["pattern"]))
-    return out
 
 
 def clippy_output(repo: Repo, crate: str) -> str:

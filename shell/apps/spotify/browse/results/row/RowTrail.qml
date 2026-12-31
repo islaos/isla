@@ -4,6 +4,7 @@ import qs.apps.spotify
 import qs.services.state
 import qs.ui
 import qs.apps.spotify.browse.results
+import "../../../service/rows/words.js" as Words
 
 // The meta crossfades (140 ms) to the Enter hint while `showHint`. A row
 // queued in Isla's list shows a check in place of its meta. The remove
@@ -12,8 +13,7 @@ import qs.apps.spotify.browse.results
 Row {
     id: trail
 
-    property string meta
-    property string action
+    property var row: ({})
     property bool showHint: false
     property bool queued: false
     property bool removable: false
@@ -22,7 +22,6 @@ Row {
     property bool revealed: false
     // On the keyboard's selected row: text one level up.
     property bool lit: false
-    property string title
 
     signal opened
     signal removed
@@ -41,7 +40,8 @@ Row {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             visible: !trail.queued
-            text: trail.meta
+            // i18n: not text
+            text: Words.of(trail.row, "meta")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.features: {
@@ -85,7 +85,8 @@ Row {
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: trail.action
+                // i18n: not text
+                text: Words.of(trail.row, "action") || (trail.row.play ? qsTr("Play") : qsTr("Open"))
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: trail.lit ? Theme.ink : Theme.inkDim
@@ -105,7 +106,7 @@ Row {
         visible: trail.removable
         glyphSize: 15
         glyph: Icons.close
-        label: "Remove from the queue"
+        label: qsTr("Remove from the queue")
         opacity: trail.revealed ? 1 : 0
         onClicked: trail.removed()
 
@@ -121,7 +122,8 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         visible: trail.openable
         glyph: Icons.open
-        label: "Open " + trail.title
+        // i18n: not text
+        label: qsTr("Open %1").arg(Words.of(trail.row, "title"))
         restColor: trail.lit ? Theme.inkDim : Theme.inkFaint
         emphasized: trail.selected
         onClicked: trail.opened()

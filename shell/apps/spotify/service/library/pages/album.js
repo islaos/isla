@@ -4,6 +4,7 @@
 .import "../../rows/base.js" as Base
 .import "../../rows/items.js" as Items
 .import "../../rows/layout.js" as Layout
+.import "../../rows/words.js" as Words
 .import "../join.js" as Join
 .import "../lists.js" as Lists
 .import "uri.js" as Uri
@@ -12,12 +13,18 @@ function albumHero(a, saved) {
     const tracks = a.tracks || {};
     const n = a.total_tracks || tracks.total || 0;
     // The total time adds up only when every track is on the first page.
-    const songs =
-        Base.count(n, "song") + (tracks.next || !tracks.items ? "" : ", " + Base.mins(Base.sumMs(tracks.items)));
+    const time = tracks.next || !tracks.items ? "" : Base.mins(Base.sumMs(tracks.items));
+    const songs = Words.join(
+        ", ",
+        [Words.count("song", n), time].filter((x) => x)
+    );
     return Layout.hero({
-        kindLabel: Items.albumLabel(a),
+        kindLabel: Words.phrase(Items.albumLabel(a)),
         title: a.name,
-        facts: [Base.names(a.artists), Base.yearOf(a.release_date), songs].filter((x) => x).join(" \u00b7 "),
+        facts: Words.join(
+            " \u00b7 ",
+            [Base.names(a.artists), Base.yearOf(a.release_date), songs].filter((x) => x)
+        ),
         image: Base.bigImage(a.images),
         glyph: "album",
         uri: a.uri,

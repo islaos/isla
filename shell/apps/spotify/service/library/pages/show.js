@@ -4,12 +4,13 @@
 .import "../../rows/base.js" as Base
 .import "../../rows/items.js" as Items
 .import "../../rows/layout.js" as Layout
+.import "../../rows/words.js" as Words
 .import "../join.js" as Join
 .import "uri.js" as Uri
 
 function showHero(s, uri, saved) {
     return Layout.hero({
-        kindLabel: "Podcast",
+        kindLabel: Words.phrase(Words.PODCAST),
         title: s.name,
         facts: s.publisher || "",
         image: Base.bigImage(s.images),
@@ -39,7 +40,10 @@ function loadShow(env, arg, cb) {
             const art = Format.imageOf(s.images, 64);
             const rows =
                 episodes.length > 0
-                    ? [Layout.header("Episodes"), ...episodes.map((e) => Items.episodeRow(e, undefined, art))]
+                    ? [
+                          Layout.header(Words.phrase(Words.EPISODES)),
+                          ...episodes.map((e) => Items.episodeRow(e, undefined, art)),
+                      ]
                     : [];
             cb(Join.page([hero, ...rows], "", rows.length === 0));
         }

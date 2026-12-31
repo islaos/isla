@@ -3,6 +3,7 @@
 .import "../rows/base.js" as Base
 .import "../rows/items.js" as Items
 .import "../rows/layout.js" as Layout
+.import "../rows/words.js" as Words
 .import "join.js" as Join
 
 // Every paged list answers its first page with `paged: true`, the item
@@ -83,7 +84,7 @@ function pagedResult(rows, prefix, total, empty) {
 // The page of a paged kind at item `offset`: cb({ rows, total, error }).
 function loadAt(env, kind, arg, offset, cb) {
     const src = source(kind, arg, env.me);
-    if (!src) return Join.fail(cb, "This list doesn\u2019t page.");
+    if (!src) return Join.fail(cb, qsTr("This list doesn\u2019t page."));
     Join.get(
         env.api,
         { path: src.path, query: Object.assign({ limit: PAGE, offset: offset }, src.query || {}) },
@@ -107,17 +108,17 @@ function loadRootList(env, kind, title, word, cb) {
         const rows = src.rows(answer.body);
         const total = typeof answer.body.total === "number" ? answer.body.total : rows.length;
         if (rows.length === 0) return cb(Join.page([], ""));
-        const head = Object.assign(Layout.header(title, Base.count(total, word)), { sortable: true });
+        const head = Object.assign(Layout.countHeader(title, word, total), { sortable: true });
         cb(pagedResult([head, ...rows], 1, total, false));
     });
 }
 
 function loadPlaylists(env, arg, cb) {
-    loadRootList(env, "playlists", "Your playlists", "playlist", cb);
+    loadRootList(env, "playlists", Words.YOUR_PLAYLISTS, "playlist", cb);
 }
 
 function loadAlbums(env, arg, cb) {
-    loadRootList(env, "albums", "Your albums", "album", cb);
+    loadRootList(env, "albums", Words.YOUR_ALBUMS, "album", cb);
 }
 
 // Follows the `next` cursor URLs to the end, then answers every artist at
@@ -138,7 +139,7 @@ function loadArtists(env, arg, cb) {
     followArtists(env, "/me/following", [], (artists, failed) => {
         if (!artists) return Join.fail(cb, failed.error, failed.status);
         if (artists.length === 0) return cb(Join.page([], ""));
-        const head = Layout.header("Artists you follow", Base.count(artists.length, "artist"));
+        const head = Layout.countHeader(Words.FOLLOWED, "artist", artists.length);
         cb(
             Object.assign(Join.page([head, ...artists.map(Items.artistRow)], ""), {
                 complete: true,
@@ -153,11 +154,10 @@ function loadArtists(env, arg, cb) {
 function likedHero(body, me) {
     const list = likedTracks(body).map((i) => i.track);
     const total = typeof body.total === "number" ? body.total : list.length;
-    const facts =
-        Base.count(total, "song") + (body.next || list.length === 0 ? "" : " \u00b7 " + Base.mins(Base.sumMs(list)));
+    const facts = Layout.countFacts("song", total, body.next || list.length === 0 ? "" : Base.mins(Base.sumMs(list)));
     return Layout.hero({
-        kindLabel: "Playlist",
-        title: "Liked Songs",
+        kindLabel: Words.phrase(Words.PLAYLIST),
+        title: Words.phrase(Words.LIKED_SONGS),
         facts: facts,
         glyph: "liked",
         uri: Base.collectionUri(me),

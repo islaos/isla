@@ -10,6 +10,7 @@ function make(row, serial) {
         subtitle: row.subtitle || "",
         image: row.image || "",
         meta: row.meta || "",
+        say: row.say,
     };
 }
 

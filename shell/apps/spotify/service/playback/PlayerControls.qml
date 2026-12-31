@@ -41,21 +41,21 @@ Scope {
         playback.pinPosition(playback.positionMs());
         playback.isPlaying = playing;
         playback.hold();
-        commands.command("PUT", playing ? "/me/player/play" : "/me/player/pause", {}, null);
+        commands.command("PUT", playing ? "/me/player/play" : "/me/player/pause", {}, null); // i18n: not text
     }
 
     function next() {
         if (!ready)
             return;
         playback.pinPosition(0);
-        commands.command("POST", "/me/player/next", {}, null);
+        commands.command("POST", "/me/player/next", {}, null); // i18n: not text
         playback.hold();
     }
 
     function previous() {
         if (!ready)
             return;
-        commands.command("POST", "/me/player/previous", {}, null);
+        commands.command("POST", "/me/player/previous", {}, null); // i18n: not text
         playback.hold();
     }
 
@@ -65,7 +65,7 @@ Scope {
         const target = Math.round(Math.max(0, Math.min(playback.track.durationMs - 500, ms)));
         playback.pinPosition(target);
         playback.hold();
-        commands.command("PUT", "/me/player/seek", {
+        commands.command("PUT", "/me/player/seek", { // i18n: not text
             position_ms: target
         }, null);
     }
@@ -87,7 +87,7 @@ Scope {
             return;
         playback.shuffle = !playback.shuffle;
         playback.hold();
-        commands.command("PUT", "/me/player/shuffle", {
+        commands.command("PUT", "/me/player/shuffle", { // i18n: not text
             state: playback.shuffle
         }, null);
     }
@@ -98,7 +98,7 @@ Scope {
         const repeat = playback.repeat;
         playback.repeat = repeat === "off" ? "context" : repeat === "context" ? "track" : "off";
         playback.hold();
-        commands.command("PUT", "/me/player/repeat", {
+        commands.command("PUT", "/me/player/repeat", { // i18n: not text
             state: playback.repeat
         }, null);
     }

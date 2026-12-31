@@ -13,14 +13,14 @@ function idOf(t) {
 // An LRCLIB record (/api/get or a /api/search item) to Isla's lyrics;
 // timed ones leave their timeline loaded in the clock.
 function fromRecord(rec, clock) {
-    if (!rec) return empty("missing");
+    if (!rec) return empty("missing"); // i18n: not text
     const source = "lrclib:" + (rec.id || "");
-    if (rec.instrumental) return { state: "instrumental", lines: [], plain: "", source: source };
+    if (rec.instrumental) return { state: "instrumental", lines: [], plain: "", source: source }; // i18n: not text
     if (rec.hasWordSync && rec.lyricsfile && clock.load(rec.lyricsfile, true))
-        return { state: "word", lines: clock.lines(), plain: rec.plainLyrics || "", source: source };
+        return { state: "word", lines: clock.lines(), plain: rec.plainLyrics || "", source: source }; // i18n: not text
     if (rec.syncedLyrics && clock.load(rec.syncedLyrics, false))
-        return { state: "synced", lines: clock.lines(), plain: rec.plainLyrics || "", source: source };
+        return { state: "synced", lines: clock.lines(), plain: rec.plainLyrics || "", source: source }; // i18n: not text
     if (rec.plainLyrics && rec.plainLyrics.trim() !== "")
-        return { state: "plain", lines: [], plain: rec.plainLyrics.replace(/\s+$/, ""), source: source };
-    return empty("missing");
+        return { state: "plain", lines: [], plain: rec.plainLyrics.replace(/\s+$/, ""), source: source }; // i18n: not text
+    return empty("missing"); // i18n: not text
 }

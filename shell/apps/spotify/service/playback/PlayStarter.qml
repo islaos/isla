@@ -23,11 +23,11 @@ Scope {
         for (const k of ["context_uri", "offset", "uris", "position_ms"])
             if (spec[k] !== undefined)
                 body[k] = spec[k];
-        const go = deviceId => commands.command("PUT", "/me/player/play", deviceId ? {
+        const go = deviceId => commands.command("PUT", "/me/player/play", deviceId ? { // i18n: not text
                 device_id: deviceId
             } : {}, body, (ok, status, resp) => {
                 const reason = resp && resp.error ? resp.error.reason : "";
-                if (ok || !spec.fallback || (status !== 400 && status !== 404) || reason === "NO_ACTIVE_DEVICE")
+                if (ok || !spec.fallback || (status !== 400 && status !== 404) || reason === "NO_ACTIVE_DEVICE") // i18n: not text
                     return false;
                 root.play(spec.fallback);
                 return true;
@@ -50,7 +50,7 @@ Scope {
     function openUri(link) {
         const uri = Links.uriOf(link);
         if (uri === "" || !auth.enabled)
-            return "unsupported";
+            return "unsupported"; // i18n: not text
         if (!ready)
             return "signed-out";
         const kind = uri.split(":")[1];
@@ -60,14 +60,14 @@ Scope {
             context_uri: uri
         });
         SpotifyPlace.openOn("player");
-        return "playing";
+        return "playing"; // i18n: not text
     }
 
     // No API jumps into the queue, so skip forward one track at a time.
     function skipTo(count) {
         if (count <= 0)
             return;
-        commands.command("POST", "/me/player/next", {}, null, ok => {
+        commands.command("POST", "/me/player/next", {}, null, ok => { // i18n: not text
             if (ok && count > 1)
                 root.skipTo(count - 1);
             return false;

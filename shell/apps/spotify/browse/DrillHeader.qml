@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.browse.results
 import qs.services.state
+import "../service/rows/words.js" as Words
 
 // Takes the tab bar's place (crossfading, 160 ms) while a page is drilled in.
 Row {
@@ -27,7 +28,7 @@ Row {
 
     IconButton {
         anchors.verticalCenter: parent.verticalCenter
-        label: "Back"
+        label: qsTr("Back")
         glyph: Icons.back
         onClicked: header.backClicked()
     }
@@ -44,7 +45,7 @@ Row {
     }
     Text {
         anchors.verticalCenter: parent.verticalCenter
-        text: header.kind
+        text: Words.kind(header.kind)
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkDim

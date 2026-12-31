@@ -47,7 +47,7 @@ Scope {
     }
 
     function noDevice() {
-        say("No device online to play on", "error", "speakerOff");
+        say(qsTr("No device online to play on"), "error", "speakerOff");
         deviceNeeded();
     }
 
@@ -80,7 +80,7 @@ Scope {
             body: body
         }, (status, resp, err) => {
             const reason = resp && resp.error ? resp.error.reason : "";
-            if (status === 404 && reason === "NO_ACTIVE_DEVICE" && !query.device_id) {
+            if (status === 404 && reason === "NO_ACTIVE_DEVICE" && !query.device_id) { // i18n: not text
                 commands.withDevice(id => commands.command(method, path, Object.assign({}, query, {
                         device_id: id
                     }), body, done));
@@ -97,7 +97,7 @@ Scope {
                 return;
             }
             const ok = status >= 200 && status < 300;
-            if (ok || reason === "PREMIUM_REQUIRED")
+            if (ok || reason === "PREMIUM_REQUIRED") // i18n: not text
                 commands.api.auth.setPremium(ok);
             if (!ok && !(done && done(false, status, resp)))
                 commands.sayError(status, resp, err);
@@ -130,16 +130,16 @@ Scope {
     // follows the transfer itself.
     function transfer(deviceId, resume, quiet, done) {
         const play = resume !== undefined ? resume : (playback.isPlaying || !playback.track);
-        command("PUT", "/me/player", {}, {
+        command("PUT", "/me/player", {}, { // i18n: not text
             device_ids: [deviceId],
             play: play
         }, ok => {
             if (ok && play)
-                commands.command("PUT", "/me/player/play", {
+                commands.command("PUT", "/me/player/play", { // i18n: not text
                     device_id: deviceId
                 }, null);
             if (ok && !quiet)
-                commands.say("Playing on the selected device", "ok", "castConnected");
+                commands.say(qsTr("Playing on the selected device"), "ok", "castConnected");
             if (done)
                 done(ok);
             return false;

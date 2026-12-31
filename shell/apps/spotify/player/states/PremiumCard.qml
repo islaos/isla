@@ -12,7 +12,7 @@ Rectangle {
     radius: 16
     color: Theme.raised
     Accessible.role: Accessible.StaticText
-    Accessible.name: "Playing from Isla needs Spotify Premium. Browsing and lyrics still work."
+    Accessible.name: qsTr("Playing from Isla needs Spotify Premium. Browsing and lyrics still work.")
 
     Rectangle {
         id: disc
@@ -43,7 +43,7 @@ Rectangle {
             height: 18
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
-            text: "Playing from Isla needs Spotify Premium"
+            text: qsTr("Playing from Isla needs Spotify Premium")
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
@@ -55,7 +55,7 @@ Rectangle {
             height: 16
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
-            text: "Browsing and lyrics still work."
+            text: qsTr("Browsing and lyrics still work.")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim

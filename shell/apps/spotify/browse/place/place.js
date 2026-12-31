@@ -59,11 +59,11 @@ function specsOf(place, contextUri) {
 }
 
 function sectionOf(place) {
-    return place && SECTIONS.indexOf(place.section) >= 0 ? place.section : "home";
+    return place && SECTIONS.indexOf(place.section) >= 0 ? place.section : "home"; // i18n: not text
 }
 
 function filterOf(place) {
-    return place && Pages.FILTERS.indexOf(place.filter) >= 0 ? place.filter : "all";
+    return place && Pages.FILTERS.indexOf(place.filter) >= 0 ? place.filter : "all"; // i18n: not text
 }
 
 // The saved sorts over the defaults, each one its list offers (`choices`;

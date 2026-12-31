@@ -35,7 +35,6 @@ Item {
     // On the keyboard's selected row (Theme.selected) text moves up a level.
     readonly property bool lit: selected && byKeyboard
     readonly property bool hoverHint: row.play !== null && row.play !== undefined && row.play.skip !== undefined
-    readonly property string action: row.action || (row.play ? "Play" : "Open")
 
     signal hovered(int index)
     signal picked(int index)
@@ -121,8 +120,7 @@ Item {
         // 20, so the trail never sits under the 16 px fast-scroll bar.
         anchors.rightMargin: 20
         height: parent.height
-        meta: item.row.meta || ""
-        action: item.action
+        row: item.row
         showHint: item.selected && (item.byKeyboard || item.hoverHint)
         queued: item.queued
         removable: item.inQueue
@@ -130,7 +128,6 @@ Item {
         selected: item.selected
         lit: item.lit
         revealed: item.selected && !item.lifted
-        title: item.row.title || ""
         onOpened: item.opened(item.index)
         onRemoved: item.removed()
     }

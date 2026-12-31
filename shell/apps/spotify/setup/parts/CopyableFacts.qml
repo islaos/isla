@@ -37,12 +37,12 @@ Rectangle {
         Repeater {
             model: [
                 {
-                    label: "Redirect URI",
+                    label: qsTr("Redirect URI"),
                     value: Spotify.redirectUri
                 },
                 {
-                    label: "Client ID file",
-                    value: Spotify.configPath.replace(Quickshell.env("HOME"), "~")
+                    label: qsTr("Client ID file"),
+                    value: Spotify.configPath.replace(Quickshell.env("HOME"), "~") // i18n: not text
                 }
             ]
 
@@ -97,7 +97,7 @@ Rectangle {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: box.copy(fact.modelData.value)
                     Accessible.role: Accessible.Button
-                    Accessible.name: "Copy " + fact.modelData.label
+                    Accessible.name: qsTr("Copy %1").arg(fact.modelData.label)
                 }
             }
         }

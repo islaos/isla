@@ -28,7 +28,8 @@ Row {
     }
     Text {
         anchors.verticalCenter: parent.verticalCenter
-        text: " to queue"
+        //: After the Shift and Enter key caps.
+        text: qsTr(" to queue")
         font.family: Theme.font
         font.pixelSize: Theme.fs(11)
         color: Theme.inkFaint

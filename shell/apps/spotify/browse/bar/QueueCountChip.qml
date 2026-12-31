@@ -56,7 +56,7 @@ Rectangle {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "Queue"
+            text: qsTr("Queue")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.accent

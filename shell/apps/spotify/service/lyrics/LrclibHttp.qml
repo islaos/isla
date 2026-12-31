@@ -26,7 +26,7 @@ Scope {
             if (xhr.readyState !== XMLHttpRequest.DONE || root.current !== job)
                 return;
             if (xhr.status === 429 || xhr.status === 503) {
-                root.backOff(parseInt(xhr.getResponseHeader("Retry-After") || "10"), () => root.request(job, path, query, cb));
+                root.backOff(parseInt(xhr.getResponseHeader("Retry-After") || "10"), () => root.request(job, path, query, cb)); // i18n: not text
                 return;
             }
             let body = null;
@@ -37,8 +37,8 @@ Scope {
             }
             cb(xhr.status, body);
         };
-        xhr.open("GET", base + path + "?" + params);
-        xhr.setRequestHeader("User-Agent", userAgent);
+        xhr.open("GET", base + path + "?" + params); // i18n: not text
+        xhr.setRequestHeader("User-Agent", userAgent); // i18n: not text
         xhr.send();
         // A stalled connection reads as offline after 15 s (abort ends as status 0).
         guard.xhr = xhr;

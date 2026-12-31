@@ -10,7 +10,7 @@ Scope {
     // Calls the wanted Connect device back with its id: the active one, the
     // configured `device_name`, or any unrestricted device.
     function withDevice(cb) {
-        commands.api.request("GET", "/me/player/devices", {}, (status, body) => {
+        commands.api.request("GET", "/me/player/devices", {}, (status, body) => { // i18n: not text
             const list = (body && body.devices) || [];
             const pick = list.find(d => d.is_active && !d.is_restricted) || list.find(d => d.name === root.commands.deviceName && !d.is_restricted) || list.find(d => !d.is_restricted);
             if (pick)
@@ -24,7 +24,7 @@ Scope {
 
     // Calls back with the id of this machine's Connect device (`device_name`).
     function withHere(cb) {
-        commands.api.request("GET", "/me/player/devices", {}, (status, body) => {
+        commands.api.request("GET", "/me/player/devices", {}, (status, body) => { // i18n: not text
             const list = (body && body.devices) || [];
             const here = list.find(d => d.name === root.commands.deviceName && !d.is_restricted);
             if (here)
@@ -32,7 +32,7 @@ Scope {
             else if (status === 200 && !list.some(d => !d.is_restricted))
                 root.commands.noDevice();
             else if (status === 200)
-                root.commands.say("\u201c" + root.commands.deviceName + "\u201d is offline. Is spotifyd running?", "error", "speakerOff");
+                root.commands.say(qsTr("\u201c%1\u201d is offline. Is spotifyd running?").arg(root.commands.deviceName), "error", "speakerOff");
             else
                 root.commands.sayError(status, body);
         });

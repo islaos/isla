@@ -1,5 +1,6 @@
 // Sparse list rules: placeholder rows for pages not loaded yet, which pages a range needs, and the A to Z order.
 .pragma library
+.import "../../service/rows/words.js" as Words
 
 const PAGE = 50;
 // One shared placeholder: 48 tall like a row, selectable, plays nothing.
@@ -63,7 +64,7 @@ const LETTERS = {
 // Accent and case folded, the way an index letter reads a title.
 function fold(text) {
     return String(text || "")
-        .normalize("NFD")
+        .normalize("NFD") // i18n: not text
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
         .replace(/[\u00f8\u00e6\u0153\u00df\u0111\u0142\u00fe\u00f0\u0131]/g, (c) => LETTERS[c]);
@@ -104,15 +105,19 @@ function merged(natural, prefix, first, write) {
 
 // The head rows with the count they show ("5,000 songs", "126 playlists")
 // set to `total`.
+function newCount(row, total) {
+    const field = row.kind === "header" ? "side" : "facts";
+    const said = row.say ? row.say[field] : undefined;
+    if (said === undefined) return row;
+    const first = said.parts ? said.parts[0] : said;
+    if (first.unit === undefined) return row;
+    const count = Words.count(first.unit, total);
+    const value = said.parts ? Words.join(said.sep, [count].concat(said.parts.slice(1))) : count;
+    return Words.set(Object.assign({}, row), field, value);
+}
+
 function recounted(rows, prefix, total) {
-    const n = Number(total).toLocaleString(Qt.locale(), "f", 0);
-    const head = rows.slice(0, prefix).map((r) => {
-        if (r.kind === "header" && r.side)
-            return Object.assign({}, r, { side: String(r.side).replace(/^[\d.,\s\u00a0\u202f]+/, n + " ") });
-        if (r.kind === "hero" && r.facts)
-            return Object.assign({}, r, { facts: String(r.facts).replace(/^[\d.,\s\u00a0\u202f]+/, n + " ") });
-        return r;
-    });
+    const head = rows.slice(0, prefix).map((r) => newCount(r, total));
     return head.concat(rows.slice(prefix));
 }
 

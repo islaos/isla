@@ -85,7 +85,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "Lyrics start in " + (slot.index === -1 && slot.lines.length > 0 ? Spotify.formatTime(slot.host.previewing ? Math.max(0, slot.lines[0].t - slot.host.atMs) : Spotify.lyricsUntilFirstMs) : "")
+            text: qsTr("Lyrics start in %1").arg(slot.index === -1 && slot.lines.length > 0 ? Spotify.formatTime(slot.host.previewing ? Math.max(0, slot.lines[0].t - slot.host.atMs) : Spotify.lyricsUntilFirstMs) : "")
             font.family: Theme.font
             font.pixelSize: Theme.fs(slot.host.pixelSize)
             color: Theme.inkFaint

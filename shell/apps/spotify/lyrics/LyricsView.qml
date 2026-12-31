@@ -127,36 +127,36 @@ Item {
             readonly property var copy: ({
                     instrumental: {
                         glyph: Icons.note,
-                        title: "Instrumental",
-                        text: "This track has no words. Enjoy the music.",
+                        title: qsTr("Instrumental"),
+                        text: qsTr("This track has no words. Enjoy the music."),
                         action: "",
                         primary: false
                     },
                     missing: {
                         glyph: Icons.lyricsMissing,
-                        title: "No lyrics for this song",
-                        text: "LRCLIB doesn\u2019t have them yet. They may show up later.",
-                        action: "Try again",
+                        title: qsTr("No lyrics for this song"),
+                        text: qsTr("LRCLIB doesn\u2019t have them yet. They may show up later."),
+                        action: qsTr("Try again"),
                         primary: false
                     },
                     offline: {
                         glyph: Icons.lyricsOffline,
-                        title: "Can\u2019t reach LRCLIB",
-                        text: "Lyrics come back when the connection does.",
-                        action: "Try again",
+                        title: qsTr("Can\u2019t reach LRCLIB"),
+                        text: qsTr("Lyrics come back when the connection does."),
+                        action: qsTr("Try again"),
                         primary: true
                     },
                     unavailable: {
                         glyph: Icons.lyricsMissing,
-                        title: "Lyrics are unavailable",
-                        text: "Isla\u2019s playback module didn\u2019t load.",
+                        title: qsTr("Lyrics are unavailable"),
+                        text: qsTr("Isla\u2019s playback module didn\u2019t load."),
                         action: "",
                         primary: false
                     },
                     none: {
                         glyph: Icons.lyricsEpisode,
-                        title: "Episodes have no lyrics",
-                        text: "Lyrics come back with the next song.",
+                        title: qsTr("Episodes have no lyrics"),
+                        text: qsTr("Lyrics come back with the next song."),
                         action: "",
                         primary: false
                     }

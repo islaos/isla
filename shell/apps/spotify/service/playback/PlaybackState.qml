@@ -107,7 +107,7 @@ Scope {
             return;
         }
         const uri = track.uri;
-        api.request("GET", "/me/library/contains", {
+        api.request("GET", "/me/library/contains", { // i18n: not text
             query: {
                 uris: uri
             }
@@ -148,6 +148,6 @@ Scope {
 
     Component.onCompleted: {
         if (!clock)
-            console.warn("isla: Spotify's position moves only at each poll, and its lyrics are unavailable (Isla.Playback did not load): " + _clockType.errorString().trim());
+            console.warn("isla: Spotify's position moves only at each poll, and its lyrics are unavailable (Isla.Playback did not load): " + _clockType.errorString().trim()); // i18n: not text
     }
 }

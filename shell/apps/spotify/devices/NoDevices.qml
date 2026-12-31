@@ -32,7 +32,7 @@ Item {
 
         Text {
             width: parent.width
-            text: "No devices online"
+            text: qsTr("No devices online")
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
@@ -42,7 +42,7 @@ Item {
         Text {
             width: parent.width
             wrapMode: Text.WordWrap
-            text: "Start spotifyd, or open Spotify on a phone or speaker."
+            text: qsTr("Start spotifyd, or open Spotify on a phone or speaker.")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim

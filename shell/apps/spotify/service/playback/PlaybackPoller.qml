@@ -18,7 +18,7 @@ Scope {
         if (!playback.ready || _inFlight || Date.now() < api.backoffUntil)
             return;
         _inFlight = true;
-        api.request("GET", "/me/player", {
+        api.request("GET", "/me/player", { // i18n: not text
             query: {
                 additional_types: "episode"
             }

@@ -27,7 +27,11 @@ QtObject {
         host: pages.host
     }
 
-    readonly property var map: Object.assign({}, app.map, {
+    readonly property DevicePages devices: DevicePages {
+        host: pages.host
+    }
+
+    readonly property var map: Object.assign({}, app.map, devices.map, {
         network: network,
         bluetooth: bluetooth,
         sound: sound,

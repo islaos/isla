@@ -335,6 +335,7 @@ not "Pin Expanded Pill"), except the product names.
 |Name; Trusted devices; Connects without asking; Asks before it connects; Bluetooth did not take that name. Try a shorter one.|Bluetooth's adapter group in the app: the name other devices see, and Trusted per paired device|
 |NixOS generation, nixpkgs, Hyprland, Isla, Quickshell, GPU driver; switched {n} h ago; From {date}, {n} days ago|About's rows: nixpkgs is the date of the nixpkgs the system was built from (nixos-version), not the flake.lock's update time|
 |Clear history; Clear all {n}? Pending ones go too.; Cancel; All read; Nothing here. Messages that arrive while Do not disturb is on wait in this list.|the notifications screen: Clear history asks first in a bar; the head's line and the note once it is empty|
+|Headset, Microphone, Mute microphone, Noise reduction, Sidetone, Equalizer, Flat, Bass, Voice, Treble, Custom, Eco mode, Auto sleep|the Headset page; sidetone is "Retorno de voz" in pt-BR, hearing your own voice in the headset|
 
 ## Screen tools
 

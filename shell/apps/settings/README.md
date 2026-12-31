@@ -28,5 +28,6 @@ Do not write a second version of a Control center page. `host/PageHost.qml` answ
 - `SettingsFrame.qml`: The Settings app's frame: the sidebar, the section's heading, its page scrolling under it, the toast, and the keys that walk them.
 - `SettingsIpc.qml`: The `isla-settings` IPC target: opens the Settings app at a section on the focused monitor, toggles it (Super+Shift+comma), closes it and reports it.
 - `sections.js`: The Settings app's sidebar: its groups and sections in order, each with its title, glyph key and the Control center page it hosts, if any.
+- `system-sections.js`: The sections of the Settings sidebar's System group, in order (sections.js reads them).
 
 <!-- pages:end -->

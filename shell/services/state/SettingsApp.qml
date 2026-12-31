@@ -3,6 +3,7 @@ pragma Singleton
 // The Settings app's state: the monitor it is open on, its section and where its Close returns, opened from the launcher, Super+Shift+comma, `isla-settings`, the panel's Settings, Island settings and every More settings row.
 import QtQuick
 import Quickshell
+import qs.services.peripherals
 
 // One app view at a time, like the calendar: opening closes the launcher
 // and every other app (IslaState.closeApps), and any of those opening
@@ -20,7 +21,9 @@ Singleton {
     property string page: "network"
     // What the host has for the sections that need it (sections.js
     // `needs`): "lock" while Isla's lock screen runs (ISLA_LOCKER).
-    readonly property var has: (Quickshell.env("ISLA_LOCKER") ? ["lock"] : []).concat(IslaState.appsEnabled.mail ? ["mail"] : []) // i18n: not text
+    readonly property var has: (Quickshell.env("ISLA_LOCKER") ? ["lock"] : []).concat(IslaState.appsEnabled.mail ? ["mail"] : []).concat(devices) // i18n: not text
+    // "mouse" and "headset" while one is found, or its page is on screen.
+    readonly property var devices: ["mouse", "headset"].filter(kind => page === kind || Peripherals.devices.some(d => d.kind === kind))
     // Reopens the view the app was opened from, or null.
     property var back: null
 

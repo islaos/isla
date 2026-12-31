@@ -45,6 +45,9 @@ GlyphsBase {
     readonly property string keyboard: String.fromCodePoint(0xF030C)
     readonly property string mouse: String.fromCodePoint(0xF037D)
     readonly property string headphones: String.fromCodePoint(0xF02CE)
+    // The Headset page: sidetone, and noise reduction.
+    readonly property string earHearing: String.fromCodePoint(0xF07C5)
+    readonly property string voiceOff: String.fromCodePoint(0xF0ED4)
     readonly property string controller: String.fromCodePoint(0xF0B83)
     readonly property string tablet: String.fromCodePoint(0xF04F7)
     readonly property string cellphone: String.fromCodePoint(0xF011C)

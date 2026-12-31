@@ -1,7 +1,7 @@
 // Unit tests for the UI checks' process helpers (node --test tools/ui/tests).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseArgs, run, until } from "../lib/run.mjs";
+import { parseArgs, run, runAsync, until } from "../lib/run.mjs";
 
 test("parseArgs splits flags, valued options and bare arguments", () => {
   const { flags, opts, rest } = parseArgs(["--flows", "--only", "a", "b"], ["--only"]);
@@ -19,4 +19,15 @@ test("until returns the first truthy value, or null when time is up", async () =
 test("run reports the exit code and trimmed output without throwing", () => {
   const r = run(process.execPath, ["-e", "console.log(' out '); console.error('err'); process.exit(3)"]);
   assert.deepEqual(r, { code: 3, out: "out", err: "err" });
+});
+
+test("runAsync answers as run does, and two of them overlap", async () => {
+  const script = "console.log(' out '); console.error('err'); process.exit(3)";
+  assert.deepEqual(await runAsync(process.execPath, ["-e", script]), { code: 3, out: "out", err: "err" });
+  assert.equal((await runAsync("/no/such/program")).code, 1);
+  const order = [];
+  const slow = runAsync(process.execPath, ["-e", "setTimeout(() => {}, 1500)"]).then(() => order.push("slow"));
+  const quick = runAsync(process.execPath, ["-e", ""]).then(() => order.push("quick"));
+  await Promise.all([slow, quick]);
+  assert.deepEqual(order, ["quick", "slow"]);
 });

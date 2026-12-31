@@ -11,27 +11,28 @@ PanePopover {
 
     property var event: null
 
-    name: "more"
+    name: "more" // i18n: not text
     align: "right"
 
     PickMenu {
         rows: popover.event ? [
             {
-                "text": "Open in browser",
+                "text": qsTr("Open in browser"),
                 "glyph": G.openNew,
-                "hint": "Google Calendar",
+                "hint": "Google Calendar" // i18n: not text
+                ,
                 "action": () => CalendarStore.openInBrowser(popover.event.id)
             },
             {
-                "text": "Copy event link",
+                "text": qsTr("Copy event link"),
                 "glyph": G.link,
                 "action": () => {
                     Quickshell.clipboardText = popover.event.htmlLink;
-                    popover.view.toast("Event link copied");
+                    popover.view.toast(qsTr("Event link copied"));
                 }
             },
             popover.event.readOnly ? null : {
-                "text": "Duplicate",
+                "text": qsTr("Duplicate"),
                 "glyph": G.copy,
                 "action": () => popover.view.compose("form", DraftOut.duplicate(popover.event))
             }].filter(Boolean) : []

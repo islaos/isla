@@ -19,16 +19,16 @@ Item {
         spacing: 10
 
         Kit.KeyHint {
-            keys: ["Enter"]
-            text: "Add"
+            keys: ["Enter"] // i18n: not text
+            text: qsTr("Add")
         }
         Kit.KeyHint {
-            keys: ["Tab"]
-            text: "More options"
+            keys: ["Tab"] // i18n: not text
+            text: qsTr("More options")
         }
         Kit.KeyHint {
-            keys: ["Esc"]
-            text: "Cancel"
+            keys: ["Esc"] // i18n: not text
+            text: qsTr("Cancel")
         }
     }
     Row {
@@ -40,13 +40,13 @@ Item {
             ghost: true
             small: true
             glyph: G.tune
-            text: "More options"
+            text: qsTr("More options")
             onClicked: foot.more()
         }
         PillButton {
             accent: true
             small: true
-            text: "Add"
+            text: qsTr("Add")
             opacity: foot.ready ? 1 : 0.45
             onClicked: foot.add()
         }

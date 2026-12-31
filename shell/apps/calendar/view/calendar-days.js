@@ -8,7 +8,7 @@ const SHORT = 1;
 const NARROW = 2;
 
 function locale() {
-    return Qt.locale();
+    return Dates.loc();
 }
 
 function dayOf(date) {
@@ -29,7 +29,7 @@ function monthStart(date, offset) {
 
 // The locale's first weekday (0 Sunday .. 6 Saturday).
 function firstWeekday() {
-    return locale().firstDayOfWeek % 7;
+    return Dates.FIRST_DAY;
 }
 
 // Weekday indexes in the locale's order.
@@ -41,7 +41,7 @@ function weekdays() {
 
 // "Tue" (short) or "T" (narrow) for a weekday index.
 function dayName(index, narrow) {
-    return locale().dayName(index, narrow ? NARROW : SHORT);
+    return Dates.cap(locale().dayName(index, narrow ? NARROW : SHORT));
 }
 
 // The 7 days of the week holding `date`, from the locale's first weekday.
@@ -62,12 +62,12 @@ function monthGrid(date) {
 }
 
 function monthName(month, short) {
-    return locale().monthName(month, short ? SHORT : LONG);
+    return Dates.cap(locale().monthName(month, short ? SHORT : LONG));
 }
 
 // "October 2026".
 function monthTitle(date) {
-    return locale().toString(date, "MMMM yyyy");
+    return Dates.monthTitle(date);
 }
 
 // "5 to 11 Oct 2026", or "28 Sep to 4 Oct 2026" across months.
@@ -75,17 +75,17 @@ function weekRange(date) {
     const wk = weekOf(date);
     const a = wk[0];
     const b = wk[6];
-    const end = locale().toString(b, "d MMM yyyy");
-    if (a.getMonth() === b.getMonth()) return a.getDate() + " to " + end;
-    return locale().toString(a, "d MMM") + " to " + end;
+    const end = locale().toString(b, qsTr("d MMM yyyy"));
+    if (a.getMonth() === b.getMonth()) return qsTr("%1 to %2").arg(a.getDate()).arg(end);
+    return qsTr("%1 to %2")
+        .arg(locale().toString(a, qsTr("d MMM")))
+        .arg(end);
 }
 
 // "Tuesday, October 6" (the year when it is not this one).
 function dateLong(date, now) {
-    return locale().toString(
-        date,
-        now && date.getFullYear() !== now.getFullYear() ? "dddd, MMMM d, yyyy" : "dddd, MMMM d"
-    );
+    if (!now || date.getFullYear() === now.getFullYear()) return Dates.dateLong(date);
+    return Dates.cap(locale().toString(date, qsTr("dddd, MMMM d, yyyy")));
 }
 
 function daysBetween(from, to) {
@@ -95,25 +95,26 @@ function daysBetween(from, to) {
 // "Today", "Tomorrow", "Yesterday" or "".
 function relDay(date, now) {
     const n = daysBetween(now, date);
-    return n === 0 ? "Today" : n === 1 ? "Tomorrow" : n === -1 ? "Yesterday" : "";
+    return n === 0 ? qsTr("Today") : n === 1 ? qsTr("Tomorrow") : n === -1 ? qsTr("Yesterday") : "";
 }
 
 // A day header: { bold: "Today", rest: "· Tuesday, October 6" } or { bold: "Thursday, October 8", rest: "" }.
 function dayHead(date, now) {
     const rel = relDay(date, now);
-    return rel ? { bold: rel, rest: "· " + dateLong(date) } : { bold: dateLong(date, now), rest: "" };
+    if (!rel) return { bold: dateLong(date, now), rest: "" };
+    return { bold: rel, rest: "· " + locale().toString(date, qsTr("dddd, MMMM d")) };
 }
 
 // The toolbar's range title: "From 6 Oct" (agenda), the week range or the month.
 function chipTitle(mode, day) {
-    if (mode === "agenda") return "From " + locale().toString(day, "d MMM");
+    if (mode === "agenda") return qsTr("From %1").arg(locale().toString(day, qsTr("d MMM")));
     return mode === "week" ? weekRange(day) : monthTitle(day);
 }
 
 // An hour label for the week's gutter: "8 AM" in 12-hour locales, else "08:00".
 function hourLabel(hour) {
     const twelve = /a/i.test(locale().timeFormat(SHORT));
-    return locale().toString(new Date(2000, 0, 1, hour), twelve ? "h AP" : "HH:mm");
+    return locale().toString(new Date(2000, 0, 1, hour), twelve ? "h AP" : "HH:mm"); // i18n: not text
 }
 
 function minutesOf(date) {

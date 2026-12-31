@@ -36,7 +36,7 @@ Item {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: people.list.length + (people.list.length === 1 ? " guest" : " guests")
+                text: qsTr("%n guest(s)", "", people.list.length)
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold

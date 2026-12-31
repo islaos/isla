@@ -18,7 +18,7 @@ Item {
     PillButton {
         small: true
         glyph: G.calToday
-        text: "Today"
+        text: qsTr("Today")
         key: "T"
         onClicked: footer.host.go(Clock.now)
     }
@@ -28,12 +28,12 @@ Item {
         spacing: 10
 
         KeyHint {
-            keys: ["Enter"]
-            text: "go"
+            keys: ["Enter"] // i18n: not text
+            text: qsTr("go")
         }
         KeyHint {
-            keys: ["Esc"]
-            text: "close"
+            keys: ["Esc"] // i18n: not text
+            text: qsTr("close")
         }
     }
 }

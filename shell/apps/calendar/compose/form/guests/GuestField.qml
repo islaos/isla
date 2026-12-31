@@ -103,7 +103,7 @@ Column {
                 selectionColor: Theme.accent
                 selectedTextColor: Theme.inkOnAccent
                 renderType: Theme.textRendering
-                Accessible.name: "Guests"
+                Accessible.name: qsTr("Guests")
                 Keys.onPressed: event => {
                     field.keyPressed(event);
                     if (event.accepted)
@@ -121,7 +121,7 @@ Column {
                     x: 6
                     anchors.verticalCenter: parent.verticalCenter
                     visible: input.text === "" && field.guests.length === 0
-                    text: "Guests (name or email)"
+                    text: qsTr("Guests (name or email)")
                     font: input.font
                     color: Theme.inkFaint
                     renderType: Theme.textRendering
@@ -132,10 +132,10 @@ Column {
     Suggestions {
         width: parent.width
         visible: field.query !== ""
-        label: field.account ? "People from " + field.account.label : ""
+        label: field.account ? qsTr("People from %1").arg(field.account.label) : ""
         people: field.matches
         byEmail: field.byEmail ? input.text.trim() : ""
-        none: field.account ? "No one in " + field.account.label + " by that name. Type the email." : ""
+        none: field.account ? qsTr("No one in %1 by that name. Type the email.").arg(field.account.label) : ""
         onPicked: p => field.addGuest(p)
     }
 }

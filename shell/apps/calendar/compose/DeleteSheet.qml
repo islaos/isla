@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 // The delete sheet: "Delete "<title>"?", where it leaves (or the invite's "replies No"), the event card, the scope for a series, Notify guests, then the Undo toast.
 import QtQuick
+import "../../../services/i18n/fill.js" as Fill
 import Quickshell
 import qs.apps.calendar
 import qs.apps.calendar.compose.kit
@@ -33,8 +34,8 @@ SheetCard {
 
     glyph: G.trash
     danger: true
-    title: event ? "Delete \"" + event.title + "\"?" : ""
-    text: !event ? "" : !organizer ? "You were invited by " + (host ? Dates.first(host.name) : "someone else") + ". Deleting removes it from your calendar and replies No." : "It leaves the " + event.calendar + " calendar of " + event.account + (recurring ? "." : ", on every device.")
+    title: event ? qsTr("Delete \"%1\"?").arg(event.title) : ""
+    text: !event ? "" : !organizer ? qsTr("You were invited by %1. Deleting removes it from your calendar and replies No.").arg(host ? Dates.first(host.name) : qsTr("someone else")) : Fill.fill(recurring ? qsTr("It leaves the %1 calendar of %2.") : qsTr("It leaves the %1 calendar of %2, on every device."), [event.calendar, event.account])
     onDismissed: view.closeSheet()
     onAccepted: confirm()
 
@@ -54,7 +55,7 @@ SheetCard {
     Text {
         visible: sheet.recurring
         width: parent.width
-        text: sheet.event ? "This event repeats (" + sheet.event.recurrenceText.toLowerCase() + ")" : ""
+        text: sheet.event ? qsTr("This event repeats (%1)").arg(sheet.event.recurrenceText.toLowerCase()) : ""
         wrapMode: Text.Wrap
         font.family: Theme.font
         font.pointSize: Theme.pt(11.5)
@@ -79,13 +80,13 @@ SheetCard {
     actions: [
         PillButton {
             ghost: true
-            text: "Cancel"
+            text: qsTr("Cancel")
             onClicked: sheet.view.closeSheet()
         },
         PillButton {
             danger: true
             glyph: G.trash
-            text: "Delete"
+            text: qsTr("Delete")
             available: !sheet.busy
             onClicked: sheet.confirm()
         }
@@ -93,7 +94,7 @@ SheetCard {
 
     Loader {
         visible: false
-        active: Quickshell.env("ISLA_DEV") === "1"
+        active: Quickshell.env("ISLA_DEV") === "1" // i18n: not text
         source: Quickshell.shellPath("dev/calendar/ViewHook.qml")
         onLoaded: {
             item.name = "delete";

@@ -2,6 +2,7 @@
 .pragma library
 
 .import "../core/dates.js" as Dates
+.import "../../../services/i18n/fill.js" as Fill
 
 const MIN = 60000;
 const GLYPHS = {
@@ -22,18 +23,9 @@ function reminderBody(e, now) {
 
 // Invite body: "Thu, Oct 8 · 12:00 to 13:30 · Renata Ayres invited voce@trabalho.example".
 function inviteBody(e) {
-    const org = e.organizer && e.organizer.name ? e.organizer.name : "Someone";
-    return (
-        Dates.dateShort(e.start) +
-        " · " +
-        Dates.hm(e.start) +
-        " to " +
-        Dates.hm(e.end) +
-        " · " +
-        org +
-        " invited " +
-        e.invitedAs
-    );
+    const org = e.organizer && e.organizer.name ? e.organizer.name : qsTr("Someone");
+    const parts = [Dates.dateShort(e.start), Dates.hm(e.start), Dates.hm(e.end), org, e.invitedAs];
+    return Fill.fill(qsTr("%1 · %2 to %3 · %4 invited %5"), parts);
 }
 
 // The banner's 40 px picture: the glyph in the calendar colour on the
@@ -41,13 +33,13 @@ function inviteBody(e) {
 function iconSvg(glyphName, color, fill, font) {
     const cp = (GLYPHS[glyphName] || GLYPHS.alarm).toString(16).toUpperCase();
     return (
-        "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'>" +
-        "<rect width='40' height='40' rx='10' fill='" +
+        "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'>" + // i18n: not text
+        "<rect width='40' height='40' rx='10' fill='" + // i18n: not text
         fill +
         "'/>" +
-        "<text x='20' y='27' text-anchor='middle' font-family='" +
+        "<text x='20' y='27' text-anchor='middle' font-family='" + // i18n: not text
         font +
-        "' font-size='19' fill='" +
+        "' font-size='19' fill='" + // i18n: not text
         color +
         "'>&#x" +
         cp +
@@ -67,16 +59,16 @@ function fireTimes(e) {
 function command(ic, actions, summary, body) {
     const args = [
         "notify-send",
-        "--app-name=Calendar",
+        "--app-name=Calendar", // i18n: not text
         "--hint=string:desktop-entry:isla-calendar",
         "--icon=" + ic.path,
-        "--action=default=Open",
+        "--action=default=" + qsTr("Open"),
     ];
     for (const [key, label] of actions) args.push("--action=" + key + "=" + label);
     return [
         "sh",
         "-c",
-        'mkdir -p "$(dirname "$1")" && [ -s "$1" ] || printf \'%s\' "$2" > "$1"; shift 2; exec "$@"',
+        'mkdir -p "$(dirname "$1")" && [ -s "$1" ] || printf \'%s\' "$2" > "$1"; shift 2; exec "$@"', // i18n: not text
         "sh",
         ic.path,
         ic.svg,
@@ -85,7 +77,7 @@ function command(ic, actions, summary, body) {
 
 // The reminder banner's two buttons: Maps (or Open) and Snooze.
 function reminderActions(e) {
-    return [e.location ? ["maps", "Open in Maps"] : ["open", "Open"], ["snooze", "Snooze 10 min"]];
+    return [e.location ? ["maps", qsTr("Open in Maps")] : ["open", qsTr("Open")], ["snooze", qsTr("Snooze 10 min")]]; // i18n: not text
 }
 
 // Marks in `fired` the reminders of `soon` due in (covered, now]; { due: [events], next: the next time one is due or 0 }.

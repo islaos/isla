@@ -83,7 +83,7 @@ Column {
         width: parent.width
         height: 34
         glyph: G.text
-        placeholder: "Note for " + Dates.first(bar.event.organizer && bar.event.organizer.name ? bar.event.organizer.name : "the organizer")
+        placeholder: qsTr("Note for %1").arg(Dates.first(bar.event.organizer && bar.event.organizer.name ? bar.event.organizer.name : qsTr("the organizer")))
         onKeyPressed: event => {
             if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                 event.accepted = true;
@@ -102,7 +102,7 @@ Column {
 
     Loader {
         visible: false
-        active: Quickshell.env("ISLA_DEV") === "1"
+        active: Quickshell.env("ISLA_DEV") === "1" // i18n: not text
         source: Quickshell.shellPath("dev/calendar/ViewHook.qml")
         onLoaded: {
             item.name = "rsvp";

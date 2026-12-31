@@ -24,7 +24,7 @@ Singleton {
     property real covered: Clock.ms()
     property var fired: ({})
     property var snoozed: []
-    readonly property string iconDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/calendar-icons"
+    readonly property string iconDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/calendar-icons" // i18n: not text
 
     function start() {
         check();
@@ -76,7 +76,7 @@ Singleton {
     }
 
     function invite(e) {
-        post(e, icon("email_outline", e.color), "Invite: " + e.title, Notices.inviteBody(e), [["accepted", "Yes"], ["tentative", "Maybe"], ["declined", "No"]]);
+        post(e, icon("email_outline", e.color), qsTr("Invite: %1").arg(e.title), Notices.inviteBody(e), [["accepted", qsTr("Yes")], ["tentative", qsTr("Maybe")], ["declined", qsTr("No")]]);
     }
 
     function post(e, ic, summary, body, actions) {
@@ -99,7 +99,7 @@ Singleton {
                     at: at
                 }
             ]);
-            CalendarStore.saved("I'll remind you at " + Dates.hm(at));
+            CalendarStore.saved(qsTr("I'll remind you at %1").arg(Dates.hm(at)));
             check();
         } else if (key === "accepted" || key === "tentative" || key === "declined")
             CalendarStore.rsvp(eventId, key, "", e ? e.accountId : "", null);

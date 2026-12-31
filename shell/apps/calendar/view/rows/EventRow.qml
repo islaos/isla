@@ -110,7 +110,7 @@ Rectangle {
             small: true
             accent: true
             glyph: G.video
-            text: "Join"
+            text: qsTr("Join")
             pulse: row.joinable && row.ev.start > row.now
             onClicked: CalendarStore.join(row.ev.id)
         }

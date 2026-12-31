@@ -7,7 +7,7 @@
 function done(form, store, ok, result) {
     form.busy = false;
     if (ok) Targets.selectWhenReady(store, form.view, result.id);
-    else form.error = result && result.message ? result.message : "Could not save right now.";
+    else form.error = result && result.message ? result.message : qsTr("Could not save right now.");
 }
 
 function run(form, store) {
@@ -29,11 +29,13 @@ function run(form, store) {
     const source = form.source;
     const guests = (source ? source.attendees || [] : []).filter((p) => !p.self).length;
     if (source && source.recurring)
+        // i18n: not text
         return form.view.openSheet("scope", {
             event: source,
             changes: changes,
         });
     if (guests > 0)
+        // i18n: not text
         return form.view.openSheet("notify", {
             event: source,
             changes: changes,

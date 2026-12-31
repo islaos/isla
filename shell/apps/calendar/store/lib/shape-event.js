@@ -47,7 +47,7 @@ function event(e, cal, account) {
     return Object.assign(
         {
             id: e.id,
-            title: e.title || "(No title)",
+            title: e.title || qsTr("(No title)"),
             start: new Date(e.start),
             end: new Date(e.end),
             allDay: !!e.allDay,

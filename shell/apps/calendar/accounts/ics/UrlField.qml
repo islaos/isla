@@ -72,7 +72,7 @@ Rectangle {
         anchors.rightMargin: 14
         anchors.verticalCenter: parent.verticalCenter
         clip: true
-        font.family: "DejaVu Sans Mono"
+        font.family: "DejaVu Sans Mono" // i18n: not text
         font.pixelSize: Theme.fs(12)
         color: Theme.ink
         selectionColor: Theme.accent
@@ -90,7 +90,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: "Paste the secret address here"
+            text: qsTr("Paste the secret address here")
             font.family: Theme.font
             font.pointSize: Theme.pt(13.5)
             color: Theme.inkFaint

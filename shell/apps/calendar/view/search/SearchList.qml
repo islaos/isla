@@ -16,7 +16,7 @@ Item {
 
     required property var view
 
-    readonly property var groups: [["Upcoming", view.results.upcoming], ["Past", view.results.past]].filter(g => g[1].length)
+    readonly property var groups: [[qsTr("Upcoming"), view.results.upcoming], [qsTr("Past"), view.results.past]].filter(g => g[1].length)
     readonly property string markColor: "" + Theme.mix(Theme.sheet, Theme.accent, 0.3)
     readonly property string inkColor: "" + Theme.ink
     readonly property string faintColor: "" + Theme.mix(Theme.sheet, Theme.ink, 0.34)
@@ -44,15 +44,15 @@ Item {
         anchors.fill: parent
         visible: search.view.search.trim() === ""
         glyph: G.magnify
-        title: "Search every account"
-        text: "Title, place, description or a guest's name."
+        title: qsTr("Search every account")
+        text: qsTr("Title, place, description or a guest's name.")
     }
     EmptyState {
         anchors.fill: parent
         visible: search.view.search.trim() !== "" && !search.groups.length
         glyph: G.calSearch
-        title: "Nothing for \"" + search.view.search.trim() + "\""
-        text: "Search covers the visible calendars, 2 weeks back and 6 ahead."
+        title: qsTr("Nothing for \"%1\"").arg(search.view.search.trim())
+        text: qsTr("Search covers the visible calendars, 2 weeks back and 6 ahead.")
     }
 
     MotionPane {}
@@ -86,7 +86,7 @@ Item {
                         leftPadding: 10
                         verticalAlignment: Text.AlignVCenter
                         textFormat: Text.StyledText
-                        text: "<b><font color=\"" + search.inkColor + "\">" + group.modelData[0] + "</font></b>&nbsp;<font color=\"" + search.faintColor + "\">· " + group.modelData[1].length + "</font>"
+                        text: "<b><font color=\"" + search.inkColor + "\">" + group.modelData[0] + "</font></b>&nbsp;<font color=\"" + search.faintColor + "\">· " + group.modelData[1].length + "</font>" // i18n: not text
                         font.family: Theme.font
                         font.pixelSize: Theme.fs(13)
                         renderType: Theme.textRendering

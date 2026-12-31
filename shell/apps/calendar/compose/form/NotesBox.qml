@@ -44,7 +44,7 @@ Rectangle {
             selectionColor: Theme.accent
             selectedTextColor: Theme.inkOnAccent
             renderType: Theme.textRendering
-            Accessible.name: "Description"
+            Accessible.name: qsTr("Description")
             Component.onCompleted: text = box.text
             onTextChanged: {
                 if (text !== box.text)
@@ -58,7 +58,7 @@ Rectangle {
 
             Text {
                 visible: edit.text === ""
-                text: "Add description"
+                text: qsTr("Add description")
                 font: edit.font
                 color: Theme.inkFaint
                 renderType: Theme.textRendering

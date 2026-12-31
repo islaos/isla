@@ -83,8 +83,8 @@ Column {
     StepHead {
         width: parent.width
         glyph: Icons.rss
-        title: "Read " + form.account.label + " through its secret address"
-        sub: "Read only · updates every 15 min"
+        title: qsTr("Read %1 through its secret address").arg(form.account.label)
+        sub: qsTr("Read only · updates every 15 min")
     }
     IcsSteps {
         width: parent.width
@@ -108,21 +108,21 @@ Column {
         width: parent.width
         glyph: Icons.alertCircle
         glyphColor: Theme.warning
-        text: "Your admin can also turn secret addresses off; then there is no way to read the calendar from outside."
+        text: qsTr("Your admin can also turn secret addresses off; then there is no way to read the calendar from outside.")
     }
     Row {
         spacing: 8
 
         ActionButton {
             accent: true
-            text: "Use this address"
-            keyCap: "Enter"
+            text: qsTr("Use this address")
+            keyCap: "Enter" // i18n: not text
             available: form.phase === "ok"
             onClicked: form.use()
         }
         ActionButton {
             ghost: true
-            text: "Back"
+            text: qsTr("Back")
             onClicked: form.back()
         }
     }

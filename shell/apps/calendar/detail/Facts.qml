@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 // The detail's facts under a line: the reminder and "In the Work account · you@work.example".
 import QtQuick
+import "../../../services/i18n/fill.js" as Fill
 import qs.services.state
 import qs.ui
 import "lib/detail-text.js" as Copy
@@ -35,7 +36,7 @@ Item {
                 },
                 {
                     "glyph": facts.event.accountGlyph || "",
-                    "text": "In the " + facts.event.accountLabel + " account · " + facts.event.account
+                    "text": Fill.fill(qsTr("In the %1 account · %2"), [facts.event.accountLabel, facts.event.account])
                 }
             ]
 

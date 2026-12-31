@@ -4,7 +4,7 @@ import qs.services.state
 
 Text {
     leftPadding: 4
-    text: "Type a title, a day, a time and a place, in any order."
+    text: qsTr("Type a title, a day, a time and a place, in any order.")
     font.family: Theme.font
     font.pixelSize: Theme.fs(12)
     color: Theme.inkDim

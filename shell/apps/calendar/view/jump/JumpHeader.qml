@@ -30,7 +30,7 @@ Row {
         quiet: true
         glyph: G.chevronLeft
         glyphSize: 15
-        label: "Previous month"
+        label: qsTr("Previous month")
         onClicked: header.host.shown = Days.monthStart(header.host.shown, -1)
     }
     CircleButton {
@@ -38,7 +38,7 @@ Row {
         quiet: true
         glyph: G.chevronRight
         glyphSize: 15
-        label: "Next month"
+        label: qsTr("Next month")
         onClicked: header.host.shown = Days.monthStart(header.host.shown, 1)
     }
 }

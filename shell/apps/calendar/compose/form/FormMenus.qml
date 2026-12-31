@@ -55,7 +55,7 @@ Item {
         id: datePop
 
         view: menus.form.view
-        name: "date"
+        name: "date" // i18n: not text
 
         MiniMonth {
             value: menus.f.day
@@ -69,7 +69,7 @@ Item {
         id: timePop
 
         view: menus.form.view
-        name: "time"
+        name: "time" // i18n: not text
         grabsFocus: false
 
         PickMenu {
@@ -90,7 +90,7 @@ Item {
         id: reminderPop
 
         view: menus.form.view
-        name: "reminder"
+        name: "reminder" // i18n: not text
 
         PickMenu {
             rows: reminderPop.shown ? menus.reminderRows() : []
@@ -101,7 +101,7 @@ Item {
         id: repeatPop
 
         view: menus.form.view
-        name: "repeat"
+        name: "repeat" // i18n: not text
 
         PickMenu {
             rows: repeatPop.shown ? menus.repeatRows() : []

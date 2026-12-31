@@ -1,5 +1,6 @@
 // The RSVP footer's "Reply as" line: the answering account, the account switch and the more button.
 import QtQuick
+import "../../../../services/i18n/fill.js" as Fill
 import qs.services.state
 import qs.apps.calendar.compose.kit
 import qs.ui
@@ -29,7 +30,7 @@ Item {
         anchors.right: trail.left
         anchors.rightMargin: 6
         anchors.verticalCenter: parent.verticalCenter
-        text: (answer.host.ask ? "Reply as " : "Replied as ") + "<font color=\"" + Theme.inkDim + "\">" + (answer.host.account ? answer.host.account.email : "") + "</font>"
+        text: Fill.fill(answer.host.ask ? qsTr("Reply as %1") : qsTr("Replied as %1"), ["<font color=\"" + Theme.inkDim + "\">" + (answer.host.account ? answer.host.account.email : "") + "</font>"]) // i18n: not text
         textFormat: Text.StyledText
         elide: Text.ElideRight
         font.family: Theme.font
@@ -63,7 +64,7 @@ Item {
             dim: true
             glyph: G.dots
             glyphSize: 15
-            label: "More reply options"
+            label: qsTr("More reply options")
             onClicked: answer.host.menu(asMore)
         }
     }

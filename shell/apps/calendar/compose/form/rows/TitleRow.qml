@@ -35,14 +35,14 @@ Column {
             selectionColor: Theme.accent
             selectedTextColor: Theme.inkOnAccent
             renderType: Theme.textRendering
-            Accessible.name: "Title"
+            Accessible.name: qsTr("Title")
             onTextEdited: row.form.set("title", text)
             Keys.onPressed: event => row.form.handleKey(event)
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: title.text === ""
-                text: "Title"
+                text: qsTr("Title")
                 font: title.font
                 color: Theme.inkFaint
                 renderType: Theme.textRendering
@@ -59,7 +59,7 @@ Column {
         x: 38
         visible: row.missing
         height: visible ? implicitHeight : 0
-        text: "Give the event a title"
+        text: qsTr("Give the event a title")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.danger

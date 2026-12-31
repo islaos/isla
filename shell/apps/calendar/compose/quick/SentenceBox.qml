@@ -34,7 +34,7 @@ Rectangle {
         selectionColor: Theme.accent
         selectedTextColor: Theme.inkOnAccent
         renderType: Theme.textRendering
-        Accessible.name: "New event, write it as you would say it"
+        Accessible.name: qsTr("New event, write it as you would say it")
         Keys.onPressed: event => {
             if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                 event.accepted = true;
@@ -48,7 +48,7 @@ Rectangle {
         Text {
             width: parent.width
             visible: edit.text === ""
-            text: "Coffee with Joana Friday 9:30 for 30 min #personal with meet"
+            text: qsTr("Coffee with Joana Friday 9:30 for 30 min #personal with meet")
             elide: Text.ElideRight
             font: edit.font
             color: Theme.inkFaint

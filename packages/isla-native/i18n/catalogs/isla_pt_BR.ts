@@ -25,6 +25,29 @@
     </message>
 </context>
 <context>
+    <name>AccountBlock</name>
+    <message>
+        <source>&lt;font color=&quot;%1&quot;&gt;&lt;b&gt;Calendars merged.&lt;/b&gt;&lt;/font&gt; %2&apos;s events join the same list, with a subtle account icon.</source>
+        <translation>&lt;font color=&quot;%1&quot;&gt;&lt;b&gt;Agendas unificadas.&lt;/b&gt;&lt;/font&gt; Os eventos de %2 entram na mesma lista, com um ícone de conta discreto.</translation>
+    </message>
+    <message>
+        <source>Set as default for new events</source>
+        <translation>Usar como padrão para novos eventos</translation>
+    </message>
+    <message>
+        <source>Sign in again</source>
+        <translation>Entrar novamente</translation>
+    </message>
+    <message>
+        <source>Open Online Accounts</source>
+        <translation>Abrir Contas online</translation>
+    </message>
+    <message>
+        <source>Disconnect from Isla</source>
+        <translation>Desconectar da Isla</translation>
+    </message>
+</context>
+<context>
     <name>AccountCard</name>
     <message>
         <source>%1 free</source>
@@ -41,6 +64,25 @@
     <message>
         <source>Drive uses %1</source>
         <translation>O Drive usa %1</translation>
+    </message>
+</context>
+<context>
+    <name>AccountHeader</name>
+    <message>
+        <source>Default</source>
+        <translation>Padrão</translation>
+    </message>
+    <message>
+        <source>Show the calendars of %1</source>
+        <translation>Mostrar as agendas de %1</translation>
+    </message>
+    <message>
+        <source>Hide the calendars of %1</source>
+        <translation>Ocultar as agendas de %1</translation>
+    </message>
+    <message>
+        <source>More actions for %1</source>
+        <translation>Mais ações para %1</translation>
     </message>
 </context>
 <context>
@@ -255,6 +297,32 @@
     </message>
 </context>
 <context>
+    <name>AgendaEmpty</name>
+    <message>
+        <source>Nothing coming up</source>
+        <translation>Nada por vir</translation>
+    </message>
+    <message>
+        <source>Your next 7 days are free. Press N to add an event.</source>
+        <translation>Seus próximos 7 dias estão livres. Pressione N para adicionar um evento.</translation>
+    </message>
+    <message>
+        <source>New event</source>
+        <translation>Novo evento</translation>
+    </message>
+</context>
+<context>
+    <name>AgendaEnd</name>
+    <message>
+        <source>Further ahead:</source>
+        <translation>Mais adiante:</translation>
+    </message>
+    <message>
+        <source>to go to a date</source>
+        <translation>para ir até uma data</translation>
+    </message>
+</context>
+<context>
     <name>AgendaFooter</name>
     <message>
         <source>New event</source>
@@ -281,10 +349,28 @@
     </message>
 </context>
 <context>
+    <name>AgendaLoading</name>
+    <message>
+        <source>Today</source>
+        <translation>Hoje</translation>
+    </message>
+</context>
+<context>
     <name>AgendaRow</name>
     <message>
         <source>Join</source>
         <translation>Entrar</translation>
+    </message>
+</context>
+<context>
+    <name>AgendaSlot</name>
+    <message>
+        <source>Nothing scheduled today</source>
+        <translation>Nada marcado hoje</translation>
+    </message>
+    <message>
+        <source>Nothing scheduled</source>
+        <translation>Nada marcado</translation>
     </message>
 </context>
 <context>
@@ -296,6 +382,20 @@
     <message>
         <source>No alarms</source>
         <translation>Nenhum alarme</translation>
+    </message>
+</context>
+<context>
+    <name>AllDayBand</name>
+    <message>
+        <source>all day</source>
+        <translation>dia todo</translation>
+    </message>
+</context>
+<context>
+    <name>AllDayRow</name>
+    <message>
+        <source>All day</source>
+        <translation>O dia todo</translation>
     </message>
 </context>
 <context>
@@ -400,6 +500,25 @@
     <message>
         <source>Annotate is unavailable</source>
         <translation>A anotação não está disponível</translation>
+    </message>
+</context>
+<context>
+    <name>AnswerChips</name>
+    <message>
+        <source>Your answer</source>
+        <translation>Sua resposta</translation>
+    </message>
+    <message>
+        <source>Going</source>
+        <translation>Vou</translation>
+    </message>
+    <message>
+        <source>Maybe</source>
+        <translation>Talvez</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Não</translation>
     </message>
 </context>
 <context>
@@ -745,6 +864,25 @@
     </message>
 </context>
 <context>
+    <name>AvailableList</name>
+    <message>
+        <source>Also in Online Accounts</source>
+        <translation>Também em Contas online</translation>
+    </message>
+    <message>
+        <source>Calendar is off in Online Accounts</source>
+        <translation>A agenda está desativada em Contas online</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>Ativar</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostrar</translation>
+    </message>
+</context>
+<context>
     <name>AwakeGroup</name>
     <message>
         <source>Keep awake</source>
@@ -795,6 +933,53 @@
     <message>
         <source>Battery %1</source>
         <translation>Bateria %1</translation>
+    </message>
+</context>
+<context>
+    <name>BlockedOptions</name>
+    <message>
+        <source>%1 blocked by the admin</source>
+        <translation>%1 bloqueada pelo administrador</translation>
+    </message>
+    <message>
+        <source>The admin of the %1 account does not let third party apps access the calendar (GNOME&apos;s sign in included).</source>
+        <translation>O administrador da conta %1 não permite que apps de terceiros acessem a agenda (incluindo o login do GNOME).</translation>
+    </message>
+    <message>
+        <source>Use the secret address (ICS), read only</source>
+        <translation>Usar o endereço secreto (ICS), somente leitura</translation>
+    </message>
+    <message>
+        <source>You see the events; replies and new events stay in the browser.</source>
+        <translation>Você vê os eventos; respostas e novos eventos ficam no navegador.</translation>
+    </message>
+    <message>
+        <source>Request copied</source>
+        <translation>Pedido copiado</translation>
+    </message>
+    <message>
+        <source>Copy a request for the admin</source>
+        <translation>Copiar um pedido para o administrador</translation>
+    </message>
+    <message>
+        <source>Paste it in the support chat or email.</source>
+        <translation>Cole no chat do suporte ou em um e-mail.</translation>
+    </message>
+    <message>
+        <source>A short note asking to allow access.</source>
+        <translation>Uma mensagem curta pedindo a liberação.</translation>
+    </message>
+    <message>
+        <source>Hide %1</source>
+        <translation>Ocultar %1</translation>
+    </message>
+    <message>
+        <source>Leaves Isla; you can show it again in Calendars and accounts.</source>
+        <translation>Sai da Isla; você pode mostrar de novo em Agendas e contas.</translation>
+    </message>
+    <message>
+        <source>close</source>
+        <translation>fechar</translation>
     </message>
 </context>
 <context>
@@ -1023,10 +1208,59 @@
     </message>
 </context>
 <context>
+    <name>CalendarAccounts</name>
+    <message>
+        <source>%1 disconnected from Isla</source>
+        <translation>%1 desconectada da Isla</translation>
+    </message>
+    <message>
+        <source>%1 is read only (ICS)</source>
+        <translation>%1 é somente leitura (ICS)</translation>
+    </message>
+</context>
+<context>
     <name>CalendarDay</name>
     <message>
         <source>Calendar</source>
         <translation>Calendário</translation>
+    </message>
+</context>
+<context>
+    <name>CalendarEdits</name>
+    <message>
+        <source>Only this event changed</source>
+        <translation>Só este evento foi alterado</translation>
+    </message>
+    <message>
+        <source>Event changed</source>
+        <translation>Evento alterado</translation>
+    </message>
+    <message>
+        <source>This and following events changed</source>
+        <translation>Este e os próximos eventos foram alterados</translation>
+    </message>
+    <message>
+        <source>All events changed</source>
+        <translation>Todos os eventos foram alterados</translation>
+    </message>
+    <message>
+        <source>%1 · guests notified</source>
+        <translation>%1 · convidados avisados</translation>
+    </message>
+    <message>
+        <source>Moved to %1</source>
+        <translation>Movido para %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n event(s) deleted</source>
+        <translation>
+            <numerusform>%n evento excluído</numerusform>
+            <numerusform>%n eventos excluídos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Event deleted</source>
+        <translation>Evento excluído</translation>
     </message>
 </context>
 <context>
@@ -1037,6 +1271,29 @@
     </message>
 </context>
 <context>
+    <name>CalendarLinks</name>
+    <message>
+        <source>Opening Meet as %1</source>
+        <translation>Abrindo o Meet como %1</translation>
+    </message>
+    <message>
+        <source>Link copied: %1</source>
+        <translation>Link copiado: %1</translation>
+    </message>
+    <message>
+        <source>Event link copied</source>
+        <translation>Link do evento copiado</translation>
+    </message>
+    <message>
+        <source>Opening in Maps: %1</source>
+        <translation>Abrindo no Maps: %1</translation>
+    </message>
+    <message>
+        <source>Opening the event in the browser · %1</source>
+        <translation>Abrindo o evento no navegador · %1</translation>
+    </message>
+</context>
+<context>
     <name>CalendarMarks</name>
     <message>
         <source>invite</source>
@@ -1044,10 +1301,104 @@
     </message>
 </context>
 <context>
+    <name>CalendarModel</name>
+    <message>
+        <source>en</source>
+        <comment>locale code for day and month names</comment>
+        <translation>pt_BR</translation>
+    </message>
+</context>
+<context>
+    <name>CalendarNotices</name>
+    <message>
+        <source>Invite: %1</source>
+        <translation>Convite: %1</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sim</translation>
+    </message>
+    <message>
+        <source>Maybe</source>
+        <translation>Talvez</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Não</translation>
+    </message>
+    <message>
+        <source>I&apos;ll remind you at %1</source>
+        <translation>Vou lembrar você às %1</translation>
+    </message>
+</context>
+<context>
+    <name>CalendarPrefs</name>
+    <message>
+        <source>New events go to %1</source>
+        <translation>Novos eventos vão para %1</translation>
+    </message>
+    <message>
+        <source>%1 hidden in Isla</source>
+        <translation>%1 oculta na Isla</translation>
+    </message>
+</context>
+<context>
+    <name>CalendarRow</name>
+    <message>
+        <source>Show %1</source>
+        <translation>Mostrar %1</translation>
+    </message>
+</context>
+<context>
     <name>CalendarWidget</name>
     <message>
         <source>Calendar</source>
         <translation>Calendário</translation>
+    </message>
+</context>
+<context>
+    <name>CalendarWrites</name>
+    <message>
+        <source>Not saved: demo mode is on</source>
+        <translation>Não salvo: o modo demonstração está ativado</translation>
+    </message>
+    <message>
+        <source>Reply sent: %1 (%2) · with note</source>
+        <translation>Resposta enviada: %1 (%2) · com observação</translation>
+    </message>
+    <message>
+        <source>Reply sent: %1 (%2)</source>
+        <translation>Resposta enviada: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Saved to %1</source>
+        <translation>Salvo em %1</translation>
+    </message>
+    <message>
+        <source>Meet link created</source>
+        <translation>Link do Meet criado</translation>
+    </message>
+    <message>
+        <source>invite sent</source>
+        <translation>convite enviado</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n invite(s) sent</source>
+        <translation>
+            <numerusform>%n convite enviado</numerusform>
+            <numerusform>%n convites enviados</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Event restored</source>
+        <translation>Evento restaurado</translation>
+    </message>
+</context>
+<context>
+    <name>CalendarsButton</name>
+    <message>
+        <source>Calendars and accounts</source>
+        <translation>Agendas e contas</translation>
     </message>
 </context>
 <context>
@@ -1670,6 +2021,20 @@
     </message>
 </context>
 <context>
+    <name>ColorPicker</name>
+    <message>
+        <source>Color of %1</source>
+        <translation>Cor de %1</translation>
+    </message>
+</context>
+<context>
+    <name>ColorSwatch</name>
+    <message>
+        <source>Color of %1</source>
+        <translation>Cor de %1</translation>
+    </message>
+</context>
+<context>
     <name>Composer</name>
     <message>
         <source>Add someone to send it to.</source>
@@ -1830,6 +2195,13 @@
     <message>
         <source>Continue in your browser</source>
         <translation>Continue no navegador</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectCard</name>
+    <message>
+        <source>Looking for Google accounts…</source>
+        <translation>Procurando contas Google…</translation>
     </message>
 </context>
 <context>
@@ -2063,6 +2435,41 @@
     <message>
         <source>Replies as %1</source>
         <translation>Responde como %1</translation>
+    </message>
+</context>
+<context>
+    <name>DeleteSheet</name>
+    <message>
+        <source>Delete &quot;%1&quot;?</source>
+        <translation>Excluir “%1”?</translation>
+    </message>
+    <message>
+        <source>You were invited by %1. Deleting removes it from your calendar and replies No.</source>
+        <translation>Você foi convidado por %1. Excluir remove da sua agenda e responde Não.</translation>
+    </message>
+    <message>
+        <source>someone else</source>
+        <translation>outra pessoa</translation>
+    </message>
+    <message>
+        <source>It leaves the %1 calendar of %2.</source>
+        <translation>Ele sai da agenda %1 de %2.</translation>
+    </message>
+    <message>
+        <source>It leaves the %1 calendar of %2, on every device.</source>
+        <translation>Ele sai da agenda %1 de %2, em todos os dispositivos.</translation>
+    </message>
+    <message>
+        <source>This event repeats (%1)</source>
+        <translation>Este evento se repete (%1)</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Excluir</translation>
     </message>
 </context>
 <context>
@@ -2328,6 +2735,24 @@
     </message>
 </context>
 <context>
+    <name>DetailBody</name>
+    <message>
+        <source>Open in Maps</source>
+        <translation>Abrir no Maps</translation>
+    </message>
+    <message>
+        <source>Focus time · shows as busy</source>
+        <translation>Tempo de foco · aparece como ocupado</translation>
+    </message>
+</context>
+<context>
+    <name>DetailHero</name>
+    <message>
+        <source>Invite from %1, no reply yet</source>
+        <translation>Convite de %1, ainda sem resposta</translation>
+    </message>
+</context>
+<context>
     <name>DetailsGrid</name>
     <message>
         <source>Signal</source>
@@ -2445,6 +2870,29 @@
     <message>
         <source>Connect</source>
         <translation>Conectar</translation>
+    </message>
+</context>
+<context>
+    <name>DisconnectSheet</name>
+    <message>
+        <source>%1 disconnected from Isla</source>
+        <translation>%1 desconectada da Isla</translation>
+    </message>
+    <message>
+        <source>Disconnect %1 from Isla?</source>
+        <translation>Desconectar %1 da Isla?</translation>
+    </message>
+    <message>
+        <source>The account stays in GNOME Online Accounts; Isla stops reading and showing its calendars. Its events disappear from here.</source>
+        <translation>A conta continua nas Contas online do GNOME; a Isla deixa de ler e mostrar as agendas dela. Os eventos dela somem daqui.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Desconectar</translation>
     </message>
 </context>
 <context>
@@ -2819,6 +3267,79 @@
     </message>
 </context>
 <context>
+    <name>EventForm</name>
+    <message>
+        <source>Edit event</source>
+        <translation>Editar evento</translation>
+    </message>
+    <message>
+        <source>New event</source>
+        <translation>Novo evento</translation>
+    </message>
+</context>
+<context>
+    <name>EventMenu</name>
+    <message>
+        <source>Could not move: %1</source>
+        <translation>Não foi possível mover: %1</translation>
+    </message>
+    <message>
+        <source>try again</source>
+        <translation>tente de novo</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Join video call</source>
+        <translation>Entrar na videochamada</translation>
+    </message>
+    <message>
+        <source>Copy call link</source>
+        <translation>Copiar link da chamada</translation>
+    </message>
+    <message>
+        <source>Going</source>
+        <translation>Vou</translation>
+    </message>
+    <message>
+        <source>Maybe</source>
+        <translation>Talvez</translation>
+    </message>
+    <message>
+        <source>Not going</source>
+        <translation>Não vou</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Editar</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Duplicar</translation>
+    </message>
+    <message>
+        <source>Move to calendar</source>
+        <translation>Mover para a agenda</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Excluir</translation>
+    </message>
+</context>
+<context>
+    <name>EventRow</name>
+    <message>
+        <source>Join</source>
+        <translation>Entrar</translation>
+    </message>
+</context>
+<context>
     <name>ExceptionCard</name>
     <message>
         <source>Remove</source>
@@ -2877,6 +3398,13 @@
         <source>ddd, MMM d</source>
         <extracomment>A short date format: weekday, month, day.</extracomment>
         <translation>ddd, d &apos;de&apos; MMM</translation>
+    </message>
+</context>
+<context>
+    <name>Facts</name>
+    <message>
+        <source>In the %1 account · %2</source>
+        <translation>Na conta %1 · %2</translation>
     </message>
 </context>
 <context>
@@ -3371,6 +3899,65 @@
     </message>
 </context>
 <context>
+    <name>FormBody</name>
+    <message>
+        <source>Account and calendar</source>
+        <translation>Conta e agenda</translation>
+    </message>
+    <message>
+        <source>Add location</source>
+        <translation>Adicionar local</translation>
+    </message>
+</context>
+<context>
+    <name>FormFoot</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvar</translation>
+    </message>
+</context>
+<context>
+    <name>FoundRow</name>
+    <message>
+        <source>Calendar is off in Online Accounts</source>
+        <translation>A agenda está desativada em Contas online</translation>
+    </message>
+    <message>
+        <source>Show %1 in Isla</source>
+        <translation>Mostrar %1 na Isla</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>Ativar</translation>
+    </message>
+</context>
+<context>
+    <name>FoundStep</name>
+    <message numerus="yes">
+        <source>Found %n Google account(s)</source>
+        <translation>
+            <numerusform>%n conta Google encontrada</numerusform>
+            <numerusform>%n contas Google encontradas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>When on, the account&apos;s calendar shows in Isla. You can change it later in Calendars and accounts.</source>
+        <translation>Quando ativada, a agenda da conta aparece na Isla. Você pode mudar isso depois em Agendas e contas.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+    <message>
+        <source>Open Online Accounts</source>
+        <translation>Abrir Contas online</translation>
+    </message>
+</context>
+<context>
     <name>FrameGroup</name>
     <message>
         <source>Frame</source>
@@ -3649,6 +4236,32 @@
     </message>
 </context>
 <context>
+    <name>GuestField</name>
+    <message>
+        <source>Guests</source>
+        <translation>Convidados</translation>
+    </message>
+    <message>
+        <source>Guests (name or email)</source>
+        <translation>Convidados (nome ou e-mail)</translation>
+    </message>
+    <message>
+        <source>People from %1</source>
+        <translation>Pessoas de %1</translation>
+    </message>
+    <message>
+        <source>No one in %1 by that name. Type the email.</source>
+        <translation>Ninguém em %1 com esse nome. Digite o e-mail.</translation>
+    </message>
+</context>
+<context>
+    <name>GuestToken</name>
+    <message>
+        <source>Remove %1</source>
+        <translation>Remover %1</translation>
+    </message>
+</context>
+<context>
     <name>GuideField</name>
     <message>
         <source>Search features</source>
@@ -3713,6 +4326,33 @@
     <message>
         <source>Features</source>
         <translation>Recursos</translation>
+    </message>
+</context>
+<context>
+    <name>HeroActions</name>
+    <message>
+        <source>Read only (ICS)</source>
+        <translation>Somente leitura (ICS)</translation>
+    </message>
+    <message>
+        <source>Read only</source>
+        <translation>Somente leitura</translation>
+    </message>
+    <message>
+        <source>Edit (E)</source>
+        <translation>Editar (E)</translation>
+    </message>
+    <message>
+        <source>Delete (Del)</source>
+        <translation>Excluir (Del)</translation>
+    </message>
+    <message>
+        <source>More actions</source>
+        <translation>Mais ações</translation>
+    </message>
+    <message>
+        <source>Close (Esc)</source>
+        <translation>Fechar (Esc)</translation>
     </message>
 </context>
 <context>
@@ -3851,6 +4491,110 @@
     <message>
         <source>System</source>
         <translation>Sistema</translation>
+    </message>
+</context>
+<context>
+    <name>IcsActive</name>
+    <message>
+        <source>%1 is read only (ICS)</source>
+        <translation>%1 é somente leitura (ICS)</translation>
+    </message>
+    <message>
+        <source>Secret address · updated %1</source>
+        <translation>Endereço secreto · atualizado %1</translation>
+    </message>
+    <message>
+        <source>Secret address</source>
+        <translation>Endereço secreto</translation>
+    </message>
+    <message>
+        <source>See events and details</source>
+        <translation>Ver eventos e detalhes</translation>
+    </message>
+    <message>
+        <source>Join meetings with a Meet link</source>
+        <translation>Entrar em reuniões com link do Meet</translation>
+    </message>
+    <message>
+        <source>Reply to invites</source>
+        <translation>Responder convites</translation>
+    </message>
+    <message>
+        <source>Create or edit events in this account</source>
+        <translation>Criar ou editar eventos nesta conta</translation>
+    </message>
+    <message>
+        <source>Isla fetches the address every 15 min. Changes made in the browser may take that long to show.</source>
+        <translation>A Isla busca o endereço a cada 15 min. Mudanças feitas no navegador podem levar esse tempo para aparecer.</translation>
+    </message>
+    <message>
+        <source>Refresh now</source>
+        <translation>Atualizar agora</translation>
+    </message>
+    <message>
+        <source>Change address</source>
+        <translation>Trocar endereço</translation>
+    </message>
+</context>
+<context>
+    <name>IcsForm</name>
+    <message>
+        <source>Read %1 through its secret address</source>
+        <translation>Ler %1 pelo endereço secreto</translation>
+    </message>
+    <message>
+        <source>Read only · updates every 15 min</source>
+        <translation>Somente leitura · atualiza a cada 15 min</translation>
+    </message>
+    <message>
+        <source>Your admin can also turn secret addresses off; then there is no way to read the calendar from outside.</source>
+        <translation>Seu administrador também pode desativar os endereços secretos; nesse caso, não há como ler a agenda de fora.</translation>
+    </message>
+    <message>
+        <source>Use this address</source>
+        <translation>Usar este endereço</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Voltar</translation>
+    </message>
+</context>
+<context>
+    <name>IcsSteps</name>
+    <message>
+        <source>Open Google Calendar in the browser as %1</source>
+        <translation>Abra o Google Agenda no navegador como %1</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Calendar settings &amp;gt; Integrate calendar &amp;gt; &lt;font color=&quot;%1&quot;&gt;&lt;b&gt;Secret address in iCal format&lt;/b&gt;&lt;/font&gt;</source>
+        <translation>Configurações da agenda &amp;gt; Integrar agenda &amp;gt; &lt;font color=&quot;%1&quot;&gt;&lt;b&gt;Endereço secreto no formato iCal&lt;/b&gt;&lt;/font&gt;</translation>
+    </message>
+    <message>
+        <source>Copy the address and paste it here</source>
+        <translation>Copie o endereço e cole aqui</translation>
+    </message>
+</context>
+<context>
+    <name>IcsVerdict</name>
+    <message>
+        <source>&lt;font color=&quot;%1&quot;&gt;&lt;b&gt;Valid secret address.&lt;/b&gt;&lt;/font&gt; Read just now: %2 events from %3.</source>
+        <translation>&lt;font color=&quot;%1&quot;&gt;&lt;b&gt;Endereço secreto válido.&lt;/b&gt;&lt;/font&gt; Lido agora: %2 eventos de %3.</translation>
+    </message>
+    <message>
+        <source>Reading the address…</source>
+        <translation>Lendo o endereço…</translation>
+    </message>
+    <message>
+        <source>Could not read this address: %1</source>
+        <translation>Não foi possível ler este endereço: %1</translation>
+    </message>
+    <message>
+        <source>Could not read this address.</source>
+        <translation>Não foi possível ler este endereço.</translation>
     </message>
 </context>
 <context>
@@ -4033,6 +4777,29 @@
     <message>
         <source>the drawing could not be grabbed</source>
         <translation>não foi possível capturar o desenho</translation>
+    </message>
+</context>
+<context>
+    <name>IntroStep</name>
+    <message>
+        <source>Connect your Google Calendar</source>
+        <translation>Conecte seu Google Agenda</translation>
+    </message>
+    <message>
+        <source>Isla uses GNOME&apos;s accounts (Online Accounts). You sign in there once, on Google&apos;s own sign in page, and Isla only reads and writes the calendar.</source>
+        <translation>A Isla usa as contas do GNOME (Contas online). Você faz login lá uma vez, na página do próprio Google, e a Isla só lê e escreve na agenda.</translation>
+    </message>
+    <message>
+        <source>Open Online Accounts</source>
+        <translation>Abrir Contas online</translation>
+    </message>
+    <message>
+        <source>Already connected, look for accounts</source>
+        <translation>Já conectei, procurar contas</translation>
+    </message>
+    <message>
+        <source>Isla never sees your password: it asks GNOME for temporary access and keeps it in memory only.</source>
+        <translation>A Isla nunca vê sua senha: ela pede ao GNOME um acesso temporário e o mantém só na memória.</translation>
     </message>
 </context>
 <context>
@@ -4299,6 +5066,57 @@
     <message>
         <source>Working</source>
         <translation>Processando</translation>
+    </message>
+</context>
+<context>
+    <name>JumpField</name>
+    <message>
+        <source>Go to…</source>
+        <translation>Ir para…</translation>
+    </message>
+</context>
+<context>
+    <name>JumpFooter</name>
+    <message>
+        <source>Today</source>
+        <translation>Hoje</translation>
+    </message>
+    <message>
+        <source>go</source>
+        <translation>ir</translation>
+    </message>
+    <message>
+        <source>close</source>
+        <translation>fechar</translation>
+    </message>
+</context>
+<context>
+    <name>JumpHeader</name>
+    <message>
+        <source>Previous month</source>
+        <translation>Mês anterior</translation>
+    </message>
+    <message>
+        <source>Next month</source>
+        <translation>Próximo mês</translation>
+    </message>
+</context>
+<context>
+    <name>JumpPreview</name>
+    <message>
+        <source>Couldn&apos;t read that date</source>
+        <translation>Não entendi essa data</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n event(s)</source>
+        <translation>
+            <numerusform>%n evento</numerusform>
+            <numerusform>%n eventos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>free</source>
+        <translation>livre</translation>
     </message>
 </context>
 <context>
@@ -4830,6 +5648,13 @@
     </message>
 </context>
 <context>
+    <name>LiveCalendar</name>
+    <message>
+        <source>I&apos;ll remind you at %1</source>
+        <translation>Vou lembrar você às %1</translation>
+    </message>
+</context>
+<context>
     <name>LiveCard</name>
     <message>
         <source>Welcome to islaOS</source>
@@ -5216,6 +6041,21 @@
     </message>
 </context>
 <context>
+    <name>MainColumn</name>
+    <message>
+        <source>No calendar accounts</source>
+        <translation>Nenhuma conta de agenda</translation>
+    </message>
+    <message>
+        <source>Add a Google account to see your events here and in the island.</source>
+        <translation>Adicione uma conta Google para ver seus eventos aqui e na ilha.</translation>
+    </message>
+    <message>
+        <source>Add account</source>
+        <translation>Adicionar conta</translation>
+    </message>
+</context>
+<context>
     <name>MarkAllRead</name>
     <message numerus="yes">
         <source>Mark all as read (%n more)</source>
@@ -5399,6 +6239,44 @@
     </message>
 </context>
 <context>
+    <name>MeetBlock</name>
+    <message>
+        <source>Join</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Copiar link</translation>
+    </message>
+    <message>
+        <source>link found in the location</source>
+        <translation>link encontrado no local</translation>
+    </message>
+    <message>
+        <source>link found in the description</source>
+        <translation>link encontrado na descrição</translation>
+    </message>
+</context>
+<context>
+    <name>MeetRow</name>
+    <message>
+        <source>Add Google Meet</source>
+        <translation>Adicionar Google Meet</translation>
+    </message>
+    <message>
+        <source>The link is created on save</source>
+        <translation>O link é criado ao salvar</translation>
+    </message>
+    <message>
+        <source>The link is removed on save</source>
+        <translation>O link é removido ao salvar</translation>
+    </message>
+    <message>
+        <source>No video call</source>
+        <translation>Sem videochamada</translation>
+    </message>
+</context>
+<context>
     <name>MeetingChoice</name>
     <message>
         <source>Two events at %1</source>
@@ -5551,6 +6429,17 @@
     </message>
 </context>
 <context>
+    <name>MiniMonth</name>
+    <message>
+        <source>Previous month</source>
+        <translation>Mês anterior</translation>
+    </message>
+    <message>
+        <source>Next month</source>
+        <translation>Próximo mês</translation>
+    </message>
+</context>
+<context>
     <name>MirrorKept</name>
     <message>
         <source>Removed files go to %1</source>
@@ -5698,6 +6587,21 @@
     </message>
 </context>
 <context>
+    <name>ModeSwitch</name>
+    <message>
+        <source>Agenda</source>
+        <translation>Agenda</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>Semana</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>Mês</translation>
+    </message>
+</context>
+<context>
     <name>ModuleChips</name>
     <message>
         <source>Date</source>
@@ -5792,6 +6696,25 @@
             <numerusform>+%n amanhã</numerusform>
             <numerusform>+%n amanhã</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>MoreMenu</name>
+    <message>
+        <source>Open in browser</source>
+        <translation>Abrir no navegador</translation>
+    </message>
+    <message>
+        <source>Copy event link</source>
+        <translation>Copiar link do evento</translation>
+    </message>
+    <message>
+        <source>Event link copied</source>
+        <translation>Link do evento copiado</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Duplicar</translation>
     </message>
 </context>
 <context>
@@ -5975,6 +6898,25 @@
     </message>
 </context>
 <context>
+    <name>NoneStep</name>
+    <message>
+        <source>No Google account in Online Accounts</source>
+        <translation>Nenhuma conta Google em Contas online</translation>
+    </message>
+    <message>
+        <source>Add your account there (Gmail or Google Workspace) and leave Calendar on. Isla notices on its own when it shows up.</source>
+        <translation>Adicione sua conta lá (Gmail ou Google Workspace) e deixe a Agenda ativada. A Isla percebe sozinha quando ela aparecer.</translation>
+    </message>
+    <message>
+        <source>Open Online Accounts</source>
+        <translation>Abrir Contas online</translation>
+    </message>
+    <message>
+        <source>Look again</source>
+        <translation>Procurar de novo</translation>
+    </message>
+</context>
+<context>
     <name>NordVpn</name>
     <message>
         <source>Fastest server</source>
@@ -6048,6 +6990,25 @@
     <message>
         <source>Could not read %2 (%1). Check the file, then open the Scratchpad again.</source>
         <translation>Não foi possível ler %2 (%1). Verifique o arquivo e abra o Bloco de rascunho de novo.</translation>
+    </message>
+    <message>
+        <source>Show less</source>
+        <translation>Mostrar menos</translation>
+    </message>
+    <message>
+        <source>Show full description</source>
+        <translation>Mostrar descrição completa</translation>
+    </message>
+</context>
+<context>
+    <name>NotesBox</name>
+    <message>
+        <source>Description</source>
+        <translation>Descrição</translation>
+    </message>
+    <message>
+        <source>Add description</source>
+        <translation>Adicionar descrição</translation>
     </message>
 </context>
 <context>
@@ -6256,6 +7217,20 @@
     <message>
         <source>Undo</source>
         <translation>Desfazer</translation>
+    </message>
+</context>
+<context>
+    <name>NotifyRow</name>
+    <message>
+        <source>Notify guests</source>
+        <translation>Avisar convidados</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n person(s) get(s) an email from Google</source>
+        <translation>
+            <numerusform>%n pessoa recebe um e-mail do Google</numerusform>
+            <numerusform>%n pessoas recebem um e-mail do Google</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -6515,6 +7490,36 @@
     </message>
 </context>
 <context>
+    <name>PaneHead</name>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>PanelFooter</name>
+    <message>
+        <source>Waiting for Online Accounts…</source>
+        <translation>Aguardando Contas online…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Connect another account</source>
+        <translation>Conectar outra conta</translation>
+    </message>
+    <message>
+        <source>Default account: %1</source>
+        <translation>Conta padrão: %1</translation>
+    </message>
+    <message>
+        <source>Where new events are created</source>
+        <translation>Onde os novos eventos são criados</translation>
+    </message>
+</context>
+<context>
     <name>PanelHeader</name>
     <message>
         <source>%1 in %2</source>
@@ -6524,6 +7529,24 @@
         <source>dddd, MMMM d</source>
         <extracomment>A date format: weekday, month, day.</extracomment>
         <translation>dddd, d &apos;de&apos; MMMM</translation>
+    </message>
+</context>
+<context>
+    <name>PanelTitle</name>
+    <message>
+        <source>Calendars and accounts</source>
+        <translation>Agendas e contas</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n account(s)</source>
+        <translation>
+            <numerusform>%n conta</numerusform>
+            <numerusform>%n contas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
     </message>
 </context>
 <context>
@@ -6723,6 +7746,27 @@
     </message>
 </context>
 <context>
+    <name>People</name>
+    <message numerus="yes">
+        <source>%n guest(s)</source>
+        <translation>
+            <numerusform>%n convidado</numerusform>
+            <numerusform>%n convidados</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PersonRow</name>
+    <message>
+        <source>You</source>
+        <translation>Você</translation>
+    </message>
+    <message>
+        <source>Organizer</source>
+        <translation>Organizador</translation>
+    </message>
+</context>
+<context>
     <name>PhaseLine</name>
     <message>
         <source>of %1</source>
@@ -6738,6 +7782,21 @@
     <message>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>PickerButton</name>
+    <message>
+        <source>Account and calendar</source>
+        <translation>Conta e agenda</translation>
+    </message>
+    <message>
+        <source>Choose a calendar</source>
+        <translation>Escolha uma agenda</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Padrão</translation>
     </message>
 </context>
 <context>
@@ -7533,6 +8592,47 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>QuickChips</name>
+    <message>
+        <source>day</source>
+        <translation>dia</translation>
+    </message>
+    <message>
+        <source>time</source>
+        <translation>horário</translation>
+    </message>
+    <message>
+        <source>All day</source>
+        <translation>O dia todo</translation>
+    </message>
+    <message>
+        <source>default</source>
+        <translation>padrão</translation>
+    </message>
+</context>
+<context>
+    <name>QuickFooter</name>
+    <message>
+        <source>Add</source>
+        <translation>Adicionar</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Opções</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>QuickHint</name>
+    <message>
+        <source>Type a title, a day, a time and a place, in any order.</source>
+        <translation>Digite um título, um dia, um horário e um local, em qualquer ordem.</translation>
+    </message>
+</context>
+<context>
     <name>QuickLookController</name>
     <message>
         <source>No preview for this kind of file</source>
@@ -7613,6 +8713,13 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Choose</source>
         <translation>Escolher</translation>
+    </message>
+</context>
+<context>
+    <name>ReadOnlyTag</name>
+    <message>
+        <source>read only</source>
+        <translation>somente leitura</translation>
     </message>
 </context>
 <context>
@@ -7867,6 +8974,59 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>RecurringScopeSheet</name>
+    <message>
+        <source>Could not save right now.</source>
+        <translation>Não foi possível salvar agora.</translation>
+    </message>
+    <message>
+        <source>Change recurring event</source>
+        <translation>Alterar evento recorrente</translation>
+    </message>
+    <message>
+        <source>Notify guests?</source>
+        <translation>Avisar convidados?</translation>
+    </message>
+    <message>
+        <source>%1 repeats (%2). What does this edit change?</source>
+        <translation>%1 se repete (%2). O que esta edição altera?</translation>
+    </message>
+    <message numerus="yes">
+        <source>Send a Google email about the change to %n guest(s)?</source>
+        <translation>
+            <numerusform>Enviar um e-mail do Google sobre a alteração para %n convidado?</numerusform>
+            <numerusform>Enviar um e-mail do Google sobre a alteração para %n convidados?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Don&apos;t send</source>
+        <translation>Não enviar</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvar</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Enviar</translation>
+    </message>
+</context>
+<context>
+    <name>RefreshButton</name>
+    <message>
+        <source>Syncing calendar…</source>
+        <translation>Sincronizando agenda…</translation>
+    </message>
+    <message>
+        <source>Refresh calendar</source>
+        <translation>Atualizar agenda</translation>
+    </message>
+</context>
+<context>
     <name>RegionSection</name>
     <message>
         <source>Region</source>
@@ -8107,6 +9267,13 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>RowLead</name>
+    <message>
+        <source>all day</source>
+        <translation>o dia todo</translation>
+    </message>
+</context>
+<context>
     <name>RowMeta</name>
     <message>
         <source>invite</source>
@@ -8115,6 +9282,14 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>overlap</source>
         <translation>conflito</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>agora</translation>
+    </message>
+    <message>
+        <source>Focus</source>
+        <translation>Foco</translation>
     </message>
 </context>
 <context>
@@ -8146,6 +9321,32 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>RsvpAs</name>
+    <message>
+        <source>Reply as %1</source>
+        <translation>Responder como %1</translation>
+    </message>
+    <message>
+        <source>Replied as %1</source>
+        <translation>Respondido como %1</translation>
+    </message>
+    <message>
+        <source>More reply options</source>
+        <translation>Mais opções de resposta</translation>
+    </message>
+</context>
+<context>
+    <name>RsvpBar</name>
+    <message>
+        <source>Note for %1</source>
+        <translation>Observação para %1</translation>
+    </message>
+    <message>
+        <source>the organizer</source>
+        <translation>o organizador</translation>
+    </message>
+</context>
+<context>
     <name>RsvpBlock</name>
     <message>
         <source>Read only (ICS): reply in Google Calendar</source>
@@ -8170,6 +9371,51 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>No</source>
         <translation>Não</translation>
+    </message>
+</context>
+<context>
+    <name>RsvpBlocked</name>
+    <message>
+        <source>Reconnect %1 to reply.</source>
+        <translation>Reconecte %1 para responder.</translation>
+    </message>
+    <message>
+        <source>Read only (ICS): replying needs full access to %1.</source>
+        <translation>Somente leitura (ICS): para responder, é preciso acesso completo a %1.</translation>
+    </message>
+    <message>
+        <source>Reconnect</source>
+        <translation>Reconectar</translation>
+    </message>
+</context>
+<context>
+    <name>RsvpHead</name>
+    <message>
+        <source>Going?</source>
+        <translation>Você vai?</translation>
+    </message>
+    <message>
+        <source>Your answer</source>
+        <translation>Sua resposta</translation>
+    </message>
+    <message>
+        <source>More reply options</source>
+        <translation>Mais opções de resposta</translation>
+    </message>
+</context>
+<context>
+    <name>RsvpMenu</name>
+    <message>
+        <source>Edit note</source>
+        <translation>Editar observação</translation>
+    </message>
+    <message>
+        <source>Add note</source>
+        <translation>Adicionar observação</translation>
+    </message>
+    <message>
+        <source>Propose another time</source>
+        <translation>Propor outro horário</translation>
     </message>
 </context>
 <context>
@@ -8409,6 +9655,21 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>ScopeList</name>
+    <message>
+        <source>Only this event</source>
+        <translation>Só este evento</translation>
+    </message>
+    <message>
+        <source>This and following events</source>
+        <translation>Este e os próximos eventos</translation>
+    </message>
+    <message>
+        <source>All events</source>
+        <translation>Todos os eventos</translation>
+    </message>
+</context>
+<context>
     <name>ScreenColor</name>
     <message>
         <source>%1 copied</source>
@@ -8512,6 +9773,21 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
         <source>Random</source>
         <translation>Aleatório</translation>
     </message>
+    <message>
+        <source>Search events</source>
+        <translation>Buscar eventos</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s)</source>
+        <translation>
+            <numerusform>%n resultado</numerusform>
+            <numerusform>%n resultados</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Close search (Esc)</source>
+        <translation>Fechar busca (Esc)</translation>
+    </message>
 </context>
 <context>
     <name>SearchHints</name>
@@ -8541,6 +9817,33 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Search wallpapers</source>
         <translation>Buscar papéis de parede</translation>
+    </message>
+</context>
+<context>
+    <name>SearchList</name>
+    <message>
+        <source>Upcoming</source>
+        <translation>Próximos</translation>
+    </message>
+    <message>
+        <source>Past</source>
+        <translation>Anteriores</translation>
+    </message>
+    <message>
+        <source>Search every account</source>
+        <translation>Buscar em todas as contas</translation>
+    </message>
+    <message>
+        <source>Title, place, description or a guest&apos;s name.</source>
+        <translation>Título, local, descrição ou nome de um convidado.</translation>
+    </message>
+    <message>
+        <source>Nothing for &quot;%1&quot;</source>
+        <translation>Nada para “%1”</translation>
+    </message>
+    <message>
+        <source>Search covers the visible calendars, 2 weeks back and 6 ahead.</source>
+        <translation>A busca cobre as agendas visíveis, 2 semanas para trás e 6 para a frente.</translation>
     </message>
 </context>
 <context>
@@ -8626,6 +9929,17 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Not sent. %1</source>
         <translation>Não enviado. %1</translation>
+    </message>
+</context>
+<context>
+    <name>SentenceBox</name>
+    <message>
+        <source>New event, write it as you would say it</source>
+        <translation>Novo evento, escreva como você falaria</translation>
+    </message>
+    <message>
+        <source>Coffee with Joana Friday 9:30 for 30 min #personal with meet</source>
+        <translation>Café com a Joana sexta às 9:30 por 30 min #pessoal com meet</translation>
     </message>
 </context>
 <context>
@@ -8900,6 +10214,25 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>SidePane</name>
+    <message>
+        <source>Nothing found</source>
+        <translation>Nada encontrado</translation>
+    </message>
+    <message>
+        <source>No event selected</source>
+        <translation>Nenhum evento selecionado</translation>
+    </message>
+    <message>
+        <source>Try another word.</source>
+        <translation>Tente outra palavra.</translation>
+    </message>
+    <message>
+        <source>Pick an event to see its details.</source>
+        <translation>Escolha um evento para ver os detalhes.</translation>
+    </message>
+</context>
+<context>
     <name>Sidebar</name>
     <message>
         <source>Settings</source>
@@ -9061,6 +10394,60 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>StateChip</name>
+    <message>
+        <source>Connected</source>
+        <translation>Conectada</translation>
+    </message>
+    <message>
+        <source>Sign in again</source>
+        <translation>Entrar novamente</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>Bloqueada</translation>
+    </message>
+    <message>
+        <source>Read only (ICS)</source>
+        <translation>Somente leitura (ICS)</translation>
+    </message>
+    <message>
+        <source>Calendar off</source>
+        <translation>Agenda desativada</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
+</context>
+<context>
+    <name>StateLine</name>
+    <message>
+        <source>The admin blocked app access.</source>
+        <translation>O administrador bloqueou o acesso de apps.</translation>
+    </message>
+    <message>
+        <source>Access expired. Showing what was already saved.</source>
+        <translation>O acesso expirou. Mostrando o que já estava salvo.</translation>
+    </message>
+    <message>
+        <source>Secret address · updates every 15 min · no replies or new events</source>
+        <translation>Endereço secreto · atualiza a cada 15 min · sem respostas nem novos eventos</translation>
+    </message>
+    <message>
+        <source>Calendar is off in Online Accounts.</source>
+        <translation>A agenda está desativada em Contas online.</translation>
+    </message>
+    <message>
+        <source>Could not sync.</source>
+        <translation>Não foi possível sincronizar.</translation>
+    </message>
+    <message>
+        <source>See options</source>
+        <translation>Ver opções</translation>
+    </message>
+</context>
+<context>
     <name>StatusButtons</name>
     <message>
         <source>Network: %1</source>
@@ -9164,6 +10551,38 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>New folder</source>
         <translation>Nova pasta</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Editar</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Excluir</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Deselect</source>
+        <translation>Desmarcar</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Hoje</translation>
+    </message>
+    <message>
+        <source>Views</source>
+        <translation>Visões</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
     </message>
 </context>
 <context>
@@ -9290,6 +10709,13 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Subject</source>
         <translation>Assunto</translation>
+    </message>
+</context>
+<context>
+    <name>Suggestions</name>
+    <message>
+        <source>Invite by email</source>
+        <translation>Convidar por e-mail</translation>
     </message>
 </context>
 <context>
@@ -9794,6 +11220,17 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>TitleRow</name>
+    <message>
+        <source>Title</source>
+        <translation>Título</translation>
+    </message>
+    <message>
+        <source>Give the event a title</source>
+        <translation>Dê um título ao evento</translation>
+    </message>
+</context>
+<context>
     <name>ToolGlance</name>
     <message>
         <source>Screen tool</source>
@@ -9839,6 +11276,28 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Another screen tool is running</source>
         <translation>Outra ferramenta de tela está em uso</translation>
+    </message>
+</context>
+<context>
+    <name>Toolbar</name>
+    <message>
+        <source>New</source>
+        <translation>Novo</translation>
+    </message>
+</context>
+<context>
+    <name>ToolbarLeft</name>
+    <message>
+        <source>Previous (Alt+Left)</source>
+        <translation>Anterior (Alt+Esquerda)</translation>
+    </message>
+    <message>
+        <source>Next (Alt+Right)</source>
+        <translation>Próximo (Alt+Direita)</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Hoje</translation>
     </message>
 </context>
 <context>
@@ -9958,6 +11417,13 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>&lt;b&gt;%1&lt;/b&gt; has unsaved changes in %2</source>
         <translation>&lt;b&gt;%1&lt;/b&gt; tem alterações não salvas em %2</translation>
+    </message>
+</context>
+<context>
+    <name>UrlField</name>
+    <message>
+        <source>Paste the secret address here</source>
+        <translation>Cole o endereço secreto aqui</translation>
     </message>
 </context>
 <context>
@@ -10242,6 +11708,41 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>WaitingStep</name>
+    <message>
+        <source>Waiting for Online Accounts…</source>
+        <translation>Aguardando Contas online…</translation>
+    </message>
+    <message>
+        <source>Sign in to %1 (%2) again in the window that opened. The card comes back on its own when it works.</source>
+        <translation>Entre de novo em %1 (%2) na janela que abriu. O cartão volta sozinho quando funcionar.</translation>
+    </message>
+    <message>
+        <source>Add a Google account and leave Calendar on. Isla notices on its own when it shows up.</source>
+        <translation>Adicione uma conta Google e deixe a Agenda ativada. A Isla percebe sozinha quando ela aparecer.</translation>
+    </message>
+    <message>
+        <source>Pick Google in the list</source>
+        <translation>Escolha Google na lista</translation>
+    </message>
+    <message>
+        <source>Sign in with your account</source>
+        <translation>Faça login com sua conta</translation>
+    </message>
+    <message>
+        <source>Keep Calendar checked and allow</source>
+        <translation>Mantenha Agenda marcada e permita</translation>
+    </message>
+    <message>
+        <source>Open again</source>
+        <translation>Abrir de novo</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
     <name>WallhavenFooter</name>
     <message numerus="yes">
         <source>%n wallpaper(s)</source>
@@ -10483,6 +11984,14 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Only when I ask</source>
         <translation>Só quando eu pedir</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Fim</translation>
     </message>
 </context>
 <context>
@@ -10904,6 +12413,36 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>accounts</name>
+    <message>
+        <source>That is the public address: it only works if the calendar is public. Use the secret one.</source>
+        <translation>Esse é o endereço público: só funciona se a agenda for pública. Use o secreto.</translation>
+    </message>
+    <message>
+        <source>This does not look like a Google Calendar secret address (it starts with https://calendar.google.com and ends in /basic.ics).</source>
+        <translation>Isso não parece um endereço secreto do Google Agenda (ele começa com https://calendar.google.com e termina em /basic.ics).</translation>
+    </message>
+    <message>
+        <source>Hi! I use Isla, a Linux desktop app that reads my calendar through the GNOME Online Accounts sign in. Could you allow the app &quot;GNOME&quot; in API controls &gt; App access control for the account %1? It only needs the calendar.</source>
+        <translation>Olá! Eu uso a Isla, um app para desktop Linux que lê minha agenda pelo login das Contas online do GNOME. Você poderia liberar o app &quot;GNOME&quot; em Controles de API &gt; Controle de acesso a apps para a conta %1? Ele só precisa da agenda.</translation>
+    </message>
+    <message>
+        <source>just now</source>
+        <translation>agora mesmo</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>há %1 min</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n hour(s) ago</source>
+        <translation>
+            <numerusform>há %n hora</numerusform>
+            <numerusform>há %n horas</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>actions</name>
     <message>
         <source>No account connected</source>
@@ -11161,6 +12700,45 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>calendar-days</name>
+    <message>
+        <source>d MMM yyyy</source>
+        <translation>d &apos;de&apos; MMM &apos;de&apos; yyyy</translation>
+    </message>
+    <message>
+        <source>%1 to %2</source>
+        <translation>%1 a %2</translation>
+    </message>
+    <message>
+        <source>d MMM</source>
+        <translation>d &apos;de&apos; MMM</translation>
+    </message>
+    <message>
+        <source>dddd, MMMM d, yyyy</source>
+        <translation>dddd, d &apos;de&apos; MMMM &apos;de&apos; yyyy</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Hoje</translation>
+    </message>
+    <message>
+        <source>Tomorrow</source>
+        <translation>Amanhã</translation>
+    </message>
+    <message>
+        <source>Yesterday</source>
+        <translation>Ontem</translation>
+    </message>
+    <message>
+        <source>dddd, MMMM d</source>
+        <translation>dddd, d &apos;de&apos; MMMM</translation>
+    </message>
+    <message>
+        <source>From %1</source>
+        <translation>A partir de %1</translation>
+    </message>
+</context>
+<context>
     <name>clip</name>
     <message>
         <source>now</source>
@@ -11348,10 +12926,155 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>dates</name>
+    <message>
+        <source>Yes</source>
+        <translation>Sim</translation>
+    </message>
+    <message>
+        <source>Maybe</source>
+        <translation>Talvez</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Não</translation>
+    </message>
+    <message>
+        <source>No response</source>
+        <translation>Sem resposta</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1h %2m</source>
+        <translation>%1 h %2 min</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1 h</translation>
+    </message>
+    <message>
+        <source>All day</source>
+        <translation>O dia todo</translation>
+    </message>
+    <message>
+        <source>%1 to %2</source>
+        <translation>%1 às %2</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>agora</translation>
+    </message>
+    <message>
+        <source>in %1</source>
+        <translation>em %1</translation>
+    </message>
+    <message>
+        <source>%1 ago</source>
+        <translation>há %1</translation>
+    </message>
+    <message>
+        <source>dddd, MMMM d</source>
+        <translation>dddd, d &apos;de&apos; MMMM</translation>
+    </message>
+    <message>
+        <source>ddd, MMM d</source>
+        <translation>ddd, d &apos;de&apos; MMM</translation>
+    </message>
+    <message>
+        <source>MMMM yyyy</source>
+        <translation>MMMM &apos;de&apos; yyyy</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Hoje</translation>
+    </message>
+    <message>
+        <source>Tomorrow</source>
+        <translation>Amanhã</translation>
+    </message>
+    <message>
+        <source>Yesterday</source>
+        <translation>Ontem</translation>
+    </message>
+</context>
+<context>
     <name>days</name>
     <message>
         <source>ddd, d MMM yyyy</source>
         <translation>ddd, d MMM yyyy</translation>
+    </message>
+</context>
+<context>
+    <name>deleting</name>
+    <message>
+        <source>Event deleted · guests notified</source>
+        <translation>Evento excluído · convidados avisados</translation>
+    </message>
+    <message>
+        <source>Event deleted</source>
+        <translation>Evento excluído</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+</context>
+<context>
+    <name>detail-text</name>
+    <message>
+        <source> to %1</source>
+        <translation> até %1</translation>
+    </message>
+    <message>
+        <source> · all day</source>
+        <translation> · o dia todo</translation>
+    </message>
+    <message>
+        <source>now · ends %1</source>
+        <translation>agora · termina %1</translation>
+    </message>
+    <message>
+        <source>ended</source>
+        <translation>encerrado</translation>
+    </message>
+    <message>
+        <source>No reminder</source>
+        <translation>Sem lembrete</translation>
+    </message>
+    <message>
+        <source>Reminder %1 before</source>
+        <translation>Lembrete %1 antes</translation>
+    </message>
+    <message>
+        <source>Reminders %1 before</source>
+        <translation>Lembretes %1 antes</translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation> e </translation>
+    </message>
+    <message>
+        <source>%1 yes</source>
+        <translation>%1 sim</translation>
+    </message>
+    <message>
+        <source>%1 maybe</source>
+        <translation>%1 talvez</translation>
+    </message>
+    <message>
+        <source>%1 no</source>
+        <translation>%1 não</translation>
+    </message>
+    <message>
+        <source>%1 no reply</source>
+        <translation>%1 sem resposta</translation>
+    </message>
+    <message>
+        <source>someone</source>
+        <translation>alguém</translation>
     </message>
 </context>
 <context>
@@ -12806,6 +14529,13 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
 </context>
 <context>
+    <name>form-rows</name>
+    <message>
+        <source> (Mon to Fri)</source>
+        <translation> (seg a sex)</translation>
+    </message>
+</context>
+<context>
     <name>format</name>
     <message>
         <source>%1 of %2</source>
@@ -13137,6 +14867,93 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
 </context>
 <context>
+    <name>jump-calc</name>
+    <message>
+        <source>today</source>
+        <translation>hoje</translation>
+    </message>
+    <message>
+        <source>tomorrow</source>
+        <translation>amanhã</translation>
+    </message>
+    <message>
+        <source>yesterday</source>
+        <translation>ontem</translation>
+    </message>
+    <message numerus="yes">
+        <source>in %n week(s)</source>
+        <translation>
+            <numerusform>em %n semana</numerusform>
+            <numerusform>em %n semanas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>in %n month(s)</source>
+        <translation>
+            <numerusform>em %n mês</numerusform>
+            <numerusform>em %n meses</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>in %n year(s)</source>
+        <translation>
+            <numerusform>em %n ano</numerusform>
+            <numerusform>em %n anos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>in %n day(s)</source>
+        <translation>
+            <numerusform>em %n dia</numerusform>
+            <numerusform>em %n dias</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n week(s) ago</source>
+        <translation>
+            <numerusform>há %n semana</numerusform>
+            <numerusform>há %n semanas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n month(s) ago</source>
+        <translation>
+            <numerusform>há %n mês</numerusform>
+            <numerusform>há %n meses</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) ago</source>
+        <translation>
+            <numerusform>há %n dia</numerusform>
+            <numerusform>há %n dias</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>jump-parse</name>
+    <message>
+        <source>day after tomorrow</source>
+        <translation>depois de amanhã</translation>
+    </message>
+    <message>
+        <source>start of next week</source>
+        <translation>início da próxima semana</translation>
+    </message>
+    <message>
+        <source>start of next month</source>
+        <translation>início do próximo mês</translation>
+    </message>
+    <message>
+        <source>start of the month</source>
+        <translation>início do mês</translation>
+    </message>
+    <message>
+        <source>15, friday, %1, next week, +2 weeks</source>
+        <translation>15, sexta, %1, semana que vem, +2 semanas</translation>
+    </message>
+</context>
+<context>
     <name>lines</name>
     <message>
         <source>No file yet: create ~/.config/isla/palette.json (see docs/themes.md)</source>
@@ -13169,6 +14986,37 @@ Abra a pasta para revisar antes de executar.</translation>
     <message>
         <source>Generated from the wallpaper with matugen</source>
         <translation>Geradas do papel de parede com o matugen</translation>
+    </message>
+</context>
+<context>
+    <name>live-replies</name>
+    <message>
+        <source>Reply sent: No (%1)</source>
+        <translation>Resposta enviada: Não (%1)</translation>
+    </message>
+    <message>
+        <source>the organizer</source>
+        <translation>o organizador</translation>
+    </message>
+    <message>
+        <source>Running %1 min late</source>
+        <translation>Atraso de %1 min</translation>
+    </message>
+    <message>
+        <source>Told %1: running %2 min late</source>
+        <translation>%1 foi avisado: atraso de %2 min</translation>
+    </message>
+    <message>
+        <source>Reply sent: No to %1 (%2)</source>
+        <translation>Resposta enviada: Não para %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Staying in %1 · No to %2</source>
+        <translation>Ficando em %1 · Não para %2</translation>
+    </message>
+    <message>
+        <source>Switch set: %1 at %2</source>
+        <translation>Troca marcada: %1 às %2</translation>
     </message>
 </context>
 <context>
@@ -13601,6 +15449,26 @@ Abra a pasta para revisar antes de executar.</translation>
         <source>(no subject)</source>
         <translation>(sem assunto)</translation>
     </message>
+    <message>
+        <source>Someone</source>
+        <translation>Alguém</translation>
+    </message>
+    <message>
+        <source>%1 · %2 to %3 · %4 invited %5</source>
+        <translation>%1 · %2 às %3 · %4 convidou %5</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Open in Maps</source>
+        <translation>Abrir no Maps</translation>
+    </message>
+    <message>
+        <source>Snooze 10 min</source>
+        <translation>Adiar 10 min</translation>
+    </message>
 </context>
 <context>
     <name>packed-paths</name>
@@ -13679,6 +15547,13 @@ Abra a pasta para revisar antes de executar.</translation>
     <message>
         <source>Cancels by itself in %1 s.</source>
         <translation>Cancela sozinho em %1 s.</translation>
+    </message>
+</context>
+<context>
+    <name>panel-actions</name>
+    <message>
+        <source>New events go to %1</source>
+        <translation>Novos eventos vão para %1</translation>
     </message>
 </context>
 <context>
@@ -14192,6 +16067,41 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
 </context>
 <context>
+    <name>queries</name>
+    <message>
+        <source>Blue</source>
+        <translation>Azul</translation>
+    </message>
+    <message>
+        <source>Turquoise</source>
+        <translation>Turquesa</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Amarelo</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Laranja</translation>
+    </message>
+    <message>
+        <source>Tomato</source>
+        <translation>Tomate</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Rosa</translation>
+    </message>
+    <message>
+        <source>Lavender</source>
+        <translation>Lavanda</translation>
+    </message>
+</context>
+<context>
     <name>quick-actions</name>
     <message>
         <source>Return to island</source>
@@ -14247,6 +16157,53 @@ Abra a pasta para revisar antes de executar.</translation>
     <message>
         <source>%1, with system audio and mic</source>
         <translation>%1, com áudio do sistema e microfone</translation>
+    </message>
+</context>
+<context>
+    <name>repeat</name>
+    <message>
+        <source>No reminder</source>
+        <translation>Sem lembrete</translation>
+    </message>
+    <message>
+        <source>5 min before</source>
+        <translation>5 min antes</translation>
+    </message>
+    <message>
+        <source>10 min before</source>
+        <translation>10 min antes</translation>
+    </message>
+    <message>
+        <source>30 min before</source>
+        <translation>30 min antes</translation>
+    </message>
+    <message>
+        <source>1 hour before</source>
+        <translation>1 hora antes</translation>
+    </message>
+    <message>
+        <source>1 day before</source>
+        <translation>1 dia antes</translation>
+    </message>
+    <message>
+        <source>%1 before</source>
+        <translation>%1 antes</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <source>Every %1</source>
+        <translation>Semanal: %1</translation>
+    </message>
+    <message>
+        <source>Weekdays</source>
+        <translation>Dias úteis</translation>
+    </message>
+    <message>
+        <source>Does not repeat</source>
+        <translation>Não se repete</translation>
     </message>
 </context>
 <context>
@@ -14341,6 +16298,13 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
 </context>
 <context>
+    <name>saving</name>
+    <message>
+        <source>Could not save right now.</source>
+        <translation>Não foi possível salvar agora.</translation>
+    </message>
+</context>
+<context>
     <name>scan-choices</name>
     <message>
         <source>Color</source>
@@ -14360,6 +16324,21 @@ Abra a pasta para revisar antes de executar.</translation>
     <message>
         <source>The scan failed</source>
         <translation>A digitalização falhou</translation>
+    </message>
+</context>
+<context>
+    <name>search-marks</name>
+    <message>
+        <source>location</source>
+        <translation>local</translation>
+    </message>
+    <message>
+        <source>description</source>
+        <translation>descrição</translation>
+    </message>
+    <message>
+        <source>guests</source>
+        <translation>convidados</translation>
     </message>
 </context>
 <context>
@@ -14564,6 +16543,24 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
 </context>
 <context>
+    <name>shape</name>
+    <message>
+        <source>Work</source>
+        <translation>Trabalho</translation>
+    </message>
+    <message>
+        <source>Personal</source>
+        <translation>Pessoal</translation>
+    </message>
+</context>
+<context>
+    <name>shape-event</name>
+    <message>
+        <source>(No title)</source>
+        <translation>(Sem título)</translation>
+    </message>
+</context>
+<context>
     <name>sizes</name>
     <message>
         <source>Wide</source>
@@ -14574,6 +16571,62 @@ Abra a pasta para revisar antes de executar.</translation>
         <source>Large</source>
         <comment>widget size</comment>
         <translation>Grande</translation>
+    </message>
+</context>
+<context>
+    <name>status-line</name>
+    <message>
+        <source>No accounts</source>
+        <translation>Nenhuma conta</translation>
+    </message>
+    <message>
+        <source>Offline. Showing events synced at %1</source>
+        <translation>Sem conexão. Mostrando eventos sincronizados às %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>Syncing %n account(s)</source>
+        <translation>
+            <numerusform>Sincronizando %n conta</numerusform>
+            <numerusform>Sincronizando %n contas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Synced just now, %n account(s)</source>
+        <translation>
+            <numerusform>Sincronizado agora, %n conta</numerusform>
+            <numerusform>Sincronizado agora, %n contas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Synced %1 min ago, %n account(s)</source>
+        <translation>
+            <numerusform>Sincronizado há %1 min, %n conta</numerusform>
+            <numerusform>Sincronizado há %1 min, %n contas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 needs to sign in again</source>
+        <translation>%1 precisa entrar novamente</translation>
+    </message>
+    <message>
+        <source>%1 blocked by the administrator</source>
+        <translation>%1 bloqueada pelo administrador</translation>
+    </message>
+    <message>
+        <source>%1 read only (ICS)</source>
+        <translation>%1 somente leitura (ICS)</translation>
+    </message>
+    <message>
+        <source>Sign in</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>See options</source>
+        <translation>Ver opções</translation>
+    </message>
+    <message>
+        <source>· synced %1 min ago</source>
+        <translation>· sincronizado há %1 min</translation>
     </message>
 </context>
 <context>
@@ -14638,6 +16691,53 @@ Abra a pasta para revisar antes de executar.</translation>
     <message>
         <source>Workspace %1</source>
         <translation>Espaço de trabalho %1</translation>
+    </message>
+</context>
+<context>
+    <name>targets</name>
+    <message>
+        <source>reconnect</source>
+        <translation>reconectar</translation>
+    </message>
+    <message>
+        <source>blocked</source>
+        <translation>bloqueada</translation>
+    </message>
+    <message>
+        <source>read only</source>
+        <translation>somente leitura</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Padrão</translation>
+    </message>
+    <message>
+        <source>New events go to the default account.</source>
+        <translation>Novos eventos vão para a conta padrão.</translation>
+    </message>
+    <message>
+        <source>%1 is read only.</source>
+        <translation>%1 é somente leitura.</translation>
+    </message>
+    <message>
+        <source>%1 are read only.</source>
+        <translation>%1 são somente leitura.</translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation> e </translation>
+    </message>
+    <message>
+        <source>Free at this time</source>
+        <translation>Livre nesse horário</translation>
+    </message>
+    <message>
+        <source>Overlaps %1 (%2) and %3 more</source>
+        <translation>Conflita com %1 (%2) e mais %3</translation>
+    </message>
+    <message>
+        <source>Overlaps %1 (%2)</source>
+        <translation>Conflita com %1 (%2)</translation>
     </message>
 </context>
 <context>

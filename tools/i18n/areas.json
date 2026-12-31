@@ -3,6 +3,7 @@
     "shell/ShellIpcs.qml",
     "shell/annotate",
     "shell/appearance",
+    "shell/apps/calendar",
     "shell/apps/files",
     "shell/apps/mail/MailStore.qml",
     "shell/apps/mail/MailView.qml",

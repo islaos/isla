@@ -40,7 +40,7 @@ Item {
             clickable: false
             outline: true
             glyph: bar.ics ? G.rss : G.lock
-            text: bar.ics ? "Read only (ICS)" : "Read only"
+            text: bar.ics ? qsTr("Read only (ICS)") : qsTr("Read only")
         }
     }
     Row {
@@ -55,7 +55,7 @@ Item {
             dim: true
             glyph: G.pencil
             glyphSize: 15
-            label: "Edit (E)"
+            label: qsTr("Edit (E)")
             onClicked: bar.view.edit()
         }
         CircleButton {
@@ -64,7 +64,7 @@ Item {
             dim: true
             glyph: G.trash
             glyphSize: 15
-            label: "Delete (Del)"
+            label: qsTr("Delete (Del)")
             onClicked: bar.view.remove()
         }
         CircleButton {
@@ -74,7 +74,7 @@ Item {
             dim: true
             glyph: G.dots
             glyphSize: 15
-            label: "More actions"
+            label: qsTr("More actions")
             onClicked: bar.more(moreButton)
         }
         CircleButton {
@@ -83,7 +83,7 @@ Item {
             dim: true
             glyph: G.close
             glyphSize: 15
-            label: "Close (Esc)"
+            label: qsTr("Close (Esc)")
             onClicked: bar.view.closePane()
         }
     }

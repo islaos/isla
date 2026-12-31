@@ -11,17 +11,17 @@ Rectangle {
     readonly property string label: {
         switch (accountState) {
         case "ok":
-            return "Connected";
+            return qsTr("Connected");
         case "reauth":
-            return "Sign in again";
+            return qsTr("Sign in again");
         case "blocked":
-            return "Blocked";
+            return qsTr("Blocked");
         case "ics":
-            return "Read only (ICS)";
+            return qsTr("Read only (ICS)");
         case "calendarOff":
-            return "Calendar off";
+            return qsTr("Calendar off");
         default:
-            return "Error";
+            return qsTr("Error");
         }
     }
 

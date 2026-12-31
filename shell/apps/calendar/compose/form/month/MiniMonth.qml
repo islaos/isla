@@ -51,7 +51,7 @@ Rectangle {
                 diameter: 28
                 dim: true
                 glyph: G.chevronLeft
-                label: "Previous month"
+                label: qsTr("Previous month")
                 onClicked: month.shown = new Date(month.shown.getFullYear(), month.shown.getMonth() - 1, 1)
             }
             Text {
@@ -69,7 +69,7 @@ Rectangle {
                 diameter: 28
                 dim: true
                 glyph: G.chevronRight
-                label: "Next month"
+                label: qsTr("Next month")
                 onClicked: month.shown = new Date(month.shown.getFullYear(), month.shown.getMonth() + 1, 1)
             }
         }
@@ -88,7 +88,7 @@ Rectangle {
                     height: 22
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    text: Qt.locale().dayName((index + month.first) % 7, Locale.NarrowFormat)
+                    text: Dates.dayLetter((index + month.first) % 7)
                     font.family: Theme.font
                     font.pointSize: Theme.pt(10.5)
                     color: Theme.inkFaint

@@ -15,7 +15,7 @@ Item {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "Further ahead:"
+            text: qsTr("Further ahead:")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
@@ -27,7 +27,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "to go to a date"
+            text: qsTr("to go to a date")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint

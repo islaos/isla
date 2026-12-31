@@ -51,7 +51,7 @@ Rectangle {
                 width: join.x - x - 8
                 height: 28
                 verticalAlignment: Text.AlignVCenter
-                text: "Google Meet"
+                text: "Google Meet" // i18n: not text
                 elide: Text.ElideRight
                 font.family: Theme.font
                 font.pointSize: Theme.pt(13.5)
@@ -67,7 +67,7 @@ Rectangle {
                 small: true
                 accent: true
                 glyph: G.video
-                text: "Join"
+                text: qsTr("Join")
                 onClicked: CalendarStore.join(block.event.id)
             }
             Row {
@@ -96,7 +96,7 @@ Rectangle {
                     dim: true
                     glyph: G.copy
                     glyphSize: 13
-                    label: "Copy link"
+                    label: qsTr("Copy link")
                     onClicked: CalendarStore.copyLink(block.event.id)
                 }
             }
@@ -114,7 +114,7 @@ Rectangle {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: block.event.meetSource === "location" ? "link found in the location" : "link found in the description"
+                text: block.event.meetSource === "location" ? qsTr("link found in the location") : qsTr("link found in the description")
                 font.family: Theme.font
                 font.pointSize: Theme.pt(11.5)
                 color: Theme.inkFaint

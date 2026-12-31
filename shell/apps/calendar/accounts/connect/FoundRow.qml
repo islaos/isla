@@ -79,7 +79,7 @@ Rectangle {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: row.calendarOff ? "Calendar is off in Online Accounts" : Rules.kindLabel(row.account)
+                text: row.calendarOff ? qsTr("Calendar is off in Online Accounts") : Rules.kindLabel(row.account)
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: row.calendarOff ? Theme.danger : Theme.inkFaint
@@ -103,7 +103,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             visible: !row.calendarOff
             checked: row.picked
-            label: "Show " + row.account.email + " in Isla"
+            label: qsTr("Show %1 in Isla").arg(row.account.email)
             onToggled: on => row.toggled(on)
         }
         ActionButton {
@@ -111,7 +111,7 @@ Rectangle {
 
             visible: row.calendarOff
             small: true
-            text: "Turn on"
+            text: qsTr("Turn on")
             onClicked: row.enable()
         }
     }

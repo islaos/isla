@@ -8,6 +8,8 @@ import { test } from "node:test";
 // Sources that mean the same thing, gender included, in every file that shares them.
 const same = [
   "PasswordField|Password|",
+  "RowMeta|invite|",
+  "RowMeta|overlap|",
   "actions|Turn off|",
   "actions|Turn on|",
   "words|Can't be played|",

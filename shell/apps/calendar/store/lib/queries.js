@@ -102,14 +102,14 @@ function guests(rawEvents) {
 
 // The calendar colours the pickers offer: { color, name }.
 const palette = [
-    ["#5fb4f0", "Blue"],
-    ["#4fd1c5", "Turquoise"],
-    ["#5ccf8f", "Green"],
-    ["#e8c547", "Yellow"],
-    ["#f6a04d", "Orange"],
-    ["#ef7d7d", "Tomato"],
-    ["#f08ec0", "Pink"],
-    ["#c08ef0", "Lavender"],
+    ["#5fb4f0", QT_TR_NOOP("Blue")],
+    ["#4fd1c5", QT_TR_NOOP("Turquoise")],
+    ["#5ccf8f", QT_TR_NOOP("Green")],
+    ["#e8c547", QT_TR_NOOP("Yellow")],
+    ["#f6a04d", QT_TR_NOOP("Orange")],
+    ["#ef7d7d", QT_TR_NOOP("Tomato")],
+    ["#f08ec0", QT_TR_NOOP("Pink")],
+    ["#c08ef0", QT_TR_NOOP("Lavender")],
 ].map(([color, name]) => ({
     color: color,
     name: name,

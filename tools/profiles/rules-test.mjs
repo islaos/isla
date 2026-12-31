@@ -1,8 +1,7 @@
 // Tests shell/services/profiles/{rules,game-rules}.js: what a profile captures, the order and the skips of its writes, and which profile the running games ask for.
 //
-// Usage: node --test tools/profiles/rules-test.mjs (the flake check
-// profile-rules runs it). It loads the files as QML would, `.pragma library`
-// files of plain functions.
+// Usage: node --test tools/profiles/rules-test.mjs. It loads the files as
+// QML would, `.pragma library` files of plain functions.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";

@@ -19,6 +19,9 @@ Item {
     property real from: 0
     property real to: 100
     property bool stepped: false
+    // Where the slider starts, and the word shown for 0.
+    property int sliderAt: 170
+    property string zeroWord
     property bool present: true
     property bool focused: false
     readonly property bool dragging: slider.pressed
@@ -69,7 +72,7 @@ Item {
 
     Text {
         x: row.glyph !== "" ? 48 : 12
-        width: 166 - x
+        width: row.sliderAt - 4 - x
         anchors.verticalCenter: parent.verticalCenter
         elide: Text.ElideRight
         text: row.title
@@ -84,7 +87,7 @@ Item {
     Slider {
         id: slider
 
-        x: 170
+        x: row.sliderAt
         width: row.width - x - 68
         anchors.verticalCenter: parent.verticalCenter
         wheels: false
@@ -99,7 +102,9 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 12
         anchors.verticalCenter: parent.verticalCenter
-        text: (travel.follow ? row.value : Math.round(row.from + travel.value * (row.to - row.from))) + row.suffix
+        readonly property int now: travel.follow ? row.value : Math.round(row.from + travel.value * (row.to - row.from))
+
+        text: now === 0 && row.zeroWord !== "" ? row.zeroWord : now + row.suffix
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.features: {

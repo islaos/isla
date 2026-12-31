@@ -26,8 +26,10 @@ import qs.wallpaper
 import qs.workshop
 
 Scope {
-    // The shell's language, from the start (services/i18n).
-    Component.onCompleted: I18n.start()
+    // The shell's language (services/i18n). shell.qml creates this object last
+    // and QML evaluates the newest bindings first, so the texts are in before
+    // anything asks for one.
+    readonly property string language: I18n.code
 
     // The power mode's own IPC target, `isla-power`.
     PowerIpc {}

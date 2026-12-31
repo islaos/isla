@@ -221,6 +221,7 @@ ShellRoot {
         windows: islands
     }
 
-    // The other IPC targets (isla-power, isla-night, isla-system, ...).
+    // The other IPC targets (isla-power, isla-night, isla-system, ...) and the
+    // language. Keep it last (ShellIpcs.qml).
     ShellIpcs {}
 }

@@ -1426,7 +1426,7 @@ C = {"id": "reportRate", "kind": "choice", "value": "hz1000", "choices": [..],
 |---|---|---|---|
 |`onboardProfile`|toggle|0x8100|true: the profile in the mouse's memory rules|
 |`dpi`|range|0x2202, 0x2201|a value between two of the sensor's goes to the nearest|
-|`reportRate`|choice|0x8061, 0x8060|`hz125` to `hz8000`, those the device lists|
+|`reportRate`|choice|0x8061, 0x8060|`hz125` to `hz8000`, those the device lists; the rate of the connection in use, cable or receiver|
 |`actuationLeft`, `actuationRight`|range|0x1b0c|analog buttons only, the device's maxima|
 |`rapidTriggerLeft`, `rapidTriggerRight`|range|0x1b0c|from 1|
 |`hapticsLeft`, `hapticsRight`|range|0x1b0c|0 is off|

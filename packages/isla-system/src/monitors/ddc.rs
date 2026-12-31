@@ -64,12 +64,13 @@ pub fn get(link: &mut dyn Link, code: &[u8]) -> Option<Reading> {
     (0..TRIES).find_map(|_| ask(link, code)).flatten()
 }
 
-/// Writes until the value reads back; false when it never does.
-pub fn set(link: &mut dyn Link, code: &[u8], value: u16) -> bool {
-    (0..TRIES).any(|_| {
+/// Writes until the value reads back, and returns that reading; None when it
+/// never does.
+pub fn set(link: &mut dyn Link, code: &[u8], value: u16) -> Option<Reading> {
+    (0..TRIES).find_map(|_| {
         link.pause(REST);
         let sent = link.send(&frame(SET, code, &value.to_be_bytes())).is_ok();
         link.pause(ANSWER);
-        sent && get(link, code).is_some_and(|reading| reading.value == value)
+        get(link, code).filter(|reading| sent && reading.value == value)
     })
 }

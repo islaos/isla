@@ -2,9 +2,11 @@
 
 mod controls;
 mod ddc;
+mod desk;
 mod fake;
 mod link;
 mod queue;
+mod session;
 mod sysfs;
 mod table;
 
@@ -13,11 +15,12 @@ mod tests;
 
 use std::sync::LazyLock;
 
-use serde_json::{Value, json};
+use serde_json::json;
 
 use crate::proto::Req;
 use crate::sandbox;
 use queue::Queues;
+use session::Action;
 use table::Control;
 
 /// Linux numbers its i2c buses from 0; no machine has more than this.
@@ -28,28 +31,39 @@ static QUEUES: LazyLock<Queues> = LazyLock::new(|| Queues::new(sandbox::owned())
 
 /// Handles the `monitor*` commands; anything else comes back.
 pub fn handle(req: Req) -> Result<(), Req> {
-    match req.cmd.as_str() {
-        "monitorRead" => push(req, None),
-        "monitorSet" => match change(&req) {
-            Ok(change) => push(req, Some(change)),
-            Err(message) => req.fail("invalid", message),
-        },
+    let action = match req.cmd.as_str() {
+        "monitorRead" => read(&req),
+        "monitorSet" => change(&req),
         _ => return Err(req),
+    };
+    match action {
+        Ok(action) => push(req, action),
+        Err(message) => req.fail("invalid", message),
     }
     Ok(())
 }
 
-fn push(req: Req, change: Option<(&'static Control, Value)>) {
+fn push(req: Req, action: Action) {
     match req.u64("bus").filter(|bus| *bus <= LAST_BUS) {
-        Some(bus) => QUEUES.push(bus, queue::Job { req, change }),
+        Some(bus) => QUEUES.push(bus, queue::Job { req, action }),
         None => req.fail("invalid", "bus: not an i2c bus number"),
     }
 }
 
+fn named(req: &Req) -> Result<&'static Control, &'static str> {
+    req.str("control").and_then(table::find).ok_or("control: unknown")
+}
+
+/// `monitorRead` reads every control unless it names one.
+fn read(req: &Req) -> Result<Action, &'static str> {
+    let only = req.get("control").map(|_| named(req)).transpose()?;
+    Ok(Action::Read(only))
+}
+
 /// The control and value of a `monitorSet`; the value is checked against
 /// the monitor's own maximum later.
-fn change(req: &Req) -> Result<(&'static Control, Value), &'static str> {
-    let control = req.str("control").and_then(table::find).ok_or("control: unknown")?;
+fn change(req: &Req) -> Result<Action, &'static str> {
+    let control = named(req)?;
     let value = req.get("value").ok_or("value: missing")?;
-    Ok((control, json!(value)))
+    Ok(Action::Write(control, json!(value)))
 }

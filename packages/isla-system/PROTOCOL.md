@@ -1202,8 +1202,10 @@ Each screen's own settings over DDC/CI, on `/dev/i2c-N` at address `0x37`
 ```
 {"id": 1, "cmd": "monitorRead", "bus": 21}
     reply {"controls": [C]}
-{"id": 2, "cmd": "monitorSet", "bus": 21, "control": "overdrive", "value": "weak"}
-    reply {"controls": [C]}   all of them, read again: one write can move others
+{"id": 2, "cmd": "monitorRead", "bus": 21, "control": "brightness"}
+    reply {"controls": [C]}   that one alone, [] when it is not answered
+{"id": 3, "cmd": "monitorSet", "bus": 21, "control": "overdrive", "value": "weak"}
+    reply {"controls": [C]}   the one written, as it read back; merge by id
     error invalid | notFound | failed
 ```
 
@@ -1228,6 +1230,11 @@ A control `C` is one of
 | `crosshair` | toggle | | `F8E15A` | AOC |
 | `frameCounter` | choice | `off`, `topRight`, `bottomRight`, `bottomLeft`, `topLeft` | `F8E15B` | AOC |
 
+- A full read takes a moment (up to 14 controls), so a `monitorSet` answers
+  with only the control written. It reads and answers every control again
+  when the write can have moved others: `gameMode`, `colorPreset` or a gain,
+  or any write while a game mode was on before it (a game mode set on the
+  monitor's own menu since the last read is not noticed).
 - Only these codes are ever written: never the input, power or a reset.
 - A control the monitor does not answer is left out, so a screen without
   DDC/CI gives `[]`. A choice whose current value has no word here has
@@ -1245,7 +1252,8 @@ A control `C` is one of
 - Each bus has its own thread: one operation at a time, in the order they
   came.
 - Inside a sandbox every bus is an in-memory fake AOC monitor with all the
-  controls; no i2c device is opened.
+  controls; no i2c device is opened. Its knobs and call log are the fake
+  ddcutil's ([docs/sandbox.md](../../docs/sandbox.md)).
 
 ## NixOS switch
 

@@ -15,7 +15,8 @@ pub struct Mouse {
     pub noise: bool,
     pub onboard: u8,
     pub dpi: u16,
-    pub rate: u8,
+    /// On the cable, then through the receiver.
+    pub rate: [u8; 2],
     pub buttons: [[u8; 4]; 2],
     pub writes: usize,
 }
@@ -23,7 +24,7 @@ pub struct Mouse {
 impl Default for Mouse {
     fn default() -> Mouse {
         let buttons = [[0, 8, 5, 4], [1, 8, 5, 4]];
-        Mouse { asleep: false, noise: false, onboard: 1, dpi: 1600, rate: 3, buttons, writes: 0 }
+        Mouse { asleep: false, noise: false, onboard: 1, dpi: 1600, rate: [2, 3], buttons, writes: 0 }
     }
 }
 
@@ -51,7 +52,7 @@ impl Mouse {
             (0x2202, 1) => vec![0, 5, 3],
             (0x2202, 5) => vec![0, high, low, 6, 0x40, high, low, 6, 0x40, 2],
             (0x8061, 1) => vec![0, 0x7f],
-            (0x8061, 2) => vec![self.rate],
+            (0x8061, 2) => vec![self.rate[usize::from(p[0])]],
             (0x1b0c, 0) => vec![0, 2, 0x28, 0x14, 0x14, 1],
             (0x1b0c, 2) => self.buttons[usize::from(p[0])].to_vec(),
             (BATTERY, 1) => vec![35, 4, 0],
@@ -64,7 +65,7 @@ impl Mouse {
         match (FEATURES.get(usize::from(index)), function) {
             (Some(0x8100), 1) => self.onboard = p[0],
             (Some(0x2202), 6) => self.dpi = u16::from_be_bytes([p[1], p[2]]),
-            (Some(0x8061), 3) => self.rate = p[0],
+            (Some(0x8061), 3) => self.rate[1] = p[0],
             (Some(0x1b0c), 1) => {
                 self.buttons[usize::from(p[0])] = [p[0], p[1], p[2], p[3]];
             }

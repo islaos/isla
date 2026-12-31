@@ -56,6 +56,10 @@ pub trait Wire: Send {
     fn request(&self, index: u8, function: u8, params: &[u8]) -> Option<Vec<u8>>;
     fn read(&self, frame: &[u8], index: u8, function: u8) -> Read;
     fn notice(&self, frame: &[u8]) -> Option<Notice>;
+    /// Reached through a receiver, not its own cable.
+    fn wireless(&self) -> bool {
+        false
+    }
 }
 
 pub struct Session<'a> {

@@ -3,6 +3,8 @@
 use super::{Fail, Notice, Read, SOFTWARE_ID, Wire};
 
 const LONG: usize = 20;
+/// The device index of a mouse on its own cable.
+const CABLE: u8 = 0xff;
 /// HID++ 1.0 errors that mean nobody is at that device index.
 const ABSENT: [u8; 2] = [0x08, 0x09];
 
@@ -51,5 +53,9 @@ impl Wire for Hidpp {
             }
             _ => None,
         }
+    }
+
+    fn wireless(&self) -> bool {
+        self.device != CABLE
     }
 }

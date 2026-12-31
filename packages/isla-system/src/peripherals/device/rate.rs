@@ -1,4 +1,6 @@
 //! Report rate: ExtendedAdjustableReportRate (0x8061) or ReportRate (0x8060).
+//! 0x8061 keeps one rate for the cable (0) and one for the receiver (1), and
+//! a write sets the one in use.
 
 use serde_json::Value;
 
@@ -19,14 +21,19 @@ struct Rate {
     codes: Vec<(u8, &'static str)>,
 }
 
+fn connection(session: &Session) -> u8 {
+    session.wire.wireless().into()
+}
+
 pub fn find(session: &mut Session, onboard: Option<u8>) -> Result<Option<Box<dyn Part>>, Fail> {
     let (found, extended) = match session.feature(0x8061)? {
         Some(found) => (Some(found), true),
         None => (session.feature(0x8060)?, false),
     };
     let Some(found) = found else { return Ok(None) };
+    let on = connection(session);
     let codes: Vec<(u8, &str)> = if extended {
-        let flags = u16::from_be_bytes(session.get(found.index, 1, &[])?);
+        let flags = u16::from_be_bytes(session.get(found.index, 1, &[on])?);
         (0u8..).zip(EXTENDED).filter(|(at, _)| flags & (1 << at) != 0).collect()
     } else {
         let [flags] = session.get(found.index, 0, &[])?;
@@ -38,7 +45,12 @@ pub fn find(session: &mut Session, onboard: Option<u8>) -> Result<Option<Box<dyn
 
 impl Part for Rate {
     fn read(&self, session: &mut Session) -> Result<Vec<Control>, Fail> {
-        let [code] = session.get(self.index, if self.extended { 2 } else { 1 }, &[])?;
+        let on = connection(session);
+        let [code] = if self.extended {
+            session.get(self.index, 2, &[on])?
+        } else {
+            session.get(self.index, 1, &[])?
+        };
         let Some(&(_, value)) = self.codes.iter().find(|(c, _)| *c == code) else { return Ok(vec![]) };
         let choices = self.codes.iter().map(|(_, name)| name.to_string()).collect();
         let mut control = Control::new("reportRate", Kind::Choice { value: value.to_string(), choices });

@@ -100,6 +100,7 @@
   "control.displayLinks.resolutionScaleRefreshRateArrangement": "Resolution, scale, refresh rate, arrangement",
   "control.displayLinks.turnOffMonitors": "Turn off monitors",
   "control.displayLinks.wallpaperAndTheme": "Wallpaper and theme",
+  "control.displayPage.allMonitors": "All monitors",
   "control.displayPage.controlCenter": "Control center",
   "control.displayPage.display": "Display",
   "control.displayPage.nMonitorS": {
@@ -166,6 +167,8 @@
   "control.loadingBar.connecting": "Connecting",
   "control.modeGroup.powerMode": "Power mode",
   "control.modeHint.thisMonitorReportsOnlyIts": "This monitor reports only %1. Its connection lost its details: turn the monitor off and on, or reconnect its cable.",
+  "control.monitorBox.main": "%1, main",
+  "@control.monitorBox.main": "%1 is a port name (DP-1); main means the main monitor.",
   "control.monitorRows.refreshRate": "Refresh rate",
   "control.monitorRows.refreshRate2": "%1 refresh rate",
   "control.monitorRows.resolution": "Resolution",

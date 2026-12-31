@@ -14,16 +14,13 @@ import qs.services.state
 // the keys, its line saying why. Until a monitor's level is read its
 // slider is faded and takes no pointer (0% is a real level, so an unread
 // one never shows or writes as 0); the keys step it once the read lands. While the first detect runs, the loading
-// bar stands where the sliders will be; without ddcutil the group says so.
+// bar stands where the sliders will be; without ddcutil or isla-system the group says so.
 // Keyboard stops: one per answering monitor's slider.
 Group {
     id: group
 
     // The hub keys' focused stop, -1 for none.
     property int focusIndex: -1
-    // A lost monitor's hint under its row; off in the Settings app, whose
-    // Displays says it with its resolution.
-    property bool lostHint: true
 
     readonly property var monitors: Screens.list.map(s => ({
                 screen: s,
@@ -47,7 +44,7 @@ Group {
     // A lost monitor's row and hint while the monitors' rows are not up
     // (the first detect, or no ddcutil): the hint never waits on DDC/CI.
     Repeater {
-        model: group.lostHint && !(Ddc.ready && !Ddc.missing) ? Screens.list.filter(s => s.lost !== "") : []
+        model: !(Ddc.ready && !Ddc.missing) ? Screens.list.filter(s => s.lost !== "") : []
 
         delegate: Column {
             id: alone
@@ -89,7 +86,7 @@ Group {
         bottomPadding: 12
         wrapMode: Text.WordWrap
         lineHeight: 1.5
-        text: qsTrId("control.brightnessGroup.brightnessNeedsDdcutilWhichDid")
+        text: Ddc.helperLost ? qsTrId("display.levelsGroup.brightnessDoesNotAnswer") : qsTrId("control.brightnessGroup.brightnessNeedsDdcutilWhichDid")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -114,7 +111,7 @@ Group {
             }
 
             ModeHint {
-                visible: group.lostHint && entry.modelData.screen.lost !== ""
+                visible: entry.modelData.screen.lost !== ""
                 mode: entry.modelData.screen.lost
             }
 

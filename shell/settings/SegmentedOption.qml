@@ -15,12 +15,15 @@ Item {
     required property int index
     property bool on: false
     property bool available: true
+    property int pad: 12
+    // A width the control gives (0: its own).
+    property real share: 0
     readonly property string glyph: option.modelData[2] ?? ""
 
     signal picked(var value)
 
     // Sized for the bold label, so choosing never moves the others.
-    width: Math.ceil(bold.advanceWidth) + 24 + (option.glyph !== "" ? 24 : 0)
+    width: share > 0 ? share : Math.ceil(bold.advanceWidth) + 2 * pad + (option.glyph !== "" ? 24 : 0)
     height: 28
 
     Accessible.role: Accessible.PageTab

@@ -99,6 +99,7 @@
   "control.displayLinks.resolutionScaleRefreshRateArrangement": "Resolução, escala, taxa de atualização, disposição",
   "control.displayLinks.turnOffMonitors": "Desligar monitores",
   "control.displayLinks.wallpaperAndTheme": "Papel de parede e tema",
+  "control.displayPage.allMonitors": "Todos os monitores",
   "control.displayPage.controlCenter": "Central de controle",
   "control.displayPage.display": "Tela",
   "control.displayPage.nMonitorS": {
@@ -164,6 +165,7 @@
   "control.loadingBar.connecting": "Conectando",
   "control.modeGroup.powerMode": "Modo de energia",
   "control.modeHint.thisMonitorReportsOnlyIts": "Este monitor só informa %1. A conexão perdeu os detalhes: desligue e ligue o monitor ou reconecte o cabo.",
+  "control.monitorBox.main": "%1, principal",
   "control.monitorRows.refreshRate": "Taxa de atualização",
   "control.monitorRows.refreshRate2": "Taxa de atualização de %1",
   "control.monitorRows.resolution": "Resolução",

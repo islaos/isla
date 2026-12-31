@@ -45,7 +45,15 @@ Group {
         return true;
     }
 
+    // The Settings app's "All monitors" above the group.
+    property string heading
+
     ring: NightLight.active ? Theme.warningTint : "transparent"
+
+    Caption {
+        visible: text !== ""
+        text: group.heading
+    }
 
     SwitchRow {
         glyph: Theme.glyph.sunThermometer

@@ -8,10 +8,13 @@ To add a quick toggle, write its file in `tiles/` and list it in `ControlTiles.q
 
 <!-- pages:start -->
 
+## Modules
+
+- [`display/`](display/README.md): The Control center's Display page, and what the Settings app's Displays adds to it for each monitor.
+
 ## Small folders
 
 - `bluetooth/`: The Bluetooth page: the adapter, paired devices and the scan for others.
-- `display/`: The Display page (brightness, night light) and what Settings adds for monitors.
 - `forms/`: The API key form that web services share.
 - `host/`: Which pages exist by name, and loading the one on screen.
 - `inuse/`: The front page's rows for apps using the microphone, a camera or the screen.

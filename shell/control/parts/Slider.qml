@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // A Control center slider: a 6 px track, the ink progress and a 16 px thumb; drag, click, wheel or the arrows (through its row) move it.
 import QtQuick
 import qs.services.state
@@ -13,12 +15,17 @@ Item {
     property bool focused: false
     property string label
 
+    // A stepped slider: `steps` equal stops, marked by dots under the track.
+    property int steps: 0
+
     signal moved(real value)
 
     readonly property real shown: drag.pressed ? drag.at : Math.max(0, Math.min(1, value))
+    readonly property bool pressed: drag.pressed
+    readonly property real stride: steps > 0 ? 1 / steps : 0.05
 
     function step(dir) {
-        moved(Math.max(0, Math.min(1, Math.round((Math.min(1, value) + 0.05 * dir) * 20) / 20)));
+        moved(Math.max(0, Math.min(1, Math.round(Math.min(1, value) / stride + dir) * stride)));
     }
 
     implicitHeight: 24
@@ -44,6 +51,20 @@ Item {
             radius: parent.radius
             visible: slider.shown > 0
             color: Theme.ink
+        }
+    }
+
+    Repeater {
+        model: slider.steps > 0 ? slider.steps + 1 : 0
+
+        delegate: Rectangle {
+            required property int index
+
+            x: track.x + track.width * index / slider.steps - 1.5
+            y: slider.height - 4
+            width: 3
+            height: 3
+            color: Theme.inkFaint
         }
     }
 
@@ -78,7 +99,8 @@ Item {
         property real at: 0
 
         function follow() {
-            at = Math.max(0, Math.min(1, (mouseX - track.x) / track.width));
+            const to = Math.max(0, Math.min(1, (mouseX - track.x) / track.width));
+            at = slider.steps > 0 ? Math.round(to / slider.stride) * slider.stride : to;
             slider.moved(at);
         }
 

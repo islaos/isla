@@ -4,7 +4,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.panel.hub
 import qs.services.state
-import qs.ui
 
 // Kit "SegmentedControl": padding 4, radius 18; items 28 high, padding 0
 // 12, radius 14, 12 px; track `well` with a `chipEdge` hairline; the chosen
@@ -25,6 +24,9 @@ Rectangle {
     property string label
     property bool focused: false
     property bool available: true
+    // The options share the width the owner gives; `tight` pads them 8.
+    property bool fill: false
+    property bool tight: false
 
     signal picked(var value)
 
@@ -73,42 +75,11 @@ Rectangle {
         cornerRadius: seg.radius
     }
 
-    // The thumb: one raised pill under the chosen label, sliding on the
-    // slide spring so the choice is seen to move.
-    Spring {
-        id: thumbX
-
-        target: seg.chosenX
-        follow: !seg.ready
-        response: 0.36
-        dampingFraction: 0.8
-    }
-    Spring {
-        id: thumbW
-
-        target: seg.chosenW
-        follow: !seg.ready
-        response: 0.36
-        dampingFraction: 0.8
-    }
-    Rectangle {
-        x: 4 + thumbX.value
-        y: 5
-        width: thumbW.value
-        height: 28
-        radius: 14
-        visible: seg.at >= 0
-        color: Theme.shadow
-        opacity: Theme.dark ? 0 : 1
-    }
-    Rectangle {
-        x: 4 + thumbX.value
-        y: 4
-        width: thumbW.value
-        height: 28
-        radius: 14
-        visible: seg.at >= 0
-        color: Theme.overlay
+    SegmentedThumb {
+        chosenX: seg.chosenX
+        chosenW: seg.chosenW
+        ready: seg.ready
+        shown: seg.at >= 0
     }
 
     Row {
@@ -124,20 +95,25 @@ Rectangle {
                 id: option
 
                 on: option.index === seg.at
+                pad: seg.tight ? 8 : 12
+                share: seg.fill ? (seg.width - 8) / seg.options.length : 0
                 available: seg.available
                 onPicked: value => seg.picked(value)
 
                 Binding {
                     target: seg
                     property: "chosenX"
+                    // A delegate that goes must not put an older value back.
                     value: option.x
                     when: option.on
+                    restoreMode: Binding.RestoreNone
                 }
                 Binding {
                     target: seg
                     property: "chosenW"
                     value: option.width
                     when: option.on
+                    restoreMode: Binding.RestoreNone
                 }
             }
         }

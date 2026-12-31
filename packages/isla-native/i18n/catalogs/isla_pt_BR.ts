@@ -306,6 +306,117 @@
     </message>
 </context>
 <context>
+    <name>Annotate</name>
+    <message>
+        <source>Screenshot captured</source>
+        <translation>Captura de tela feita</translation>
+    </message>
+    <message>
+        <source>Annotated screenshot</source>
+        <translation>Captura de tela anotada</translation>
+    </message>
+    <message>
+        <source>The screenshot was not saved</source>
+        <translation>A captura de tela não foi salva</translation>
+    </message>
+</context>
+<context>
+    <name>AnnotateToolbar</name>
+    <message>
+        <source>Pen</source>
+        <translation>Caneta</translation>
+    </message>
+    <message>
+        <source>Highlighter</source>
+        <translation>Marca-texto</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Seta</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation>Retângulo</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Texto</translation>
+    </message>
+    <message>
+        <source>Pixelate</source>
+        <translation>Pixelar</translation>
+    </message>
+    <message>
+        <source>Eraser</source>
+        <translation>Borracha</translation>
+    </message>
+    <message>
+        <source>Coral</source>
+        <translation>Coral</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Azul</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Branco</translation>
+    </message>
+    <message>
+        <source>Annotate the screen</source>
+        <translation>Anotar na tela</translation>
+    </message>
+    <message>
+        <source>Freeze the screen</source>
+        <translation>Congelar a tela</translation>
+    </message>
+    <message>
+        <source>Crop</source>
+        <translation>Cortar</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+</context>
+<context>
+    <name>AnnotateView</name>
+    <message>
+        <source>Annotate is unavailable</source>
+        <translation>A anotação não está disponível</translation>
+    </message>
+</context>
+<context>
+    <name>AppButton</name>
+    <message>
+        <source>Open %1</source>
+        <translation>Abrir %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation>
+            <numerusform>%n não lida</numerusform>
+            <numerusform>%n não lidas</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>AppMarks</name>
     <message>
         <source>Apps</source>
@@ -326,6 +437,29 @@
         <source>Open</source>
         <comment>open the selected result</comment>
         <translation>Abrir</translation>
+    </message>
+</context>
+<context>
+    <name>AppRows</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>New window</source>
+        <translation>Nova janela</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Recarregar</translation>
+    </message>
+    <message>
+        <source>Unpin from the hub</source>
+        <translation>Desafixar do painel</translation>
+    </message>
+    <message>
+        <source>Quit %1</source>
+        <translation>Encerrar %1</translation>
     </message>
 </context>
 <context>
@@ -1158,10 +1292,147 @@
     </message>
 </context>
 <context>
+    <name>CaptureAudio</name>
+    <message>
+        <source>No sound</source>
+        <translation>Sem som</translation>
+    </message>
+    <message>
+        <source>Microphone</source>
+        <translation>Microfone</translation>
+    </message>
+    <message>
+        <source>System audio</source>
+        <translation>Áudio do sistema</translation>
+    </message>
+    <message>
+        <source>System audio and mic</source>
+        <translation>Áudio do sistema e microfone</translation>
+    </message>
+</context>
+<context>
+    <name>CaptureBar</name>
+    <message>
+        <source>Capture</source>
+        <translation>Captura</translation>
+    </message>
+    <message>
+        <source>Screenshot</source>
+        <translation>Captura de tela</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>Gravar</translation>
+    </message>
+    <message>
+        <source>Area</source>
+        <translation>Área</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Janela</translation>
+    </message>
+    <message>
+        <source>Monitor</source>
+        <translation>Monitor</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>Região</translation>
+    </message>
+    <message>
+        <source>Annotate the screen</source>
+        <translation>Anotar na tela</translation>
+    </message>
+    <message>
+        <source>Pick a color</source>
+        <translation>Selecionar uma cor</translation>
+    </message>
+    <message>
+        <source>Text from a region</source>
+        <translation>Texto de uma região</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Opções</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
     <name>CaptureItems</name>
     <message>
         <source>Set in the Nix configuration</source>
         <translation>Definido na configuração do Nix</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Áudio</translation>
+    </message>
+    <message>
+        <source>No sound</source>
+        <translation>Sem som</translation>
+    </message>
+    <message>
+        <source>Microphone</source>
+        <translation>Microfone</translation>
+    </message>
+    <message>
+        <source>System audio</source>
+        <translation>Áudio do sistema</translation>
+    </message>
+    <message>
+        <source>System audio and microphone</source>
+        <translation>Áudio do sistema e microfone</translation>
+    </message>
+    <message>
+        <source>System audio is what the speakers play.</source>
+        <translation>O áudio do sistema é o que os alto-falantes tocam.</translation>
+    </message>
+    <message>
+        <source>The record keys use this too.</source>
+        <translation>Os atalhos de gravação também usam isto.</translation>
+    </message>
+    <message>
+        <source>Show the pointer</source>
+        <translation>Mostrar o ponteiro</translation>
+    </message>
+    <message>
+        <source>Save to %1</source>
+        <translation>Salvar em %1</translation>
+    </message>
+    <message>
+        <source>Last: %1</source>
+        <translation>Última: %1</translation>
+    </message>
+    <message>
+        <source>Delay</source>
+        <translation>Atraso</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>3 seconds</source>
+        <translation>3 segundos</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 segundos</translation>
+    </message>
+</context>
+<context>
+    <name>CaptureRecord</name>
+    <message>
+        <source>Stop recording</source>
+        <translation>Parar gravação</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>Gravar</translation>
     </message>
 </context>
 <context>
@@ -1244,6 +1515,13 @@
     <message>
         <source>Remove %1</source>
         <translation>Remover %1</translation>
+    </message>
+</context>
+<context>
+    <name>CellLabel</name>
+    <message>
+        <source>Workspace %1</source>
+        <translation>Espaço de trabalho %1</translation>
     </message>
 </context>
 <context>
@@ -1371,6 +1649,24 @@
     <message>
         <source>Delete</source>
         <translation>Excluir</translation>
+    </message>
+</context>
+<context>
+    <name>Clock</name>
+    <message>
+        <source>dddd, MMMM d</source>
+        <translation>dddd, d &apos;de&apos; MMMM</translation>
+    </message>
+</context>
+<context>
+    <name>CodeField</name>
+    <message>
+        <source>Code</source>
+        <translation>Código</translation>
+    </message>
+    <message>
+        <source>Pairing code</source>
+        <translation>Código de pareamento</translation>
     </message>
 </context>
 <context>
@@ -1606,6 +1902,36 @@
     </message>
 </context>
 <context>
+    <name>CountdownButtons</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>CountdownRow</name>
+    <message>
+        <source>Recording in %1</source>
+        <translation>Gravando em %1</translation>
+    </message>
+    <message>
+        <source>Text in %1</source>
+        <translation>Texto em %1</translation>
+    </message>
+    <message>
+        <source>Screenshot in %1</source>
+        <translation>Captura em %1</translation>
+    </message>
+    <message>
+        <source>%1 seconds</source>
+        <translation>%1 segundos</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
     <name>CountryPicker</name>
     <message>
         <source>No country matches</source>
@@ -1625,6 +1951,29 @@
     <message>
         <source>Connecting</source>
         <translation>Conectando</translation>
+    </message>
+</context>
+<context>
+    <name>CropBar</name>
+    <message>
+        <source>Crop</source>
+        <translation>Cortar</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>Proporção</translation>
+    </message>
+    <message>
+        <source>Free</source>
+        <translation>Livre</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Aplicar</translation>
     </message>
 </context>
 <context>
@@ -1725,6 +2074,21 @@
     <message>
         <source>New message</source>
         <translation>Nova mensagem</translation>
+    </message>
+</context>
+<context>
+    <name>DemoOsdView</name>
+    <message>
+        <source>Demo mode</source>
+        <translation>Modo demonstração</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ativado</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desativado</translation>
     </message>
 </context>
 <context>
@@ -3223,6 +3587,61 @@
     </message>
 </context>
 <context>
+    <name>GreeterChip</name>
+    <message>
+        <source>Keyboard layout %1</source>
+        <translation>Layout do teclado %1</translation>
+    </message>
+</context>
+<context>
+    <name>GreeterFooter</name>
+    <message>
+        <source>Power</source>
+        <translation>Energia</translation>
+    </message>
+    <message>
+        <source>Opens the power menu</source>
+        <translation>Abre o menu de energia</translation>
+    </message>
+</context>
+<context>
+    <name>GreeterForm</name>
+    <message>
+        <source>Sign in</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Signing in</source>
+        <translation>Entrando</translation>
+    </message>
+</context>
+<context>
+    <name>GreeterMenu</name>
+    <message>
+        <source>Sleep</source>
+        <translation>Suspender</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Reiniciar</translation>
+    </message>
+    <message>
+        <source>Shut down</source>
+        <translation>Desligar</translation>
+    </message>
+</context>
+<context>
+    <name>GreeterWho</name>
+    <message>
+        <source>%1, switch account</source>
+        <translation>%1, trocar de conta</translation>
+    </message>
+    <message>
+        <source>Signing in as %1</source>
+        <translation>Entrando como %1</translation>
+    </message>
+</context>
+<context>
     <name>GridSkeleton</name>
     <message>
         <source>Searching</source>
@@ -3395,10 +3814,50 @@
     </message>
 </context>
 <context>
+    <name>HubLive</name>
+    <message numerus="yes">
+        <source>%n more in the pill</source>
+        <translation>
+            <numerusform>mais %n na pílula</numerusform>
+            <numerusform>mais %n na pílula</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>HubMenu</name>
+    <message>
+        <source>Notification</source>
+        <translation>Notificação</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Unmute %1</source>
+        <translation>Reativar o som de %1</translation>
+    </message>
+    <message>
+        <source>Mute %1 for an hour</source>
+        <translation>Silenciar %1 por uma hora</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dispensar</translation>
+    </message>
+</context>
+<context>
     <name>I18n</name>
     <message>
         <source>System</source>
         <translation>Sistema</translation>
+    </message>
+</context>
+<context>
+    <name>IdentityRow</name>
+    <message>
+        <source>Authenticate as</source>
+        <translation>Autenticar como</translation>
     </message>
 </context>
 <context>
@@ -3559,6 +4018,21 @@
     <message>
         <source>Set in the Nix configuration</source>
         <translation>Definido na configuração do Nix</translation>
+    </message>
+</context>
+<context>
+    <name>InkOutput</name>
+    <message>
+        <source>the screen could not be copied</source>
+        <translation>não foi possível copiar a tela</translation>
+    </message>
+    <message>
+        <source>the image was empty</source>
+        <translation>a imagem estava vazia</translation>
+    </message>
+    <message>
+        <source>the drawing could not be grabbed</source>
+        <translation>não foi possível capturar o desenho</translation>
     </message>
 </context>
 <context>
@@ -4135,6 +4609,17 @@
     </message>
 </context>
 <context>
+    <name>LikeHeart</name>
+    <message>
+        <source>Remove from Liked Songs</source>
+        <translation>Remover das Músicas Curtidas</translation>
+    </message>
+    <message>
+        <source>Save to Liked Songs</source>
+        <translation>Salvar nas Músicas Curtidas</translation>
+    </message>
+</context>
+<context>
     <name>LimitChoice</name>
     <message>
         <source>Off</source>
@@ -4345,6 +4830,47 @@
     </message>
 </context>
 <context>
+    <name>LiveCard</name>
+    <message>
+        <source>Welcome to islaOS</source>
+        <translation>Boas-vindas ao islaOS</translation>
+    </message>
+    <message>
+        <source>Install it on this computer, or try it first. Nothing is written to your disks until you start the installer and confirm.</source>
+        <translation>Instale neste computador ou experimente antes. Nada é gravado nos seus discos até você abrir o instalador e confirmar.</translation>
+    </message>
+    <message>
+        <source>After Try islaOS, Install islaOS stays at the bottom right of the screen.</source>
+        <translation>Depois de Experimentar o islaOS, o botão Instalar o islaOS fica no canto inferior direito da tela.</translation>
+    </message>
+    <message>
+        <source>Try islaOS</source>
+        <translation>Experimentar o islaOS</translation>
+    </message>
+    <message>
+        <source>Install islaOS</source>
+        <translation>Instalar o islaOS</translation>
+    </message>
+</context>
+<context>
+    <name>LiveChip</name>
+    <message>
+        <source>Night light, %1 K, open</source>
+        <translation>Luz noturna, %1 K, abrir</translation>
+    </message>
+    <message>
+        <source>%1, open</source>
+        <translation>%1, abrir</translation>
+    </message>
+</context>
+<context>
+    <name>LiveInstallButton</name>
+    <message>
+        <source>Install islaOS</source>
+        <translation>Instalar o islaOS</translation>
+    </message>
+</context>
+<context>
     <name>LiveMeeting</name>
     <message>
         <source>in room</source>
@@ -4413,6 +4939,40 @@
     </message>
 </context>
 <context>
+    <name>LockCountdown</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>LockFactsFile</name>
+    <message>
+        <source>%1, rain from %2</source>
+        <translation>%1, chuva a partir das %2</translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <comment>temperature, weather condition</comment>
+        <translation>%1, %2</translation>
+    </message>
+</context>
+<context>
+    <name>LockFooter</name>
+    <message>
+        <source>Sleep</source>
+        <translation>Suspender</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Reiniciar</translation>
+    </message>
+    <message>
+        <source>Shut down</source>
+        <translation>Desligar</translation>
+    </message>
+</context>
+<context>
     <name>LockIdlePage</name>
     <message>
         <source>Never</source>
@@ -4473,6 +5033,13 @@
     <message>
         <source>Preview the lock screen</source>
         <translation>Pré-visualizar a tela de bloqueio</translation>
+    </message>
+</context>
+<context>
+    <name>LockPower</name>
+    <message>
+        <source>logind refused</source>
+        <translation>o logind recusou</translation>
     </message>
 </context>
 <context>
@@ -4739,6 +5306,32 @@
     </message>
 </context>
 <context>
+    <name>MediaGroup</name>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próxima</translation>
+    </message>
+</context>
+<context>
+    <name>MediaSeekBar</name>
+    <message>
+        <source>Playback position</source>
+        <translation>Posição da reprodução</translation>
+    </message>
+</context>
+<context>
     <name>MediaSmall</name>
     <message>
         <source>Pause</source>
@@ -4765,6 +5358,25 @@
     <message>
         <source>Now playing</source>
         <translation>Tocando agora</translation>
+    </message>
+</context>
+<context>
+    <name>MediaTransport</name>
+    <message>
+        <source>Previous track</source>
+        <translation>Faixa anterior</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Next track</source>
+        <translation>Próxima faixa</translation>
     </message>
 </context>
 <context>
@@ -4925,6 +5537,17 @@
     <message>
         <source>Mute microphone</source>
         <translation>Silenciar microfone</translation>
+    </message>
+</context>
+<context>
+    <name>MicOsdView</name>
+    <message>
+        <source>No microphone</source>
+        <translation>Nenhum microfone</translation>
+    </message>
+    <message>
+        <source>Microphone muted</source>
+        <translation>Microfone silenciado</translation>
     </message>
 </context>
 <context>
@@ -5791,6 +6414,37 @@
     </message>
 </context>
 <context>
+    <name>OverviewHead</name>
+    <message>
+        <source>Workspaces</source>
+        <translation>Espaços de trabalho</translation>
+    </message>
+    <message>
+        <source>Drag a window onto a workspace to move it.</source>
+        <translation>Arraste uma janela até um espaço de trabalho para movê-la.</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <extracomment>The arrow keys, on a keycap.</extracomment>
+        <translation>Setas</translation>
+    </message>
+    <message>
+        <source>move</source>
+        <extracomment>After the arrow keys: what they do.</extracomment>
+        <translation>mover</translation>
+    </message>
+    <message>
+        <source>go</source>
+        <extracomment>After the Enter key: it goes to the selected workspace.</extracomment>
+        <translation>ir</translation>
+    </message>
+    <message>
+        <source>close</source>
+        <extracomment>After the Esc key: what it does.</extracomment>
+        <translation>fechar</translation>
+    </message>
+</context>
+<context>
     <name>PageNotifier</name>
     <message>
         <source>Open</source>
@@ -5814,6 +6468,50 @@
     <message>
         <source>Use page numbers like 1-3, 5</source>
         <translation>Use números de página como 1-3, 5</translation>
+    </message>
+</context>
+<context>
+    <name>PairingBody</name>
+    <message>
+        <source>6 digits</source>
+        <translation>6 dígitos</translation>
+    </message>
+    <message>
+        <source>PIN</source>
+        <translation>PIN</translation>
+    </message>
+</context>
+<context>
+    <name>PairingButtons</name>
+    <message>
+        <source>Accept</source>
+        <translation>Aceitar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Recusar</translation>
+    </message>
+</context>
+<context>
+    <name>PairingCode</name>
+    <message>
+        <source>Code %1</source>
+        <translation>Código %1</translation>
+    </message>
+</context>
+<context>
+    <name>PairingFoot</name>
+    <message>
+        <source>Declines by itself in %1 s.</source>
+        <translation>Recusa sozinho em %1 s.</translation>
+    </message>
+    <message>
+        <source>Click the card to answer with the keyboard.</source>
+        <translation>Clique no cartão para responder pelo teclado.</translation>
     </message>
 </context>
 <context>
@@ -5867,6 +6565,14 @@
     <message>
         <source>Show password</source>
         <translation>Mostrar senha</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>Desbloquear</translation>
+    </message>
+    <message>
+        <source>Unlocking</source>
+        <translation>Desbloqueando</translation>
     </message>
 </context>
 <context>
@@ -6349,6 +7055,84 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>A plugin runs inside the shell with your rights. Permissions are what it says it does, not a limit: enable only plugins you trust.</source>
         <translation>Um plugin roda dentro do shell com os seus privilégios. As permissões são o que ele declara fazer, não um limite: ative só plugins em que você confia.</translation>
+    </message>
+</context>
+<context>
+    <name>Polkit</name>
+    <message>
+        <source>Action</source>
+        <translation>Ação</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programa</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconhecido</translation>
+    </message>
+    <message>
+        <source>Process</source>
+        <translation>Processo</translation>
+    </message>
+    <message>
+        <source>Identity</source>
+        <translation>Identidade</translation>
+    </message>
+</context>
+<context>
+    <name>PolkitAnswers</name>
+    <message>
+        <source>Type your password to allow it.</source>
+        <translation>Digite sua senha para permitir.</translation>
+    </message>
+    <message>
+        <source>Could not check the password. Try again.</source>
+        <translation>Não foi possível verificar a senha. Tente de novo.</translation>
+    </message>
+</context>
+<context>
+    <name>PolkitButtons</name>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Authenticate</source>
+        <translation>Autenticar</translation>
+    </message>
+    <message>
+        <source>Checking</source>
+        <translation>Verificando</translation>
+    </message>
+</context>
+<context>
+    <name>PolkitCard</name>
+    <message>
+        <source>Authentication</source>
+        <translation>Autenticação</translation>
+    </message>
+</context>
+<context>
+    <name>PolkitDetails</name>
+    <message>
+        <source>Details</source>
+        <translation>Detalhes</translation>
+    </message>
+</context>
+<context>
+    <name>PolkitInput</name>
+    <message>
+        <source>Hide password</source>
+        <translation>Ocultar senha</translation>
+    </message>
+    <message>
+        <source>Show password</source>
+        <translation>Mostrar senha</translation>
     </message>
 </context>
 <context>
@@ -7083,6 +7867,21 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>RegionSection</name>
+    <message>
+        <source>Region</source>
+        <translation>Região</translation>
+    </message>
+    <message>
+        <source>Select a region</source>
+        <translation>Selecionar uma região</translation>
+    </message>
+    <message>
+        <source>Drag over any screen</source>
+        <translation>Arraste sobre qualquer tela</translation>
+    </message>
+</context>
+<context>
     <name>ReplyButtons</name>
     <message>
         <source>Reply</source>
@@ -7800,6 +8599,17 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>Selection</name>
+    <message>
+        <source>Click a window</source>
+        <translation>Clique em uma janela</translation>
+    </message>
+    <message>
+        <source>Drag a region or click for the whole screen</source>
+        <translation>Arraste uma região ou clique para a tela inteira</translation>
+    </message>
+</context>
+<context>
     <name>SendRow</name>
     <message>
         <source>Sending</source>
@@ -7816,6 +8626,13 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Not sent. %1</source>
         <translation>Não enviado. %1</translation>
+    </message>
+</context>
+<context>
+    <name>Session</name>
+    <message>
+        <source>isla-system is not running.</source>
+        <translation>O isla-system não está em execução.</translation>
     </message>
 </context>
 <context>
@@ -7922,6 +8739,47 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>ShareFoot</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <extracomment>Verb, on the button that starts sharing the screen.</extracomment>
+        <translation>Compartilhar</translation>
+    </message>
+</context>
+<context>
+    <name>ShareHeading</name>
+    <message>
+        <source>Share your screen</source>
+        <translation>Compartilhe sua tela</translation>
+    </message>
+</context>
+<context>
+    <name>SharePicker</name>
+    <message>
+        <source>Pick what the app may show: a screen, a window or a region.</source>
+        <translation>Escolha o que o app pode mostrar: uma tela, uma janela ou uma região.</translation>
+    </message>
+    <message>
+        <source>Slack wants to show it in the huddle in #%1.</source>
+        <translation>O Slack quer mostrar no huddle em #%1.</translation>
+    </message>
+</context>
+<context>
+    <name>SharePickerView</name>
+    <message>
+        <source>Screens</source>
+        <translation>Telas</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Janelas</translation>
+    </message>
+</context>
+<context>
     <name>ShelfActions</name>
     <message>
         <source>Move %1 here</source>
@@ -7997,6 +8855,25 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Remove from shelf</source>
         <translation>Remover da prateleira</translation>
+    </message>
+</context>
+<context>
+    <name>ShotNotice</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Editar</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Pasta</translation>
+    </message>
+    <message>
+        <source>Copied, and saved to %1</source>
+        <translation>Copiada e salva em %1</translation>
     </message>
 </context>
 <context>
@@ -8181,6 +9058,17 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Add star</source>
         <translation>Adicionar estrela</translation>
+    </message>
+</context>
+<context>
+    <name>StatusButtons</name>
+    <message>
+        <source>Network: %1</source>
+        <translation>Rede: %1</translation>
+    </message>
+    <message>
+        <source>Volume %1</source>
+        <translation>Volume %1</translation>
     </message>
 </context>
 <context>
@@ -8484,6 +9372,24 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>SwitcherHead</name>
+    <message>
+        <source>next</source>
+        <extracomment>After the Tab key: it selects the next window.</extracomment>
+        <translation>próxima</translation>
+    </message>
+    <message>
+        <source>back</source>
+        <extracomment>After Shift+Tab: it selects the window before.</extracomment>
+        <translation>anterior</translation>
+    </message>
+    <message>
+        <source>cancel. Release Alt to switch.</source>
+        <extracomment>After the Esc key.</extracomment>
+        <translation>cancelar. Solte Alt para trocar.</translation>
+    </message>
+</context>
+<context>
     <name>SystemCard</name>
     <message>
         <source>System</source>
@@ -8536,6 +9442,26 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Offline</source>
         <translation>Sem conexão</translation>
+    </message>
+    <message>
+        <source>No output</source>
+        <translation>Sem saída</translation>
+    </message>
+    <message>
+        <source>Muted</source>
+        <translation>Mudo</translation>
+    </message>
+    <message>
+        <source>No microphone</source>
+        <translation>Nenhum microfone</translation>
+    </message>
+    <message>
+        <source>Bluetooth off</source>
+        <translation>Bluetooth desativado</translation>
+    </message>
+    <message>
+        <source>Bluetooth on</source>
+        <translation>Bluetooth ativado</translation>
     </message>
 </context>
 <context>
@@ -8614,6 +9540,13 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>This file is not text</source>
         <translation>Este arquivo não é de texto</translation>
+    </message>
+</context>
+<context>
+    <name>TextEntry</name>
+    <message>
+        <source>Text</source>
+        <translation>Texto</translation>
     </message>
 </context>
 <context>
@@ -8982,10 +9915,49 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>TrayMoreButton</name>
+    <message numerus="yes">
+        <source>%n more tray app(s)</source>
+        <translation>
+            <numerusform>mais %n app na bandeja</numerusform>
+            <numerusform>mais %n apps na bandeja</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>TrayRow</name>
+    <message>
+        <source>No tray apps running</source>
+        <translation>Bandeja vazia</translation>
+    </message>
+</context>
+<context>
+    <name>TrayRows</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>App menu</source>
+        <translation>Menu do app</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Encerrar</translation>
+    </message>
+</context>
+<context>
     <name>TrayStatus</name>
     <message>
         <source>Nothing here</source>
         <translation>Nada aqui</translation>
+    </message>
+</context>
+<context>
+    <name>UnsavedRow</name>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; has unsaved changes in %2</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; tem alterações não salvas em %2</translation>
     </message>
 </context>
 <context>
@@ -9177,6 +10149,13 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     <message>
         <source>Volume</source>
         <translation>Volume</translation>
+    </message>
+</context>
+<context>
+    <name>VolumeOsdView</name>
+    <message>
+        <source>Muted</source>
+        <translation>Mudo</translation>
     </message>
 </context>
 <context>
@@ -10304,6 +11283,57 @@ Abre a página de login do Google no navegador. Depois a conta aparece aqui como
     </message>
 </context>
 <context>
+    <name>countdown</name>
+    <message>
+        <source>Log out in %1 s</source>
+        <translation>Encerrando a sessão em %1 s</translation>
+    </message>
+    <message>
+        <source>Log out now</source>
+        <translation>Encerrar agora</translation>
+    </message>
+    <message>
+        <source>Could not log out: %1</source>
+        <translation>Não foi possível encerrar a sessão: %1</translation>
+    </message>
+    <message>
+        <source>Your apps close and Hyprland exits.</source>
+        <translation>Seus apps serão fechados e o Hyprland será encerrado.</translation>
+    </message>
+    <message>
+        <source>Restart in %1 s</source>
+        <translation>Reiniciando em %1 s</translation>
+    </message>
+    <message>
+        <source>Restart now</source>
+        <translation>Reiniciar agora</translation>
+    </message>
+    <message>
+        <source>Could not restart: %1</source>
+        <translation>Não foi possível reiniciar: %1</translation>
+    </message>
+    <message>
+        <source>Your apps close and the computer starts again.</source>
+        <translation>Seus apps serão fechados e o computador vai reiniciar.</translation>
+    </message>
+    <message>
+        <source>Shut down in %1 s</source>
+        <translation>Desligando em %1 s</translation>
+    </message>
+    <message>
+        <source>Shut down now</source>
+        <translation>Desligar agora</translation>
+    </message>
+    <message>
+        <source>Could not shut down: %1</source>
+        <translation>Não foi possível desligar: %1</translation>
+    </message>
+    <message>
+        <source>Your apps close and the computer turns off.</source>
+        <translation>Seus apps serão fechados e o computador vai desligar.</translation>
+    </message>
+</context>
+<context>
     <name>country-rank</name>
     <message>
         <source>Fastest server</source>
@@ -10613,6 +11643,89 @@ Abra a pasta para revisar antes de executar.</translation>
     <message>
         <source>Last run %1.</source>
         <translation>Última execução: %1.</translation>
+    </message>
+</context>
+<context>
+    <name>fakes</name>
+    <message>
+        <source>The new onboarding screens are up in #design, can you take a look before the review?</source>
+        <translation>As novas telas de boas-vindas estão no #design, consegue dar uma olhada antes da revisão?</translation>
+    </message>
+    <message>
+        <source>Lucas Prado: Shipped the icon refresh, thanks everyone!</source>
+        <translation>Lucas Prado: Os novos ícones estão no ar, valeu, pessoal!</translation>
+    </message>
+    <message>
+        <source>Lunch at 12:30? I&apos;m buying.</source>
+        <translation>Almoço às 12:30? É por minha conta.</translation>
+    </message>
+    <message>
+        <source>Are we still on for dinner on Friday? I booked a table for 8.</source>
+        <translation>O jantar de sexta continua de pé? Reservei uma mesa para 8.</translation>
+    </message>
+    <message>
+        <source>Beach trip</source>
+        <translation>Viagem para a praia</translation>
+    </message>
+    <message>
+        <source>Rafael Lima: Who&apos;s bringing the speaker?</source>
+        <translation>Rafael Lima: Quem vai levar a caixa de som?</translation>
+    </message>
+    <message>
+        <source>Landing in 20 min, see you at arrivals!</source>
+        <translation>Pouso em 20 min, te vejo no desembarque!</translation>
+    </message>
+    <message>
+        <source>Starting in 10, grab your gear!</source>
+        <translation>Começa em 10, peguem os equipamentos!</translation>
+    </message>
+    <message>
+        <source>Did you see the patch notes? The new map looks huge.</source>
+        <translation>Você viu as notas da atualização? O novo mapa parece enorme.</translation>
+    </message>
+    <message>
+        <source>Sent you the photos from the trip, check the shared album.</source>
+        <translation>Mandei as fotos da viagem, olha o álbum compartilhado.</translation>
+    </message>
+    <message>
+        <source>Book club</source>
+        <translation>Clube do livro</translation>
+    </message>
+    <message>
+        <source>Ana Souza: Next pick is up, vote by Sunday!</source>
+        <translation>Ana Souza: A próxima escolha saiu, votem até domingo!</translation>
+    </message>
+    <message>
+        <source>Daily standup</source>
+        <translation>Reunião diária</translation>
+    </message>
+    <message>
+        <source>In 10 min, Room 2</source>
+        <translation>Em 10 min, Sala 2</translation>
+    </message>
+    <message>
+        <source>Design review</source>
+        <translation>Revisão de design</translation>
+    </message>
+    <message>
+        <source>In 5 min, with Ana Souza and 3 others</source>
+        <translation>Em 5 min, com Ana Souza e mais 3</translation>
+    </message>
+    <message>
+        <source>Updates installed</source>
+        <translation>Atualizações instaladas</translation>
+    </message>
+    <message>
+        <source>Everything is up to date. Restart when you are ready.</source>
+        <translation>Está tudo atualizado. Reinicie quando quiser.</translation>
+    </message>
+    <message>
+        <source>Backup finished</source>
+        <translation>Backup concluído</translation>
+    </message>
+    <message>
+        <source>248 photos copied to the cloud.</source>
+        <translation>248 fotos copiadas para a nuvem.</translation>
     </message>
 </context>
 <context>
@@ -12506,6 +13619,69 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
 </context>
 <context>
+    <name>pairing</name>
+    <message>
+        <source>Pair with %1?</source>
+        <translation>Parear com %1?</translation>
+    </message>
+    <message>
+        <source>Pair with %1</source>
+        <translation>Parear com %1</translation>
+    </message>
+    <message>
+        <source>Check that it shows the same code. If you did not start this, decline.</source>
+        <translation>Confira se ele mostra o mesmo código. Se não foi você que iniciou, recuse.</translation>
+    </message>
+    <message>
+        <source>It asks to pair without a code.</source>
+        <translation>Ele pede para parear sem código.</translation>
+    </message>
+    <message>
+        <source>Allow %1 to connect?</source>
+        <translation>Permitir que %1 se conecte?</translation>
+    </message>
+    <message>
+        <source>It asks to use %2.</source>
+        <translation>Ele pede para usar %2.</translation>
+    </message>
+    <message>
+        <source>Type the PIN %1 shows.</source>
+        <translation>Digite o PIN que %1 mostrar.</translation>
+    </message>
+    <message>
+        <source>Type the 6 digit code %1 shows.</source>
+        <translation>Digite o código de 6 dígitos que %1 mostrar.</translation>
+    </message>
+    <message>
+        <source>Type this code on %1, then press Enter on it.</source>
+        <translation>Digite este código em %1 e pressione Enter nele.</translation>
+    </message>
+    <message>
+        <source>Type this PIN on %1, then press Enter on it.</source>
+        <translation>Digite este PIN em %1 e pressione Enter nele.</translation>
+    </message>
+    <message>
+        <source>It asks to pair.</source>
+        <translation>Ele pede para parear.</translation>
+    </message>
+    <message>
+        <source>Pair</source>
+        <translation>Parear</translation>
+    </message>
+    <message>
+        <source>Accept</source>
+        <translation>Aceitar</translation>
+    </message>
+    <message>
+        <source>Declines by itself in %1 s.</source>
+        <translation>Recusa sozinho em %1 s.</translation>
+    </message>
+    <message>
+        <source>Cancels by itself in %1 s.</source>
+        <translation>Cancela sozinho em %1 s.</translation>
+    </message>
+</context>
+<context>
     <name>people</name>
     <message numerus="yes">
         <source>%n accepted</source>
@@ -12624,6 +13800,57 @@ Abra a pasta para revisar antes de executar.</translation>
     <message>
         <source>Scanner</source>
         <translation>Scanner</translation>
+    </message>
+</context>
+<context>
+    <name>polkit</name>
+    <message>
+        <source>%1 wants to %2</source>
+        <translation>%1 pede permissão: %2</translation>
+    </message>
+    <message>
+        <source>Authentication is required</source>
+        <translation>É necessário autenticar</translation>
+    </message>
+    <message>
+        <source>Type your password to allow it.</source>
+        <translation>Digite sua senha para permitir.</translation>
+    </message>
+    <message>
+        <source>Started from %1. Type your password to allow it.</source>
+        <translation>Iniciado por %1. Digite sua senha para permitir.</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Senha</translation>
+    </message>
+    <message>
+        <source>That password did not work.</source>
+        <translation>A senha não funcionou.</translation>
+    </message>
+    <message>
+        <source>The password check stopped answering.</source>
+        <translation>A verificação de senha parou de responder.</translation>
+    </message>
+    <message>
+        <source>The password check could not start.</source>
+        <translation>Não foi possível iniciar a verificação de senha.</translation>
+    </message>
+    <message>
+        <source>%1, you</source>
+        <translation>%1, você</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconhecido</translation>
+    </message>
+    <message>
+        <source>pid %1, from %2</source>
+        <translation>pid %1, de %2</translation>
+    </message>
+    <message>
+        <source>%1 (you)</source>
+        <translation>%1 (você)</translation>
     </message>
 </context>
 <context>
@@ -13403,6 +14630,17 @@ Abra a pasta para revisar antes de executar.</translation>
     </message>
 </context>
 <context>
+    <name>switcher</name>
+    <message>
+        <source>Minimized</source>
+        <translation>Minimizadas</translation>
+    </message>
+    <message>
+        <source>Workspace %1</source>
+        <translation>Espaço de trabalho %1</translation>
+    </message>
+</context>
+<context>
     <name>texts</name>
     <message>
         <source>Inbox</source>
@@ -13703,6 +14941,37 @@ Abra a pasta para revisar antes de executar.</translation>
     <message>
         <source>Couldn&apos;t %1</source>
         <translation>Não foi possível executar: %1</translation>
+    </message>
+</context>
+<context>
+    <name>tool-buttons</name>
+    <message>
+        <source>%1, %1 twice: panel</source>
+        <translation>%1, %1 duas vezes: painel</translation>
+    </message>
+    <message>
+        <source>Capture</source>
+        <translation>Captura</translation>
+    </message>
+    <message>
+        <source>Search apps</source>
+        <translation>Buscar apps</translation>
+    </message>
+    <message>
+        <source>Search apps (Super; Super twice opens the panel)</source>
+        <translation>Buscar apps (Super; Super duas vezes abre o painel)</translation>
+    </message>
+    <message>
+        <source>Features</source>
+        <translation>Recursos</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ajustes</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Energia</translation>
     </message>
 </context>
 <context>
@@ -14628,6 +15897,29 @@ Abra a pasta para revisar antes de executar.</translation>
     <message>
         <source>Isla cannot read this item</source>
         <translation>A Isla não consegue ler este item</translation>
+    </message>
+    <message>
+        <source>That password did not work. Try again.</source>
+        <translation>A senha não funcionou. Tente de novo.</translation>
+    </message>
+    <message>
+        <source>Could not check the password. Try again.</source>
+        <translation>Não foi possível verificar a senha. Tente de novo.</translation>
+    </message>
+    <message>
+        <source>Caps Lock is on</source>
+        <translation>Caps Lock ativado</translation>
+    </message>
+    <message>
+        <source>Caps Lock is off</source>
+        <translation>Caps Lock desativado</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n notification(s) hidden</source>
+        <translation>
+            <numerusform>%n notificação oculta</numerusform>
+            <numerusform>%n notificações ocultas</numerusform>
+        </translation>
     </message>
 </context>
 </TS>

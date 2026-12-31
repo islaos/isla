@@ -34,5 +34,5 @@ function answer(screens, windows, region, selected) {
         const w = windows[selected - screens.length];
         return ["window:" + w.handle, w.app || w.title];
     }
-    return ["region", "Region"];
+    return ["region", "Region"]; // i18n: not text
 }

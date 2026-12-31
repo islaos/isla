@@ -70,7 +70,7 @@ Item {
             visible: body.words.entry > 0
             length: body.words.entry
             armed: body.armed
-            placeholder: body.words.entry === 6 ? "6 digits" : "PIN"
+            placeholder: body.words.entry === 6 ? qsTr("6 digits") : qsTr("PIN")
             onSubmitted: body.submitted()
             onEscaped: body.declined()
             onEarly: body.early()
@@ -111,7 +111,7 @@ Item {
             id: foot
 
             width: parent.width
-            verb: body.words.verb
+            timeout: body.words.timeout
             keyboard: body.keyboard
         }
     }

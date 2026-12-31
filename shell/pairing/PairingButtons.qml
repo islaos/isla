@@ -12,7 +12,7 @@ Row {
 
     property bool display: false
     property bool canAccept: true
-    property string acceptText: "Accept"
+    property string acceptText: qsTr("Accept")
     property int focusIndex: -1
 
     signal declined
@@ -22,7 +22,7 @@ Row {
 
     PillButton {
         width: buttons.display ? buttons.width : (buttons.width - 8) / 2
-        text: buttons.display ? "Cancel" : "Decline"
+        text: buttons.display ? qsTr("Cancel") : qsTr("Decline")
         quiet: !buttons.display
         focused: buttons.focusIndex === 0
         onClicked: buttons.declined()

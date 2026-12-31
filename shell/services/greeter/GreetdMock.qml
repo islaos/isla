@@ -31,14 +31,14 @@ QtObject {
     }
 
     function launch(command, environment, quit) {
-        console.info("isla-greeter mock: launch", command.join(" "));
+        console.info("isla-greeter mock: launch", command.join(" ")); // i18n: not text
         state = GreetdState.Launched;
         launched();
     }
 
     property Timer asking: Timer {
         interval: 80
-        onTriggered: mock.authMessage("Password: ", false, true, false)
+        onTriggered: mock.authMessage("Password: ", false, true, false) // i18n: not text
     }
 
     property Timer verdict: Timer {
@@ -49,7 +49,7 @@ QtObject {
                 mock.readyToLaunch();
             } else {
                 mock.state = GreetdState.Inactive;
-                mock.authFailure("Authentication failure");
+                mock.authFailure("Authentication failure"); // i18n: not text
             }
         }
     }

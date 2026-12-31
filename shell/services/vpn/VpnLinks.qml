@@ -28,7 +28,7 @@ Scope {
         id: monitor
 
         running: root.enabled
-        command: ["setpriv", "--pdeathsig", "TERM", Quickshell.env("ISLA_NORDVPN_IP") || "ip", "-o", "monitor", "link", "route"]
+        command: ["setpriv", "--pdeathsig", "TERM", Quickshell.env("ISLA_NORDVPN_IP") || "ip", "-o", "monitor", "link", "route"] // i18n: not text
         stdout: SplitParser {
             onRead: line => {
                 // A link line ("7: nordlynx: <...", "8: tun0: <...") or a route line ("default dev tun0").
@@ -39,6 +39,7 @@ Scope {
                 }
             }
         }
+        // i18n: not text
         onExited: code => console.warn("isla: the VPN's link monitor ended (" + code + "), its status is polled instead")
     }
 

@@ -38,7 +38,7 @@ QtObject {
             plugin: context
         }, properties));
         if (!object || !(object instanceof type))
-            throw new Error(file + ": the root item is the wrong type");
+            throw new Error(file + ": the root item is the wrong type"); // i18n: not text
         return object;
     }
 
@@ -70,7 +70,7 @@ QtObject {
             build();
         } catch (failure) {
             error = Rules.reason(failure, entry.dir);
-            console.warn("plugin " + entry.id + " failed: " + error);
+            console.warn("plugin " + entry.id + " failed: " + error); // i18n: not text
             context?.stopHelper();
             glances = [];
             sources = [];

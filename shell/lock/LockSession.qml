@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import qs.services.i18n
 import qs.services.lock
 import qs.services.state
 
@@ -63,13 +64,15 @@ Scope {
             Qt.exit(10);
             return;
         }
-        console.warn("isla-lock: the compositor ended the lock" + (wasSecure ? "" : " before it was up (another locker, or no ext-session-lock)"));
+        console.warn("isla-lock: the compositor ended the lock" + (wasSecure ? "" : " before it was up (another locker, or no ext-session-lock)")); // i18n: not text
         Qt.exit(wasSecure ? 4 : 3);
     }
 
     Component.onCompleted: {
         LockAuth.begin();
         LockResume.watch();
+        // The saved language; English without Isla.I18n, the lock unaffected.
+        I18n.start();
     }
 
     WlSessionLock {
@@ -97,7 +100,7 @@ Scope {
     FileView {
         id: upMarker
 
-        path: Quickshell.env("XDG_RUNTIME_DIR") + "/isla-lock.up"
+        path: Quickshell.env("XDG_RUNTIME_DIR") + "/isla-lock.up" // i18n: not text
         printErrors: false
     }
 

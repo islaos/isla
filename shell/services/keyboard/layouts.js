@@ -67,6 +67,6 @@ function compare(saved, current) {
     const key = (l) => l.code + ":" + l.variant;
     const a = saved.map(key);
     const b = current.map(key);
-    if (a.join() === b.join()) return "same";
-    return a.length === b.length && a.slice().sort().join() === b.slice().sort().join() ? "reordered" : "other";
+    if (a.join() === b.join()) return "same"; // i18n: not text
+    return a.length === b.length && a.slice().sort().join() === b.slice().sort().join() ? "reordered" : "other"; // i18n: not text
 }

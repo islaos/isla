@@ -57,7 +57,7 @@ Activity {
         keys.forceActiveFocus();
     }
 
-    name: "session"
+    name: "session" // i18n: not text
     priority: 105
     covers: true
     keyboard: !regrab
@@ -136,7 +136,7 @@ Activity {
         x: 20
         y: view.rowsY + view.rowsHeight
         width: view.width - 40
-        text: Session.error !== "" ? "Could not " + view.words.title.toLowerCase() + ": " + Session.error : ""
+        text: Session.error !== "" ? view.words.failed.arg(Session.error) : ""
     }
 
     CountdownButtons {
@@ -145,7 +145,7 @@ Activity {
         width: view.width - 40
         shown: view.shown
         delay: 200
-        title: view.words.title
+        nowText: view.words.now
         logout: view.shownAction === "logout"
         focusIndex: keys.indexIn("buttons")
     }

@@ -21,12 +21,12 @@ import qs.services.wallpaper
 Singleton {
     id: root
 
-    readonly property bool isla: Quickshell.env("ISLA_WALLPAPER") === "1"
-    readonly property string home: Quickshell.env("HOME")
-    readonly property string stateDir: Quickshell.env("XDG_STATE_HOME") || (home + "/.local/state")
+    readonly property bool isla: Quickshell.env("ISLA_WALLPAPER") === "1" // i18n: not text
+    readonly property string home: Quickshell.env("HOME") // i18n: not text
+    readonly property string stateDir: Quickshell.env("XDG_STATE_HOME") || (home + "/.local/state") // i18n: not text
     // Inside an isla-sandbox (which shares $HOME) the folder is the
     // sandbox's own, as services/wallpaper's: never the user's.
-    readonly property string sandbox: Quickshell.env("ISLA_SANDBOX_OWNED") || ""
+    readonly property string sandbox: Quickshell.env("ISLA_SANDBOX_OWNED") || "" // i18n: not text
     readonly property string defaultDir: sandbox !== "" ? sandbox + "/wallpapers" : home + "/Pictures/wallpapers"
     property var paths: ({
             monitors: {},

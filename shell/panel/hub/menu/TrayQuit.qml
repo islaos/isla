@@ -31,7 +31,7 @@ Item {
             entry.triggered();
         } else if (window !== null) {
             const raw = String(window.address);
-            Hyprland.dispatch('hl.dsp.window.close({ window = "address:0x' + raw.replace(/^0x/, "") + '" })');
+            Hyprland.dispatch('hl.dsp.window.close({ window = "address:0x' + raw.replace(/^0x/, "") + '" })'); // i18n: not text
         }
     }
 

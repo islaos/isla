@@ -40,8 +40,8 @@ Singleton {
     CoreProcess {
         id: helper
 
-        binary: Quickshell.env("ISLA_SYSTEM_BIN") || "isla-system"
-        name: "isla-system"
+        binary: Quickshell.env("ISLA_SYSTEM_BIN") || "isla-system" // i18n: not text
+        name: "isla-system" // i18n: not text
         onEvent: m => {
             if (m.event === "ready")
                 helper.markReady();

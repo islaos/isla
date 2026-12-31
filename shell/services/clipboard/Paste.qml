@@ -70,8 +70,8 @@ Singleton {
         const top = Hyprland.toplevels.values.find(t => bare(t.address) === wanted);
         if (!focused || !top)
             return;
-        const mods = terminal(top) ? "CTRL SHIFT" : "CTRL";
-        Hyprland.dispatch('hl.dsp.send_shortcut({ mods = "' + mods + '", key = "V", window = "address:0x' + wanted + '" })');
+        const mods = terminal(top) ? "CTRL SHIFT" : "CTRL"; // i18n: not text
+        Hyprland.dispatch('hl.dsp.send_shortcut({ mods = "' + mods + '", key = "V", window = "address:0x' + wanted + '" })'); // i18n: not text
     }
 
     function terminal(top) {

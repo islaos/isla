@@ -47,7 +47,7 @@ Process {
 
     function swap(options, done) {
         const expr = configExpr(options, options.map(() => 0));
-        const words = options.map(o => "getoption " + o).concat(expr ? ["eval " + expr] : []);
+        const words = options.map(o => "getoption " + o).concat(expr ? ["eval " + expr] : []); // i18n: not text
         push({
             command: ["hyprctl", "-j", "--batch", words.join(" ; ")],
             options: options,

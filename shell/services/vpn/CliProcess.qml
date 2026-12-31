@@ -16,7 +16,7 @@ Process {
 
     // Starts `cli args...`; callers check `running` first.
     function start(args) {
-        command = ["sh", "-c", "\"$0\" \"$@\" 2>&1; echo \"isla-exit:$?\"", cli].concat(args);
+        command = ["sh", "-c", "\"$0\" \"$@\" 2>&1; echo \"isla-exit:$?\"", cli].concat(args); // i18n: not text
         running = true;
     }
 

@@ -13,8 +13,8 @@ import "accounts.js" as Accounts
 Singleton {
     id: root
 
-    readonly property string forced: Quickshell.env("ISLA_GREETER_USER") ?? ""
-    readonly property string cachePath: (Quickshell.env("ISLA_GREETER_CACHE") || "/var/cache/isla-greeter") + "/last-user"
+    readonly property string forced: Quickshell.env("ISLA_GREETER_USER") ?? "" // i18n: not text
+    readonly property string cachePath: (Quickshell.env("ISLA_GREETER_CACHE") || "/var/cache/isla-greeter") + "/last-user" // i18n: not text
     property var people: Accounts.parse(passwd.text())
     property string last: ""
     property string chosen: ""
@@ -41,7 +41,7 @@ Singleton {
     FileView {
         id: passwd
 
-        path: Quickshell.env("ISLA_GREETER_PASSWD") || "/etc/passwd"
+        path: Quickshell.env("ISLA_GREETER_PASSWD") || "/etc/passwd" // i18n: not text
         blockLoading: true
         watchChanges: false
     }
@@ -54,6 +54,7 @@ Singleton {
         printErrors: false
         watchChanges: false
         onLoaded: root.last = text().trim()
+        // i18n: not text
         onSaveFailed: error => console.warn("isla-greeter: could not remember the user:", error)
     }
 }

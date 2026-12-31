@@ -36,7 +36,7 @@ Activity {
     readonly property string bar: Annotate.stage === "capture" && Capture.phase === "countdown" ? "countdown" : Annotate.stage
     readonly property Item content: unavailable ? note : bar === "countdown" ? countdown : bar === "capture" ? capture : bar === "crop" ? crop : toolbar
 
-    name: "annotate"
+    name: "annotate" // i18n: not text
     priority: 104
     covers: true
     radius: 26
@@ -131,7 +131,7 @@ Activity {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Annotate is unavailable"
+                text: qsTr("Annotate is unavailable")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold

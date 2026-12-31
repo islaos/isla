@@ -11,7 +11,7 @@ Row {
     spacing: 8
 
     Text {
-        text: label.name !== "" ? "Workspace " + label.name : ""
+        text: label.name !== "" ? qsTr("Workspace %1").arg(label.name) : ""
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold

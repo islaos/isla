@@ -36,7 +36,7 @@ Singleton {
     // state.json loads after the shell starts: nothing is restored or
     // turned on before what a previous run saved is known.
     readonly property bool ready: started && IslaState.file.settled
-    readonly property string instance: Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") ?? ""
+    readonly property string instance: Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") ?? "" // i18n: not text
 
     function start() {
         IslaSystem.start();

@@ -20,7 +20,7 @@ Column {
     spacing: 8
 
     Text {
-        text: "Authenticate as"
+        text: qsTr("Authenticate as")
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold

@@ -53,7 +53,7 @@ CaptureState {
     }
 
     function list(screenName) {
-        cmd.run("printf '{\"monitors\":%s,\"clients\":%s,\"active\":%s}' \"$(hyprctl -j monitors)\" \"$(hyprctl -j clients)\" \"$(hyprctl -j activewindow)\"", [], (code, out) => {
+        cmd.run("printf '{\"monitors\":%s,\"clients\":%s,\"active\":%s}' \"$(hyprctl -j monitors)\" \"$(hyprctl -j clients)\" \"$(hyprctl -j activewindow)\"", [], (code, out) => { // i18n: not text
             const found = Windows.parse(out, screenName);
             if (found) {
                 windows = found.windows;

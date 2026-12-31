@@ -22,7 +22,7 @@ Scope {
         function toggleKeepOpen(): string {
             const d = Decks.focused();
             const w = d ? ipc.windows.instances.find(i => i.screenName === d.screenName) : null;
-            return w && w.toggleKeepOpen() ? (w.keptOpen ? "on" : "off") : "no app";
+            return w && w.toggleKeepOpen() ? (w.keptOpen ? "on" : "off") : "no app"; // i18n: not text
         }
     }
 }

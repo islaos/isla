@@ -35,14 +35,14 @@ QtObject {
             });
         return [
             {
-                header: "Audio"
+                header: qsTr("Audio")
             },
-            pick("none", "No sound", Theme.glyph.volumeOff), pick("mic", "Microphone", Theme.glyph.microphone), pick("system", "System audio", Theme.glyph.volumeHigh), pick("both", "System audio and microphone", Theme.glyph.speakerMic, 10),
+            pick("none", qsTr("No sound"), Theme.glyph.volumeOff), pick("mic", qsTr("Microphone"), Theme.glyph.microphone), pick("system", qsTr("System audio"), Theme.glyph.volumeHigh), pick("both", qsTr("System audio and microphone"), Theme.glyph.speakerMic, 10),
             {
-                header: "System audio is what the speakers play."
+                header: qsTr("System audio is what the speakers play.")
             },
             {
-                header: "The record keys use this too."
+                header: qsTr("The record keys use this too.")
             }
         ].concat(note(["recordAudio"]));
     }
@@ -58,7 +58,7 @@ QtObject {
 
     function pointerItem(key) {
         return keyed(key, {
-            text: "Show the pointer",
+            text: qsTr("Show the pointer"),
             glyph: Theme.glyph.pointer,
             checked: Capture.pointer,
             action: () => Capture.setPref(key, !Capture.pointer)
@@ -67,7 +67,7 @@ QtObject {
 
     function folderItem(key) {
         return keyed(key, {
-            text: "Save to " + Capture.folderLabel,
+            text: qsTr("Save to %1").arg(Capture.folderLabel),
             glyph: Theme.glyph.folder,
             sub: () => Folders.keys(Capture.folderKind).map(k => ({
                             text: Folders.label(Capture.folderKind, k),
@@ -84,7 +84,7 @@ QtObject {
                 separator: true
             },
             {
-                text: "Last: " + last.split("/").pop().replace(/\.[^.]+$/, ""),
+                text: qsTr("Last: %1").arg(last.split("/").pop().replace(/\.[^.]+$/, "")),
                 glyph: recording ? Theme.glyph.recordCircle : Theme.glyph.image,
                 action: Capture.openLast
             }
@@ -97,9 +97,9 @@ QtObject {
         const folder = recording ? "recordFolder" : "captureFolder";
         return [
             {
-                header: "Delay"
+                header: qsTr("Delay")
             },
-            delayItem(0, "Off"), delayItem(3, "3 seconds"), delayItem(10, "10 seconds"),
+            delayItem(0, qsTr("Off")), delayItem(3, qsTr("3 seconds")), delayItem(10, qsTr("10 seconds")),
             {
                 separator: true
             },

@@ -59,10 +59,10 @@ function uptime(text) {
 // "disconnecting" or "off".
 function stateOf(status) {
     const s = String(status || "").toLowerCase();
-    if (s.startsWith("connected")) return "on";
-    if (s.startsWith("connecting") || s.startsWith("reconnecting")) return "connecting";
-    if (s.startsWith("disconnecting")) return "disconnecting";
-    return "off";
+    if (s.startsWith("connected")) return "on"; // i18n: not text
+    if (s.startsWith("connecting") || s.startsWith("reconnecting")) return "connecting"; // i18n: not text
+    if (s.startsWith("disconnecting")) return "disconnecting"; // i18n: not text
+    return "off"; // i18n: not text
 }
 
 // "2.33 MiB received, 345.41 KiB sent" into { received, sent }.
@@ -87,9 +87,9 @@ function status(text) {
         state: state,
         country: on ? f["country"] || "" : "",
         city: on ? f["city"] || "" : "",
-        server: on ? f["server"] || f["current server"] || "" : "",
+        server: on ? f["server"] || f["current server"] || "" : "", // i18n: not text
         hostname: on ? f["hostname"] || "" : "",
-        ip: on ? f["ip"] || f["your new ip"] || "" : "",
+        ip: on ? f["ip"] || f["your new ip"] || "" : "", // i18n: not text
         received: t.received,
         sent: t.sent,
         uptime: on ? uptime(f["uptime"]) : 0,

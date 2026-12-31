@@ -6,16 +6,16 @@
 // is the default.
 const choices = {
     shot: [
-        ["screenshots", "PICTURES", "Pictures", "Screenshots"],
-        ["pictures", "PICTURES", "Pictures", ""],
-        ["desktop", "DESKTOP", "Desktop", ""],
-        ["downloads", "DOWNLOAD", "Downloads", ""],
+        ["screenshots", "PICTURES", "Pictures", "Screenshots"], // i18n: not text
+        ["pictures", "PICTURES", "Pictures", ""], // i18n: not text
+        ["desktop", "DESKTOP", "Desktop", ""], // i18n: not text
+        ["downloads", "DOWNLOAD", "Downloads", ""], // i18n: not text
     ],
     record: [
-        ["isla", "VIDEOS", "Videos", "Isla"],
-        ["videos", "VIDEOS", "Videos", ""],
-        ["desktop", "DESKTOP", "Desktop", ""],
-        ["downloads", "DOWNLOAD", "Downloads", ""],
+        ["isla", "VIDEOS", "Videos", "Isla"], // i18n: not text
+        ["videos", "VIDEOS", "Videos", ""], // i18n: not text
+        ["desktop", "DESKTOP", "Desktop", ""], // i18n: not text
+        ["downloads", "DOWNLOAD", "Downloads", ""], // i18n: not text
     ],
 };
 
@@ -37,6 +37,6 @@ function label(kind, key) {
 // `env(name)` reads the environment; the folder's absolute path.
 function path(kind, key, env) {
     const c = choice(kind, key);
-    const base = env("XDG_" + c[1] + "_DIR") || env("HOME") + "/" + c[2];
+    const base = env("XDG_" + c[1] + "_DIR") || env("HOME") + "/" + c[2]; // i18n: not text
     return c[3] ? base + "/" + c[3] : base;
 }

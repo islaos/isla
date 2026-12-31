@@ -84,13 +84,13 @@ Singleton {
 
     function warn(what, list) {
         const bad = list.find(c => !ready(c));
-        console.warn("isla: " + what + " (Isla.Wave did not load): " + (bad ? bad.errorString().trim() : "no component"));
+        console.warn("isla: " + what + " (Isla.Wave did not load): " + (bad ? bad.errorString().trim() : "no component")); // i18n: not text
     }
 
     Component.onCompleted: {
         if (!ok)
-            warn("nothing loops, the waveform and the pulses hold still", [oscillator, cycle]);
+            warn("nothing loops, the waveform and the pulses hold still", [oscillator, cycle]); // i18n: not text
         if (!glides)
-            warn("overlays and fades step on Qt's clock, which wakes every window", [spring, tween]);
+            warn("overlays and fades step on Qt's clock, which wakes every window", [spring, tween]); // i18n: not text
     }
 }

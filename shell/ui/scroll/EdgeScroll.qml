@@ -42,7 +42,7 @@ ScrollRail {
         if (!flickable && parent)
             flickable = (parent as Flickable) ?? (parent.parent as Flickable);
         if (!flickable) {
-            console.warn("EdgeScroll: no Flickable around it");
+            console.warn("EdgeScroll: no Flickable around it"); // i18n: not text
             return;
         }
         parent = edge ?? flickable;

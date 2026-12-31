@@ -19,7 +19,7 @@ Item {
     Keys.onSpacePressed: LockKeyboard.next()
 
     Accessible.role: Accessible.Button
-    Accessible.name: "Keyboard layout " + LockKeyboard.layoutCode
+    Accessible.name: qsTr("Keyboard layout %1").arg(LockKeyboard.layoutCode)
     Accessible.onPressAction: LockKeyboard.next()
 
     Rectangle {

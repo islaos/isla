@@ -15,11 +15,11 @@ Scope {
         target: "isla-capture"
 
         function open(what: string): void {
-            Capture.command("open " + what);
+            Capture.command("open " + what); // i18n: not text
         }
 
         function shot(what: string): void {
-            Capture.command("shot " + what);
+            Capture.command("shot " + what); // i18n: not text
         }
 
         function cancel(): void {

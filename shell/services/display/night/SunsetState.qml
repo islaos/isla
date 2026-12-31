@@ -6,8 +6,8 @@ Scope {
     id: root
 
     readonly property int neutral: 6500
-    readonly property string bin: Quickshell.env("ISLA_HYPRSUNSET") || "hyprsunset"
-    readonly property string instance: Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") || ""
+    readonly property string bin: Quickshell.env("ISLA_HYPRSUNSET") || "hyprsunset" // i18n: not text
+    readonly property string instance: Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") || "" // i18n: not text
     // What the screen shows (the last step sent), and where the ease goes.
     property int kelvin: neutral
     property int target: neutral

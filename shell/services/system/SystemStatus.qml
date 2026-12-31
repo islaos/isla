@@ -37,7 +37,7 @@ Singleton {
     readonly property real volume: audioReady ? sink.audio.volume : 0
     readonly property bool muted: audioReady && sink.audio.muted
     readonly property string volumeGlyph: !audioReady || muted || volume <= 0.001 ? Theme.glyph.volumeOff : volume < 0.34 ? Theme.glyph.volumeLow : volume < 0.67 ? Theme.glyph.volumeMedium : Theme.glyph.volumeHigh
-    readonly property string volumeLabel: !audioReady ? "No output" : muted ? "Muted" : Math.round(volume * 100) + "%"
+    readonly property string volumeLabel: !audioReady ? qsTr("No output") : muted ? qsTr("Muted") : Math.round(volume * 100) + "%"
 
     // `level` moved by `steps` 5% notches, snapped to the grid. Down from
     // over 100% (another app's boost) it steps from where it is; up it
@@ -76,7 +76,7 @@ Singleton {
     readonly property bool micReady: source !== null && source.audio !== null
     readonly property real micVolume: micReady ? source.audio.volume : 0
     readonly property bool micMuted: micReady && source.audio.muted
-    readonly property string micName: micReady ? (source.description || source.nickname || source.name) : "No microphone"
+    readonly property string micName: micReady ? (source.description || source.nickname || source.name) : qsTr("No microphone")
     // Apps recording a microphone now. Read from startup, which keeps
     // Captures counting from when each capture began.
     readonly property int capturing: Captures.streams.length
@@ -103,9 +103,10 @@ Singleton {
         else if (action === "mute")
             toggleMute();
         else
-            return "volume is up, down or mute";
+            return "volume is up, down or mute"; // i18n: not text
         Osd.show("volume");
-        return volumeLabel;
+        // For scripts: English whatever the language.
+        return !audioReady ? "No output" : muted ? "Muted" : Math.round(volume * 100) + "%"; // i18n: not text
     }
 
     function micKey(action) {
@@ -114,9 +115,9 @@ Singleton {
         else if (action === "mute")
             toggleMic();
         else
-            return "mic is mute, up or down";
+            return "mic is mute, up or down"; // i18n: not text
         Osd.show("mic");
-        return !micReady ? "No microphone" : micMuted ? "Muted" : Math.round(micVolume * 100) + "%";
+        return !micReady ? "No microphone" : micMuted ? "Muted" : Math.round(micVolume * 100) + "%"; // i18n: not text
     }
 
     // Bluetooth: on/off, plus the first connected device.
@@ -124,7 +125,7 @@ Singleton {
     readonly property bool bluetoothOn: adapter !== null && adapter.enabled
     readonly property var bluetoothDevice: bluetoothOn ? (adapter.devices.values.find(d => d.connected) ?? null) : null
     readonly property string bluetoothGlyph: !bluetoothOn ? Theme.glyph.bluetoothOff : (bluetoothDevice ? Theme.glyph.bluetoothConnected : Theme.glyph.bluetooth)
-    readonly property string bluetoothLabel: !bluetoothOn ? "Bluetooth off" : (bluetoothDevice ? Names.safe(bluetoothDevice.name) : "Bluetooth on")
+    readonly property string bluetoothLabel: !bluetoothOn ? qsTr("Bluetooth off") : (bluetoothDevice ? Names.safe(bluetoothDevice.name) : qsTr("Bluetooth on"))
 
     readonly property var trayItems: SystemTray.items.values
     readonly property bool trayNeedsAttention: trayItems.some(i => i.status === Status.NeedsAttention)

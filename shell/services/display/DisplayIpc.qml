@@ -66,7 +66,7 @@ Scope {
         // 3400 K" (the screen's temperature eases behind the state). English in
         // any language.
         function status(): string {
-            return Status.state(NightLight) + "; warmth " + NightLight.warmth + " K; screen " + NightLight.kelvin + " K";
+            return Status.state(NightLight) + "; warmth " + NightLight.warmth + " K; screen " + NightLight.kelvin + " K"; // i18n: not text
         }
     }
 

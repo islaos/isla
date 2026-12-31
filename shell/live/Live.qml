@@ -13,7 +13,7 @@ import Quickshell.Wayland
 Singleton {
     id: live
 
-    readonly property string command: Quickshell.env("ISLA_LIVE_INSTALLER") || ""
+    readonly property string command: Quickshell.env("ISLA_LIVE_INSTALLER") || "" // i18n: not text
     readonly property bool enabled: command !== ""
     // The welcome opens as the session starts and stays until Install or Try.
     property bool welcoming: enabled

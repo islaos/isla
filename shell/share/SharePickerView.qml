@@ -41,7 +41,7 @@ Activity {
     readonly property real regionY: windowsY + gridHeight + 16 + 18.1 + 8
     readonly property real footY: regionY + 44 + 16
 
-    name: "share"
+    name: "share" // i18n: not text
     priority: 100
     keyboard: true
     radius: 30
@@ -88,14 +88,14 @@ Activity {
     ShareHeading {
         shown: view.shown
         delay: 80
-        detail: view.request ? view.request.detail : ""
+        detail: view.request ? SharePicker.detail(view.request.channel) : ""
     }
 
     SectionLabel {
         shown: view.shown
         delay: 100
         y: view.screensY - height - 8
-        text: "Screens"
+        text: qsTr("Screens")
     }
 
     ScreenRow {
@@ -117,7 +117,7 @@ Activity {
         shown: view.shown && view.windows.length > 0
         delay: 140
         y: view.windowsY - height - 8
-        text: "Windows"
+        text: qsTr("Windows")
     }
 
     WindowGrid {

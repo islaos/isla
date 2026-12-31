@@ -61,7 +61,7 @@ Singleton {
         if (sink === output)
             Quickshell.execDetached(["pw-metadata", "-d", id, "target.object"]);
         else
-            Quickshell.execDetached(["pw-metadata", id, "target.object", serial, "Spa:Id"]);
+            Quickshell.execDetached(["pw-metadata", id, "target.object", serial, "Spa:Id"]); // i18n: not text
     }
 
     function name(node) {

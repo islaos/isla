@@ -22,11 +22,11 @@ Singleton {
 
     readonly property string provider: {
         if (nord.installed !== pritunl.installed)
-            return nord.installed ? "nordvpn" : "pritunl";
-        return IslaState.vpnProvider === "pritunl" ? "pritunl" : "nordvpn";
+            return nord.installed ? "nordvpn" : "pritunl"; // i18n: not text
+        return IslaState.vpnProvider === "pritunl" ? "pritunl" : "nordvpn"; // i18n: not text
     }
     readonly property bool isPritunl: provider === "pritunl"
-    readonly property string providerName: isPritunl ? "Pritunl" : "NordVPN"
+    readonly property string providerName: isPritunl ? "Pritunl" : "NordVPN" // i18n: not text
 
     readonly property bool accountKnown: isPritunl ? true : nord.accountKnown
     readonly property bool loggedIn: isPritunl ? true : nord.loggedIn

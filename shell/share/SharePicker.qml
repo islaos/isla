@@ -39,7 +39,7 @@ Singleton {
         request = {
             fifo: fifo,
             windows: windows(list),
-            detail: detail()
+            channel: huddleChannel()
         };
     }
 
@@ -71,24 +71,28 @@ Singleton {
     // The writer never blocks: it opens the FIFO read-write, so a script that
     // already gave up cannot hang it, and it never creates a file in its place.
     function write(fifo, line) {
-        Quickshell.execDetached(["sh", "-c", "[ -p \"$2\" ] && exec 3<>\"$2\" && printf '%s\\n' \"$1\" >&3", "sh", line, fifo]);
+        Quickshell.execDetached(["sh", "-c", "[ -p \"$2\" ] && exec 3<>\"$2\" && printf '%s\\n' \"$1\" >&3", "sh", line, fifo]); // i18n: not text
     }
 
     // The island's own web app asking, as far as the picker can tell:
     // Slack while its huddle is live.
     function asker() {
         const huddle = SlackCalls.huddle;
-        return huddle !== null && huddle.channel ? "Slack" : "";
+        return huddle !== null && huddle.channel ? "Slack" : ""; // i18n: not text
+    }
+
+    // The live huddle's channel without its "#", else "".
+    function huddleChannel() {
+        const huddle = SlackCalls.huddle;
+        return huddle !== null && huddle.channel ? huddle.channel.replace(/^#/, "") : "";
     }
 
     // The subtitle: Slack's huddle when one is live (the island's Slack is
     // the usual asker), else a plain line.
-    function detail() {
-        const huddle = SlackCalls.huddle;
-        if (huddle === null || !huddle.channel)
-            return "Pick what the app may show: a screen, a window or a region.";
-        const channel = huddle.channel.replace(/^#/, "");
-        return "Slack wants to show it in the huddle in #" + channel + ".";
+    function detail(channel) {
+        if (channel === "")
+            return qsTr("Pick what the app may show: a screen, a window or a region.");
+        return qsTr("Slack wants to show it in the huddle in #%1.").arg(channel);
     }
 
     // Parses XDPH_WINDOW_SHARING_LIST: per window

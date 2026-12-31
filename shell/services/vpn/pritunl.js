@@ -55,8 +55,8 @@ function authPrompt(logText) {
         .filter((l) => l !== "");
     const tail = lines.slice(-20).join("\n");
     if (!/AUTH_FAILED/i.test(tail)) return "";
-    if (/enter\s+pin|otp/i.test(tail)) return "Enter PIN and OTP";
-    return "Enter password";
+    if (/enter\s+pin|otp/i.test(tail)) return "Enter PIN and OTP"; // i18n: not text
+    return "Enter password"; // i18n: not text
 }
 
 // The last meaningful line of a failed pritunl-client command.

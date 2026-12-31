@@ -86,7 +86,7 @@ Singleton {
             if ((root.searchFaults[plugin] ?? "") === short)
                 return;
             if (short !== "")
-                console.warn("plugin " + plugin + " search failed: " + short);
+                console.warn("plugin " + plugin + " search failed: " + short); // i18n: not text
             // Later: the search runs inside a binding.
             Qt.callLater(() => root.searchFaults = Object.assign({}, root.searchFaults, {
                     [plugin]: short
@@ -94,7 +94,7 @@ Singleton {
         }
 
         function onFaulted(plugin, reason) {
-            console.warn("plugin " + plugin + " failed: " + reason);
+            console.warn("plugin " + plugin + " failed: " + reason); // i18n: not text
             const next = Object.assign({}, root.faults);
             next[plugin] = reason.slice(0, 300);
             // Later: a fault is raised from inside a binding.

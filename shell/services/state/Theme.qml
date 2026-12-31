@@ -110,12 +110,12 @@ Singleton {
     // lines swap without rolling, equalizers freeze, skeletons stop
     // sweeping, a theme switch fades in 140 ms. ISLA_REDUCED_MOTION=1 or
     // the island setting turns it on; tools may flip it.
-    property bool reducedMotion: Quickshell.env("ISLA_REDUCED_MOTION") === "1" || IslaState.reducedMotion
+    property bool reducedMotion: Quickshell.env("ISLA_REDUCED_MOTION") === "1" || IslaState.reducedMotion // i18n: not text
 
-    readonly property string font: "TeX Gyre Heros"
-    readonly property string iconFont: "JetBrainsMono Nerd Font Propo"
+    readonly property string font: "TeX Gyre Heros" // i18n: not text
+    readonly property string iconFont: "JetBrainsMono Nerd Font Propo" // i18n: not text
     // Commands and paths.
-    readonly property string mono: "JetBrainsMono Nerd Font Mono"
+    readonly property string mono: "JetBrainsMono Nerd Font Mono" // i18n: not text
 
     // Sizes (IslaState: uiScale, textScale, noticeScale). `ui` scales the
     // whole island: IslaWindow draws every view under one transform, so the

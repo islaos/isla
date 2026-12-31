@@ -24,7 +24,7 @@ Item {
         primary: !running
         danger: running
         glyph: running ? Theme.glyph.stop : Theme.glyph.recordCircle
-        text: running ? "Stop recording" : "Record"
+        text: running ? qsTr("Stop recording") : qsTr("Record")
         available: running || (Recorder.phase === "idle" && (Capture.target === "monitor" || Capture.phase === "region"))
         onClicked: root.used(running ? Capture.stopRecording : Capture.record)
     }

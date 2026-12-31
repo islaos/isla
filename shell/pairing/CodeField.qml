@@ -17,7 +17,7 @@ Rectangle {
     id: field
 
     property int length: 6
-    property string placeholder: "Code"
+    property string placeholder: qsTr("Code")
     property bool armed: false
     readonly property alias text: input.text
 
@@ -105,7 +105,7 @@ Rectangle {
             visible: input.activeFocus
         }
 
-        Accessible.name: "Pairing code"
+        Accessible.name: qsTr("Pairing code")
         Accessible.role: Accessible.EditableText
 
         Keys.onPressed: event => field.pressed(event)

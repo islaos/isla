@@ -42,10 +42,10 @@ Scope {
         IslaState.setIslandPref("dnd", true);
         IslaSystem.request("hold", {
             profile: "performance",
-            reason: "Game mode"
+            reason: "Game mode" // i18n: not text
         }, (ok, result, message) => {
             if (!ok)
-                console.warn("game mode: no Performance hold:", result, message);
+                console.warn("game mode: no Performance hold:", result, message); // i18n: not text
             held(ok ? result.cookie : -1);
         });
     }
@@ -78,6 +78,7 @@ Scope {
         }
         hyprctl.set(options, values, ok => {
             if (!ok)
+                // i18n: not text
                 console.warn("game mode: hyprctl could not restore the options; kept for the next start");
             else if (!root.game.on)
                 IslaState.setIslandPref("gameRestore", null);

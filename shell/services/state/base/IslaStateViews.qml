@@ -56,14 +56,14 @@ IslaStateApps {
     onAppsEnabledChanged: {
         for (const name of ["spotify", "files", "calendar", "mail"].concat(webApps))
             if (!appsEnabled[name])
-                root[name + "Screen"] = "";
+                root[name + "Screen"] = ""; // i18n: not text
     }
     // The output that gets the workspace strip: ISLA_PRIMARY_OUTPUT, or
     // Hyprland's first monitor. `-` means none and never asks Hyprland:
     // the lock screen (its own process) sets it, so it never opens the
     // compositor's event stream through here.
     readonly property string primaryScreen: {
-        const configured = Quickshell.env("ISLA_PRIMARY_OUTPUT");
+        const configured = Quickshell.env("ISLA_PRIMARY_OUTPUT"); // i18n: not text
         if (configured)
             return configured === "-" ? "" : configured;
         let first = null;
@@ -93,7 +93,7 @@ IslaStateApps {
         appsClosing(keep);
         for (const app of ["spotify", "files", "calendar", "mail"].concat(webApps))
             if (app !== keep)
-                root[app + "Screen"] = "";
+                root[app + "Screen"] = ""; // i18n: not text
     }
 
     function closeLauncher() {

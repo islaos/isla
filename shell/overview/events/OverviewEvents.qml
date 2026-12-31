@@ -47,7 +47,7 @@ Scope {
         target: Hyprland
 
         function onRawEvent(event) {
-            if (event.name === "custom" && event.data === "isla-overview toggle")
+            if (event.name === "custom" && event.data === "isla-overview toggle") // i18n: not text
                 events.ov.toggle();
             else if (events.ov.shown && ["openwindow", "closewindow", "movewindowv2", "changefloatingmode", "fullscreen"].includes(event.name))
                 events.ov.scheduleRefresh();

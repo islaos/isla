@@ -21,7 +21,7 @@ Item {
         GreeterUsers.picking = !GreeterUsers.picking
 
     Accessible.role: many ? Accessible.Button : Accessible.StaticText
-    Accessible.name: many ? GreeterUsers.person.name + ", switch account" : "Signing in as " + GreeterUsers.person.name
+    Accessible.name: many ? qsTr("%1, switch account").arg(GreeterUsers.person.name) : qsTr("Signing in as %1").arg(GreeterUsers.person.name)
     Accessible.onPressAction: GreeterUsers.picking = !GreeterUsers.picking
 
     Item {

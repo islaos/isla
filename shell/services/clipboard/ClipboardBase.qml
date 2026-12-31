@@ -24,7 +24,7 @@ Singleton {
 
     readonly property int cap: 200
     readonly property string times: IslaState.stateDir + "/clipboard-times"
-    readonly property string previewDir: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-clip"
+    readonly property string previewDir: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-clip" // i18n: not text
 
     readonly property var pinned: pins.list.map(p => Object.assign({}, p, {
             key: "p" + p.key,
@@ -48,7 +48,7 @@ Singleton {
             copyFile(pins.blob(item.pin), type, then);
             return;
         }
-        const script = "id=$1; dir=$2; shift 2; umask 077; t=''; mkdir -p \"$dir\" && t=$(mktemp \"$dir/copy.XXXXXX\") && cliphist decode \"$id\" >\"$t\" && wl-copy \"$@\" <\"$t\" >/dev/null 2>&1; r=$?; rm -f \"$t\"; [ $r -eq 0 ]";
+        const script = "id=$1; dir=$2; shift 2; umask 077; t=''; mkdir -p \"$dir\" && t=$(mktemp \"$dir/copy.XXXXXX\") && cliphist decode \"$id\" >\"$t\" && wl-copy \"$@\" <\"$t\" >/dev/null 2>&1; r=$?; rm -f \"$t\"; [ $r -eq 0 ]"; // i18n: not text
         cmd.run(script, [item.id, previewDir].concat(type).map(String), code => {
             if (code === 0 && then)
                 then();
@@ -59,7 +59,7 @@ Singleton {
     // wl-copy's stdin from the file, in the same queue as every copy;
     // `flags` are wl-copy's (["--type", "image/png"]).
     function copyFile(path, flags, then) {
-        cmd.run("f=$1; shift; [ -f \"$f\" ] && wl-copy \"$@\" <\"$f\" >/dev/null 2>&1", [path].concat(flags).map(String), code => {
+        cmd.run("f=$1; shift; [ -f \"$f\" ] && wl-copy \"$@\" <\"$f\" >/dev/null 2>&1", [path].concat(flags).map(String), code => { // i18n: not text
             if (code === 0 && then)
                 then();
         });
@@ -72,7 +72,7 @@ Singleton {
     // history watcher skips it.
     function copyText(text, then, sensitive) {
         const flags = sensitive ? ["--sensitive"] : [];
-        cmd.run("wl-copy --type 'text/plain;charset=utf-8' \"$@\" >/dev/null 2>&1", flags, code => {
+        cmd.run("wl-copy --type 'text/plain;charset=utf-8' \"$@\" >/dev/null 2>&1", flags, code => { // i18n: not text
             if (code === 0 && then)
                 then();
         }, String(text));

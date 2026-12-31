@@ -57,22 +57,25 @@ Item {
         spacing: 4
 
         Keycap {
-            key: "Tab"
+            key: "Tab" // i18n: not text
         }
         Hint {
-            text: "next"
+            //: After the Tab key: it selects the next window.
+            text: qsTr("next")
         }
         Keycap {
-            key: "Shift+Tab"
+            key: "Shift+Tab" // i18n: not text
         }
         Hint {
-            text: "back"
+            //: After Shift+Tab: it selects the window before.
+            text: qsTr("back")
         }
         Keycap {
-            key: "Esc"
+            key: "Esc" // i18n: not text
         }
         Hint {
-            text: "cancel. Release Alt to switch."
+            //: After the Esc key.
+            text: qsTr("cancel. Release Alt to switch.")
         }
     }
 }

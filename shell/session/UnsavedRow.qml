@@ -5,6 +5,7 @@ import Quickshell.Widgets
 import qs.services.desktop
 import qs.services.state
 import "../services/power/unsaved.js" as Unsaved
+import "../services/i18n/fill.js" as Sentence
 
 // HANDOFF "Slice 4": radius 16, `raised`, padding 12 16 12 12, the app
 // icon 24, 12 to the text, 13 px with the app's name bold. The app is
@@ -48,7 +49,7 @@ Rectangle {
         maximumLineCount: 2
         elide: Text.ElideRight
         textFormat: Text.StyledText
-        text: "<b>" + Unsaved.escape(row.app) + "</b> has unsaved changes in " + Unsaved.escape(row.file)
+        text: Sentence.fill(qsTr("<b>%1</b> has unsaved changes in %2"), [Unsaved.escape(row.app), Unsaved.escape(row.file)])
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.ink

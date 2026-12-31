@@ -25,7 +25,7 @@ Singleton {
 
     function suspend() {
         if (!calling.running)
-            run("Suspend");
+            run("Suspend"); // i18n: not text
     }
 
     function ask(a) {
@@ -49,7 +49,7 @@ Singleton {
             return;
         running = true;
         error = "";
-        run(action === "reboot" ? "Reboot" : "PowerOff");
+        run(action === "reboot" ? "Reboot" : "PowerOff"); // i18n: not text
     }
 
     function run(method) {
@@ -60,16 +60,16 @@ Singleton {
     // Logind accepted: the machine goes down (or to sleep, and wakes up
     // still locked); the countdown ends either way.
     function finished(ok, message) {
-        if (calling.method === "Suspend") {
+        if (calling.method === "Suspend") { // i18n: not text
             if (!ok)
-                console.warn("isla-lock: suspend failed:", message);
+                console.warn("isla-lock: suspend failed:", message); // i18n: not text
             return;
         }
         running = false;
         if (ok)
             action = "";
         else
-            error = message || "logind refused";
+            error = message || qsTr("logind refused");
     }
 
     Timer {
@@ -83,7 +83,7 @@ Singleton {
 
         property string method: ""
 
-        command: ["busctl", "--system", "call", "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", method, "b", "false"]
+        command: ["busctl", "--system", "call", "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", method, "b", "false"] // i18n: not text
         stderr: StdioCollector {
             id: err
         }

@@ -12,6 +12,16 @@
     </message>
 </context>
 <context>
+    <name>AppButton</name>
+    <message numerus="yes">
+        <source>%n unread</source>
+        <translation>
+            <numerusform>%n unread</numerusform>
+            <numerusform>%n unread</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>AppsWidget</name>
     <message numerus="yes">
         <source>%n more app(s)</source>
@@ -197,6 +207,16 @@
         <translation>
             <numerusform>Show %n more</numerusform>
             <numerusform>Show %n more</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>HubLive</name>
+    <message numerus="yes">
+        <source>%n more in the pill</source>
+        <translation>
+            <numerusform>%n more in the pill</numerusform>
+            <numerusform>%n more in the pill</numerusform>
         </translation>
     </message>
 </context>
@@ -591,6 +611,16 @@
         <translation>
             <numerusform>%n line copied</numerusform>
             <numerusform>%n lines copied</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>TrayMoreButton</name>
+    <message numerus="yes">
+        <source>%n more tray app(s)</source>
+        <translation>
+            <numerusform>%n more tray app</numerusform>
+            <numerusform>%n more tray apps</numerusform>
         </translation>
     </message>
 </context>
@@ -1055,6 +1085,13 @@
         <translation>
             <numerusform>exit node off, %n peer</numerusform>
             <numerusform>exit node off, %n peers</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n notification(s) hidden</source>
+        <translation>
+            <numerusform>%n notification hidden</numerusform>
+            <numerusform>%n notifications hidden</numerusform>
         </translation>
     </message>
 </context>

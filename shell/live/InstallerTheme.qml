@@ -14,7 +14,7 @@ Scope {
     id: snapshot
 
     readonly property var t: Theme.tokens
-    readonly property string path: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-installer-theme.json"
+    readonly property string path: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-installer-theme.json" // i18n: not text
 
     function hex(v) {
         return Math.max(0, Math.min(255, Math.round(v * 255))).toString(16).padStart(2, "0");

@@ -120,7 +120,7 @@ ShellRoot {
 
     // Dev only: test hooks for the sandbox (shell/dev).
     LazyLoader {
-        active: Quickshell.env("ISLA_DEV") === "1"
+        active: Quickshell.env("ISLA_DEV") === "1" // i18n: not text
 
         DevHooks {}
     }

@@ -36,7 +36,7 @@ Item {
             again = true;
             return;
         }
-        const baker = (Quickshell.env("ISLA_LOCK_BAKE") ?? "").trim().split(/\s+/).filter(w => w !== "");
+        const baker = (Quickshell.env("ISLA_LOCK_BAKE") ?? "").trim().split(/\s+/).filter(w => w !== ""); // i18n: not text
         if (source === "" || screenName === "" || baker.length === 0 || width <= 0)
             return;
         baking.command = baker.concat([screenName, source, String(Math.round(width)), String(Math.round(height))]);
@@ -76,7 +76,7 @@ Item {
         }
         onExited: code => {
             if (code !== 0)
-                console.warn("isla-lock: no backdrop for", backdrop.screenName);
+                console.warn("isla-lock: no backdrop for", backdrop.screenName); // i18n: not text
             if (backdrop.again) {
                 backdrop.again = false;
                 backdrop.bake();

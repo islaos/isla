@@ -20,9 +20,9 @@ Singleton {
 
     readonly property string user: GreeterUsers.current
     readonly property string name: GreeterUsers.person.name
-    readonly property bool mocked: Quickshell.env("ISLA_GREETER_MOCK") === "1"
+    readonly property bool mocked: Quickshell.env("ISLA_GREETER_MOCK") === "1" // i18n: not text
     readonly property var link: mocked ? mock : Greetd
-    readonly property var command: (Quickshell.env("ISLA_GREETER_CMD") || "start-hyprland").trim().split(/\s+/)
+    readonly property var command: (Quickshell.env("ISLA_GREETER_CMD") || "start-hyprland").trim().split(/\s+/) // i18n: not text
 
     property bool busy: false
     property string failure: ""
@@ -40,7 +40,7 @@ Singleton {
 
     function begin() {
         if (!mocked && !Greetd.available) {
-            console.warn("isla-greeter: no greetd socket");
+            console.warn("isla-greeter: no greetd socket"); // i18n: not text
             failure = "error";
             return;
         }
@@ -91,7 +91,7 @@ Singleton {
 
     function launch() {
         GreeterUsers.remember();
-        link.launch(command, ["XDG_SESSION_TYPE=wayland", "XDG_SESSION_DESKTOP=Hyprland", "XDG_CURRENT_DESKTOP=Hyprland"], true);
+        link.launch(command, ["XDG_SESSION_TYPE=wayland", "XDG_SESSION_DESKTOP=Hyprland", "XDG_CURRENT_DESKTOP=Hyprland"], true); // i18n: not text
     }
 
     function onMessage(text, isError, asks) {

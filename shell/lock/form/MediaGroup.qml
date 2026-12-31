@@ -70,7 +70,7 @@ Rectangle {
         RoundButton {
             anchors.verticalCenter: parent.verticalCenter
             glyph: Theme.glyph.previous
-            label: "Previous"
+            label: qsTr("Previous")
             opacity: LockMedia.canPrevious ? 1 : 0.34
             onClicked: LockMedia.previous()
         }
@@ -78,13 +78,13 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 40
             glyph: LockMedia.playing ? Theme.glyph.pause : Theme.glyph.play
-            label: LockMedia.playing ? "Pause" : "Play"
+            label: LockMedia.playing ? qsTr("Pause") : qsTr("Play")
             onClicked: LockMedia.toggle()
         }
         RoundButton {
             anchors.verticalCenter: parent.verticalCenter
             glyph: Theme.glyph.next
-            label: "Next"
+            label: qsTr("Next")
             opacity: LockMedia.canNext ? 1 : 0.34
             onClicked: LockMedia.next()
         }

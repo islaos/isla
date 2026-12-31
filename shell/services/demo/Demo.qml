@@ -27,13 +27,13 @@ Singleton {
     // Island settings, "Hide music too": the playing song in the island.
     readonly property bool hidesMusic: active && IslaState.demoHidesMusic
     // Files shows names in this folder and under it.
-    readonly property string folder: Quickshell.env("HOME") + "/Demo"
+    readonly property string folder: Quickshell.env("HOME") + "/Demo" // i18n: not text
 
     function set(on) {
         if (active === on)
             return;
         active = on;
-        console.log(`isla: demo mode ${on ? "on" : "off"}`);
+        console.log(`isla: demo mode ${on ? "on" : "off"}`); // i18n: not text
     }
 
     function toggle() {

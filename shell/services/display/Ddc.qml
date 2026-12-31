@@ -23,8 +23,8 @@ import "ddc.js" as Parse
 Singleton {
     id: root
 
-    readonly property string cli: Quickshell.env("ISLA_DDCUTIL") || "ddcutil"
-    readonly property string cachePath: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/ddc.json"
+    readonly property string cli: Quickshell.env("ISLA_DDCUTIL") || "ddcutil" // i18n: not text
+    readonly property string cachePath: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/ddc.json" // i18n: not text
 
     // Connector -> { bus, ok } (ddc.js detect).
     property var displays: ({})

@@ -27,8 +27,8 @@ function times(dayMs, lat, lon) {
     const phi = lat * rad;
     const cosHour =
         (Math.sin(-0.833 * rad) - Math.sin(phi) * Math.sin(declination)) / (Math.cos(phi) * Math.cos(declination));
-    if (cosHour < -1) return { polar: "day" };
-    if (cosHour > 1) return { polar: "night" };
+    if (cosHour < -1) return { polar: "day" }; // i18n: not text
+    if (cosHour > 1) return { polar: "night" }; // i18n: not text
     const hour = Math.acos(cosHour) / rad;
     return {
         sunrise: msOf(transit - hour / 360),

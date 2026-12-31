@@ -15,7 +15,7 @@ Activity {
 
     readonly property real level: SystemStatus.muted ? 0 : Math.min(1, SystemStatus.volume)
 
-    name: "volume"
+    name: "volume" // i18n: not text
     priority: 40
     wanted: Osd.kind === "volume" && Osd.screen === screenName
     radius: implicitHeight / 2
@@ -74,7 +74,7 @@ Activity {
             anchors.verticalCenter: parent.verticalCenter
             width: 40
             horizontalAlignment: Text.AlignRight
-            text: SystemStatus.muted ? "Muted" : Math.round(SystemStatus.volume * 100) + "%"
+            text: SystemStatus.muted ? qsTr("Muted") : Math.round(SystemStatus.volume * 100) + "%"
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold

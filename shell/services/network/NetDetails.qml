@@ -42,24 +42,24 @@ Process {
         step = next;
         ended = false;
         exitedDone = false;
-        command = ["timeout", "5", "nmcli", "-t", "-f", next === "show" ? "IP4.ADDRESS,IP4.GATEWAY,IP4.DNS,CAPABILITIES.SPEED" : "IN-USE,FREQ"].concat(args);
+        command = ["timeout", "5", "nmcli", "-t", "-f", next === "show" ? "IP4.ADDRESS,IP4.GATEWAY,IP4.DNS,CAPABILITIES.SPEED" : "IN-USE,FREQ"].concat(args); // i18n: not text
         running = true;
     }
 
     // "IP4.DNS[1]:1.1.1.1" lines.
     function parseShow(text) {
         const f = fields(text);
-        address = (f["IP4.ADDRESS"] ?? [""])[0].replace(/\/\d+$/, "");
-        gateway = (f["IP4.GATEWAY"] ?? [""])[0];
-        dns = (f["IP4.DNS"] ?? []).filter(v => v !== "").join(", ");
-        speed = (f["CAPABILITIES.SPEED"] ?? [""]).filter(v => /^\d/.test(v))[0] ?? "";
+        address = (f["IP4.ADDRESS"] ?? [""])[0].replace(/\/\d+$/, ""); // i18n: not text
+        gateway = (f["IP4.GATEWAY"] ?? [""])[0]; // i18n: not text
+        dns = (f["IP4.DNS"] ?? []).filter(v => v !== "").join(", "); // i18n: not text
+        speed = (f["CAPABILITIES.SPEED"] ?? [""]).filter(v => /^\d/.test(v))[0] ?? ""; // i18n: not text
     }
 
     // "*:5180 MHz" for the access point in use.
     function parseBand(text) {
         const inUse = text.split("\n").find(l => l.startsWith("*:")) ?? "";
         const mhz = parseInt(inUse.slice(2));
-        band = !(mhz > 0) ? "" : mhz < 3000 ? "2.4 GHz" : mhz < 5925 ? "5 GHz" : "6 GHz";
+        band = !(mhz > 0) ? "" : mhz < 3000 ? "2.4 GHz" : mhz < 5925 ? "5 GHz" : "6 GHz"; // i18n: not text
     }
 
     // nmcli's terse "KEY[n]:value" lines as KEY -> [values].

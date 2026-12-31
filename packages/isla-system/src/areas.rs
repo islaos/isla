@@ -4,7 +4,9 @@
 use zbus::blocking::Connection;
 
 use crate::proto::Req;
-use crate::{audio, bluez, camera, games, login, polkit, power, sampler, tailscale, wallhaven, workshop};
+use crate::{
+    audio, bluez, camera, games, login, monitors, polkit, power, sampler, tailscale, wallhaven, workshop,
+};
 
 pub struct Areas {
     /// The System glance's sampler: no bus, so present everywhere.
@@ -31,7 +33,7 @@ pub struct Areas {
 pub fn dispatch(areas: &Areas, mut req: Req) {
     let Err(rest) = areas.sampler.handle(req) else { return };
     req = rest;
-    let Err(rest) = audio::handle(req) else { return };
+    let Err(rest) = audio::handle(req).or_else(monitors::handle) else { return };
     req = rest;
     let Err(rest) = areas.tailscale.handle(req) else { return };
     req = rest;

@@ -12,7 +12,8 @@
 //! Web API key, the items Steam downloaded), Settings > Games (MangoHud's
 //! config files, the Steam games installed and running), the NixOS switch
 //! listener (`switch` events) and the Sound page's cards (pw-dump parsed
-//! here, `audioCards`). JSON requests on stdin, one per line,
+//! here, `audioCards`), each monitor's own controls over DDC/CI
+//! (`monitorRead`, `monitorSet`). JSON requests on stdin, one per line,
 //! replies and events on stdout (PROTOCOL.md). Each area is a module with
 //! its own `handle`.
 //!
@@ -27,7 +28,7 @@
 //! only when `DBUS_SYSTEM_BUS_ADDRESS` is the sandbox's own: otherwise no
 //! area connects, and session actions, power holds, BlueZ and polkit answer
 //! `offline`, so a sandbox never reboots, pairs or authenticates on the
-//! real machine. Tailscale is fenced the same way (only a socket inside the
+//! real machine; monitors there are fake ones, no i2c device opened. Tailscale is fenced the same way (only a socket inside the
 //! sandbox), and so is Wallhaven: inside a sandbox only the fake site on an
 //! `ISLA_WALLHAVEN_SOCKET` under it (else `offline`, never wallhaven.cc),
 //! and so is the Workshop (`ISLA_STEAM_SOCKET`, and `ISLA_STEAM_ROOT` for
@@ -46,6 +47,7 @@ mod gamemode;
 mod games;
 mod locked;
 mod login;
+mod monitors;
 mod polkit;
 mod power;
 mod proto;

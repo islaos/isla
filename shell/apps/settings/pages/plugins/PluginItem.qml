@@ -4,10 +4,12 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.settings.parts
 import qs.control.parts
+import qs.services.i18n
 import qs.services.plugins
 import qs.services.state
 import qs.settings
 import "../../../../services/i18n/fill.js" as Sentence
+import "../../../../services/plugins/texts.js" as Texts
 
 Group {
     id: item
@@ -19,6 +21,11 @@ Group {
     readonly property string failure: entry ? PluginHost.failure(entry) : ""
     readonly property string warning: entry?.warning ?? ""
 
+    // The manifest's own text, translated when the plugin has it.
+    function own(name, fallback) {
+        return Texts.manifest(entry?.texts, I18n.code, name, fallback ?? "");
+    }
+
     function press() {
         toggle.flip();
     }
@@ -26,7 +33,8 @@ Group {
     function about() {
         const by = entry.author ? Sentence.fill(qsTr("%1 by %2"), [entry.version, entry.author]) : entry.version;
         const from = entry.source === "nix" ? qsTr("%1, from Nix").arg(by) : by;
-        return [from, entry.description].filter(t => t).join(". ");
+        // i18n: not text
+        return [from, own("description", entry.description)].filter(t => t).join(". ");
     }
 
     // Isla's own reasons in the chosen language; the rest comes as it is.
@@ -44,7 +52,8 @@ Group {
         id: toggle
 
         glyph: Theme.glyph.puzzle
-        title: item.entry?.name ?? ""
+        // i18n: not text
+        title: item.own("name", item.entry?.name)
         sub: !item.entry ? "" : item.failure !== "" ? qsTr("Failed: %1").arg(item.reason(item.failure)) : item.about()
         subColor: item.failure !== "" ? Theme.danger : Theme.inkDim
         checked: item.entry?.enabled ?? false
@@ -60,7 +69,8 @@ Group {
     }
 
     Hint {
-        text: !item.entry ? "" : qsTr("Permissions: %1").arg(item.entry.permissions.join(", ") || qsTr("none declared"))
+        // i18n: not text
+        text: !item.entry ? "" : qsTr("Permissions: %1").arg(item.entry.permissions.map((p, i) => item.own("permissions." + i, p)).join(", ") || qsTr("none declared"))
     }
 
     Repeater {
@@ -69,7 +79,7 @@ Group {
         delegate: PluginSetting {
             required property int index
 
-            setting: item.entry?.settings[index]
+            setting: Texts.setting(item.entry?.texts, I18n.code, item.entry?.settings[index])
             plugin: item.entry?.id ?? ""
         }
     }

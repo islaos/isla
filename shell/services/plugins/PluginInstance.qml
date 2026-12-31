@@ -45,6 +45,7 @@ QtObject {
     function build() {
         context = contextComponent.createObject(instance, {
             pluginId: entry.id,
+            texts: entry.texts ?? {},
             settings: settingsOf(entry.settings)
         });
         sent = JSON.stringify(settingsOf(entry.settings));

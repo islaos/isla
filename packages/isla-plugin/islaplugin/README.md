@@ -8,6 +8,7 @@ The Python package of the `isla-plugin` command.
 
 ## Small folders
 
+- `i18n/`: The text files of a plugin: reading them, and what makes the languages differ.
 - `model/`: The pure rules of a plugin: manifest, contributions, settings and paths.
 - `store/`: Plugin folders and saved state: discovery, install and removal.
 - `tools/`: `check`, `new` and the guard that runs a plugin's helper under limits.

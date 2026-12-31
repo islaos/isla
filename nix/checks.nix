@@ -65,6 +65,7 @@ system: pkgs: {
         mkdir -p repo/packages repo/docs
         cp -r ${../packages/isla-plugin} repo/packages/isla-plugin
         cp -r ${../docs/plugins} repo/docs/plugins
+        cp -r ${../examples} repo/examples
         cd repo/packages/isla-plugin
         python3 -B -m unittest discover -s tests -t . >$out 2>&1 || { cat $out; exit 1; }
         cat $out
@@ -117,14 +118,14 @@ system: pkgs: {
         node --test tools/home/layout-test.mjs >$out || { cat $out; exit 1; }
         cat $out
       '';
-  # The plugin host's pure rules (shell/services/plugins/rules.js).
+  # The plugin host's pure rules (shell/services/plugins/{rules,texts}.js).
   plugin-rules =
     pkgs.runCommand "isla-plugin-rules-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }
       ''
         mkdir -p shell/services/plugins tools/plugins
-        cp ${../shell/services/plugins/rules.js} shell/services/plugins/rules.js
-        cp ${../tools/plugins/rules-test.mjs} tools/plugins/rules-test.mjs
-        node --test tools/plugins/rules-test.mjs >$out || { cat $out; exit 1; }
+        cp ${../shell/services/plugins}/*.js shell/services/plugins/
+        cp ${../tools/plugins}/*-test.mjs tools/plugins/
+        node --test tools/plugins/*-test.mjs >$out || { cat $out; exit 1; }
         cat $out
       '';
   # Features' registry (shell/services/guide/features.js) names

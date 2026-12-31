@@ -9,8 +9,8 @@ PluginSource {
             return [];
         return [
             {
-                title: "Say hello to " + found[1],
-                sub: "Hello plugin",
+                title: plugin.tr("sayHelloTo").arg(found[1]),
+                sub: plugin.tr("source"),
                 glyph: "\u{F1CB}",
                 who: found[1]
             }

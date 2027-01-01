@@ -2,8 +2,8 @@
 
 use std::time::Duration;
 
-use super::super::device::{Device, open_headset, open_mouse};
-use super::super::wire::{Centurion, Fail, Hidpp, Session, Wire};
+use super::super::device::{Device, keyboard, open_headset, open_mouse};
+use super::super::wire::{Centurion, Fail, Hidpp, Notice, Raw, Session, Wire};
 use super::node::{Bus, Node};
 
 /// The receiver's own index (a wired device), then its pairing slots.
@@ -16,13 +16,37 @@ impl Node {
         let found = match self.bus.clone() {
             Bus::Hidpp => INDICES.iter().filter_map(|&at| self.mouse(at)).collect(),
             Bus::Centurion(report, name) => self.headset(report, &name).into_iter().collect::<Vec<_>>(),
+            Bus::Receiver => keyboard::receiver(&mut self.raw()).into_iter().collect(),
+            Bus::Cable(product, name) => vec![keyboard::cable(&mut self.raw(), product, &name)],
+            Bus::Bluetooth(product, name, at) => vec![keyboard::bluetooth(product, &name, &at)],
         };
         for device in found {
             let held = self.devices.iter().any(|d| d.id == device.id);
-            if !held && !known.contains(&device.id) {
+            // A keyboard is held once per connection (Hub::snapshot picks).
+            if !held && (device.connection.is_some() || !known.contains(&device.id)) {
                 self.devices.push(device);
             }
         }
+    }
+
+    fn raw(&mut self) -> Session<'_> {
+        Session { link: &mut *self.link, wire: &Raw, noticed: &mut self.noticed }
+    }
+
+    /// Asks a receiver, which says nothing by itself, who is connected now.
+    pub fn look(&mut self) {
+        if !matches!(self.bus, Bus::Receiver) {
+            return;
+        }
+        let now = keyboard::connected(&mut self.raw()).ok().flatten().map(keyboard::id);
+        let held = self.devices.first().filter(|d| d.online).map(|d| d.id.clone());
+        if now == held {
+            return;
+        }
+        if now.is_some() {
+            self.devices.retain(|d| Some(&d.id) == now.as_ref());
+        }
+        self.noticed = Some(Notice::Changed);
     }
 
     fn mouse(&mut self, index: u8) -> Option<Device> {

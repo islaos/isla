@@ -1,11 +1,11 @@
-// Dev IPC for the device battery (isladevbattery): rewrites what the helper said about the fake mouse and headset.
+// Dev IPC for the device battery (isladevbattery): rewrites what the helper said about the fake mouse, headset and keyboard.
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services.games
 import qs.services.peripherals
 
-// `kind` is "mouse" or "headset". The helper's next event overwrites these.
+// `kind` is "mouse", "headset" or "keyboard". The helper's next event overwrites these.
 Scope {
     id: dev
 
@@ -35,6 +35,13 @@ Scope {
         function sleep(kind: string, asleep: bool): string {
             return dev.change(kind, r => Object.assign(r, {
                     online: !asleep
+                }));
+        }
+        // How the keyboard is connected: "cable", "bluetooth" or "receiver"; a cable or receiver without a battery is stock firmware.
+        function connect(how: string): string {
+            return dev.change("keyboard", r => Object.assign(r, {
+                    connection: how,
+                    battery: null
                 }));
         }
         function remove(kind: string): string {

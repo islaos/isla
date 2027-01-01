@@ -12,7 +12,7 @@ Inside an `isla-sandbox` it never touches the machine's system bus, services or 
 
 ## Modules
 
-- [`src/peripherals/`](src/peripherals/README.md): Logitech mice (HID++ 2.0) and Centurion headsets on `/dev/hidraw*`.
+- [`src/peripherals/`](src/peripherals/README.md): Logitech mice (HID++ 2.0), Centurion headsets and Keychron keyboards on `/dev/hidraw*`.
 - [`src/polkit/`](src/polkit/README.md): The polkit authentication agent, whose password dialog the island draws.
 - [`src/sampler/`](src/sampler/README.md): The numbers of the System glance: CPU, memory, disks, network, GPU and top processes.
 - [`src/workshop/`](src/workshop/README.md): Wallpaper Engine's Steam Workshop: searches, previews and the items Steam downloaded.

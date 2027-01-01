@@ -5,6 +5,7 @@ mod battery;
 mod dpi;
 mod eq;
 mod headset;
+pub mod keyboard;
 mod mouse;
 mod rate;
 mod simple;
@@ -29,6 +30,10 @@ pub struct Device {
     pub kind: &'static str,
     pub name: String,
     pub wire: Box<dyn Wire>,
+    /// A keyboard's, None for the rest.
+    pub connection: Option<keyboard::Connection>,
+    /// Its Bluetooth address, while it is on Bluetooth.
+    pub address: Option<String>,
     pub online: bool,
     pub battery: Option<battery::Battery>,
     pub cell: Option<battery::Gauge>,
@@ -40,7 +45,19 @@ pub struct Device {
 impl Device {
     pub fn new(id: String, kind: &'static str, name: String, wire: Box<dyn Wire>) -> Device {
         let (parts, controls) = (Vec::new(), Vec::new());
-        Device { id, kind, name, wire, online: true, battery: None, cell: None, parts, controls }
+        Device {
+            id,
+            kind,
+            name,
+            wire,
+            connection: None,
+            address: None,
+            online: true,
+            battery: None,
+            cell: None,
+            parts,
+            controls,
+        }
     }
 
     pub fn refresh(&mut self, link: &mut dyn Link, noticed: &mut Option<Notice>) -> Result<(), Fail> {
@@ -75,6 +92,7 @@ impl Device {
     pub fn to_json(&self) -> Value {
         let battery = self.battery.map(|b| json!({ "percent": b.percent, "charging": b.charging }));
         json!({ "id": self.id, "kind": self.kind, "name": self.name, "online": self.online,
+            "connection": self.connection.map(keyboard::Connection::name), "address": self.address,
             "battery": battery, "controls": self.controls_json() })
     }
 }
@@ -84,6 +102,9 @@ fn read_battery(
     cell: Option<battery::Gauge>,
     session: &mut Session,
 ) -> Result<Option<battery::Battery>, Fail> {
+    if let Some(battery::Gauge::Keyboard(behind)) = cell {
+        return keyboard::battery(session, behind);
+    }
     match cell.map(|cell| cell.read(session)) {
         Some(Err(Fail::Offline)) => Err(Fail::Offline),
         Some(Ok(battery)) => Ok(Some(battery)),

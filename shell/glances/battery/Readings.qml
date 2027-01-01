@@ -8,8 +8,9 @@ Row {
     id: readings
 
     property real glyphSize: 15
+    property bool compact: false
 
-    spacing: 14
+    spacing: compact ? 10 : 14
 
     Repeater {
         // Ids, so a reading keeps its item (and animates) while its values change.
@@ -20,6 +21,7 @@ Row {
 
             device: DeviceBattery.devices.find(d => d.deviceId === modelData) ?? null
             glyphSize: readings.glyphSize
+            compact: readings.compact
         }
     }
 }

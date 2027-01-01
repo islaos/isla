@@ -12,6 +12,15 @@ TempRow {
     readonly property var info: entry?.data ?? ({})
     readonly property var device: Peripherals.device(info.device ?? "")
     readonly property int percent: device && device.percent >= 0 ? device.percent : info.percent ?? 0
+    readonly property string said: {
+        switch (info.kind) {
+        case "mouse":
+            return qsTrId("glances.lowBatteryRow.mouseBattery");
+        case "keyboard":
+            return qsTrId("glances.lowBatteryRow.keyboardBattery");
+        }
+        return qsTrId("glances.lowBatteryRow.headsetBattery");
+    }
     // Content reveals inside the growing pill, and leaves first.
     property bool arrived: false
     readonly property bool leaving: temps !== null && temps.leaving[key] !== undefined
@@ -41,7 +50,7 @@ TempRow {
             Label {
                 anchors.verticalCenter: parent.verticalCenter
                 bold: true
-                text: (row.info.kind === "mouse" ? qsTrId("glances.lowBatteryRow.mouseBattery") : qsTrId("glances.lowBatteryRow.headsetBattery")).arg(row.percent)
+                text: row.said.arg(row.percent)
             }
             Label {
                 anchors.verticalCenter: parent.verticalCenter

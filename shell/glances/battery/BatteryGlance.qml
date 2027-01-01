@@ -1,4 +1,4 @@
-// The Device battery glance: the mouse's and headset's charge in the pill, a bubble, a Home tile and a card.
+// The Device battery glance: the mouse's, headset's and keyboard's charge in the pill, a bubble, a Home tile and a card.
 import QtQuick
 import qs.glances.kit
 import qs.services.peripherals
@@ -34,10 +34,16 @@ GlanceDef {
         };
     }
 
+    function settingsLabel(kind) {
+        if (kind === "keyboard")
+            return qsTrId("glances.batteryGlance.keyboardSettings");
+        return kind === "mouse" ? qsTrId("glances.batteryGlance.mouseSettings") : qsTrId("glances.batteryGlance.headsetSettings"); // i18n: not text
+    }
+
     function actions(entry) {
-        const kinds = ["mouse", "headset"].filter(kind => DeviceBattery.devices.some(d => d.kind === kind)); // i18n: not text
+        const kinds = ["mouse", "headset", "keyboard"].filter(kind => DeviceBattery.devices.some(d => d.kind === kind)); // i18n: not text
         return kinds.map(kind => ({
-                    label: kind === "mouse" ? qsTrId("glances.batteryGlance.mouseSettings") : qsTrId("glances.batteryGlance.headsetSettings"),
+                    label: settingsLabel(kind),
                     glyph: DeviceBattery.glyph(kind),
                     run: deck => SettingsApp.open(deck.screenName, kind)
                 }));

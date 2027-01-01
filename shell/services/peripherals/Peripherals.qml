@@ -1,7 +1,7 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
 
-// Logitech mice and headsets over isla-system: watched from its first use, one Peripheral per device found.
+// Logitech mice and headsets and Keychron keyboards over isla-system: watched from its first use, one Peripheral per device found.
 import QtQuick
 import Quickshell
 import qs.services.core
@@ -19,9 +19,11 @@ Singleton {
     readonly property var devices: list.instances
     readonly property var mice: devices.filter(d => d.kind === "mouse")
     readonly property var headsets: devices.filter(d => d.kind === "headset")
+    readonly property var keyboards: devices.filter(d => d.kind === "keyboard")
     // The one its page shows: the first awake, else the first.
     readonly property var mouse: first(mice)
     readonly property var headset: first(headsets)
+    readonly property var keyboard: first(keyboards)
 
     property bool watching: false
 

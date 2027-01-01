@@ -4,10 +4,11 @@
 use std::os::fd::{AsRawFd, OwnedFd};
 use std::sync::Mutex;
 use std::sync::mpsc::{Receiver, Sender, channel};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use serde_json::json;
 
+use super::clock::Clock;
 use super::host::{Host, poll};
 use super::hub::Hub;
 use super::store::{Store, default_path};
@@ -15,7 +16,6 @@ use crate::proto::{self, Req};
 use crate::sandbox;
 use crate::workshop::watch::pipe;
 
-const TICK: Duration = Duration::from_secs(300);
 /// Notices come in bursts: one look once they stop.
 const SETTLE: Duration = Duration::from_millis(200);
 
@@ -73,7 +73,7 @@ fn spawn() -> Option<Thread> {
 fn run(inbox: &Receiver<Req>, wake: &OwnedFd) {
     let mut hub = Hub::new(Store::load(default_path()));
     let mut host = if sandbox::owned() { Host::fake(&mut hub) } else { Host::real(&mut hub) };
-    let mut tick = Instant::now() + TICK;
+    let mut clock = Clock::new();
     loop {
         for req in inbox.try_iter() {
             answer(&mut hub, req);
@@ -82,15 +82,14 @@ fn run(inbox: &Receiver<Req>, wake: &OwnedFd) {
         if let Some(event) = hub.changed() {
             proto::event("peripherals", event);
         }
-        let left = tick.saturating_duration_since(Instant::now());
+        let left = clock.left(&hub);
         if poll(&mut hub, &mut host, wake, left) {
             std::thread::sleep(SETTLE);
-            host.gather(&mut hub);
+            if host.gather(&mut hub) {
+                clock.moved(&mut hub);
+            }
         }
-        if Instant::now() >= tick {
-            hub.tick();
-            tick = Instant::now() + TICK;
-        }
+        clock.run(&mut hub);
     }
 }
 

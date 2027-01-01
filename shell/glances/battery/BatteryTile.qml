@@ -36,6 +36,7 @@ SizedWidget {
                 Readings {
                     anchors.verticalCenter: parent.verticalCenter
                     glyphSize: 14
+                    compact: DeviceBattery.devices.length > 2
                     // A narrow grid shrinks the pair instead of cutting it.
                     transformOrigin: Item.Left
                     scale: Math.min(1, parent.width / Math.max(1, implicitWidth))

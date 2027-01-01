@@ -13,7 +13,7 @@ import qs.services.state
 GlanceCard {
     id: card
 
-    readonly property var ids: DeviceBattery.devices.map(d => d.deviceId)
+    readonly property var ids: DeviceBattery.listed.map(d => d.deviceId)
 
     function open(id) {
         const kind = Peripherals.device(id)?.kind;
@@ -24,15 +24,17 @@ GlanceCard {
     }
 
     function sub() {
-        const kinds = DeviceBattery.devices.map(d => d.kind);
-        if (kinds.includes("mouse") && kinds.includes("headset"))
+        const kinds = ["mouse", "headset", "keyboard"].filter(kind => DeviceBattery.listed.some(d => d.kind === kind)); // i18n: not text
+        if (kinds.length === 2 && !kinds.includes("keyboard"))
             return qsTrId("glances.batteryCard.mouseAndHeadset");
-        return kinds.length > 0 ? DeviceBattery.kindName(kinds[0]) : "";
+        return kinds.map(DeviceBattery.kindName).join(", ");
     }
 
     function stateLine(d) {
         if (!d.online)
             return qsTrId("glances.batteryCard.asleep");
+        if (d.connection !== "" && !DeviceBattery.low(d))
+            return DeviceBattery.connectionLine(d);
         if (d.charging)
             return qsTrId("glances.batteryCard.charging");
         return DeviceBattery.low(d) ? qsTrId("glances.batteryCard.low") : qsTrId("glances.batteryCard.connected");

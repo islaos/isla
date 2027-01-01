@@ -328,6 +328,7 @@ not "Pin Expanded Pill"), except the product names.
 |Approximate, from your network: {place}. The weather glance already uses the same place.; Finding your place from the network.; Set to {place}. Type another city to change it.; Type your city and press Enter.; City, then Enter|Location's hint and its field's placeholder|
 |Looking up the city; No place called {q}. Try the nearest city.; Could not reach the place search. Check the connection and try again.|the city search's loading bar and errors|
 |Sunset today, Sunrise; Not known yet; The sun stays up; The sun stays down|Location's last row|
+|Connected by cable, Connected by Bluetooth, Connected over 2.4 GHz; Keys, macros and lighting; Open Keychron Launcher|a Keychron keyboard on the Keyboard page; 2.4 GHz is its USB receiver|
 |Layouts, in order; Active; Move up; Next layout; Shows the layout on the island|Keyboard's rows|
 |Clipboard history; Keep copies after the app closes; Skip password managers; Clear history, Clear, Pinned items too, Clipboard history cleared; Show in-use dots on the pill|Clipboard and privacy's rows and toast; Keep copies is the Nix option: "Set clipboardPersist in Nix; applies after the next switch"|
 |Card profiles; Reading the sound cards; No sound card with profiles was found.; PipeWire did not take that profile.|Sound's cards group in the app: each card's profile from its pick list|

@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Settings app's Keyboard: the layouts in Hyprland's order with the active one marked and Move up on the rest, and Next layout's key.
+// The Settings app's Keyboard: a Keychron keyboard found, the layouts in Hyprland's order with the active one marked and Move up on the rest, and Next layout's key.
 import QtQuick
 import qs.apps.settings.parts
 import qs.control
@@ -15,14 +15,14 @@ import qs.services.system
 // (services/keyboard/Layouts), so Move up applies at once and is kept in
 // Isla's state over the Nix config's order, which stays the source of the
 // layouts themselves. The active layout is the one Hyprland reports
-// (Osd.layoutName). Keyboard stops: each Move up.
+// (Osd.layoutName). Keyboard stops: Keychron Launcher, each Move up.
 ControlPage {
     id: page
 
     // Nix sets the order (modules.isla.settings): Move up takes no input.
     readonly property bool locked: IslaState.nixSets("kbLayouts") || IslaState.nixSets("kbVariants")
 
-    sections: [view.keys.group("order", locked ? 0 : Math.max(0, Layouts.layouts.length - 1), 1, i => Layouts.moveUp(i + 1))]
+    sections: [keychron.section, view.keys.group("order", locked ? 0 : Math.max(0, Layouts.layouts.length - 1), 1, i => Layouts.moveUp(i + 1))]
 
     // The keymap Hyprland switched to last (Osd), or the one read with
     // the layouts when that is newer than any switch (a new order).
@@ -43,6 +43,14 @@ ControlPage {
             if (Layouts.activeName !== "")
                 Osd.layoutName = Layouts.activeName;
         }
+    }
+
+    KeychronGroup {
+        id: keychron
+
+        keys: page.view.keys
+        shown: page.shown
+        delay: 40
     }
 
     Group {

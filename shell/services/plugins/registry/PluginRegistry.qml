@@ -15,6 +15,8 @@ Singleton {
     // [{ plugin, id, object }] of PluginSource and PluginCommand objects.
     property var sources: []
     property var commands: []
+    // PluginControl objects, named "<plugin>/<id>".
+    property var controls: []
     readonly property var names: glances.map(g => g.name)
 
     signal faulted(string plugin, string reason)
@@ -28,6 +30,16 @@ Singleton {
             faulted(plugin, String(error));
             return fallback;
         }
+    }
+
+    // A control's options, well formed.
+    function options(control) {
+        return Rules.options(control.options);
+    }
+
+    function pick(control, value) {
+        if (control.available && value !== "" && value !== control.current)
+            guard(control.plugin.pluginId, () => control.pick(value), null);
     }
 
     function result(source, found, done) {

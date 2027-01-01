@@ -22,6 +22,7 @@
         "glances": { "$ref": "#/$defs/components" },
         "launcher": { "$ref": "#/$defs/components" },
         "ipc": { "$ref": "#/$defs/components" },
+        "controls": { "$ref": "#/$defs/components" },
         "settings": { "type": "array", "items": { "$ref": "#/$defs/setting" } }
       }
     }

@@ -12,6 +12,7 @@ QtObject {
     property var glances: []
     property var sources: []
     property var commands: []
+    property var controls: []
     // Why it did not load, "" while it did.
     property string error: ""
     // The settings' values as last sent, so a listing alone sends nothing.
@@ -64,6 +65,9 @@ QtObject {
                     id: c.id,
                     object: make(c.file, PluginCommand, {})
                 }));
+        controls = (entry.controls ?? []).map(c => make(c.file, PluginControl, {
+                name: entry.id + "/" + c.id
+            }));
     }
 
     function load() {
@@ -76,6 +80,7 @@ QtObject {
             glances = [];
             sources = [];
             commands = [];
+            controls = [];
         }
     }
 

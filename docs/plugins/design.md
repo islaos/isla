@@ -34,6 +34,9 @@ config or copy into the config root is needed.
   nothing.
 - **The helper runs behind a guard**, a small process between it and the shell,
   so a flood is cut before it reaches the GUI thread.
+- **A control is data, drawn by Isla.** A plugin gives the options, the one in
+  place and a hint; the page draws them as its own, so a plugin cannot break the
+  page's layout, keyboard or contrast.
 - **Nothing enabled, nothing running.** The shell watches `plugins.json` (and
   creates it once if missing); no process, timer or plugin object exists, and
   the registry lists are empty. The list is scanned when a plugin is enabled or
@@ -76,8 +79,8 @@ so a plugin using a newer key fails visibly on an older Isla. Everything in
 
 ## Gaps in v1
 
-Reserved: `contributes.controls` (rows and tiles of the Control center).
-
+- `contributes.controls` is one kind of control (a choice) on one page (Power);
+  no switches, sliders, or tiles on the Control center's front.
 - No button, toggle or text field in the facade; cards use `PluginHead`,
   `PluginLabel` and plain QtQuick.
 - On the Plugins page only the enable switches are reachable from the keyboard.

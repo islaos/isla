@@ -44,7 +44,7 @@ PluginGlance {
 }
 ```
 
-[examples/plugins/hello](../../examples/plugins/hello) uses everything below.
+[examples/plugins/hello](../../examples/plugins/hello) uses everything below but controls.
 
 ## The manifest
 
@@ -58,10 +58,10 @@ A plugin is a folder named after its id, with a `plugin.json`:
 | `description`, `author`, `license` | one line each, optional |
 | `permissions` | short lines shown before and after enabling |
 | `helper` | optional command as a list, run in the plugin's folder |
-| `contributes` | `glances`, `launcher`, `ipc` (each `{id, file}`) and `settings` |
+| `contributes` | `glances`, `launcher`, `ipc`, `controls` (each `{id, file}`) and `settings` |
 
 Each `file` is a PascalCase `.qml` file inside the folder. Each component `id`
-is kebab-case, and is known outside as `<plugin>/<id>` (glances) or
+is kebab-case, and is known outside as `<plugin>/<id>` (glances, controls) or
 `<plugin>:<id>` (commands).
 
 ## The API: `import qs.plugin`
@@ -79,6 +79,7 @@ set after the object is created, so guard bindings with `plugin?.`.
 | `PluginGlance` | a glance | `label`, `glyph`, `row`, `mini`, `card`, `expanded`, `actions(entry)`, and the other `GlanceDef` fields (`available`, `liveRank`, `attention`, `busyGuard`, `activate`, `hubText`) |
 | `PluginSource` | a launcher source | `search(query)` returns up to five `{title, sub, glyph, score}`; `activate(result)` |
 | `PluginCommand` | an IPC command | `run(argument)` returns a string |
+| `PluginControl` | a control on a page | `title`, `options`, `current`, `hint`, `available`; `pick(value)` |
 
 UI parts: `PluginRow` (the pill, 32 tall, set `implicitWidth`), `PluginCard`
 (children stack as sections), `PluginHead` (`glyph`, `title`, `sub`, `onFold`),
@@ -151,6 +152,30 @@ timers only then), `screenName` and `entry`. A control with its own `MouseArea`
 takes its clicks; a click anywhere else opens the plugin's `card`. In edit mode
 the content takes no input. Home keeps the widget's place while the plugin is
 off.
+
+## Controls on the Power page
+
+A control puts a choice on the Power page, under Power mode, in the Control
+center and in Settings. The plugin gives the data, Isla draws it.
+
+```qml
+PluginControl {
+    id: control
+
+    title: "Fan"
+    options: [{ value: "quiet", label: "Quiet", glyph: "-" }, { value: "full", label: "Full", glyph: "+" }]
+    current: "quiet"
+    hint: current === "quiet" ? "Slow and silent" : "Fast and loud"
+
+    function pick(value) {
+        current = value;
+    }
+}
+```
+
+Two to four options, `value` and `label` required. A `current` that is no
+option's value selects none. While `available` is false the options fade out
+and take no input. An older Isla refuses a manifest with `controls`.
 
 ## Settings
 

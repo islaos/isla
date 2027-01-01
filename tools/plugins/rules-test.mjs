@@ -6,7 +6,7 @@ import { test } from "node:test";
 const file = new URL("../../shell/services/plugins/rules.js", import.meta.url);
 const source = readFileSync(file, "utf8").replace(".pragma library", "");
 const rules = new Function(
-  `${source}; return { key, plan, fileUrl, reason, backoff, results, listing, enabledIds, gate, setArgs, reported };`,
+  `${source}; return { key, plan, fileUrl, reason, backoff, results, listing, enabledIds, gate, setArgs, reported, options, same };`,
 )();
 
 const entry = (id, extra) => ({
@@ -86,4 +86,22 @@ test("status reports the enabled and the broken plugins", () => {
     rules.reported(entries).map((e) => e.id),
     ["a", "c"],
   );
+});
+
+test("a control's options are two to four, each with a value and a label", () => {
+  const good = (value) => ({ value, label: value.toUpperCase(), glyph: "abcde" });
+  assert.deepEqual(rules.options([good("a"), good("b")])[0], { value: "a", label: "A", glyph: "abcd" });
+  assert.equal(rules.options(["a", "b", "c", "d", "e"].map(good)).length, 4);
+  for (const list of [null, "ab", [], [good("a")], [good("a"), null, { value: 1, label: "x" }, { value: "x" }]])
+    assert.deepEqual(rules.options(list), []);
+});
+
+test("a changed control file reloads the plugin", () => {
+  const controls = (file) => [{ id: "c", file }];
+  assert.notEqual(
+    rules.key(entry("a", { controls: controls("A.qml") })),
+    rules.key(entry("a", { controls: controls("B.qml") })),
+  );
+  assert.equal(rules.same([1, 2], [1, 2]), true);
+  assert.equal(rules.same([1, 2], [2, 1]), false);
 });

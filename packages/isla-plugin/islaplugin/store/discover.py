@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from ..i18n import files
-from ..model import manifest, settings
+from ..model import contributes, manifest, settings
 from . import dirs, state
 
 
@@ -18,8 +18,8 @@ def folders():
     return found
 
 
-def _resolve(root, contributes, kind):
-    return [{"id": e["id"], "file": str(Path(root, e["file"]))} for e in contributes.get(kind, [])]
+def _resolve(root, parts, kind):
+    return [{"id": e["id"], "file": str(Path(root, e["file"]))} for e in parts.get(kind, [])]
 
 
 def _missing(name, enabled):
@@ -63,7 +63,7 @@ def describe(name, place, saved):
         texts=words,
         settings=settings.values(parts.get("settings", []), saved["settings"].get(name, {})),
     )
-    entry.update({k: _resolve(entry["dir"], parts, k) for k in ("glances", "launcher", "ipc")})
+    entry.update({k: _resolve(entry["dir"], parts, k) for k in contributes.KINDS})
     return entry
 
 

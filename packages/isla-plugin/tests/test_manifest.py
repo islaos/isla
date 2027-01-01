@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from islaplugin.model import manifest
+from islaplugin.model import contributes, manifest
 
 from .support import MANIFEST, Sandboxed
 
@@ -57,6 +57,8 @@ class ManifestTest(Sandboxed):
         self.assertEqual(schema["properties"]["id"]["pattern"], manifest.ID.pattern)
         self.assertEqual(schema["properties"]["apiVersion"]["const"], manifest.API_VERSION)
         self.assertEqual(set(schema["required"]), set(MANIFEST))
+        kinds = set(schema["properties"]["contributes"]["properties"])
+        self.assertEqual(kinds, {*contributes.KINDS, "settings"})
 
     def test_numbers_qml_cannot_parse(self):
         for index, text in enumerate(("NaN", "Infinity", "-Infinity", "1e999", "1" + "0" * 400)):

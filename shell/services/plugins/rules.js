@@ -1,4 +1,4 @@
-// The plugin host's pure rules: what to load or drop, file URLs, readable errors, the helper's backoff and launcher results.
+// The plugin host's pure rules: what to load or drop, file URLs, readable errors, the helper's backoff, control options and launcher results.
 .pragma library
 
 // What makes a loaded plugin stale: its folder, version, files or a new
@@ -12,6 +12,7 @@ function key(entry) {
         files(entry.glances),
         files(entry.launcher),
         files(entry.ipc),
+        files(entry.controls),
         entry.helper,
         entry.since,
     ]);
@@ -93,6 +94,25 @@ function backoff(crashes) {
 
 function line(value, limit) {
     return typeof value === "string" ? value.replace(/\s+/g, " ").slice(0, limit) : "";
+}
+
+// Whether two lists hold the same objects in the same order.
+function same(a, b) {
+    return a.length === b.length && a.every((item, i) => item === b[i]);
+}
+
+// A control's options: at most four well formed ones, none for fewer than two.
+function options(list) {
+    if (!Array.isArray(list)) return [];
+    const found = list
+        .filter((o) => o && typeof o.value === "string" && o.value !== "" && line(o.label, 40) !== "")
+        .slice(0, 4)
+        .map((o) => ({
+            value: o.value,
+            label: line(o.label, 40),
+            glyph: line(o.glyph, 4),
+        }));
+    return found.length < 2 ? [] : found;
 }
 
 // A source's answer as at most five well formed results, ranked no

@@ -62,10 +62,13 @@ Singleton {
     function publish() {
         const all = Object.keys(instances).sort().map(id => instances[id]);
         const gather = name => all.reduce((list, i) => list.concat(i[name]), []);
-        const glances = gather("glances");
-        // Reassigned only on a change: every island recomposes on it.
-        if (glances.length !== PluginRegistry.glances.length || glances.some((g, i) => g !== PluginRegistry.glances[i]))
-            PluginRegistry.glances = glances;
+        // Reassigned only on a change: every island recomposes on the
+        // glances, and a page rebuilds its controls.
+        for (const kind of ["glances", "controls"]) {
+            const found = gather(kind);
+            if (!Rules.same(found, PluginRegistry[kind]))
+                PluginRegistry[kind] = found;
+        }
         PluginRegistry.sources = gather("sources");
         PluginRegistry.commands = gather("commands");
     }

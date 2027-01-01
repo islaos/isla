@@ -1,4 +1,4 @@
-# The `contributes` object: glances, launcher sources, commands and settings.
+# The `contributes` object: glances, launcher sources, commands, controls and settings.
 import re
 from pathlib import Path
 
@@ -6,7 +6,7 @@ from . import paths, settings
 
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 QML = re.compile(r"^[A-Z][A-Za-z0-9]*\.qml$")
-KINDS = ("glances", "launcher", "ipc")
+KINDS = ("glances", "launcher", "ipc", "controls")
 
 
 def _entry_problem(kind, entry, root, seen):

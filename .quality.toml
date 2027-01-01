@@ -112,6 +112,11 @@ path = "packages/isla-native/i18n/text"
 rules = ["pages", "loose-files", "naming"]
 reason = "one text file per area and language, read as a set by the build"
 
+[[exempt]]
+path = "shell/plugin"
+rules = ["loose-files"]
+reason = "the public module qs.plugin: a type in a subfolder would be another module, and plugins may import only this one"
+
 # Gaps in Quickshell's own qmltypes, not in Isla's code: the types work at
 # runtime, qmllint just cannot see them. Each filter drops matching messages.
 [[qmllint_filter]]

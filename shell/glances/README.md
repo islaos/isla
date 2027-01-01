@@ -19,7 +19,7 @@ State shared with the rest of the shell belongs in a service under [`shell/servi
 
 ## Small folders
 
-- `battery/`: The mouse and headset battery, and the low battery warning.
+- `battery/`: The mouse, headset and keyboard battery, and the low battery warning.
 - `call/`: A Slack huddle: the live call glance and the ringing one.
 - `focus/`: The Focus block state, its card with Unlock and the note when an app is closed.
 - `home/`: The resting pill: clock, workspaces, status, and the forms it expands into.

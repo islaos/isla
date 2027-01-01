@@ -13,7 +13,10 @@ Singleton {
     readonly property var targets: collect(m => m.available && m.store.scanned, d => d.online)
     // Those with values to save: a sleeping device keeps its last ones.
     readonly property var known: collect(m => m.available && m.store.scanned, d => true)
-    readonly property var present: Ddc.monitors.filter(m => m.available).map(m => "monitor:" + m.name).concat(Peripherals.devices.filter(d => d.online).map(d => d.deviceId))
+    readonly property var present: Ddc.monitors.filter(m => m.available).map(m => "monitor:" + m.name).concat(adjustable.filter(d => d.online).map(d => d.deviceId))
+
+    // A keyboard has nothing to save.
+    readonly property var adjustable: Peripherals.devices.filter(d => d.kind !== "keyboard")
 
     property var waiting: []
     property int waited: 0
@@ -22,7 +25,7 @@ Singleton {
         const out = {};
         for (const m of Ddc.monitors.filter(monitor))
             out["monitor:" + m.name] = m.controls;
-        for (const d of Peripherals.devices.filter(device))
+        for (const d of adjustable.filter(device))
             out[d.deviceId] = d.controls;
         return out;
     }

@@ -12,6 +12,12 @@ pub enum Bus {
     Hidpp,
     /// The report id and the headset's product name.
     Centurion(u8, String),
+    /// A Keychron Link; the keyboard behind it changes.
+    Receiver,
+    /// A Keychron keyboard on its cable: its product id and name.
+    Cable(u16, String),
+    /// One on Bluetooth: its product id, name and address.
+    Bluetooth(u16, String, String),
 }
 
 pub struct Node {
@@ -86,6 +92,7 @@ impl Node {
         match self.bus {
             Bus::Hidpp => (1..=6).find_map(|device| Hidpp { device }.notice(frame)),
             Bus::Centurion(..) => Some(Notice::Joined),
+            _ => None,
         }
     }
 }

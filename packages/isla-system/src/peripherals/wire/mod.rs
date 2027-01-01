@@ -2,6 +2,7 @@
 
 pub mod centurion;
 pub mod hidpp;
+pub mod raw;
 
 use std::io;
 use std::os::fd::RawFd;
@@ -9,6 +10,7 @@ use std::time::{Duration, Instant};
 
 pub use centurion::Centurion;
 pub use hidpp::Hidpp;
+pub use raw::Raw;
 
 /// The software id in every request. The kernel uses 1 and Solaar 11.
 pub const SOFTWARE_ID: u8 = 7;
@@ -60,6 +62,10 @@ pub trait Wire: Send {
     fn wireless(&self) -> bool {
         false
     }
+    /// How long a reply may take.
+    fn patience(&self) -> Duration {
+        TIMEOUT
+    }
 }
 
 pub struct Session<'a> {
@@ -73,7 +79,7 @@ impl Session<'_> {
     pub fn call(&mut self, index: u8, function: u8, params: &[u8]) -> Result<Vec<u8>, Fail> {
         let report = self.wire.request(index, function, params).ok_or(Fail::Short)?;
         self.link.send(&report).map_err(|_| Fail::Offline)?;
-        let end = Instant::now() + TIMEOUT;
+        let end = Instant::now() + self.wire.patience();
         loop {
             let left = end.saturating_duration_since(Instant::now());
             let frame = self.link.recv(left).map_err(|_| Fail::Offline)?.ok_or(Fail::Offline)?;

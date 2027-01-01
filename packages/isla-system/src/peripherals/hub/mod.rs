@@ -38,7 +38,9 @@ impl Hub {
 
     pub fn snapshot(&self) -> Value {
         let mut devices: Vec<_> = self.nodes.iter().flat_map(|n| &n.devices).collect();
-        devices.sort_by(|a, b| a.id.cmp(&b.id));
+        // A keyboard held by two nodes is where it is awake.
+        devices.sort_by(|a, b| (&a.id, !a.online, a.connection).cmp(&(&b.id, !b.online, b.connection)));
+        devices.dedup_by(|a, b| a.id == b.id);
         json!({ "devices": devices.iter().map(|d| d.to_json()).collect::<Vec<_>>() })
     }
 
@@ -67,6 +69,15 @@ impl Hub {
             let Some(notice) = node.noticed.take() else { continue };
             node.heard(notice, &known, &self.store);
         }
+    }
+
+    /// Whether `look` has anyone to ask.
+    pub fn looks(&self) -> bool {
+        self.nodes.iter().any(|node| matches!(node.bus, Bus::Receiver))
+    }
+
+    pub fn look(&mut self) {
+        self.nodes.iter_mut().for_each(Node::look);
     }
 
     /// The rare look: batteries, and whoever was away.

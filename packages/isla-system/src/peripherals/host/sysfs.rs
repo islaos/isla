@@ -1,9 +1,10 @@
-//! The Logitech nodes sysfs lists whose report descriptor speaks HID++ or
-//! Centurion.
+//! The nodes sysfs lists that are a device's: Logitech ones whose report
+//! descriptor speaks HID++ or Centurion, and Keychron's.
 
 use std::path::Path;
 
 use super::super::hub::Bus;
+use super::keychron;
 
 const LOGITECH: &str = "046D";
 /// The vendor usage pages of the two protocols, and the report id each needs.
@@ -60,14 +61,19 @@ fn child(phys: &str) -> bool {
     phys.rsplit_once("/input").is_some_and(|(_, tail)| tail.contains(':'))
 }
 
+/// What the node is, by its maker.
+fn speaks(uevent: &str, descriptor: &[u8]) -> Option<Bus> {
+    let (id, name) = (field(uevent, "HID_ID"), field(uevent, "HID_NAME"));
+    if !id.split(':').nth(1)?.ends_with(LOGITECH) {
+        return keychron::bus(id, name, field(uevent, "HID_UNIQ"), descriptor);
+    }
+    if child(field(uevent, "HID_PHYS")) { None } else { bus(descriptor, name) }
+}
+
 fn node(dir: &Path, dev: String) -> Option<Found> {
     let uevent = std::fs::read_to_string(dir.join("device/uevent")).ok()?;
-    let id = field(&uevent, "HID_ID").split(':').nth(1)?;
-    if !id.ends_with(LOGITECH) || child(field(&uevent, "HID_PHYS")) {
-        return None;
-    }
     let descriptor = std::fs::read(dir.join("device/report_descriptor")).ok()?;
-    let bus = bus(&descriptor, field(&uevent, "HID_NAME"))?;
+    let bus = speaks(&uevent, &descriptor)?;
     let device = std::fs::canonicalize(dir.join("device")).ok()?;
     let key = format!("{dev}:{}", device.file_name()?.to_string_lossy());
     Some(Found { key, dev, bus })

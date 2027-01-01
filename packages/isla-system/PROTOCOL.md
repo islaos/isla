@@ -1413,7 +1413,8 @@ host's dump (scrubbed) and on edge cases.
 
 ## Peripherals
 
-Logitech mice (HID++ 2.0) and Centurion headsets, read and written on
+Logitech mice (HID++ 2.0) and Centurion headsets, read and written, and
+Keychron keyboards, only read, on
 `/dev/hidraw*` (`src/peripherals/`). The nodes are those of vendor 046d
 whose report descriptor declares HID++ (page 0xff00, report 0x11) or
 Centurion (page 0xffa0, report 0x50 or 0x51); the kernel's per device
@@ -1421,8 +1422,15 @@ children of a receiver are left out. The seated user needs access to them
 (`modules.isla.peripherals.enable`). A control is listed only when the
 device answers it.
 
+A Keychron keyboard (vendor 3434) is one device whichever way it is
+connected: its own raw HID node (page 0xff60) on its cable, a Keychron Link
+receiver (d030, d031) whose command 0xb2 tells which keyboard is connected,
+or a Bluetooth node, which is never opened. Its battery is command 0xa4,
+which Keychron's stock firmware does not have: without an answer `battery`
+is null. On Bluetooth BlueZ tells it, for the device at `address`.
+
 **Sandbox fence:** inside an isla-sandbox no hidraw node is opened: an
-in-memory mouse and headset with every control answer instead. The state
+in-memory mouse, headset and keyboard answer instead. The state
 file must lie under the sandbox's directory.
 
 ### Requests
@@ -1439,12 +1447,15 @@ The device goes in `device`: `id` is the request's own.
 
 ```
 D = {"id": "mouse-0a1b2c3d", "kind": "mouse", "name": "PRO X2 SUPERSTRIKE",
-     "online": true, "battery": {"percent": 35, "charging": false}, "controls": [C]}
+     "online": true, "connection": null, "address": null,
+     "battery": {"percent": 35, "charging": false}, "controls": [C]}
 C = {"id": "reportRate", "kind": "choice", "value": "hz1000", "choices": [..],
      "blockedBy": "onboardProfile"}
 ```
 
-`id` is opaque and stable (the mouse's unit id, the headset's serial).
+`id` is opaque and stable (the mouse's unit id, the headset's serial, the
+keyboard's product id). `connection` is a keyboard's: `cable`, `bluetooth`
+(with its `address`) or `receiver`.
 `battery` is null without one. An offline device keeps its last values.
 `C` is a `toggle`, a `range` (`min`, `max`, `step`), a `choice` or `bands`
 (`values`, `min`, `max`, `labels`).
@@ -1480,4 +1491,5 @@ devices at start when something is remembered, else at the first request.
 Every request carries software id 7 (the kernel uses 1, Solaar 11), and a
 reply counts only with the same device index, feature index, function and
 id. The thread sleeps in `poll`; batteries are read every 5 minutes and on
-the devices' own notices.
+the devices' own notices. A Keychron Link gives no notice, so it is asked
+every 30 seconds, and when a node comes or goes, who is connected.

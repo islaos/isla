@@ -1,8 +1,9 @@
-//! An in-memory mouse and headset speaking the real protocols: what a
+//! An in-memory mouse, headset and keyboard speaking the real protocols: what a
 //! sandbox shows and what the tests drive.
 
 mod dongle;
 mod headset;
+mod keyboard;
 mod mouse;
 
 use std::collections::VecDeque;
@@ -11,6 +12,7 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Duration;
 
 pub use headset::Headset;
+pub use keyboard::Keyboard;
 pub use mouse::Mouse;
 
 use super::hub::{Bus, Node};
@@ -59,6 +61,10 @@ pub fn headset_node(headset: &Shared<Headset>) -> Node {
     Node::new("fake-headset", bus, Box::new(FakeLink(headset.clone())))
 }
 
+pub fn receiver_node(keyboard: &Shared<Keyboard>) -> Node {
+    Node::new("fake-receiver", Bus::Receiver, Box::new(FakeLink(keyboard.clone())))
+}
+
 pub fn nodes() -> Vec<Node> {
-    vec![mouse_node(&shared()), headset_node(&shared())]
+    vec![mouse_node(&shared()), headset_node(&shared()), receiver_node(&shared())]
 }

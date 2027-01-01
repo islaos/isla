@@ -1,5 +1,6 @@
-// One Logitech mouse or headset: its state, battery and controls as shown, and the writes behind them.
+// One Logitech mouse or headset, or Keychron keyboard: its state, battery and controls as shown, and the writes behind them.
 import QtQuick
+import Quickshell.Bluetooth
 import qs.services.core.controls
 
 // `controls` holds a value the moment it is set; the helper's answer is
@@ -16,8 +17,14 @@ QtObject {
     readonly property string kind: reading?.kind ?? ""
     readonly property string name: reading?.name ?? ""
     readonly property bool online: reading?.online ?? false
+    // A keyboard's: "cable", "bluetooth" or "receiver"; "" for the rest.
+    readonly property string connection: reading?.connection ?? ""
+    // On Bluetooth the battery is BlueZ's to tell.
+    readonly property var adapter: Bluetooth.defaultAdapter
+    readonly property var bluetooth: reading?.address ? adapter?.devices.values.find(d => d.address === reading.address) ?? null : null
+    readonly property int bluetoothPercent: bluetooth?.batteryAvailable ? Math.round(bluetooth.battery * 100) : -1
     // Without a battery reading, -1.
-    readonly property int percent: reading?.battery?.percent ?? -1
+    readonly property int percent: reading?.battery?.percent ?? bluetoothPercent
     readonly property bool charging: reading?.battery?.charging ?? false
     readonly property var controls: store.shown
     // The last change did not land.

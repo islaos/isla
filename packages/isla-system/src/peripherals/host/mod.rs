@@ -2,8 +2,10 @@
 
 mod hidraw;
 mod hotplug;
+pub mod keychron;
 mod sysfs;
 
+use std::io;
 use std::os::fd::{AsRawFd, OwnedFd};
 use std::path::Path;
 use std::time::Duration;
@@ -12,7 +14,8 @@ use std::time::Duration;
 pub use sysfs::{bus, parse};
 
 use super::fake;
-use super::hub::{Hub, Node};
+use super::hub::{Bus, Hub, Node};
+use super::wire::Link;
 use hotplug::Hotplug;
 
 pub struct Host {
@@ -35,17 +38,20 @@ impl Host {
         Host { hotplug }
     }
 
-    /// Reads everything that arrived; nodes that fail are gone.
-    pub fn gather(&mut self, hub: &mut Hub) {
+    /// Reads everything that arrived; nodes that fail are gone. True when
+    /// the nodes may have changed.
+    pub fn gather(&mut self, hub: &mut Hub) -> bool {
         let mut left = false;
         hub.nodes.retain_mut(|node| {
             let alive = node.drain().is_ok();
             left |= !alive;
             alive
         });
-        if self.hotplug.as_mut().is_some_and(Hotplug::read) || left {
+        let changed = self.hotplug.as_mut().is_some_and(Hotplug::read) || left;
+        if changed {
             reconcile(hub);
         }
+        changed
     }
 }
 
@@ -58,11 +64,31 @@ fn reconcile(hub: &mut Hub) {
         if hub.nodes.iter().any(|node| node.key == found.key) {
             continue;
         }
-        match hidraw::Hidraw::open(&Path::new("/dev").join(&found.dev)) {
-            Ok(link) => hub.add(Node::new(&found.key, found.bus, Box::new(link))),
+        match open(&found) {
+            Ok(link) => hub.add(Node::new(&found.key, found.bus, link)),
             Err(error) => eprintln!("isla-system: peripherals: {}: {error}", found.dev),
         }
     }
+}
+
+/// A keyboard on Bluetooth is only known to be there: nothing is asked of it.
+struct Closed;
+
+impl Link for Closed {
+    fn send(&mut self, _: &[u8]) -> io::Result<()> {
+        Err(io::ErrorKind::Unsupported.into())
+    }
+
+    fn recv(&mut self, _: Duration) -> io::Result<Option<Vec<u8>>> {
+        Ok(None)
+    }
+}
+
+fn open(found: &sysfs::Found) -> io::Result<Box<dyn Link>> {
+    if matches!(found.bus, Bus::Bluetooth(..)) {
+        return Ok(Box::new(Closed));
+    }
+    Ok(Box::new(hidraw::Hidraw::open(&Path::new("/dev").join(&found.dev))?))
 }
 
 /// Sleeps until a node, `/dev` or a request has something, or `timeout`.

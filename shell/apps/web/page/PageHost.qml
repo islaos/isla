@@ -26,7 +26,8 @@ QtObject {
             WebPage.checkSpelling(profile);
             profile.presentNotification.connect(app.present);
             profile.downloadRequested.connect(download => download.accept());
-            grantNotifications();
+            if (app.notifies)
+                grantNotifications();
         }
         if (app.view === null)
             app.view = viewComponent.createObject(frame, {
@@ -61,7 +62,7 @@ QtObject {
 
         function onRunningChanged() {
             if (!root.app.running && root.app.view !== null) {
-                root.app.answerPick(null);
+                root.app.files.answerPick(null);
                 root.quit();
                 root.app.stopped();
             }

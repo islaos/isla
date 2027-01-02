@@ -71,6 +71,8 @@ JsonAdapter {
     property real telegramZoom: 1
     property bool ytmusicRunning: false
     property real ytmusicZoom: 1
+    // The plugins' web views' zooms, by app id.
+    property var pluginZooms: ({})
     property string filesView: "list"
     property int filesRowHeight: 64
     property string filesSort: "name"

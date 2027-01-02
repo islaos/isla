@@ -13,6 +13,7 @@ function key(entry) {
         files(entry.launcher),
         files(entry.ipc),
         files(entry.controls),
+        files(entry.views),
         entry.helper,
         entry.since,
     ]);

@@ -12,7 +12,8 @@ import qs.ui
 // bubble). With `workspaces` and `wsNumber` on, a 16 px number of the
 // monitor's workspace leads, 8 px before the art, and the left padding
 // drops to 10. Slack's count chip sits before the clock while its "Mention
-// count in the pill" is on. Right after the clock, 8 px on, the in-use
+// count in the pill" is on. The plugins' chips follow it.
+// Right after the clock, 8 px on, the in-use
 // dots while an app uses the microphone, a camera or the screen (HANDOFF
 // "In-use dots"; Game mode's minimal pill keeps them).
 // While the microphone is muted a 13 px mark in danger follows (HANDOFF
@@ -33,6 +34,11 @@ Item {
     width: implicitWidth
     height: implicitHeight
 
+    component Gap: Item {
+        width: 8
+        height: 1
+    }
+
     Row {
         id: content
 
@@ -45,9 +51,7 @@ Item {
             workspace: form.workspace
         }
 
-        Item {
-            width: 8
-            height: 1
+        Gap {
             visible: form.pip
         }
 
@@ -67,10 +71,12 @@ Item {
             visible: form.slack
         }
 
-        Item {
-            width: 8
-            height: 1
+        Gap {
             visible: chip.visible
+        }
+
+        PluginChips {
+            gap: 8
         }
 
         ClockText {}
@@ -80,9 +86,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        Item {
-            width: 8
-            height: 1
+        Gap {
             visible: micMark.visible
         }
 
@@ -96,9 +100,7 @@ Item {
             text: Theme.glyph.microphoneOff
         }
 
-        Item {
-            width: 8
-            height: 1
+        Gap {
             visible: awakeMark.visible
         }
 
@@ -112,9 +114,7 @@ Item {
             text: Theme.glyph.coffee
         }
 
-        Item {
-            width: 8
-            height: 1
+        Gap {
             visible: gameMark.visible
         }
 

@@ -21,6 +21,7 @@ At rest the activity is the glance pager, driven by `deck/Deck.qml`: the carouse
 - `glances/`: The resting pill: the glance pager, its dots and its pointer, wheel and key input.
 - `island/`: The window's parts: the views, shape, input mask, shadows and keyboard rules.
 - `menu/`: The quick actions card under the pill or a bubble.
+- `plugins/`: The plugins' own views as activities of the island.
 
 ## Files
 

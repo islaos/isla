@@ -70,7 +70,7 @@ Activity {
     implicitHeight: Math.min(maxHeight, Math.round(fitWidth * baseHeight / baseWidth))
     // A click outside the island also cancels the picker.
     onDismissRequested: {
-        app.answerPick(null);
+        app.files.answerPick(null);
         app.closeRequested();
     }
 
@@ -93,7 +93,7 @@ Activity {
     // gets its cancel instead of waiting unseen. Hidden behind the share
     // picker while still open, the picker waits for the view to come back.
     onOpenedChanged: if (!opened)
-        app.answerPick(null)
+        app.files.answerPick(null)
 
     // Running in the background (opened before, not quit): the primary
     // monitor's hidden frame loads the page at startup, so notifications

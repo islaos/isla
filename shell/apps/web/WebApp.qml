@@ -25,7 +25,10 @@ import qs.services.state
 // go to the island and answer replies from it (PageNotifier, PageReplies),
 // file dialogs to the island's pickers (FileRequests), and links off the
 // app leave for the default browser.
-Singleton {
+//
+// A Scope, not a Singleton: a plugin's pages (plugin/PluginWebApp) are
+// built on it too, and there may be several.
+Scope {
     id: root
 
     // Who the app is: its storage, web/ folder and desktop entry
@@ -39,7 +42,7 @@ Singleton {
     // In the island's look, or (false) as the site draws itself: then only
     // Demo mode's blur is injected, and the script keeps to what the island
     // needs (window.__islaOriginal tells it). Each app picks its partials.
-    readonly property bool restyled: IslaState.appsRestyle[appId] !== false
+    property bool restyled: IslaState.appsRestyle[appId] !== false
     // JS run before the behavior on every load: the saved state it reads.
     property string pageState
     // JS run from the first frame on, before the styles.
@@ -49,6 +52,8 @@ Singleton {
     property list<string> scripts
     // What the page may use, for its own hosts (ownsHost).
     property list<int> permissions
+    // Its notifications become the island's; off, the page may not send any.
+    property bool notifies: true
     // Screen sharing (getDisplayMedia) in the page and its windows.
     property bool capturesScreen: false
     // The windows it opens (AppPopup): title, default size, and whether
@@ -126,6 +131,11 @@ Singleton {
         return agent;
     }
 
+    // The zoom keys: "in", "out" or "reset".
+    function zoomBy(step) {
+        IslaState.zoomApp(appId, step);
+    }
+
     // Puts the page into `frame` (a WebFrame, which sets the zoom), creating
     // it on the first call (PageHost).
     function attach(frame) {
@@ -134,12 +144,7 @@ Singleton {
 
     function reload() {
         failed = false;
-        if (view !== null)
-            view.reload();
-    }
-
-    function answerPick(paths) {
-        fileRequests.answerPick(paths);
+        view?.reload();
     }
 
     // The page's notifications become the island's (PageNotifier): a

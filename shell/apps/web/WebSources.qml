@@ -9,7 +9,8 @@ import Quickshell.Io
 // js/*.js, relative to the shell), read in the order listed and joined into
 // the one stylesheet and the one script the page gets. A name starting with
 // "/" is relative to the shell instead, for partials the apps share
-// ("/apps/web/js/zoom.js"). Either stays "" until all of its files are
+// ("/apps/web/js/zoom.js"), and a file:// URL is that file (a plugin's).
+// Either stays "" until all of its files are
 // read, so a page never gets half of it. A changed file is read again and
 // applies live (WebApp.restyle, WebApp.rerunBehavior).
 //
@@ -42,13 +43,19 @@ Scope {
         return files(instantiator).map(file => file.text());
     }
 
+    function pathOf(name) {
+        if (name.startsWith("file://"))
+            return decodeURIComponent(name.slice(7));
+        return Quickshell.shellPath(name.startsWith("/") ? name.slice(1) : dir + "/" + name);
+    }
+
     Component {
         id: partFile
 
         FileView {
             required property string modelData
 
-            path: Quickshell.shellPath(modelData.startsWith("/") ? modelData.slice(1) : root.dir + "/" + modelData)
+            path: root.pathOf(modelData)
             watchChanges: true
             onFileChanged: reload()
         }

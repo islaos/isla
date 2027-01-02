@@ -15,5 +15,6 @@
   "manifest.settings.misbehave.label": "Misbehave",
   "sayHello": "Say hello",
   "sayHelloTo": "Say hello to %1",
-  "source": "Hello plugin"
+  "source": "Hello plugin",
+  "whom": "Who to greet?"
 }

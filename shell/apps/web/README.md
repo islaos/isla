@@ -17,6 +17,7 @@ The page is created the first time it is needed and lives until Quit. Showing it
 - `notify/`: Page notifications as the island's banners, and replies from them.
 - `page/`: The page's profile and view, what it asks of the island and the scripts injected into it.
 - `pick/`: The file picker shown under the pill for a web page.
+- `plugin/`: The plugins' web views as web apps, with the script their pages get.
 
 ## Files
 

@@ -44,7 +44,7 @@ PluginGlance {
 }
 ```
 
-[examples/plugins/hello](../../examples/plugins/hello) uses everything below but controls.
+[examples/plugins/hello](../../examples/plugins/hello) uses everything below but controls, a web page and a chip in the pill.
 
 ## The manifest
 
@@ -58,10 +58,10 @@ A plugin is a folder named after its id, with a `plugin.json`:
 | `description`, `author`, `license` | one line each, optional |
 | `permissions` | short lines shown before and after enabling |
 | `helper` | optional command as a list, run in the plugin's folder |
-| `contributes` | `glances`, `launcher`, `ipc`, `controls` (each `{id, file}`) and `settings` |
+| `contributes` | `glances`, `launcher`, `ipc`, `controls`, `views` (each `{id, file}`) and `settings` |
 
 Each `file` is a PascalCase `.qml` file inside the folder. Each component `id`
-is kebab-case, and is known outside as `<plugin>/<id>` (glances, controls) or
+is kebab-case, and is known outside as `<plugin>/<id>` (glances, controls, views) or
 `<plugin>:<id>` (commands).
 
 ## The API: `import qs.plugin`
@@ -70,8 +70,9 @@ It is the only Isla module a plugin may import; `check` refuses other `qs.*`
 imports and imports that leave the folder.
 
 Every contribution has a `plugin` property: `pluginId`, `settings` (values by
-key, reassigned on a change), `tr(key, count)`, `helper`, `helperFailure` and
-`log(text)`. It is
+key, reassigned on a change), `tr(key, count)`, `helper`, `helperFailure`,
+`log(text)` and, for its views, `open(id)`, `toggle(id)`, `raise(id)`, `close()`
+and `openView` (the id on screen, or `""`). It is
 set after the object is created, so guard bindings with `plugin?.`.
 
 | type | root of | what to set |
@@ -80,11 +81,14 @@ set after the object is created, so guard bindings with `plugin?.`.
 | `PluginSource` | a launcher source | `search(query)` returns up to five `{title, sub, glyph, score}`; `activate(result)` |
 | `PluginCommand` | an IPC command | `run(argument)` returns a string |
 | `PluginControl` | a control on a page | `title`, `options`, `current`, `hint`, `available`; `pick(value)` |
+| `PluginView` | a view of your own | `label`, `content`, `radius` |
+| `PluginWebView` | a web page in the island | `label`, `url`, `baseWidth`, `baseHeight`, `minWidth`, `script`, `microphone`; `load(url)`, `reload()`, `run(code)`; `message(value)`, `loaded()` |
 
 UI parts: `PluginRow` (the pill, 32 tall, set `implicitWidth`), `PluginCard`
 (children stack as sections), `PluginHead` (`glyph`, `title`, `sub`, `onFold`),
 `PluginLabel` (`bold`, `size`, `color`). `PluginTheme` has `ink`, `inkDim`,
-`inkFaint`, `accent`, `danger`, `fill`, `raised`, `font` and `fontSize(px)`.
+`inkFaint`, `accent`, `danger`, `fill`, `raised`, `font`, `reducedMotion` and
+`fontSize(px)`.
 
 ### A module in the expanded pill
 
@@ -176,6 +180,65 @@ PluginControl {
 Two to four options, `value` and `label` required. A `current` that is no
 option's value selects none. While `available` is false the options fade out
 and take no input. An older Isla refuses a manifest with `controls`.
+
+## Views
+
+A view takes the whole island, like an app: one at a time, closed by its key, a
+click outside or another app. The plugin opens it with `plugin.toggle("greeter")`,
+usually from a command bound to a key (`modules.isla.pluginKeybinds`).
+
+```qml
+PluginView {
+    content: Component {
+        FocusScope {
+            implicitWidth: 360
+            implicitHeight: 96
+        }
+    }
+}
+```
+
+The island takes the root's implicit size, from 160x48 to 720x480, and follows it
+as it changes. The root gets the keyboard, so make it a `FocusScope` with a
+`focus: true` item. Esc closes the view unless the content accepts the key. The
+content is built when the view opens and destroyed after it closes: keep state
+outside it. `opened` and `raised` say whether the view is on screen.
+
+`plugin.raise(id)` brings a view up by itself, for something that needs an
+answer. It returns false and does nothing while a card or a gesture is on the
+focused island, an app is open on any, or in do not disturb. A raised view never takes the keyboard.
+It leaves after 20 seconds, unless the pointer is on it; a press on it makes it a
+normal view.
+
+### A web page
+
+```qml
+PluginWebView {
+    label: "Lamps"
+    url: "http://127.0.0.1:8080/"
+    script: Qt.resolvedUrl("page.js")
+    onMessage: value => plugin.log(value.lit)
+}
+```
+
+The page has its own profile (`$XDG_DATA_HOME/isla/plugin-<plugin>-<view>`, which
+removing the plugin leaves behind), loads on the first opening and stays loaded
+until the plugin is off. Links to another host open in the browser, and
+Ctrl+=, Ctrl+- and Ctrl+0 zoom. It may use the clipboard, and the microphone with
+`microphone: true`; it may not send notifications. `baseWidth` and `baseHeight`
+are its size on a 1440p monitor, and it scales with the monitor's height.
+
+`script` runs in every load, in the page's own world: `isla.send(value)` reaches
+the `message` signal as JSON, and `listen(target, type, handler, options)` adds a
+listener that a reload of the script removes. The page can send messages too, so
+treat them as untrusted. Esc belongs to the page; to close the view, send a
+message and call `plugin.close()`.
+
+## A chip in the resting pill
+
+`rest` on a `PluginGlance` is a `Component` drawn before the clock while the pill
+rests, at most 20 tall, while `resting` is true. Keep it as small as a count; a
+`MouseArea` in it takes its own clicks.
 
 ## Settings
 

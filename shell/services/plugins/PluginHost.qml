@@ -63,8 +63,8 @@ Singleton {
         const all = Object.keys(instances).sort().map(id => instances[id]);
         const gather = name => all.reduce((list, i) => list.concat(i[name]), []);
         // Reassigned only on a change: every island recomposes on the
-        // glances, and a page rebuilds its controls.
-        for (const kind of ["glances", "controls"]) {
+        // glances, and a page rebuilds its controls or its views.
+        for (const kind of ["glances", "controls", "views"]) {
             const found = gather(kind);
             if (!Rules.same(found, PluginRegistry[kind]))
                 PluginRegistry[kind] = found;

@@ -1,6 +1,7 @@
 // The plugin system end to end: install the example with the CLI, enable it, use its glance, launcher result and setting, break it, remove it.
 import { readFileSync, readdirSync, readlinkSync, realpathSync, writeFileSync } from "node:fs";
 import { run, until, sleep } from "../lib/run.mjs";
+import { greeting, viewFlow } from "./plugin-view.mjs";
 
 const SCREEN = "DP-2";
 
@@ -39,12 +40,6 @@ async function states(sb, test, message) {
   const read = () => Object.fromEntries(sb.json("isla-plugins", "status").map((p) => [p.id, p.failure]));
   const ok = await until(() => test((last = read())), 15000, 300);
   expect(ok, `${message} (${JSON.stringify(last)})`);
-}
-
-async function greeting(sb, expected, message) {
-  let last = "";
-  const ok = await until(() => (last = sb.ipc("isla-plugins", "run", "hello:last", "")) === expected, 8000, 300);
-  expect(ok, `${message} (last greeting "${last}")`);
 }
 
 async function use(sb) {
@@ -94,6 +89,7 @@ export const pluginFlow = {
   async run(sb) {
     try {
       await use(sb);
+      await viewFlow(sb);
       await breakIt(sb);
       expect(await until(() => processes(sb, "hello").length === 0, 8000, 200), "the flooding helper is still running");
       cli(sb, "set", "hello", "misbehave", "no");

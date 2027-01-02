@@ -14,6 +14,8 @@ Singleton {
     readonly property color fill: Theme.fill
     readonly property color raised: Theme.raised
     readonly property string font: Theme.font
+    // Hold still: no loops, no movement.
+    readonly property bool reducedMotion: Theme.reducedMotion
 
     // A font size under the interface's text size.
     function fontSize(px) {

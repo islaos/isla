@@ -15,5 +15,6 @@
   "manifest.settings.misbehave.label": "Mau comportamento",
   "sayHello": "Diga olá",
   "sayHelloTo": "Dizer olá para %1",
-  "source": "Plugin Olá"
+  "source": "Plugin Olá",
+  "whom": "Quem cumprimentar?"
 }

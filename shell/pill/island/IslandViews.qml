@@ -22,19 +22,17 @@ import qs.pairing
 import qs.panel
 import qs.pill.edit
 import qs.pill.glances
+import qs.pill.plugins
 import qs.session
 import qs.share
 
 // The states, by priority. The window passes its screen, deck and picker tray;
 // it reads back the views whose size it needs (files, the web apps).
-ActivityStage {
+PluginStage {
     id: views
 
     required property var deck
-    required property string screenName
-    required property var output
     required property bool launcherHere
-    required property var picker
 
     readonly property alias pager: pager
     readonly property alias expanded: expanded
@@ -42,13 +40,13 @@ ActivityStage {
     readonly property alias cardView: cardView
     readonly property alias annotate: annotate
     readonly property alias files: files
-    readonly property var webViews: [whatsapp, slack, discord, telegram]
+    readonly property var webViews: [whatsapp, slack, discord, telegram].concat(pluginPages)
 
     // The states, by priority: the glance pager 0 (always
     // wanted), volume, microphone and brightness OSDs 40, the
     // panel, glance cards and the screens (notifications,
     // settings, Control center) 50, notification banner 90, Spotify, the web apps,
-    // Files, Calendar, Mail, Settings and Isla Viewer 95 (never open together), launcher and
+    // Files, Calendar, Mail, Settings, Isla Viewer and the plugins' views 95 (never open together), launcher and
     // screen share picker 100 (the picker closes the launcher),
     // the Annotate toolbar 104, the session countdown 105 and
     // the Bluetooth pairing card 110 (over anything open).

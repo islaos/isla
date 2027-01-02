@@ -37,7 +37,7 @@ PickBud {
 
         function onAnswered(paths) {
             if (pick.page)
-                pick.page.answerPick(paths);
+                pick.page.files.answerPick(paths);
         }
     }
 }

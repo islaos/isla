@@ -42,6 +42,10 @@ QtObject {
     // Its module in the expanded Home, 32 tall with an implicit width; a
     // glance with none is not offered there. Read from plugin glances only.
     property Component expanded: null
+    // Its chip in the resting pill, before the clock, at most 20 tall, while
+    // `resting`. Read from plugin glances only.
+    property Component rest: null
+    property bool resting: true
     // Home's widget: its sizes ("S", "Wide", "Large"), the columns Wide
     // spans (2 or 4) and its content, given `size`. Without `widget` the
     // S and Wide forms are made from `hub` or `mini` and hubText().

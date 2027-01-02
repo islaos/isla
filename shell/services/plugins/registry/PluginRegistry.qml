@@ -17,6 +17,8 @@ Singleton {
     property var commands: []
     // PluginControl objects, named "<plugin>/<id>".
     property var controls: []
+    // PluginView and PluginWebView objects, named "<plugin>/<id>".
+    property var views: []
     readonly property var names: glances.map(g => g.name)
 
     signal faulted(string plugin, string reason)

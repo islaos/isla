@@ -156,6 +156,15 @@ with the list of valid ones.
 when its modifier is released, so each `switcherNext` and `switcherPrev` key
 needs exactly one of `ALT`, `SUPER` or `CTRL`, plus `SHIFT` if you like.
 
+### Plugins' keys
+
+`pluginKeybinds` binds a [plugin](plugins)'s command, as `<plugin>:<command>`,
+with the same key syntax. It replaces a host bind on that key.
+
+```nix
+modules.isla.pluginKeybinds."hello:show" = "SUPER + R";
+```
+
 ### islaOS's base keys
 
 `islaos.keybinds`, a NixOS option of the same shape (not under
@@ -216,3 +225,4 @@ word. Runtime state
 |`nixos.switchCommand`|`null`|The NixOS card's Switch|
 |`browserTabs.enable` (NixOS module)|`false`|The [Isla Tabs](../packages/isla-tabs/README.md) extension in Chrome and Chromium: a click on what plays goes to its tab|
 |`plugins`|`{ }`|Plugins to install ([plugins](plugins))|
+|`pluginKeybinds`|`{ }`|Keys for the plugins' commands ([keys](#plugins-keys))|

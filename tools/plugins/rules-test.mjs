@@ -96,12 +96,11 @@ test("a control's options are two to four, each with a value and a label", () =>
     assert.deepEqual(rules.options(list), []);
 });
 
-test("a changed control file reloads the plugin", () => {
-  const controls = (file) => [{ id: "c", file }];
-  assert.notEqual(
-    rules.key(entry("a", { controls: controls("A.qml") })),
-    rules.key(entry("a", { controls: controls("B.qml") })),
-  );
+test("a changed control or view file reloads the plugin", () => {
+  for (const kind of ["controls", "views"]) {
+    const files = (file) => ({ [kind]: [{ id: "c", file }] });
+    assert.notEqual(rules.key(entry("a", files("A.qml"))), rules.key(entry("a", files("B.qml"))));
+  }
   assert.equal(rules.same([1, 2], [1, 2]), true);
   assert.equal(rules.same([1, 2], [2, 1]), false);
 });

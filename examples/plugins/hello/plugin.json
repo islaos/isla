@@ -12,7 +12,8 @@
   "contributes": {
     "glances": [{ "id": "greeting", "file": "Glance.qml" }],
     "launcher": [{ "id": "greet", "file": "Source.qml" }],
-    "ipc": [{ "id": "greet", "file": "Greet.qml" }, { "id": "last", "file": "Last.qml" }],
+    "ipc": [{ "id": "greet", "file": "Greet.qml" }, { "id": "last", "file": "Last.qml" }, { "id": "show", "file": "Show.qml" }],
+    "views": [{ "id": "greeter", "file": "Greeter.qml" }],
     "settings": [
       { "key": "greeting", "type": "string", "label": "Greeting", "description": "The word before the name", "default": "Hello" },
       { "key": "loud", "type": "boolean", "label": "Loud", "description": "In capitals", "default": false },

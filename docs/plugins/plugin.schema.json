@@ -23,6 +23,7 @@
         "launcher": { "$ref": "#/$defs/components" },
         "ipc": { "$ref": "#/$defs/components" },
         "controls": { "$ref": "#/$defs/components" },
+        "views": { "$ref": "#/$defs/components" },
         "settings": { "type": "array", "items": { "$ref": "#/$defs/setting" } }
       }
     }

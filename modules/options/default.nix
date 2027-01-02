@@ -23,6 +23,8 @@ let
   ];
 in
 {
+  imports = [ ./plugin-keybinds.nix ];
+
   options.modules.isla = {
     apps = lib.mapAttrs (
       name: title:

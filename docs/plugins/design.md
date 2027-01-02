@@ -37,6 +37,11 @@ config or copy into the config root is needed.
 - **A control is data, drawn by Isla.** A plugin gives the options, the one in
   place and a hint; the page draws them as its own, so a plugin cannot break the
   page's layout, keyboard or contrast.
+- **A view is an app view.** `PluginViews` holds the one open, and joins
+  `IslaState.closeApps` like Settings does. A raised view takes no keyboard,
+  so a plugin cannot catch what you are typing.
+- **A plugin's page is a `WebApp`.** It gets the same profile, link policy,
+  pickers and zoom as Slack or Discord, minus notifications and restyling.
 - **Nothing enabled, nothing running.** The shell watches `plugins.json` (and
   creates it once if missing); no process, timer or plugin object exists, and
   the registry lists are empty. The list is scanned when a plugin is enabled or
@@ -92,7 +97,7 @@ Checked on paper against the integration removed in `9abdd17`. Its state,
 helper process, glance with `liveRank` and `attention`, launcher results,
 settings and commands fit. Missing, each an API addition:
 
-- glances that raise themselves (temporary and "ask" glances);
+- temporary glances (a view can raise itself);
 - peeks and notification center entries;
 - a live strip in the hub;
 - keyboard input and focus inside a card;

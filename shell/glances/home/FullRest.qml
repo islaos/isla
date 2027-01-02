@@ -1,13 +1,14 @@
 // Home at rest with workspaces on: today's compact pill, the workspace strip leading, status glyphs and the clock trailing, the in-use dots after it, media slots at both ends.
 import QtQuick
 import qs.glances.home.privacy
+import qs.glances.home.rest
 import qs.services.state
 import qs.services.system
 import qs.ui
 
 // The mock's `.i-compact` (gestures SPEC 2.1, "rest, workspaces on"):
 // padding 0 10; the art slot and WorkspaceStrip on the left, a 56 px
-// middle, then Slack's chip, the status glyphs (9 px before the clock),
+// middle, then Slack's and the plugins' chips, the status glyphs (9 px before the clock),
 // the clock, 8 px on the in-use dots while an app uses the microphone, a
 // camera or the screen (HANDOFF "In-use dots"), and the wave slot. The
 // wheel over the volume glyph steps the volume. A live huddle is a glance
@@ -59,6 +60,8 @@ Item {
             SlackChip {
                 visible: form.slack
             }
+
+            PluginChips {}
 
             StatusGlyphs {
                 full: true

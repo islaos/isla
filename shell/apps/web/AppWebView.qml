@@ -51,7 +51,7 @@ WebEngineView {
     onJavaScriptConsoleMessage: (level, message, line, source) => {
         const step = /^isla:zoom:(in|out|reset)$/.exec(message);
         if (step)
-            IslaState.zoomApp(app.appId, step[1]);
+            app.zoomBy(step[1]);
         else
             app.pageMessage(message);
     }

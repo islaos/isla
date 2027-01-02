@@ -697,7 +697,7 @@
     "site/assets/js/budget/analytics.js": 103,
     "site/assets/js/respiro/try.js": 117,
     "site/lib/releases.js": 106,
-    "site/lib/render.js": 110,
+    "site/lib/render.js": 106,
     "storybook/src/calendar/CalendarStory.jsx": 147,
     "storybook/src/calendar/app/AgendaView.jsx": 196,
     "storybook/src/calendar/app/CalendarApp.jsx": 216,

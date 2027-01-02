@@ -9,15 +9,11 @@ const { isolate } = require('./bidi');
 const { codeBlocks } = require('./code');
 const { releases, coming } = require('./releases');
 const { featureIndex, areaFilter } = require('./features');
+const { links } = require('./links');
 
 const site = path.join(__dirname, '..');
 const [tplDir, out] = process.argv.slice(2);
 const ORIGIN = 'https://islaos.org';
-const URLS = {
-  'url.repo': 'https://github.com/islaos/isla',
-  'url.releases': 'https://github.com/islaos/isla/releases',
-  'url.sponsor': 'https://github.com/sponsors/alysnnix',
-};
 const PAGES = [
   { name: 'index', route: '', file: 'landing', headerClass: '', theme: true },
   { name: 'docs', route: 'docs/', file: 'docs', headerClass: ' plain' },
@@ -76,7 +72,7 @@ function context(l, page) {
     Object.assign(body, { 'releases.list': releases(flat, l), 'releases.coming': coming(flat) });
   return {
     ...flat,
-    ...URLS,
+    ...links(page.name),
     ...current,
     ...body,
     base: l.code === 'en' ? '' : `/${l.code}`,

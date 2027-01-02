@@ -36,7 +36,7 @@ All paths below are relative to `site/`.
   live demo desktop ("Try it", see [Try it](../content/try-it.md)), what islaOS is made of, how
   the apps run (`partials/apps.html`), the patched engine and its numbers
   (`partials/engine.html`), configuration (`partials/configure.html`),
-  the install paths, and the outro. The pill follows the section
+  the install paths, the feedback band (`partials/feedback.html`), and the outro. The pill follows the section
   in view (each section's `data-pill`). `docs.html` is the documentation: a
   sticky table of contents beside the sections.
 - `partials/`: head (meta, hreflang), sprite, header, language picker, footer,
@@ -97,7 +97,8 @@ All paths below are relative to `site/`.
 - `assets/js/budget/`: the device budget and analytics (see [Device budget](../design/device-budget.md)).
 - `lib/`: the build's parts: `bundle.sh` (bundling), `render.js` (renders
   the templates into pages, the sitemap and robots.txt), `strings.js` (loads
-  and validates the locale files).
+  and validates the locale files), `links.js` (the GitHub
+  addresses the templates link).
 - `redirect/`: the second Worker, which sends `www.islaos.org` and the old
   `isla.aly.engineer` to `https://islaos.org` (see [Deploy](deploy.md)).
 

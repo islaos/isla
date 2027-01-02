@@ -1,0 +1,15 @@
+      <section class="feedback" id="feedback" aria-labelledby="h-feedback">
+        <div class="wrap">
+          <div class="feedback-band">
+            <div class="feedback-copy">
+              <h2 id="h-feedback">{{fb.title}}</h2>
+              <p>{{fb.text}}</p>
+            </div>
+            <div class="feedback-actions">
+              <a class="btn btn-ghost" href="{{url.repo}}/discussions/new?category=general" data-track="feedback_story"><svg aria-hidden="true"><use href="#g-github" /></svg>{{fb.story}}</a>
+              <a class="feedback-link" href="{{url.bug}}" data-track="feedback_bug">{{fb.bug}}</a>
+              <a class="feedback-link" href="{{url.repo}}/discussions/new?category=ideas" data-track="feedback_idea">{{fb.idea}}</a>
+            </div>
+          </div>
+        </div>
+      </section>

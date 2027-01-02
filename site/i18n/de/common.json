@@ -24,5 +24,10 @@
   "ui.llmsTitle": "Was Isla ist, für KI-Agenten",
   "ui.top": "Nach oben",
   "ui.apps": "Apps",
-  "ui.beta": "Beta"
+  "ui.beta": "Beta",
+  "fb.title": "Ausprobiert? Erzähl, wie es lief.",
+  "fb.text": "Ob es geklappt hat oder nicht, beides hilft: Auch eine gescheiterte Installation ist einen Bericht wert. Diese Links öffnen GitHub, wo du ein Konto brauchst und alles, was du schreibst, öffentlich ist.",
+  "fb.story": "Erzählen, wie es lief",
+  "fb.bug": "Fehler melden",
+  "fb.idea": "Idee vorschlagen"
 }

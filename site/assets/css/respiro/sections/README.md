@@ -19,6 +19,7 @@ A large section keeps more files in a folder named for it.
 
 ## Files
 
+- `feedback.css`: Feedback (partials/feedback.html): a closing band under a hairline, on the landing and releases pages.
 - `header.css`: The header over the hero, and the round button of its theme control (ui/theme.css).
 - `hero.css`: The hero, and the painted art both ends of the page share.
 - `install.css`: Install: the coming image and the flake that runs today.

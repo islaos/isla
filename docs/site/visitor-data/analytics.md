@@ -16,7 +16,9 @@ feature section clicked in) and `page_path`. Then the events of use:
 feature demo or of the configuration switches) and `demo_use`
 (first click into the demo), `theme_select` (`theme`) and `language_select`
 (`language`). Interest in the release is `download_cta`, `releases_cta` and
-`download_release`. A control with `data-quiet` sends no click event of its
+`download_release`. The feedback block on the landing and releases pages
+(`#feedback`, its `location`) names its links `feedback_story`, `feedback_bug`
+and `feedback_idea`; only the landing page counts its `section_view`. A control with `data-quiet` sends no click event of its
 own. Never any personal data. Off under Global Privacy Control or
 with localStorage `analytics` = `off`, set by the switch on `/privacy`
 (which also sets GA's `ga-disable-<ID>` kill switch). Its origins are in

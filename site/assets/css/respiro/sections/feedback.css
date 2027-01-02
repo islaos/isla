@@ -1,0 +1,60 @@
+/* Feedback (partials/feedback.html): a closing band under a hairline, on the landing and releases pages. */
+/* The outro's pill hangs from its top edge: keep it clear of the copy. */
+.feedback {
+  padding-bottom: 96px;
+}
+.feedback-band {
+  display: grid;
+  gap: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line2);
+}
+.feedback-copy {
+  display: grid;
+  gap: 8px;
+}
+.feedback h2 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  font-stretch: 84%;
+}
+.feedback p {
+  color: var(--dim);
+  max-width: 36em;
+}
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+.feedback-link {
+  padding-block: 10px;
+  color: var(--link);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+/* On a phone the button takes its own row, so the two links stay side by side. */
+@media (max-width: 719px) {
+  .feedback {
+    padding-bottom: 72px;
+  }
+  .feedback-actions .btn {
+    flex-basis: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+}
+@media (min-width: 900px) {
+  .feedback-band {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 48px;
+  }
+}
+/* On the releases page the space is above instead: "coming" below brings its own. */
+.pg .feedback {
+  padding: 72px 0 0;
+}

@@ -8,4 +8,5 @@ The markup of the site's shared pieces.
 |Inline code, keys|`<code>`, `<kbd>`|
 |Segmented control|a `.seg[data-seg]` of buttons (`aria-pressed` or `aria-selected`) or radio labels|
 |Tabs|`.tabs[data-tabs="name"]` with a `.seg[data-seg][role=tablist][hidden]`, then `.tab-panels` holding the `role=tabpanel`s; each tab has `data-tab` and `data-quiet`|
+|Feedback links|`{{>feedback}}`, on the landing and releases pages: three links to GitHub. `lib/links.js` gives the bug link its form per page|
 |Scroll reveal|`data-reveal` on a picture or card group, never on headings or prose|
